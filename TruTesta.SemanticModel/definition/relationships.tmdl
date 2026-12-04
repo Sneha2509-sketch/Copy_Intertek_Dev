@@ -1,0 +1,194 @@
+relationship da9e6f95-ab95-4c2e-b35c-252da0d33eff
+	fromColumn: Schedule.state
+	toColumn: ScheduleStates.State_Code
+
+relationship e246b2b7-b650-4c16-95ad-545c99356c9a
+	fromColumn: Resource_Lookup.resource_type_id
+	toColumn: ResourceType_Lookup.id
+
+relationship a669f536-4116-4ddf-8adc-9a91a1cfde50
+	fromColumn: Task.responsible_resource_id
+	toColumn: Resource_Lookup.id
+
+relationship 2c8ad110-40a8-4e78-ae63-39c393adf877
+	fromColumn: Resource_Lookup.organization_id
+	toColumn: Organization_Loopkup.id
+
+relationship 3a7d9185-8365-4916-8f06-a98ee441907c
+	fromColumn: Organization_Loopkup.site_id
+	toColumn: Site_Lookup.id
+
+relationship fbed86fd-8595-4934-be8e-ee54dd78c577
+	fromColumn: Task.schedule_id
+	toColumn: Schedule.id
+
+relationship ce7281f5-fc6a-4cc9-87a8-7e930ead8b89
+	fromColumn: CertificateReview.queue_id
+	toColumn: WorkQueue.id
+
+relationship ca148de3-670b-4f05-8121-bd1051319d95
+	fromColumn: TaskEvents.task_id
+	toColumn: Task.id
+
+relationship 320b8b41-ae5b-4805-9e7a-b3428a4ae2d6
+	fromColumn: CertificateEvents.certificate_review_id
+	toColumn: CertificateReview.id
+
+relationship c7007412-ccb7-49a7-bed1-a31376e0f7cb
+	fromColumn: TaskEvents.event_name
+	toColumn: TaskCommentEventNames.event_name
+
+relationship 7e2c8bfe-8867-4c0b-b05f-1eb3a4b1a033
+	fromColumn: CertificateEvents.event_name
+	toColumn: CertificateReviewEventNames.event_name
+
+relationship 492f7ea3-16f8-46b9-a4e9-f7287f8465d4
+	fromColumn: Task.status_code
+	toColumn: LabReviewStatuses.status_code
+
+relationship 8c9766a4-e8cd-43c9-b340-623b619ef462
+	isActive: false
+	fromColumn: Task.reviewer_resource_id
+	toColumn: Resource_Lookup.id
+
+relationship 16ccd7bd-7c5d-4307-97aa-bb3dd52b8a69
+	fromColumn: CertificateEvents.deliverable_reason_id
+	toColumn: DeliverableReason.id
+
+relationship ffb7295a-ae61-4aa8-bb7e-2ad95559951f
+	isActive: false
+	fromColumn: CertificateReview.engineer_id
+	toColumn: Resource_Lookup.id
+
+relationship ef1a592a-7c14-4a1a-a690-22b828856da7
+	isActive: false
+	fromColumn: CertificateReview.lab_reviewer_id
+	toColumn: Resource_Lookup.id
+
+relationship e38371bf-51b0-43bf-9f4e-9f1a82f01b65
+	isActive: false
+	fromColumn: CertificateReview.cert_reviewer_id
+	toColumn: Resource_Lookup.id
+
+relationship 63ac646e-4b74-8374-8eac-7c5bfc78d454
+	crossFilteringBehavior: bothDirections
+	fromColumn: Task.review_result_id
+	toColumn: ReviewResult.id
+
+relationship ea8d497f-b748-5402-e423-7c05a4666a9e
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: CertificateReview.task_review_id
+	toColumn: Task.id
+
+relationship 5a2c007e-c60c-e3b6-b8d9-1a6d3ae3a530
+	fromColumn: CertificateReview.review_state
+	toColumn: CertificateReviewStates.code
+
+relationship 7cd02d69-9020-6932-b544-cfdb7ca67bef
+	fromColumn: TaskEvents.deliverable_reason_id
+	toColumn: DeliverableReason.id
+
+relationship c2ab04f5-0b41-a706-b087-93759185ece5
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: CertificateReview.id
+	toColumn: 'Certification Rejections'.certificate_review_id
+
+relationship ea4531e4-d999-e626-e7e5-5fc6ee3bf8b4
+	isActive: false
+	fromColumn: CertificateEvents.date_created
+	toColumn: Calendar.Date
+
+relationship fcfbea57-5028-97e0-4604-d76f4be3d52d
+	isActive: false
+	fromColumn: TaskEvents.date_created
+	toColumn: Calendar.Date
+
+relationship aab880ac-bd2b-ed3c-8cc1-3dcb6df7c1fe
+	isActive: false
+	fromColumn: Task.'Date of Current State'
+	toColumn: Calendar.Date
+
+relationship 8c0e9053-6a32-a430-b66a-7b3232cb598a
+	isActive: false
+	fromColumn: Task.date_actual_complete
+	toColumn: Calendar.Date
+
+relationship 895a4291-3966-9ab6-4d00-8429b124549c
+	isActive: false
+	fromColumn: Task.date_approved
+	toColumn: Calendar.Date
+
+relationship 0f75ca81-0156-a9a4-ad89-0135bae34ae8
+	fromColumn: Task.date_created
+	toColumn: Calendar.Date
+
+relationship e5794367-7171-6df2-fc3a-556e9317e97b
+	isActive: false
+	fromColumn: Task.date_original_submitted
+	toColumn: Calendar.Date
+
+relationship 3ba99aea-8721-bfbf-44af-f9c67c7b85c9
+	isActive: false
+	fromColumn: Task.date_paused
+	toColumn: Calendar.Date
+
+relationship 653c66e4-056d-7880-2d78-56caa5565a30
+	isActive: false
+	fromColumn: Task.date_queued_to_certification
+	toColumn: Calendar.Date
+
+relationship 791bb5ac-84aa-f9b5-d4c4-a861007c50d3
+	isActive: false
+	fromColumn: Task.date_rejected
+	toColumn: Calendar.Date
+
+relationship 49e4c97b-16af-08a3-8214-37ddba83be7f
+	isActive: false
+	fromColumn: Task.date_submitted
+	toColumn: Calendar.Date
+
+relationship ebc79739-cde2-f337-fa5d-f85299f457a9
+	isActive: false
+	fromColumn: Task.date_of_state
+	toColumn: Calendar.Date
+
+relationship d443ce81-fa9c-033c-785a-6ed6aaea9f4a
+	isActive: false
+	fromColumn: CertificateReview.date_approved
+	toColumn: Calendar.Date
+
+relationship 45c6f933-847e-483c-9532-2a70d1aebd67
+	isActive: false
+	fromColumn: CertificateReview.date_rejected
+	toColumn: Calendar.Date
+
+relationship 60aeeccb-dfbf-8796-a76d-f83f05e7bcc2
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Task.id
+	toColumn: LastTaskEvents.task_id
+
+relationship 4e75b282-ddcf-1b9c-69c1-0d95e6edd320
+	fromColumn: Task_Reviews_Disabled.reviewer_resource_id
+	toColumn: Resource_Lookup.id
+
+relationship bb59dbca-e739-66a2-88f1-1876d800ce98
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Task.id
+	toColumn: 'System Failures'.task_id
+
+relationship c24903bf-984a-5e44-d7c9-d6e65944894c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Task.id
+	toColumn: schedule_task_aggregated_tags.task_id
+
+relationship f291dfb7-fee7-a60a-4f3a-c6a5513a42c1
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: CertificateReview.sdi_id
+	toColumn: service_deliverable_instance_standard.service_deliverable_instance_id
+

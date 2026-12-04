@@ -1,0 +1,110 @@
+table service_deliverable_instance_standard
+	lineageTag: 504d38c5-6cc7-4db0-a1c6-13ead994ff61
+
+	column id
+		dataType: string
+		lineageTag: 3563ccd9-7c1f-40e4-aab7-f3895e9b8aef
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: f5aaebb8-401f-4520-b4f5-da5b9418fa45
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_deliverable_instance_id
+		dataType: string
+		lineageTag: fb537eaf-b6eb-4033-ac97-e64772f34165
+		summarizeBy: none
+		sourceColumn: service_deliverable_instance_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_id
+		dataType: string
+		lineageTag: d3922adc-b73d-4b4a-8c97-8e2f0a7d3fa3
+		summarizeBy: none
+		sourceColumn: standard_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_name
+		dataType: string
+		lineageTag: 29589455-dcfd-436e-8b85-3735b7bf53cc
+		summarizeBy: none
+		sourceColumn: standard_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_edition
+		dataType: string
+		lineageTag: 81d70aaf-fbb2-4d4e-97fc-828459b99903
+		summarizeBy: none
+		sourceColumn: standard_edition
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_description
+		dataType: string
+		lineageTag: 01c1df0e-c32e-4f36-b954-943e57cdc663
+		summarizeBy: none
+		sourceColumn: standard_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7f2848f1-0243-47ea-998f-744fe17e07cd
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 958c6206-26da-4a74-9df6-c700835bdbbb
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 65b7b7fc-6830-4d50-b586-db7b0c8ed644
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: e14669a2-3d79-4044-a0e1-34daaa04ab32
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition service_deliverable_instance_standard = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Certificate_Review_DF")]}[Data],
+				    service_deliverable_instance_standard_ = Dataflow{[entity="service_deliverable_instance_standard",version=""]}[Data]
+				in
+				    service_deliverable_instance_standard_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

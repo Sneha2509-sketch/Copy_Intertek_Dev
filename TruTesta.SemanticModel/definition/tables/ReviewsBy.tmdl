@@ -1,0 +1,27 @@
+table ReviewsBy
+	lineageTag: fc6ee631-18e6-49b9-9938-c6275d0f3968
+
+	column 'Report type'
+		dataType: string
+		lineageTag: 4ff49267-39dc-4cc7-bd30-8f8f2f7f522c
+		summarizeBy: none
+		sourceColumn: Report type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ReviewsBy-1f9816cb-23b6-446d-b112-9b97a248c10a = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8sksLlEISi3LTC0vVorViVZyzUvPzEtNLQJzIBIgTiwA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Report type" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Report type", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

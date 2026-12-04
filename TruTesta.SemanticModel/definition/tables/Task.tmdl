@@ -1,0 +1,1580 @@
+table Task
+	lineageTag: 02bfcdfa-a5c9-4a6e-b47f-d2098a3c8fc8
+
+	measure 'Total Tasks' = COUNTROWS(Task)
+		formatString: 0
+		lineageTag: 49ca2df8-b380-4490-8e86-2d63858368ec
+
+		changedProperty = IsHidden
+
+	measure TPQ =
+			CALCULATE(
+			    COUNTROWS(Task),
+			    Task[in_trash] = 0,
+			    OR(Task[status_code] = "task.review.status.approved", Task[status_code] = "task.review.status.approved.pending.certification"),
+			    USERELATIONSHIP(Resource_Lookup[organization_id],Organization_Loopkup[id])
+			)
+		formatString: 0
+		lineageTag: 7eaaac50-0b47-432e-8938-de5294751a08
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews Approved' = ```
+			
+			CALCULATE (
+			    COUNTROWS (Task),
+			    Task[parent_task_id] <> BLANK(),      
+			    USERELATIONSHIP ( Task[date_approved], 'Calendar'[Date] ),
+			    Task[status_code] = "task.review.status.approved"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 0fff83cb-f47f-4acf-9b7f-55391b46c5e0
+
+		changedProperty = IsHidden
+
+	measure 'Average days to Prepare' = ```
+			
+			AVERAGEX('Task', Task[Days To Prepare])   
+			```
+		lineageTag: 25dff697-d7c5-4a0b-8a9f-158a53674358
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average days to Review' =
+			
+			CALCULATE(
+			    AVERAGEX(Task, Task[Days To Review (Working)]),
+			    USERELATIONSHIP(Task[date_submitted],'Calendar'[Date])
+			)
+		lineageTag: 4eb823dc-962d-4cae-89ee-e056c268390c
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average TAT' = AVERAGEX('Task', Task[Lab Turn around days])
+		lineageTag: 7188c016-8fd5-4c98-b9a8-654b55ee5306
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Iterations' =
+			
+			AVERAGE(Task[total_review_iterations])
+		lineageTag: a794f26d-fa6c-45e3-a99e-95c33506b9fb
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Reviews (Date Created)' =
+			CALCULATE(
+			    COUNTROWS(Task),
+			    Task[parent_task_id] <> BLANK(),
+			    USERELATIONSHIP(Task[date_created],'Calendar'[Date])
+			)
+		formatString: 0
+		lineageTag: 30a3315d-3d10-47e0-9e88-675e5cbee9ca
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews Queued' = ```
+			
+			CALCULATE (
+			    COUNTROWS (Task),
+			    Task[parent_task_id] <> BLANK(),      
+			    USERELATIONSHIP ( Task[date_queued_to_certification], 'Calendar'[Date] ),
+			    Task[status_code] = "task.review.status.approved.pending.certification"
+			)
+			```
+		formatString: 0
+		lineageTag: a5dd87d1-62f7-4165-bdab-f47f0bb1d1ae
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews Paused' = ```
+			
+			CALCULATE (
+			    COUNTROWS (Task),
+			    Task[parent_task_id] <> BLANK(),      
+			    USERELATIONSHIP ( Task[date_paused], 'Calendar'[Date] ),
+			    Task[status_code] = "task.review.status.paused"
+			)
+			```
+		formatString: 0
+		lineageTag: ebfb45e6-eb68-47e4-b715-5139d0dcc94c
+
+		changedProperty = IsHidden
+
+	measure 'Total Real Reviews' = [Total Satisfactory Reviews] + [Total Unsatisfactory Reviews]
+		formatString: 0
+		lineageTag: 3bdb1f70-0dde-4947-a82e-80a18d8908b8
+
+		changedProperty = IsHidden
+
+	measure 'Total Satisfactory Reviews' = ```
+			CALCULATE(
+			    [Total Reviews (Date Created)],
+			    'ReviewResult'[Review Result] = "Satisfactory" || 
+			    'ReviewResult'[Review Result] = "Upgrade Skill Level  see comments"
+			)
+			```
+		formatString: 0
+		lineageTag: a91ca006-4bc3-4af2-9bbf-5c428f0caf1a
+
+		changedProperty = IsHidden
+
+	measure 'Total Unsatisfactory Reviews' =
+			CALCULATE(
+			    [Total Reviews (Date Created)],
+			    'ReviewResult'[Review Result] = "Needs Training  see comments" ||
+			    'ReviewResult'[Review Result] = "Pre-Review Mentoring"
+			)
+		formatString: 0
+		lineageTag: 7326c497-c770-464c-ad3a-0204d6517398
+
+		changedProperty = IsHidden
+
+	measure '% Satisfactory Reviews' = ```
+			
+			    IF([Total Real Reviews] > 0,
+			        IF(
+			        [Total Satisfactory Reviews] > 0,
+			        [Total Satisfactory Reviews] /[Total Real Reviews],
+			        0.0),
+			    BLANK()
+			)
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: fd1e7273-a2a2-4815-b1d2-a111b154e93b
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure '% Unsatisfactory Reviews' = ```
+			
+			    IF([Total Real Reviews] > 0,
+			        IF(
+			        [Total Unsatisfactory Reviews] > 0,
+			        [Total Unsatisfactory Reviews] /[Total Real Reviews],
+			        0.0),
+			    BLANK()
+			)
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 0faf9b66-3f03-40d5-be47-527d8d790225
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Prev Month Total Satisfactory Reviews' =
+			CALCULATE(
+			    [Total Satisfactory Reviews],
+			    DATEADD('Calendar'[Date],-1,MONTH)
+			)
+		formatString: 0
+		lineageTag: 0b286276-6ffb-480b-b0c5-06644c99513e
+
+		changedProperty = IsHidden
+
+	measure 'Lab Reviews' =
+			CALCULATE(
+			    COUNTROWS(Task),
+			    Task[Is Type Certification] = FALSE(),
+			    Task[parent_task_id] <> BLANK()
+			)
+		formatString: 0
+		lineageTag: 874b91e7-c392-402c-b6a0-a9ceaf7bc2c5
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Certificate Reviews' =
+			CALCULATE(
+			    COUNTROWS(Task),
+			    Task[Is Type Certification] = TRUE,
+			    Task[parent_task_id] <> BLANK()
+			)
+		formatString: 0
+		lineageTag: a6b0cb83-6182-48d3-9051-90c20ac39e6a
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews Rejected' = ```
+			
+			CALCULATE (
+			    COUNTROWS (Task),
+			    Task[parent_task_id] <> BLANK(),
+			    Task[status_code] = "task.review.status.rejected"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: a64c40dc-953f-4f5f-9f76-6273fc1fd767
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews Submitted' = ```
+			
+			CALCULATE (
+			    COUNTROWS (Task),
+			    Task[parent_task_id] <> BLANK(),      
+			    USERELATIONSHIP ( Task[date_original_submitted], 'Calendar'[Date] ),
+			    Task[status_code] = "task.review.status.submitted"
+			)
+			```
+		formatString: 0
+		lineageTag: 19448152-7b8d-4783-80f4-de2384029157
+
+		changedProperty = IsHidden
+
+	measure '% Reviews Rejected' =
+			
+			CALCULATE( Task[Total Reviews Rejected] / Task[Total Reviews Approved],USERELATIONSHIP(Task[date_created],'Calendar'[Date]))
+		formatString: 0%;-0%;0%
+		lineageTag: e71c526e-e93d-4536-9328-c7ee980cd935
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Reviews Past Due' = ```
+			
+			VAR backlogged =
+			    CALCULATE (
+			        COUNTROWS ( Task ),
+			         Task[parent_task_id] <> BLANK ()
+			    )
+			RETURN
+			    IF ( ISBLANK ( backlogged ), 0, backlogged )
+			
+			```
+		formatString: 0
+		lineageTag: 334ce613-99dd-4196-9c9d-450deab8ce60
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews 2' =
+			CALCULATE(
+			    COUNTROWS(Task),
+			    Task[parent_task_id] <> BLANK(),
+			    USERELATIONSHIP(Task[date_of_state],'Calendar'[Date])
+			)
+		lineageTag: 7a4b7440-aacd-465d-84d5-cbe3c60cf67a
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews Canceled' =
+			
+			CALCULATE (
+			    COUNTROWS (Task),
+			    Task[parent_task_id] <> BLANK(),
+			    Task[status_code] = "task.review.status.canceled"
+			)
+		formatString: 0
+		lineageTag: 4b11bbf8-e61a-43d9-a032-948304966c4a
+
+		changedProperty = IsHidden
+
+	measure '% Reviews Canceled' =
+			
+			CALCULATE( Task[Total Reviews Canceled] / [Total Reviews (Date Created)],USERELATIONSHIP(Task[date_created],'Calendar'[Date]))
+		lineageTag: 27abaad6-1942-4567-80af-0d8be4c3cbab
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Reviews Pending' = ```
+			
+			CALCULATE (
+			    COUNTROWS (Task),
+			    Task[parent_task_id] <> BLANK(),
+			    Task[status_code] = "task.review.status.pending"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 5224c2ba-3e19-41fe-a82a-5059c4779805
+
+		changedProperty = IsHidden
+
+	measure 'Total Review Pending/Rejected' = [Total Reviews Pending] + [Total Reviews Rejected]
+		formatString: 0
+		lineageTag: 37a9f7c0-6ed7-4196-82da-18d05def5e8a
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews Active' =
+			
+			CALCULATE (
+			    COUNTROWS (Task),
+			    Task[parent_task_id] <> BLANK(),
+			    Task[status_code] <> "task.review.status.approved" && Task[status_code] <> "task.review.status.canceled"
+			)
+		formatString: 0
+		lineageTag: 2889c2a3-b744-4b79-ab1e-917bb7915d7d
+
+		changedProperty = IsHidden
+
+	measure '% Reviews Approved' =
+			
+			DIVIDE(Task[Total Reviews Approved], Task[Total Reviews (Date Created)], BLANK())
+		formatString: 0%;-0%;0%
+		lineageTag: ea7e764c-39f3-4272-b266-2f5247c84e51
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Average Review Time' = AVERAGE([Review Time])
+		lineageTag: 8ab92807-31f8-4926-a1cf-0c0b59231beb
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Reviews (Date Originally Submitted)' =
+			CALCULATE(
+			    COUNTROWS(Task),
+			    Task[parent_task_id] <> BLANK(),
+			    USERELATIONSHIP(Task[date_original_submitted],'Calendar'[Date])
+			)
+		formatString: 0
+		lineageTag: c182d7c8-0565-41d5-a25d-34e55182f748
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews (Date Approved)' =
+			CALCULATE(
+			    COUNTROWS(Task),
+			    Task[parent_task_id] <> BLANK(),
+			    USERELATIONSHIP(Task[date_approved],'Calendar'[Date])
+			)
+		formatString: 0
+		lineageTag: 7e7e7d7b-ca07-4b74-9c68-57aed84536eb
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews (Date Rejected)' =
+			CALCULATE(
+			    COUNTROWS(Task),
+			    Task[parent_task_id] <> BLANK(),
+			    USERELATIONSHIP(Task[date_rejected],'Calendar'[Date])
+			)
+		formatString: 0
+		lineageTag: d2e4e9c0-1204-4cd9-afdd-a7261e32c19c
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews MTD (Date Created)' =
+			
+			TOTALMTD([Total Reviews (Date Created)], 'Calendar'[Date])
+		formatString: 0
+		lineageTag: 75cbeae1-08df-422b-94a5-a60f3682cb0e
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews PMTD (Date Created)' = ```
+			
+			CALCULATE(
+			    [Total Reviews MTD (Date Created)], 
+			    DATEADD('Calendar'[Date], -1, MONTH)
+			)
+			```
+		formatString: 0
+		lineageTag: 72b6cace-0638-4ed3-8780-1eab487542de
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews MTD (Date Approved)' =
+			
+			TOTALMTD([Total Reviews (Date Approved)], 'Calendar'[Date])
+		formatString: 0
+		lineageTag: ce599fe8-652d-4317-a54b-0aead48d4c0b
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews MTD (Date Originally Submitted)' =
+			
+			TOTALMTD([Total Reviews (Date Originally Submitted)], 'Calendar'[Date])
+		formatString: 0
+		lineageTag: 0d8f4854-8f04-402e-9668-e4d40c6c93ce
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews PMTD (Date Approved)' = ```
+			
+			CALCULATE(
+			    [Total Reviews MTD (Date Approved)], 
+			    DATEADD('Calendar'[Date], -1, MONTH)
+			)
+			```
+		formatString: 0
+		lineageTag: f79a7583-0494-447f-816a-cd46ad1f33a8
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews PMTD (Date Originally Submitted)' = ```
+			
+			CALCULATE(
+			    [Total Reviews MTD (Date Originally Submitted)], 
+			    DATEADD('Calendar'[Date], -1, MONTH)
+			)
+			```
+		formatString: 0
+		lineageTag: 25a510a7-a707-4f03-9b4b-fa55553ab162
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews MTD (Date Rejected)' =
+			
+			TOTALMTD([Total Reviews (Date Rejected)], 'Calendar'[Date])
+		formatString: 0
+		lineageTag: e04e8c64-81a4-4a2b-8f09-650102c6f340
+
+		changedProperty = IsHidden
+
+	measure 'Total Reviews PMTD (Date Rejected)' = ```
+			
+			CALCULATE(
+			    [Total Reviews MTD (Date Rejected)], 
+			    DATEADD('Calendar'[Date], -1, MONTH)
+			)
+			```
+		formatString: 0
+		lineageTag: 97eed02b-fbc2-4fa4-aaa7-402dccebc87c
+
+		changedProperty = IsHidden
+
+	measure 'Backlogged Tasks for Reviewer' =
+			
+			CALCULATE(
+			    Task[Total Reviews (Date Created)],
+			    Task[status_code] = "task.review.status.submitted" || Task[status_code] = "task.review.status.approved.pending.certification"
+			)
+		formatString: 0
+		lineageTag: ca02b653-b68c-413e-afaf-2bdc2c51f491
+
+		changedProperty = IsHidden
+
+	measure 'Backlogged Tasks for Engineer' = ```
+			
+			CALCULATE(
+			    Task[Total Reviews (Date Created)],
+			    USERELATIONSHIP(Task[responsible_resource_id],Resource_Lookup[id]),
+			    Task[status_code] = "task.review.status.declined" || Task[status_code] = "task.review.status.pending" || Task[status_code] = "task.review.status.pending.errors" || Task[status_code] = "task.review.status.rejected"  
+			)
+			```
+		formatString: 0
+		lineageTag: ac7b2c8e-97e2-464f-8708-74b3b8b411c7
+
+		changedProperty = IsHidden
+
+	measure 'Average days to Review (All States)' =
+			
+			CALCULATE(
+			    AVERAGEX(Task, Task[Days To Review (Working)]),
+			    USERELATIONSHIP(Task[date_submitted],'Calendar'[Date]),
+			    ALL(LabReviewStatuses[Status]
+			))
+		lineageTag: af82a4c6-17e5-4b15-912b-b3c5c80a2524
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average days to Review (All States) -Approved' = ```
+			
+			VAR _numDays =
+			    CALCULATE (
+			            COUNTROWS ( 'Calendar' ),
+			            'Calendar'[Is Working Day] = TRUE
+			        )
+			    
+			VAR _numReviews = COUNTROWS(FILTER(Task, Task[status_code] = "task.review.status.approved"))
+			VAR _avg = _numReviews / _numDays
+			RETURN
+			    _avg
+			```
+		lineageTag: 7b2ca774-2d27-4196-a67d-21224b9daeb7
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Days To Review (30 Days)' = ```
+			
+			VAR _thirtyDaysAgo = TODAY() - 30
+			VAR _numDays =
+			CALCULATE (
+			            COUNTROWS ( 'Calendar' ),
+			            DATESBETWEEN (
+			                'Calendar'[Date],
+			                _thirtyDaysAgo,
+			                TODAY()
+			            ),
+			            'Calendar'[Is Working Day] = TRUE,
+			            ALL ( Task )
+			        )
+			
+			VAR _numReviewsApproved = 
+			CALCULATE(
+			    COUNTROWS(Task),
+			    DATESBETWEEN(Task[date_approved], _thirtyDaysAgo, TODAY()),
+			    ALL(LabReviewStatuses[Status]),
+			    Task[status_code] = "task.review.status.approved" || Task[status_code] = "task.review.status.approved.pending.certification"
+			)
+			VAR _theResult = DIVIDE(_numDays, _numReviewsApproved)
+			
+			//VAR _textStr = _numReviewsApproved & " / " & _numDays & " = " & _theResult
+			
+			RETURN
+			    _theResult
+			
+			```
+		lineageTag: 6c8d4466-0b2a-42a7-8fc9-c757b1679ce8
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id
+		dataType: string
+		lineageTag: 274f4285-928f-4b29-9f95-6a6ac2eea96f
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_type_id
+		dataType: string
+		lineageTag: 6059fa67-4055-4381-95e5-1851f946ffad
+		summarizeBy: none
+		sourceColumn: task_type_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_id
+		dataType: string
+		lineageTag: 8361192d-4769-411a-8320-51d8edaaa265
+		summarizeBy: none
+		sourceColumn: schedule_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ebcd3a9f-2fa9-4bf3-a0cf-72155c76e328
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_promised_complete
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cdf9554c-1ce8-4948-85f7-660b93f95de2
+		summarizeBy: none
+		sourceColumn: date_promised_complete
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_actual_complete
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a0c7f5fb-76b4-454e-92cb-a0e69ab4b3d5
+		summarizeBy: none
+		sourceColumn: date_actual_complete
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_submitted
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7e122eea-2452-40b3-b931-23c44e78da53
+		summarizeBy: none
+		sourceColumn: date_submitted
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_approved
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2564312b-d801-4c42-b1f2-5a8b9f13fa01
+		summarizeBy: none
+		sourceColumn: date_approved
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_rejected
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 47987de6-6a28-4924-adee-17ade007c30f
+		summarizeBy: none
+		sourceColumn: date_rejected
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_scheduled
+		dataType: int64
+		formatString: 0
+		lineageTag: a09a6599-0740-4f77-b53a-1696c805eec1
+		summarizeBy: sum
+		sourceColumn: is_scheduled
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_task_starts
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: daabded8-8519-4ef2-871b-bcde93c468ec
+		summarizeBy: none
+		sourceColumn: date_task_starts
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_task_ends
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 08daaf85-38bb-4346-b287-6d9531f7d400
+		summarizeBy: none
+		sourceColumn: date_task_ends
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column responsible_resource_id
+		dataType: string
+		lineageTag: 9fccc4bb-625a-43c2-8749-0cec13a72202
+		summarizeBy: none
+		sourceColumn: responsible_resource_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column reviewer_resource_id
+		dataType: string
+		lineageTag: 14464af2-3d10-4d29-944c-e624f6c3153c
+		summarizeBy: none
+		sourceColumn: reviewer_resource_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_code
+		dataType: string
+		lineageTag: 0ad5e417-2690-4c16-be7d-2029bdbf176c
+		summarizeBy: none
+		sourceColumn: status_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_trash
+		dataType: int64
+		formatString: 0
+		lineageTag: e3478a5b-a6af-4b4b-9025-2a01c3ad43fd
+		summarizeBy: sum
+		sourceColumn: in_trash
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_result_id
+		dataType: string
+		lineageTag: aa990b69-e83d-4aef-9b25-5212a2afae9a
+		summarizeBy: none
+		sourceColumn: review_result_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reviewer =
+			CALCULATE(
+			    VALUES(Resource_Lookup[Name]),
+			    FILTER(Resource_Lookup, Task[reviewer_resource_id] = Resource_Lookup[id])
+			)
+		lineageTag: 12fee1ec-70af-4727-95ee-02c12410b103
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_approved_by_certification
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3e39957e-c730-4f08-b0f4-b6240256d1f2
+		summarizeBy: none
+		sourceColumn: date_approved_by_certification
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column grade
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e4bbadf-2f36-48b1-842c-8cd448b3953f
+		summarizeBy: sum
+		sourceColumn: grade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_hold_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 9dd362a5-6f18-4d7a-bb03-74766a01093c
+		summarizeBy: none
+		sourceColumn: total_hold_days
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column total_hold_days_reviewer
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b019d51-8cce-4b9c-bccf-29c49f87caf2
+		summarizeBy: none
+		sourceColumn: total_hold_days_reviewer
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column task_name
+		dataType: string
+		lineageTag: 1a15a9ce-c67c-4c5b-a552-3e1ae8c4ab95
+		summarizeBy: none
+		sourceColumn: task_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_review_iterations
+		dataType: int64
+		formatString: 0
+		lineageTag: 27355e60-a90d-4bd6-9d76-8266a805ebea
+		summarizeBy: sum
+		sourceColumn: total_review_iterations
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days To Prepare' =
+			IF(
+			    (ISBLANK(Task[date_created]) || ISBLANK(Task[date_submitted])),
+			    BLANK(),
+			    DATEDIFF(Task[date_created], Task[date_submitted],DAY) - Task[total_hold_days]
+			)
+		lineageTag: 0ed2ebf1-2809-4b5f-9877-c5df3bcaafb1
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Days To Review' =
+			IF(
+			    (ISBLANK(Task[date_actual_complete]) || ISBLANK(Task[date_submitted])),
+			    BLANK(),
+			    DATEDIFF(Task[date_submitted], Task[date_actual_complete],DAY) - Task[total_hold_days_reviewer]
+			)
+		formatString: 0
+		lineageTag: 0ef828ae-90ff-4d5a-a4cc-8123cef5d9b0
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lab Turn around days' = ```
+			
+			VAR _datesExist =
+			    IF (
+			        ISBLANK ( Task[date_approved] ) || ISBLANK ( Task[date_created] ),
+			        FALSE (),
+			        TRUE ()
+			    )
+			VAR _tad =
+			    IF (
+			        _datesExist,
+			        CALCULATE (
+			            COUNTROWS ( 'Calendar' ),
+			            DATESBETWEEN ( 'Calendar'[Date], Task[date_created], Task[date_approved] ),
+			            'Calendar'[Is Working Day] = TRUE,
+			            ALL ( Task )
+			        ) - ( Task[total_hold_days] + Task[total_hold_days_reviewer] )
+			    )
+			RETURN
+			    _tad
+			
+			```
+		formatString: 0
+		lineageTag: 91975c20-2354-459c-bcad-efdac920330f
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Organization = RELATED(Organization_Loopkup[Organization Name])
+		lineageTag: 1728ab20-ebb3-4616-a27a-9e8449277eef
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Satisfactory = ```
+			
+			    SWITCH(
+			        RELATED(ReviewResult[Review Result]),
+			        "Satisfactory", "Satisfactory",
+			        "Upgrade Skill Level  see comments", "Satisfactory",
+			        "Pre-Review Mentoring", "Unsatisfactory",
+			        "Needs Training  see comments", "Unsatisfactory",
+			        BLANK()
+			    )
+			```
+		lineageTag: 1608c309-1e5e-4ca2-9c0c-41afa851734a
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_forecast
+		dataType: double
+		lineageTag: 6577df2e-fc03-468a-8ff1-d879708da973
+		summarizeBy: sum
+		sourceColumn: amount_forecast
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column description
+		dataType: string
+		lineageTag: 0c4f8d5a-ee33-4272-85b8-067a06dfce44
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_task_id
+		dataType: string
+		lineageTag: 89e14090-998b-46a4-87f2-58a84c73f2f1
+		summarizeBy: none
+		sourceColumn: parent_task_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_original_submitted
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: db3efd4d-7798-4509-9849-209efce6b4ec
+		summarizeBy: none
+		sourceColumn: date_original_submitted
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_queued_to_certification
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5191d0f4-b7d4-4603-ada1-a8226505e375
+		summarizeBy: none
+		sourceColumn: date_queued_to_certification
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_paused
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ffc136dd-3b86-4226-829e-276bfa3e6d17
+		summarizeBy: none
+		sourceColumn: date_paused
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Task Queue Time' = ```
+			
+			VAR _tad =
+			    IF (
+			        ISBLANK ( Task[date_original_submitted] ),
+			        BLANK (),
+			        CALCULATE (
+			            COUNTROWS ( 'Calendar' ),
+			            DATESBETWEEN (
+			                'Calendar'[Date],
+			                Task[date_created],
+			                Task[date_original_submitted]
+			            ),
+			            'Calendar'[Is Working Day] = TRUE,
+			            ALL ( Task )
+			        )
+			    )
+			RETURN
+			    _tad
+			
+			```
+		formatString: 0
+		lineageTag: 8578520b-3358-4c36-b33c-a825cdc6f60c
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviewer Turnaround Time' = ```
+			
+			VAR correctState = Task[status_code] = "task.review.status.approved"
+			    || Task[status_code] = "task.review.status.approved.pending.certification"
+			    || Task[status_code] = "task.review.status.rejected"
+			VAR _datesExist =
+			    IF (
+			        ISBLANK ( Task[date_approved] ) || ISBLANK ( Task[date_original_submitted] )
+			            || correctState = FALSE,
+			        FALSE (),
+			        TRUE ()
+			    )
+			VAR _numDays =
+			    IF (
+			        _datesExist,
+			        CALCULATE (
+			            COUNTROWS ( 'Calendar' ),
+			            DATESBETWEEN (
+			                'Calendar'[Date],
+			                Task[date_original_submitted],
+			                Task[date_approved]
+			            ),
+			            'Calendar'[Is Working Day] = TRUE,
+			            ALL ( Task )
+			        ) - Task[total_hold_days_reviewer]
+			    )
+			RETURN
+			    _numDays
+			
+			```
+		formatString: 0
+		lineageTag: 8efffd55-532d-4a87-8774-932b5e238f7a
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date of Current State' = ```
+			
+			SWITCH (
+			    [status_code],
+			    "task.review.status.approved", [date_approved],
+			    "task.review.status.rejected", [date_rejected],
+			    "task.review.status.approved.pending.certification", [date_queued_to_certification],
+			    "task.review.status.submitted", [date_original_submitted],
+			    "task.review.status.paused", [date_paused],
+			    "task.review.status.pending.errors",  [date_original_submitted],
+			    [date_created]
+			)
+			
+			```
+		formatString: Short Date
+		lineageTag: b173d8ac-db2c-4b79-9dd5-c1373460bb14
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Days Since Current State' =
+			
+			IF(ISBLANK([date_of_state]), 0, TODAY() - [date_of_state])
+		dataType: int64
+		formatString: 0
+		lineageTag: 454e9b79-3b75-4a57-b9cb-4fef56b1a701
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Since Created' = TODAY() - Task[date_created]
+		dataType: int64
+		formatString: 0
+		lineageTag: f9a7eb65-1cda-4fbb-b998-8c90b2c583a6
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_of_state
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 1b91d016-bd68-4b42-a2a8-84d155b6efc7
+		summarizeBy: none
+		sourceColumn: date_of_state
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Complete Turn Around Days' = ```
+			
+			VAR _correctState = Task[status_code] = "task.review.status.approved"
+			
+			VAR endDate =
+			    IF (
+			        Task[Is Type Certification]  = TRUE(),
+			        Task[date_approved_by_certification],
+			        Task[date_approved]
+			    )
+			VAR _datesExist =
+			    IF (
+			        ISBLANK ( endDate ),
+			        FALSE (),
+			        TRUE ()
+			    )
+			VAR _tad =
+			    IF (
+			        _datesExist && _correctState,
+			        CALCULATE (
+			            COUNTROWS ( 'Calendar' ),
+			            DATESBETWEEN ( 'Calendar'[Date], Task[date_created], endDate ),
+			            'Calendar'[Is Working Day] = TRUE,
+			            ALL ( Task )
+			        ) - ( Task[total_hold_days] + Task[total_hold_days_reviewer] )
+			    )
+			RETURN
+			    _tad
+			
+			```
+		lineageTag: 59afd8c3-c457-461e-91f0-d5b6c71cbe79
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review Time' = ```
+			
+			VAR correctState = Task[status_code] = "task.review.status.approved"
+			    || Task[status_code] = "task.review.status.approved.pending.certification"
+			    || Task[status_code] = "task.review.status.rejected"
+			VAR _endDate =
+			IF (
+			    ISBLANK ( Task[date_approved] ),
+			    Task[date_rejected],
+			    Task[date_approved]
+			)
+			VAR _datesExist =
+			    IF (
+			        ISBLANK ( _endDate) || ISBLANK ( Task[date_submitted] ) || correctState = FALSE,
+			        FALSE (),
+			        TRUE ()
+			    )
+			VAR _tad =
+			    IF (
+			        _datesExist,
+			        CALCULATE (
+			            COUNTROWS ( 'Calendar' ),
+			            DATESBETWEEN ( 'Calendar'[Date], Task[date_submitted], _endDate ),
+			            'Calendar'[Is Working Day] = TRUE,
+			            ALL ( Task )
+			        )
+			    )
+			RETURN
+			    _tad
+			
+			```
+		formatString: 0
+		lineageTag: 0e690723-a99c-414a-a26a-51f61cb01d8e
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days To Review (Working)' = ```
+			
+			VAR _datesExist = IF(ISBLANK(Task[date_approved]) || ISBLANK(Task[date_submitted]), FALSE(), TRUE())
+			
+			VAR _holdDays = IF( Task[total_hold_days_reviewer] > 0, Task[total_hold_days_reviewer], 0)
+			
+			VAR _numDays =
+			    IF (
+			        _datesExist,
+			        CALCULATE (
+			            COUNTROWS ( 'Calendar' ),
+			            DATESBETWEEN (
+			                'Calendar'[Date],
+			                Task[date_submitted],
+			                Task[date_approved]
+			            ),
+			            'Calendar'[Is Working Day] = TRUE,
+			            ALL ( Task )
+			        ) - _holdDays
+			    )
+			RETURN
+			    _numDays
+			
+			```
+		formatString: 0
+		lineageTag: ba50e040-f644-433f-9227-77ff6dc1424d
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lab Late' =
+			
+			Task[Lab Turn around days] > 10
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e9a463e7-0815-447a-88bd-8ad06b9ad878
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review State' =
+			CALCULATE(
+			    VALUES(LabReviewStatuses[Status]),
+			    FILTER(LabReviewStatuses, Task[status_code] = LabReviewStatuses[status_code])
+			)
+		lineageTag: 06e529f2-3aa6-4ca1-beab-c180ef06dbd2
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Had Rejection' = Task[total_review_iterations] > 1
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2659e588-b015-4e61-bed4-f5a08285492d
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days to Prepare (NetDays)' =
+			
+			IF(
+			    ISBLANK(Task[date_submitted]) || ISBLANK(Task[date_actual_complete]), BLANK(),
+			NETWORKDAYS(Task[date_submitted], Task[date_actual_complete], 1)  - Task[total_hold_days]
+			)
+		formatString: 0
+		lineageTag: 998ddbe0-759f-4963-8dfe-5c3067c6feaf
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Working Days Not Equal' =
+			
+			IF([Days To Review (NETDAYS)] <> [Days To Review (Working)], TRUE(), FALSE())
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 63e7ccad-5618-4b75-b11c-d85982ea9642
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days To Review (NETDAYS)' =
+			
+			//VAR _holidays = {DATE(2022,7,4)}
+			
+			IF(
+			    (ISBLANK(Task[date_approved]) || ISBLANK(Task[date_submitted])),
+			    BLANK(),
+			    NETWORKDAYS(Task[date_submitted], Task[date_approved],1, {DATE(2022,7,4)})
+			    - Task[total_hold_days_reviewer]
+			)
+		formatString: 0
+		lineageTag: e6081ffa-c625-493c-94b2-7690dfe8f962
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_id
+		dataType: string
+		lineageTag: 17741f6a-1f61-4c1a-8904-5b231c65d965
+		summarizeBy: none
+		sourceColumn: task_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_actual_ready
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7d14161c-5d17-4108-ae61-1aa1fe2fa8bd
+		summarizeBy: none
+		sourceColumn: date_actual_ready
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_client_ready
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 3186784d-5127-4eed-b0d1-8d5ab69fbd31
+		summarizeBy: none
+		sourceColumn: date_client_ready
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column review_total_attempts
+		dataType: int64
+		formatString: 0
+		lineageTag: 06696bd5-dec4-4153-9185-93dbb3c7bc74
+		summarizeBy: sum
+		sourceColumn: review_total_attempts
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_declined_by_certification
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dea8af0a-3102-4b63-99a1-303e5c2dcbf4
+		summarizeBy: none
+		sourceColumn: date_declined_by_certification
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_certification_rejections
+		dataType: int64
+		formatString: 0
+		lineageTag: 3005f6bc-1574-4e51-af71-28744aae7897
+		summarizeBy: sum
+		sourceColumn: total_certification_rejections
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9a7a4ca9-9ce3-4976-8b55-2c15da2281ad
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_reference_id
+		dataType: string
+		lineageTag: 4ef3eb1c-eba0-4c8d-b75a-fc38d34e88e1
+		summarizeBy: none
+		sourceColumn: task_reference_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: d49ad0a5-a259-4fb4-a1ac-5eec58cf239e
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Type Certification'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b6b2fb42-8eea-4d9a-9e5c-9b53f8be0ae0
+		summarizeBy: none
+		sourceColumn: Is Type Certification
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Revision'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1761ec86-19b9-4b21-a3bb-907d1950ed30
+		summarizeBy: none
+		sourceColumn: Is Revision
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Report Type'
+		dataType: string
+		lineageTag: cc43f34b-49ed-421e-904f-48e272bb50bf
+		summarizeBy: none
+		sourceColumn: Report Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Workflow =
+			
+			IF (
+			    Task[Is Type Certification] = TRUE (),
+			    "Certificate Review",
+			    "Lab Review"
+			)
+		lineageTag: 5c5a664e-0a96-4468-9395-c07f546fb6b6
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Latest Comment'
+		dataType: string
+		lineageTag: 9499f144-fe83-42af-ba63-e367a5d7e67a
+		summarizeBy: none
+		sourceColumn: Latest Comment
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Report
+		dataType: string
+		lineageTag: a3643f4f-93f6-4cd0-9b82-3904f590cab9
+		summarizeBy: none
+		sourceColumn: Report
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_task_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cf98808d-eb40-463c-a2a1-4c481463a2ec
+		summarizeBy: none
+		sourceColumn: date_task_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receiving Customer'
+		dataType: string
+		lineageTag: 8a13b084-952e-4ca8-bd32-a1e2887ea0f1
+		summarizeBy: none
+		sourceColumn: Receiving Customer
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certificate Reviewer' = ```
+			
+			    RELATED('CertificateReview'[Certificate Reviewer])
+			    
+			```
+		lineageTag: c360232e-0591-41a0-bd30-ae5adc2d89f2
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Technical Rejections'
+		dataType: double
+		lineageTag: 3efe8961-894c-4994-9496-d56e10199e21
+		summarizeBy: sum
+		sourceColumn: Technical Rejections
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Status
+		dataType: string
+		lineageTag: e0c1be14-affa-4bba-a3fb-96a1ee12a071
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age in Days' = IF(ISBLANK(Task[date_created]),BLANK(),NETWORKDAYS(Task[date_created],TODAY()))
+		formatString: 0
+		lineageTag: 368192dc-dfb0-45ec-9785-1d282097c33e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Task-e07fe88e-6412-4150-b186-641d714584f1 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    Task =Dataflow {[entity="schedule_task with rejections"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Task,{{"id", type text}, {"task_type_id", type text}, {"schedule_id", type text}, {"date_created", type date}, {"date_promised_complete", type date}, {"date_actual_complete", type text}, {"date_submitted", type text}, {"date_approved", type text}, {"date_rejected", type text}, {"is_scheduled", Int64.Type}, {"date_task_starts", type date}, {"date_task_ends", type date}, {"responsible_resource_id", type text}, {"reviewer_resource_id", type text}, {"status_code", type text}, {"in_trash", Int64.Type}, {"review_result_id", type text}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"date_actual_complete", type datetime}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Changed Type1",{{"date_actual_complete", type date}, {"date_submitted", type datetime}}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Changed Type2",{{"date_submitted", type date}, {"date_approved", type datetime}}),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Changed Type3",{{"date_approved", type date}, {"date_rejected", type datetime}}),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Changed Type4",{{"date_rejected", type date}, {"grade", Int64.Type}, {"total_hold_days_reviewer", Int64.Type}, {"amount_forecast", type number}, {"total_pcds", Int64.Type}, {"total_review_iterations", Int64.Type}, {"total_hold_days", Int64.Type}, {"date_created", type date}, {"date_original_submitted", type date}, {"date_queued_to_certification", type date}, {"date_approved_by_certification", type date}, {"date_paused", type date}, {"date_of_state", type date}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type5", {"id"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"total_pcds", "review_total_attempts"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each ([parent_task_id] <> "")),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Filtered Rows",{{"is_type_certification", "Is Type Certification"}, {"is_revision", "Is Revision"}, {"latest_comment", "Latest Comment"}, {"reporttype", "Report Type"}, {"report", "Report"}, {"receiving_customer", "Receiving Customer"}}),
+				    #"Inserted Text After Delimiter" = Table.AddColumn(#"Renamed Columns1", "Text After Delimiter", each Text.AfterDelimiter([status_code], ".", 2), type text),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Inserted Text After Delimiter",{{"Text After Delimiter", "Status"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns2","."," ",Replacer.ReplaceText,{"Status"}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Replaced Value",{{"Status", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

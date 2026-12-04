@@ -1,0 +1,141 @@
+table Resource_Lookup
+	lineageTag: 767555d8-eebb-49e5-be31-44e07a100298
+
+	column id
+		dataType: string
+		lineageTag: 81203f4f-2d9e-44ce-8516-6c9b6a4a3098
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Name'
+		dataType: string
+		lineageTag: 42d7825d-5794-47c3-aa07-f938cde9f3ed
+		summarizeBy: none
+		sourceColumn: Resource Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_type_id
+		dataType: string
+		lineageTag: d8ac21a8-18c1-4080-83fd-a56bd3898713
+		summarizeBy: none
+		sourceColumn: resource_type_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		lineageTag: 062f510d-edd9-4153-9276-110c3c68ce98
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 206550e3-c6e5-462b-9acf-c1a45f205e98
+		summarizeBy: none
+		sourceColumn: Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 9aa54d61-a573-4200-a0b7-e9ab956bfa50
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: 6c778115-caaa-4ea2-bd69-09c7441eaad6
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column working_time_zone
+		dataType: string
+		lineageTag: 4e731a40-a663-405d-b25c-90a72bead603
+		summarizeBy: none
+		sourceColumn: working_time_zone
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column billable_percent
+		dataType: double
+		lineageTag: 1a5f99af-7256-4c89-a90c-a97cdb70c2ed
+		summarizeBy: sum
+		sourceColumn: billable_percent
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: a607f1c0-ff56-41ba-92f1-4a8a99a83a80
+		summarizeBy: sum
+		sourceColumn: status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 0e3fae37-c6da-4008-b5d0-2e7a5bd0ccd3
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_user_id
+		dataType: string
+		lineageTag: ac81541d-f952-4fbf-bd9e-0cf6f3826c72
+		summarizeBy: none
+		sourceColumn: tenant_user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Resource_Lookup-1cc39d43-9aee-40d6-bbd9-8bd41357f35c = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    Resource =Dataflow {[entity="resource"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Resource,{{"resource_name", "Resource Name"}, {"resource_display_name", "Name"}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Renamed Columns",{{"Name", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

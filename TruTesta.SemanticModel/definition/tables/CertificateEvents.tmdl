@@ -1,0 +1,314 @@
+table CertificateEvents
+	lineageTag: 62949b73-ace6-44fd-bfd4-9482734ce768
+
+	measure 'Total Certificate Events' =
+			CALCULATE(
+			    COUNTROWS(CertificateEvents),
+			    USERELATIONSHIP(CertificateEvents[date_created],'Calendar'[Date]),
+			    CertificateEvents[event_name] = "certificate.review.state.rejected" || CertificateEvents[event_name] = "certificate.review.state.approved"
+			)
+		formatString: 0
+		lineageTag: 475a65ad-3bd2-4222-85cf-0cd4d0a371af
+
+		changedProperty = IsHidden
+
+	measure 'Total Certificate Events (Review In Process)' =
+			
+			VAR _total = CALCULATE(
+			    COUNTROWS(CertificateEvents),
+			    USERELATIONSHIP(CertificateEvents[date_created],'Calendar'[Date]),
+			    CertificateEvents[event_name]= "certificate.review.state.inprocess"
+			)
+			RETURN
+			    IF ( ISBLANK ( _total ), 0, _total )
+		formatString: 0
+		lineageTag: f715bfec-a3bf-4a27-b628-dc3dec262b09
+
+		changedProperty = IsHidden
+
+	measure 'Total Certificate Events (Certification Review Approved)' = ```
+			
+			VAR _total =
+			    CALCULATE (
+			        COUNTROWS ( CertificateEvents ),
+			        CertificateEvents[event_name] = "certificate.review.state.approved"
+			    )
+			RETURN
+			    _total
+			
+			```
+		formatString: 0
+		lineageTag: 878beff2-53ef-4604-a85f-4a5de046e3c6
+
+		changedProperty = IsHidden
+
+	measure 'Total Certificate Events (Certification Review Resumed)' =
+			
+			VAR _total = CALCULATE(
+			    COUNTROWS(CertificateEvents),
+			    USERELATIONSHIP(CertificateEvents[date_created],'Calendar'[Date]),
+			    CertificateEvents[event_name]= "certificate.review.state.resumed"
+			)
+			RETURN
+			    IF ( ISBLANK ( _total ), 0, _total )
+		formatString: 0
+		lineageTag: 468dcfaf-db5d-45a9-8049-fa9e7ddf49a9
+
+		changedProperty = IsHidden
+
+	measure 'Total Certificate Events (Certification Reviews Rejected)' = ```
+			
+			VAR _total =
+			    CALCULATE (
+			        COUNTROWS ( CertificateEvents ),
+			        USERELATIONSHIP ( CertificateEvents[date_created], 'Calendar'[Date] ),
+			        CertificateEvents[event_name]= "certificate.review.state.rejected"
+			    )
+			RETURN
+			    _total
+			
+			```
+		formatString: 0
+		lineageTag: 7cc74b81-87c4-46c5-a454-e3c009f68147
+
+		changedProperty = IsHidden
+
+	measure 'Total Certificate Events (Certification Review Queued)' =
+			
+			VAR _total =CALCULATE(
+			    COUNTROWS(CertificateEvents),
+			    USERELATIONSHIP(CertificateEvents[date_created],'Calendar'[Date]),
+			    CertificateEvents[event_name] = "certification.review.created"
+			)
+			RETURN
+			    _total
+		formatString: 0
+		lineageTag: df9d6b71-e036-4e11-9871-8342e5a5ab47
+
+		changedProperty = IsHidden
+
+	measure '% Cert Approved' = DIVIDE(CertificateEvents[Total Certificate Events (Certification Review Approved)], CertificateEvents[Total Certificate Events], BLANK())
+		formatString: 0%;-0%;0%
+		lineageTag: 08c88cdb-e548-4f76-9392-7f1f81408fc3
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure '% Cert Rejected' = DIVIDE(CertificateEvents[Total Certificate Events (Certification Reviews Rejected)], CertificateEvents[Total Certificate Events], BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3e8b3765-31cc-4d2c-891c-339702614f31
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Total Certificate Events Rejected by Reviewer' =
+			
+			VAR _total =
+			    CALCULATE (
+			        COUNTROWS ( CertificateEvents ),
+			        USERELATIONSHIP ( CertificateEvents[date_created], 'Calendar'[Date] ),
+			        USERELATIONSHIP (CertificateReview[lab_reviewer_id],Resource_Lookup[id]),
+			        CertificateEvents[event_name]= "certificate.review.state.rejected"
+			    )
+			RETURN
+			//    IF ( ISBLANK ( _total ), 0, _total )
+			    _total
+		formatString: 0
+		lineageTag: 1bf8283b-8543-4d85-b7eb-e408fb67dd73
+
+		changedProperty = IsHidden
+
+	measure 'Total Certificate Events For Reviewer' =
+			CALCULATE(
+			    COUNTROWS(CertificateEvents),
+			    USERELATIONSHIP (CertificateReview[lab_reviewer_id],Resource_Lookup[id]),
+			    USERELATIONSHIP(CertificateEvents[date_created],'Calendar'[Date]),
+			    CertificateEvents[event_name] = "certificate.review.state.rejected" || CertificateEvents[event_name] = "certificate.review.state.approved"
+			)
+		formatString: 0
+		lineageTag: 4b52163d-5d6d-453c-a712-d33c0711c3b9
+
+		changedProperty = IsHidden
+
+	measure '% Cert Rejected (Reviewer)' = DIVIDE(CertificateEvents[Total Certificate Events Rejected by Reviewer], CertificateEvents[Total Certificate Events For Reviewer], BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b3113167-a051-422f-821e-1e8ce57440f2
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Total Certificate Events For Engineer' =
+			CALCULATE(
+			    COUNTROWS(CertificateEvents),
+			    USERELATIONSHIP (CertificateReview[engineer_id],Resource_Lookup[id]),
+			    USERELATIONSHIP(CertificateEvents[date_created],'Calendar'[Date]),
+			    CertificateEvents[event_name] = "certificate.review.state.rejected" || CertificateEvents[event_name] = "certificate.review.state.approved"
+			)
+		formatString: 0
+		lineageTag: 5d9a5405-b365-4210-b450-ff9a12791dd0
+
+		changedProperty = IsHidden
+
+	measure 'Total Certificate Events Rejected for Engineer' = ```
+			
+			VAR _total =
+			    CALCULATE (
+			        COUNTROWS ( CertificateEvents ),
+			        USERELATIONSHIP ( CertificateEvents[date_created], 'Calendar'[Date] ),
+			        USERELATIONSHIP (CertificateReview[engineer_id],Resource_Lookup[id]),
+			        CertificateEvents[event_name] = "certificate.review.state.rejected"
+			    )
+			RETURN
+			    IF ( ISBLANK ( _total ), 0, _total )
+			
+			```
+		formatString: 0
+		lineageTag: 4ac0f4d2-1fc8-4a90-9be5-d4dbc7d2834a
+
+		changedProperty = IsHidden
+
+	measure '% Cert Rejected (Engineer)' = DIVIDE(CertificateEvents[Total Certificate Events Rejected for Engineer], CertificateEvents[Total Certificate Events For Engineer], BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d4e5651f-af0e-4339-8c3f-1b4380c7dfad
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Total Certificate Events Approved for Engineer' = ```
+			
+			VAR _total =
+			    CALCULATE (
+			        COUNTROWS ( CertificateEvents ),
+			        USERELATIONSHIP ( CertificateEvents[date_created], 'Calendar'[Date] ),
+			        USERELATIONSHIP (CertificateReview[engineer_id],Resource_Lookup[id]),
+			        CertificateEvents[event_name]= "certificate.review.state.approved"
+			    )
+			RETURN
+			    IF ( ISBLANK ( _total ), 0, _total )
+			
+			```
+		formatString: 0
+		lineageTag: 96976cd1-1295-4fab-ad18-9585e9f3bacc
+
+		changedProperty = IsHidden
+
+	measure 'Total Certificate Events Approved for Reviewer' =
+			
+			VAR _total =
+			    CALCULATE (
+			        COUNTROWS ( CertificateEvents ),
+			        USERELATIONSHIP ( CertificateEvents[date_created], 'Calendar'[Date] ),
+			        USERELATIONSHIP (CertificateReview[lab_reviewer_id],Resource_Lookup[id]),
+			        CertificateEvents[event_name]= "certificate.review.state.approved"
+			    )
+			RETURN
+			//    IF ( ISBLANK ( _total ), 0, _total )
+			    _total
+		formatString: 0
+		lineageTag: 74fcb24b-bfae-47d6-b0c0-6c551d78bfa7
+
+		changedProperty = IsHidden
+
+	column certificate_review_id
+		dataType: string
+		lineageTag: 515a8f60-0c6d-4805-8e26-ff206107e589
+		summarizeBy: none
+		sourceColumn: certificate_review_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_name
+		dataType: string
+		lineageTag: 6b697d9a-05be-4d22-bff9-cd413b3c715a
+		summarizeBy: none
+		sourceColumn: event_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2db249ce-c355-4a7b-998d-c0411fda3dc2
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column time_created
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: b184773d-da67-4296-bae2-09fd0ef1342e
+		summarizeBy: none
+		sourceColumn: time_created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 19090d93-ff46-45a0-b651-b935ad97c8bd
+		summarizeBy: sum
+		sourceColumn: Index
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_reason_id
+		dataType: string
+		lineageTag: 0e7fb63d-eb78-46a0-a3fd-03ee01648f17
+		summarizeBy: none
+		sourceColumn: deliverable_reason_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: c28e9980-5088-4e14-91c8-18ab4899e9c8
+		summarizeBy: none
+		sourceColumn: category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CertificateEvents-bcd73b33-472c-4535-90e6-2ce43273a1ac = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Certificate_Review_DF")]}[Data],
+				    Certificate_Review_Audit_ = Dataflow{[entity="certificate_review_audit"]}[Data],
+				    #"Inserted Date" = Table.AddColumn(Certificate_Review_Audit_, "Date", each DateTime.Date([date_created]), type date),
+				    #"Inserted Time" = Table.AddColumn(#"Inserted Date", "Time", each DateTime.Time([date_created]), type time),
+				    #"Removed Columns" = Table.RemoveColumns(#"Inserted Time",{"date_created"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"Date", "date_created"}, {"Time", "time_created"}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Renamed Columns", "Index", 1, 1, Int64.Type)
+				in
+				    #"Added Index"
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navigation
+

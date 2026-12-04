@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "Deliverables_DF_Gen2",
+    "description": "Contains the Production Data from the Master DB"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ae636f34-be9d-8c4a-474c-82801596a67f"
+  }
+}

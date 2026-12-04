@@ -1,0 +1,36 @@
+table schedule_task_aggregated_tags
+	lineageTag: e87be749-03cc-455f-be5c-828649873f13
+
+	column task_id
+		dataType: string
+		lineageTag: d2c8ba7c-594f-49e5-b2a3-2ff66f4ff38f
+		summarizeBy: none
+		sourceColumn: task_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tags
+		dataType: string
+		lineageTag: 5d154e3a-a14d-45a9-b40f-da657823d83c
+		summarizeBy: none
+		sourceColumn: tags
+
+		annotation SummarizationSetBy = Automatic
+
+	partition schedule_task_aggregated_tags = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    schedule_task_aggregated_tags = Dataflow{[entity="schedule_task_aggregated_tags"]}[Data]
+				in
+				    schedule_task_aggregated_tags
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,312 @@
+table TaskEvents
+	lineageTag: a23b440c-d0cd-408d-aede-c0661d65dcee
+
+	measure 'Reviews Created' =
+			CALCULATE(
+			    COUNTROWS(TaskEvents),
+			    Task[parent_task_id] <> BLANK(),
+			    TaskEvents[event_name] = "reviewCanceled"
+			)
+		formatString: 0
+		lineageTag: 46f386d3-53b4-4183-9913-9a1aee297314
+
+		changedProperty = IsHidden
+
+	measure 'Reviews Pending Cert' =
+			CALCULATE(
+			    COUNTROWS(TaskEvents),
+			    Task[parent_task_id] <> BLANK(),
+			    TaskEvents[event_name] = "reviewLabApprovedEvent"
+			)
+		formatString: 0
+		lineageTag: 9ca5f4c4-857d-4df9-97c1-0b18f6155d2a
+
+		changedProperty = IsHidden
+
+	measure 'Reviews Submitted' =
+			CALCULATE(
+			    COUNTROWS(TaskEvents),
+			    Task[parent_task_id] <> BLANK(),
+			    TaskEvents[event_name] = "reviewOriginalSubmit"
+			)
+		formatString: 0
+		lineageTag: 129f69f8-b974-4b14-a570-f67877a56321
+
+		changedProperty = IsHidden
+
+	measure 'Total Task Events' =
+			CALCULATE(
+			    COUNTROWS(TaskEvents),
+			    Task[parent_task_id] <> BLANK(),
+			    USERELATIONSHIP(TaskEvents[date_created],'Calendar'[Date])
+			)
+		formatString: 0
+		lineageTag: b3efc7a4-d820-4464-8c01-4a2dbab6087c
+
+		changedProperty = IsHidden
+
+	measure 'Total Task Events (Final Approval)' =
+			CALCULATE(
+			    [Total Task Events],
+			    FILTER(
+			        TaskCommentEventNames,
+			    TaskCommentEventNames[display_name] = "Final Approval (Lab)" || TaskCommentEventNames[display_name] = "Final Approval (Certification)"
+			)
+			)
+		formatString: 0
+		lineageTag: a65f73b0-09f8-4e0c-b95f-f162291c95f5
+
+		changedProperty = IsHidden
+
+	measure 'Total Task Events (Submitted with Errors)' =
+			CALCULATE(
+			    [Total Task Events],
+			    FILTER(
+			        TaskCommentEventNames,
+			    TaskCommentEventNames[display_name] = "Submitted with Errors"
+			)
+			)
+		formatString: 0
+		lineageTag: 735cf53b-9bcb-49ec-95a7-5ec21b65486a
+
+		changedProperty = IsHidden
+
+	measure 'Total Task Events (Review Submitted)' =
+			CALCULATE(
+			    [Total Task Events],
+			    FILTER(
+			        TaskCommentEventNames,
+			        TaskCommentEventNames[display_name] = "Review Submitted"
+			)
+			)
+		formatString: 0
+		lineageTag: 9696f75b-e56b-49c7-b0d6-10f6f9bee06f
+
+		changedProperty = IsHidden
+
+	measure 'Total Task Events (Review Created)' = ```
+			
+			CALCULATE(
+			    [Total Task Events],
+			    FILTER(
+			        TaskCommentEventNames,
+			        TaskCommentEventNames[display_name] = "Review Created"
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 52814209-cf23-4e45-9f82-5dfccd70cc74
+
+		changedProperty = IsHidden
+
+	measure 'Total Task Events (Review Canceled)' =
+			CALCULATE(
+			    [Total Task Events],
+			    FILTER(
+			        TaskCommentEventNames,
+			    TaskCommentEventNames[display_name] = "Review Canceled"
+			)
+			)
+		formatString: 0
+		lineageTag: e5784bf7-7a9c-484c-b6c3-fcc67ec908dd
+
+		changedProperty = IsHidden
+
+	measure 'Total Task Events (Reviewer Rejected Review)' =
+			CALCULATE(
+			    [Total Task Events],
+			    FILTER(
+			        TaskCommentEventNames,
+			    TaskCommentEventNames[display_name] = "Reviewer Rejected Review"
+			)
+			)
+		formatString: 0
+		lineageTag: 66b3030f-5b3f-43b7-8ed2-39723ed4d1e9
+
+		changedProperty = IsHidden
+
+	measure 'Total Task Events (Review Placed on Hold)' =
+			CALCULATE(
+			    [Total Task Events],
+			    FILTER(
+			        TaskCommentEventNames,
+			    TaskCommentEventNames[display_name] = "Review Placed on Hold"
+			)
+			)
+		formatString: 0
+		lineageTag: 285a473f-ad48-478a-9a42-f07f2dfe888c
+
+		changedProperty = IsHidden
+
+	measure 'Total Task Events (Review Resumed from Hold)' =
+			CALCULATE(
+			    [Total Task Events],
+			    TaskCommentEventNames[display_name] = "Review Resumed from Hold"
+			)
+		formatString: 0
+		lineageTag: 51e4a60f-e2c1-4194-9ba8-33bf4c2155fb
+
+		changedProperty = IsHidden
+
+	measure 'Total Task Events (Review Resubmitted)' =
+			CALCULATE(
+			    [Total Task Events],
+			    TaskCommentEventNames[display_name] = "Review Resubmitted"
+			)
+		formatString: 0
+		lineageTag: e277c9f9-0516-468f-845e-c8a38aa4a51a
+
+		changedProperty = IsHidden
+
+	measure 'Total Task Events (Reviewer Declined Review Request)' =
+			CALCULATE(
+			    [Total Task Events],
+			    TaskCommentEventNames[display_name] = "Reviewer Declined Review Request"
+			)
+		formatString: 0
+		lineageTag: 3b95b00f-3216-428f-ac29-c4536f398a66
+
+		changedProperty = IsHidden
+
+	measure 'Total Task Events (Lab Review Approved)' =
+			CALCULATE(
+			    [Total Task Events],
+			    FILTER(
+			        TaskCommentEventNames,
+			        TaskCommentEventNames[display_name] = "Lab Review Approved"
+			)
+			)
+		formatString: 0
+		lineageTag: ad8b56e7-ebf6-4fc4-a0c5-a0614c7141a0
+
+		changedProperty = IsHidden
+
+	measure RefreshedTime =
+			
+			CALCULATE(
+			    MAX(TaskEvents[date_created]),
+			    ALL(TaskEvents)
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: 33b31c0e-32a9-4e64-9513-9581798affb0
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Total Task Events (Final Approval - Lab)' =
+			CALCULATE(
+			    [Total Task Events],
+			    TaskCommentEventNames[display_name] = "Final Approval (Lab)"
+			)
+		formatString: 0
+		lineageTag: d7ea49e9-2ce2-42ce-99ff-4a601483c4f0
+
+		changedProperty = IsHidden
+
+	measure 'Total Task Events (Final Approval - Certification)' =
+			CALCULATE(
+			    [Total Task Events],
+			    TaskCommentEventNames[display_name] = "Final Approval (Certification)"
+			)
+		formatString: 0
+		lineageTag: 1f4e8dc0-56fd-477d-9084-43e702c9e91f
+
+		changedProperty = IsHidden
+
+	measure 'Total Task Events (Failed Validation)' = ```
+			
+			VAR Total =
+			    CALCULATE (
+			        [Total Task Events],
+			        TaskEvents[category] = "audit.category.error",
+			        TaskEvents[event_name] = "reviewFailedValidation"
+			    )
+			RETURN
+			    IF ( ISBLANK ( Total ), 0, Total )
+			
+			```
+		formatString: 0
+		lineageTag: cb0ad10b-c946-4098-9519-87c8cf20ddb9
+
+	column task_id
+		dataType: string
+		lineageTag: 02d829bb-d847-42ae-b491-e806546399b2
+		summarizeBy: none
+		sourceColumn: task_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_name
+		dataType: string
+		lineageTag: 5d718275-d5e3-4ecb-b777-8e4d9a5698a5
+		summarizeBy: none
+		sourceColumn: event_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ea83ff6e-b844-4e56-90f0-efddc4400de9
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column deliverable_reason_id
+		dataType: string
+		lineageTag: c2bdd706-e79a-4571-bbc3-66ab1e21a706
+		summarizeBy: none
+		sourceColumn: deliverable_reason_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 8257ff70-4c09-4bc3-bb28-5a662e261061
+		summarizeBy: none
+		sourceColumn: category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TaskEvents-1033f161-16cf-47bc-8e26-cefbae590f23 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    ScheduleTaskComment =Dataflow {[entity="schedule_task_comment"]}[Data],
+				    #"Duplicated Column" = Table.DuplicateColumn(ScheduleTaskComment, "date_created", "date_created - Copy"),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Duplicated Column",{{"date_created - Copy", "date_createdOriginal"}}),
+				    #"Inserted Date" = Table.AddColumn(#"Renamed Columns2", "Date", each DateTime.Date([date_created]), type date),
+				    #"Inserted Time" = Table.AddColumn(#"Inserted Date", "Time", each DateTime.Time([date_created]), type time),
+				    #"Removed Columns" = Table.RemoveColumns(#"Inserted Time",{"date_created"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"Date", "date_created"}, {"Time", "time_created"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each true),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"task_id", "category", "event_name", "deliverable_reason_id", "date_created"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

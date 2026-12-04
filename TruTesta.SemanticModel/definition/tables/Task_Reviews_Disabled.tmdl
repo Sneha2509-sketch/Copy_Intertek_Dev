@@ -1,0 +1,626 @@
+table Task_Reviews_Disabled
+	lineageTag: e1ed24b4-5d67-405f-8171-0cf77f9d73f2
+
+	column id
+		lineageTag: e58b6853-672b-4dd3-8e20-1d5c0c3b4407
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_type_id
+		lineageTag: 87db98f0-8b72-4aff-83bc-5a02bad6f033
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[task_type_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_id
+		lineageTag: 7193c5ad-13e6-4c24-83af-20e0d62170ba
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[schedule_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		formatString: General Date
+		lineageTag: 687b8c3a-80bb-4518-b4d4-0428d88d026b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_created]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_promised_complete
+		formatString: General Date
+		lineageTag: e222a8b5-b8cf-4bdb-b373-d2d5f36861a0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_promised_complete]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_actual_complete
+		formatString: General Date
+		lineageTag: f528432e-cbae-4bc4-b2da-099f98c9daf0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_actual_complete]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_submitted
+		formatString: General Date
+		lineageTag: 6cd89281-91da-40af-b295-e8a4aab8d179
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_submitted]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_approved
+		formatString: General Date
+		lineageTag: f2cd565d-8a2b-42fd-ba96-5009f57219f4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_approved]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_rejected
+		formatString: General Date
+		lineageTag: e838f046-8b28-4aac-bb88-5f49c296b845
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_rejected]
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_scheduled
+		formatString: 0
+		lineageTag: 603e32c1-a8ff-4167-8eb3-896ae823cbd8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[is_scheduled]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_task_starts
+		formatString: General Date
+		lineageTag: 396b24a1-ac73-42e1-819a-41f2dc6956a5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_task_starts]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_task_ends
+		formatString: General Date
+		lineageTag: 3a5d2476-9527-4d00-a5d2-164ebc17ddb4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_task_ends]
+
+		annotation SummarizationSetBy = Automatic
+
+	column responsible_resource_id
+		lineageTag: f0a414d2-7ffe-4c36-b362-d2d746e596cb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[responsible_resource_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column reviewer_resource_id
+		lineageTag: ef0c21e8-6d68-4165-909d-c1f6b616b33c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[reviewer_resource_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_code
+		lineageTag: 977c2e20-a658-4507-95fc-931416df5045
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[status_code]
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_trash
+		formatString: 0
+		lineageTag: 49a05159-241e-4ade-b3db-7f54d6ccc8a8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[in_trash]
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_result_id
+		lineageTag: 381a94c0-0668-4675-8691-9741d357573b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[review_result_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reviewer
+		lineageTag: 06af7c7a-1045-49f4-8c2d-afec24c6b85d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Reviewer]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_approved_by_certification
+		formatString: General Date
+		lineageTag: 5364c791-7df6-4bc9-8473-c5dc15a87230
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_approved_by_certification]
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade
+		formatString: 0
+		lineageTag: a037f422-10ce-4bed-a155-0f008c4612d0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[grade]
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_hold_days
+		formatString: 0
+		lineageTag: 80cf69c5-75df-4129-83bf-8089ed21a20e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[total_hold_days]
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_hold_days_reviewer
+		formatString: 0
+		lineageTag: bc1e1b99-aae1-479d-9980-5d0892524676
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[total_hold_days_reviewer]
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_name
+		lineageTag: c2cc37a0-b130-4c03-848d-652367478266
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[task_name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_review_iterations
+		formatString: 0
+		lineageTag: 25d212c4-fa96-4c15-a90d-504c0a78c3c9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[total_review_iterations]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days To Prepare'
+		formatString: 0
+		lineageTag: 942c6f06-84b6-46a0-864c-48c2d03d29c1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[Days To Prepare]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days To Review'
+		formatString: 0
+		lineageTag: d7fb35e4-aced-4e5a-a954-d489ffd662a7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[Days To Review]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lab Turn around days'
+		formatString: 0
+		lineageTag: f49239bf-b7b5-4f34-a99b-f1e6836b5032
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[Lab Turn around days]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Organization
+		lineageTag: 436b60ed-9747-4127-80ff-ae6d5583edab
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Organization]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Satisfactory
+		lineageTag: 8fed784e-6fbc-4205-9502-1cf0bb20ddfa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Satisfactory]
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_forecast
+		lineageTag: 25274cbb-d5be-48a4-96a2-64306a709827
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[amount_forecast]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column description
+		lineageTag: 2ea9c3d0-e5aa-4a2e-9c19-6025376a267f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[description]
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_task_id
+		lineageTag: ca006ac6-3032-4763-a41b-c263ace5e303
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[parent_task_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_original_submitted
+		formatString: General Date
+		lineageTag: e8ff6b86-8b13-4d92-a1f1-d45b4b0938c8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_original_submitted]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_queued_to_certification
+		formatString: General Date
+		lineageTag: 2feb5da8-06c4-4630-ae48-b6f5ea215140
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_queued_to_certification]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_paused
+		formatString: General Date
+		lineageTag: f95a2016-4a38-42fd-8156-eef421b68013
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_paused]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Queue Time'
+		formatString: 0
+		lineageTag: c49d3d6d-3508-4165-bd1a-9c61308a591d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[Task Queue Time]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviewer Turnaround Time'
+		formatString: 0
+		lineageTag: e952e3f3-be23-46cd-8e92-e651302ee46e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[Reviewer Turnaround Time]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date of Current State'
+		formatString: General Date
+		lineageTag: 34aefca5-aac9-4051-b61a-a9962613761b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Date of Current State]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Since Current State'
+		formatString: 0
+		lineageTag: 9841d58e-4a0c-444b-841e-9a915e283e76
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[Days Since Current State]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Since Created'
+		formatString: 0
+		lineageTag: 13d88da6-bab6-43b9-b3ef-02440d352546
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[Days Since Created]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_of_state
+		formatString: General Date
+		lineageTag: 03f6f109-f609-4477-881d-5b46b36f9e8a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_of_state]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Complete Turn Around Days'
+		formatString: 0
+		lineageTag: 772a0761-e34d-406f-ac8b-a8f8d6888ba5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[Complete Turn Around Days]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review Time'
+		formatString: 0
+		lineageTag: 620d5586-662c-43cb-bca8-db442761cd7c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[Review Time]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days To Review (Working)'
+		formatString: 0
+		lineageTag: eedfa3cb-057f-4eb0-b6aa-1ef87658ab68
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[Days To Review (Working)]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lab Late'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 82d9f994-67f7-41b5-be51-a2e1eb1940bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Lab Late]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review State'
+		lineageTag: a5f29e5d-e538-4098-bc87-6be9ba033a67
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Review State]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Had Rejection'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5418dc7e-793f-4204-ac65-e5903b511a1b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Had Rejection]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days to Prepare (NetDays)'
+		formatString: 0
+		lineageTag: 41df7195-dccf-4484-b085-349657befe76
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[Days to Prepare (NetDays)]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Working Days Not Equal'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d93738cb-6dc3-473b-8f41-038f69f0c200
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Working Days Not Equal]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days To Review (NETDAYS)'
+		formatString: 0
+		lineageTag: 7b84f43f-5690-47fe-b6f7-c142c0c6d2b6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[Days To Review (NETDAYS)]
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_id
+		lineageTag: e126d005-fe44-4c9c-ba70-248fda313800
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[task_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_actual_ready
+		formatString: General Date
+		lineageTag: 8b1ddff4-d7e6-4ec9-811a-19da7ea9fb4b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_actual_ready]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_client_ready
+		formatString: General Date
+		lineageTag: 69e6afc5-1933-40bb-8d39-beeb7afc8c9d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_client_ready]
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_total_attempts
+		formatString: 0
+		lineageTag: 3505dde8-5035-4d82-b0be-b5f3a4d3e674
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[review_total_attempts]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_declined_by_certification
+		formatString: General Date
+		lineageTag: a5201eaa-5d82-422a-8fba-fa53af92bb37
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_declined_by_certification]
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_certification_rejections
+		formatString: 0
+		lineageTag: fbf49343-1498-47ed-b4c6-18305a49a4e9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[total_certification_rejections]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		formatString: General Date
+		lineageTag: 518558c9-6590-4ea9-87a8-dd676399b37d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_last_updated]
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_reference_id
+		lineageTag: 27b98f29-76a9-401f-998a-9d667f2fd8d9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[task_reference_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		lineageTag: 5803e5dc-d774-46c6-8d79-c8c06b386829
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[tenant_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Type Certification'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7b7339c8-884a-4bbe-a8a1-9fdc381c7263
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Is Type Certification]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Revision'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e6f96109-cab4-4e35-adfb-6108faa6c310
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Is Revision]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Report Type'
+		lineageTag: 203ab398-ed7a-4fb7-9940-7bd312ca503a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Report Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Workflow
+		lineageTag: b7892d10-d826-4598-b7f6-b8262c9c48f5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Workflow]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Latest Comment'
+		lineageTag: afcf96f5-f9f6-421b-adc0-cc1c1c77b0ca
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Latest Comment]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Report
+		lineageTag: b326d2eb-d097-4c98-ad30-8c8361bf26f7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Report]
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_task_last_updated
+		formatString: General Date
+		lineageTag: 2a6b9303-74b0-45b9-892e-910aed90a350
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[date_task_last_updated]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receiving Customer'
+		lineageTag: 720aa4fa-a3c4-4b8e-8e2b-c6d1b17c0a21
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Receiving Customer]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certificate Reviewer'
+		lineageTag: 9cd4420d-0277-41aa-8128-823aca47900c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Certificate Reviewer]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Technical Rejections'
+		lineageTag: c142e797-c93a-4365-a716-6def4d6c5eb2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[Technical Rejections]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Status
+		lineageTag: 1e00295c-d36e-4391-aea0-f7b4f362fef3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Task[Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age in Days'
+		formatString: 0
+		lineageTag: 52a9ada1-c546-475a-9718-90d27bba25ff
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Task[Age in Days]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Task_Reviews_Disabled = calculated
+		mode: import
+		source = 'Task'
+
+	annotation PBI_Id = f6d8738d06df495a9b971e5f69242a09
+

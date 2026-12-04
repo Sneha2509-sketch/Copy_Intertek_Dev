@@ -1,0 +1,276 @@
+table Calendar
+	lineageTag: 6d3a93a7-7bbf-408f-b5dc-ab232c0853b3
+
+	measure DateFilter = COMBINEVALUES(" - ", MIN('Calendar'[Date]), MAX('Calendar'[Date]), COUNTROWS('Calendar'))
+		lineageTag: 2973391e-9028-45a3-b0a8-ed85d086019d
+
+		changedProperty = IsHidden
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: ca7ad717-bfe8-4944-9b6d-fc592fa6ecea
+		summarizeBy: none
+		sourceColumn: Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 70fbd5ee-008f-4243-934e-5a5c36de5894
+		summarizeBy: none
+		sourceColumn: Month Name
+		sortByColumn: Month
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: a4cfe925-fae0-44ad-92eb-e980a3a2f5b5
+		summarizeBy: none
+		sourceColumn: Month
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year' =
+			
+			DATE(
+			    'Calendar'[Year],
+			    'Calendar'[Month],
+			    1
+			)
+		formatString: General Date
+		lineageTag: 051a737d-24f3-400c-9e03-de1f17ee127e
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week = WEEKNUM([Date], 1)
+		formatString: 0
+		lineageTag: e4992cd1-bdfc-4b0d-a772-e5a9ec789580
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_ISO = WEEKNUM([Date], 21)
+		formatString: 0
+		lineageTag: 88cec5b2-9eeb-4415-8d04-51851f6373c8
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year_ISO = ```
+			
+			IF (
+			    WEEKNUM ( [Date], 21 ) < 5
+			        && WEEKNUM ( [Date] ) > 50,
+			    YEAR ( [Date] ) + 1,
+			    IF (
+			        WEEKNUM ( [Date], 21 ) > 50
+			            && WEEKNUM ( [Date] ) < 5,
+			        YEAR ( [Date] ) - 1,
+			        YEAR ( [Date] )
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: fe3b19e7-e89f-41eb-97df-2cd1e3b4476c
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_445_ISO =
+			
+			SWITCH(TRUE(),
+			'Calendar'[Week_ISO] >= 1 && 'Calendar'[Week_ISO] <= 4,1,
+			'Calendar'[Week_ISO] >= 5 && 'Calendar'[Week_ISO] <= 8,2,
+			'Calendar'[Week_ISO] >= 9 && 'Calendar'[Week_ISO] <= 13,3,
+			'Calendar'[Week_ISO] >= 14 && 'Calendar'[Week_ISO] <= 17,4,
+			'Calendar'[Week_ISO] >= 18 && 'Calendar'[Week_ISO] <= 21,5,
+			'Calendar'[Week_ISO] >= 22 && 'Calendar'[Week_ISO] <= 26,6,
+			'Calendar'[Week_ISO] >= 27 && 'Calendar'[Week_ISO] <= 30,7,
+			'Calendar'[Week_ISO] >= 31 && 'Calendar'[Week_ISO] <= 34,8,
+			'Calendar'[Week_ISO] >= 35 && 'Calendar'[Week_ISO] <= 39,9,
+			'Calendar'[Week_ISO] >= 40 && 'Calendar'[Week_ISO] <= 44,10,
+			'Calendar'[Week_ISO] >= 45 && 'Calendar'[Week_ISO] <= 48,11,
+			'Calendar'[Week_ISO] >= 49 && 'Calendar'[Week_ISO] <= 53,12,13)
+		formatString: 0
+		lineageTag: 45d6868b-bbc2-4f42-8b52-f20e1b638cba
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthDiff = 'Calendar'[Month] - 'Calendar'[Month_445_ISO]
+		formatString: 0
+		lineageTag: 3bbb9c84-b1e7-4cd2-93eb-498384951ed9
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Max_ISO_Weeks =
+			
+			CALCULATE(MAX('Calendar'[Week_ISO]),
+			REMOVEFILTERS('Calendar'[Date],'Calendar'[MonthDiff],'Calendar'[Month_445_ISO],'Calendar'[Week_ISO])
+			)
+		formatString: 0
+		lineageTag: 6001592d-d3c6-4037-9239-3bf2d36f2a0d
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOW = WEEKDAY('Calendar'[Date],2)
+		formatString: 0
+		lineageTag: 46cfa010-f01c-404e-a00e-90f130d80b68
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Working Day' =
+			
+			IF(
+			    WEEKDAY('Calendar'[Date],2) < 6,
+			    TRUE(),
+			    FALSE()
+			)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cc6a0f41-8cef-4648-98bb-ffe9e8975197
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 62176720-a71d-4267-b96c-350a570e418b
+		summarizeBy: none
+		sourceColumn: Day of Week
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: 123d5c9d-ffbb-49ea-bbd1-54a5f41f517a
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Weekday'
+		dataType: string
+		lineageTag: 587473cc-416b-4f97-943b-a8ae98eb3949
+		summarizeBy: none
+		sourceColumn: Is Weekday
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a9a20c3-431f-4982-8bc6-145831e27cad
+		summarizeBy: none
+		sourceColumn: Day
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d89b3c7e-1e20-4229-9d7e-1126f5a5cfbc
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: bc9d5646-8c7b-43c7-8628-2dd7a66d5e8d
+
+		level Year
+			lineageTag: 2ba54752-90a1-42b6-9d7f-934be88404ac
+			column: Year
+
+		level Month
+			lineageTag: 63cf4aa2-5300-46e9-bc37-4b86a2e0aeb4
+			column: Month
+
+		level 'Month Name'
+			lineageTag: 89ac11f5-3971-48b3-8e88-cc9d4c141649
+			column: 'Month Name'
+
+		level Day
+			lineageTag: dde2a5f2-7e20-4b6f-9809-16a013d43218
+			column: Day
+
+		changedProperty = IsHidden
+
+	partition Calendar-c2f4c3f7-c61e-402b-b972-d15cd918f943 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = List.Dates(StartDate,Duration.Days(EndDate - StartDate) + 1,#duration(1,0,0,0)),
+				    #"Converted to Table" = Table.FromList(Source, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Date"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Date", type date}}),
+				    #"Inserted Year" = Table.AddColumn(#"Changed Type", "Year", each Date.Year([Date]), Int64.Type),
+				    #"Inserted Month Name" = Table.AddColumn(#"Inserted Year", "Month Name", each Date.MonthName([Date]), type text),
+				    #"Inserted Week of Month" = Table.AddColumn(#"Inserted Month Name", "Week of Month", each Date.WeekOfMonth([Date]), Int64.Type),
+				    #"Inserted Day of Week" = Table.AddColumn(#"Inserted Week of Month", "Day of Week", each Date.DayOfWeek([Date]), Int64.Type),
+				    #"Removed Columns" = Table.RemoveColumns(#"Inserted Day of Week",{"Day of Week"}),
+				    #"Inserted Day Name" = Table.AddColumn(#"Removed Columns", "Day Name", each Date.DayOfWeekName([Date]), type text),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Inserted Day Name",{{"Day Name", "Day"}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns1",{"Week of Month"}),
+				    #"Inserted Month" = Table.AddColumn(#"Removed Columns1", "Month", each Date.Month([Date]), Int64.Type),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Inserted Month",{"Day"}),
+				    #"Inserted Day of Week1" = Table.AddColumn(#"Removed Columns2", "Day of Week", each Date.DayOfWeek([Date]), Int64.Type),
+				    #"Inserted Day Name1" = Table.AddColumn(#"Inserted Day of Week1", "Day Name", each Date.DayOfWeekName([Date]), type text),
+				    #"Added Conditional Column" = Table.AddColumn(#"Inserted Day Name1", "Is Weekday", each if [Day of Week] = 6 then "No" else if [Day of Week] = 0 then "No" else "Yes"),
+				    #"Inserted Day" = Table.AddColumn(#"Added Conditional Column", "Day", each Date.Day([Date]), Int64.Type)
+				in
+				    #"Inserted Day"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

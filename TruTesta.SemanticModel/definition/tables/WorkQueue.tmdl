@@ -1,0 +1,190 @@
+table WorkQueue
+	lineageTag: ca9bcd80-a96f-42b8-b466-9d0ba25458c5
+
+	column id
+		dataType: string
+		lineageTag: f301e1d4-e268-4d0e-bef2-30bbc4eddc84
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Queue
+		dataType: string
+		lineageTag: bb6093da-dc13-48d3-9544-0a457b1d7ba5
+		summarizeBy: none
+		sourceColumn: Queue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 76a2400e-6a92-4eca-8a57-d75aab3709f5
+		summarizeBy: none
+		sourceColumn: business_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 24ac2f50-e3a2-4b4a-8046-6b9b9821e607
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: e3f1b920-d141-4d49-8869-179cd251efc6
+		summarizeBy: sum
+		sourceColumn: status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_public
+		dataType: int64
+		formatString: 0
+		lineageTag: 1dc2afcd-94b4-4c4b-a086-85cff1632a3a
+		summarizeBy: sum
+		sourceColumn: is_public
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_pull
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a92c48f-8785-44b2-8261-4d0dff0855ee
+		summarizeBy: sum
+		sourceColumn: is_pull
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 17417e40-0500-437e-bc4f-0a17277ac544
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8e9eedd0-fd97-4daf-9cea-c9e79fa88923
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column application_id
+		dataType: string
+		lineageTag: 42c6318a-c18e-4b93-b44a-79cdbbff4e95
+		summarizeBy: none
+		sourceColumn: application_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column work_queue_entry_priority_id
+		dataType: string
+		lineageTag: a1b95fb9-278d-4c4f-98a4-62e673ef744e
+		summarizeBy: none
+		sourceColumn: work_queue_entry_priority_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column notification_group_id
+		dataType: string
+		lineageTag: f2e20b47-3c05-4f07-807e-9b7cbed694bf
+		summarizeBy: none
+		sourceColumn: notification_group_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_queue_time
+		dataType: string
+		lineageTag: 29abb2df-5dd8-4b11-9d3d-1ba64aec5cb2
+		summarizeBy: none
+		sourceColumn: sla_queue_time
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_complete_time
+		dataType: string
+		lineageTag: 51760a92-4391-413c-8121-4eae216fb0c8
+		summarizeBy: none
+		sourceColumn: sla_complete_time
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 2b1d9328-66c1-4380-991e-a095f51f110c
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 142ba74c-1a6b-4fe9-a660-ec09c80a753c
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 2ebe51fb-ac2d-4af8-b093-4ed9403bdb97
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WorkQueue-cab98e0a-a338-4a18-b7e8-093ff82ed556 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    WorkQueue =Dataflow {[entity="work_queue"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(WorkQueue,{{"name_text", "Queue"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,40 @@
+table LabReviewStatuses
+	lineageTag: 361de69a-b66f-4ebe-8e85-a3a4d84acb95
+
+	column status_code
+		dataType: string
+		lineageTag: 2f6f7b5e-ed1d-4292-b68e-a728b9aedcf8
+		summarizeBy: none
+		sourceColumn: status_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 54c66a8b-155d-4c85-8511-431ef3ad6e10
+		summarizeBy: none
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LabReviewStatuses-a98df277-c8db-4b8f-bf84-e7f6db2ff328 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Static_States_DF")]}[Data],
+				    LabReviewStatuses =Dataflow {[entity="LabReviewStatuses"]}[Data]
+				in
+				    LabReviewStatuses
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

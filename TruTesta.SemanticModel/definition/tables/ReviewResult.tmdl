@@ -1,0 +1,119 @@
+table ReviewResult
+	lineageTag: 13a11049-721a-4503-9d48-038c2ff1465d
+
+	column id
+		dataType: string
+		lineageTag: 26baa775-8e31-49c6-b27e-390739e1def1
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review Result'
+		dataType: string
+		lineageTag: 183345c1-a3e0-44bc-b024-f4f5810884c7
+		summarizeBy: none
+		sourceColumn: Review Result
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 7ec394dc-9c83-4f04-a5fb-2715bb41f7d3
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: f582ea2d-018c-428e-b199-7360a8749fc7
+		summarizeBy: sum
+		sourceColumn: status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 23b49f33-8eb1-436e-a857-dbfa34ff8a84
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cad54fd-9e5a-4010-9951-36eba9197c39
+		summarizeBy: sum
+		sourceColumn: grade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7281c475-4cd3-459b-827c-42bf46d2c9bf
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 104bd7b3-736a-40e8-9d6b-0fde3f65f6a9
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 89a721ce-cdd6-4c60-9808-e0e79112ddea
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 7ae9509c-b413-45ac-b3b2-93e1c12bd3bb
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ReviewResult-81243af1-aa9f-434c-963d-38d9648daf1a = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    ReviewResult =Dataflow {[entity="review_result"]}[Data],
+				   #"Renamed Columns" = Table.RenameColumns(ReviewResult,{{"name_value", "Review Result"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

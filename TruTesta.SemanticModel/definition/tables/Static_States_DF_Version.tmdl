@@ -1,0 +1,30 @@
+table Static_States_DF_Version
+	lineageTag: 5734ef24-e26e-447f-bb6c-6d74164586d7
+
+	column Version
+		dataType: string
+		lineageTag: 3cb9e4a2-5b0a-4fcb-baae-6d4269eddafb
+		summarizeBy: none
+		sourceColumn: Version
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Static_States_DF_Version = m
+		mode: import
+		queryGroup: 'Metadata Table'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Static_States_DF")]}[Data],
+				    Static_States_DF_Version =Dataflow {[entity="Static_States_DF_Version"]}[Data]
+				in
+				    Static_States_DF_Version
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

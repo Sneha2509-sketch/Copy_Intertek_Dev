@@ -1,0 +1,30 @@
+table EventsToInclude
+	lineageTag: 68f7eaa0-9bfb-400f-a8e8-5989d5d52d69
+
+	column Event_Name
+		dataType: string
+		lineageTag: 775cb7ca-4af1-4fb9-a15d-0fbcdc06bc9c
+		summarizeBy: none
+		sourceColumn: Event_Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EventsToInclude = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    EventsToInclude =Dataflow {[entity="EventsToInclude"]}[Data]
+				in
+				EventsToInclude
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

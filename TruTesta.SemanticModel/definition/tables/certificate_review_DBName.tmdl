@@ -1,0 +1,30 @@
+table certificate_review_DBName
+	lineageTag: 13825d54-e418-4f10-a101-993085e3ad3f
+
+	column DBName
+		dataType: string
+		lineageTag: 502c811f-ecd1-4af1-bc32-5e6737892155
+		summarizeBy: none
+		sourceColumn: DBName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition certificate_review_DBName = m
+		mode: import
+		queryGroup: 'Metadata Table'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Certificate_Review_DF")]}[Data],
+				    Certificate_Review_DF_DBName =Dataflow {[entity="certificate_review_DBName"]}[Data]
+				in
+				    Certificate_Review_DF_DBName
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

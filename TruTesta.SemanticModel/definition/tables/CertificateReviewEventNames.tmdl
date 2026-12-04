@@ -1,0 +1,50 @@
+table CertificateReviewEventNames
+	lineageTag: 3e65c04a-0ed3-4d84-bcfd-4894aa68e754
+
+	column event_name
+		dataType: string
+		lineageTag: 1bfd5ba0-0e5d-4b00-9610-cffe2d931475
+		summarizeBy: none
+		sourceColumn: event_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column display_name
+		dataType: string
+		lineageTag: eb9f173a-9735-42f8-94df-c05f9cd629e3
+		summarizeBy: none
+		sourceColumn: display_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column comment
+		dataType: string
+		lineageTag: 43315307-bf38-4721-bea7-a8417cd7b08c
+		summarizeBy: none
+		sourceColumn: comment
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CertificateReviewEventNames-79cf826c-6b27-4a21-b19e-a1755e1c218b = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Static_States_DF")]}[Data],
+				    CertificateReviewEventNames =Dataflow {[entity="CertificateReviewEventNames"]}[Data]
+				in
+				    CertificateReviewEventNames
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

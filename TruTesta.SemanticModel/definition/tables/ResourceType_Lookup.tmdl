@@ -1,0 +1,81 @@
+table ResourceType_Lookup
+	lineageTag: 7ff1e805-9227-4e7f-aa7f-c8219f69ca6b
+
+	column id
+		dataType: string
+		lineageTag: 1017a55c-7183-47e1-94d1-da430c0ed1e6
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_value
+		dataType: string
+		lineageTag: a7f2b41d-d2cb-43bd-b04b-693f0d2f7831
+		summarizeBy: none
+		sourceColumn: name_value
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 2ee2365c-6369-48ed-b632-9a4bb0d413a9
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 5f393573-d5af-4715-a4f3-e073cabc5f2c
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: fa06eeab-22d4-479c-b07a-73be6a7c6464
+		summarizeBy: none
+		sourceColumn: status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 4ba83b2b-c446-4406-9b36-1c58386e2075
+		summarizeBy: none
+		sourceColumn: business_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ResourceType_Lookup-28f19c91-de90-420e-9254-bfee2d06489d = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    ResourceType =Dataflow {[entity="resource_type"]}[Data]
+				in
+				    ResourceType
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

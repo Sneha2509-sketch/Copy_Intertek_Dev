@@ -1,0 +1,524 @@
+table Schedule
+	lineageTag: cc0982d5-8290-410e-b434-0c638c00b388
+
+	column id
+		dataType: string
+		lineageTag: b1809c40-3b5d-4645-bcdd-68881dccc8e4
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 10163da1-48c1-4ef5-845f-5e2a643fec78
+		summarizeBy: none
+		sourceColumn: name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_scheduled_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b5ebc153-79b1-4915-aff3-1d6169b92343
+		summarizeBy: none
+		sourceColumn: date_scheduled_start
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_scheduled_complete
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 11e460d6-8c01-4717-89ff-2b182512ca99
+		summarizeBy: none
+		sourceColumn: date_scheduled_complete
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aae29b59-8402-4ad8-9ec0-1e0111319e91
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Project #'
+		dataType: string
+		lineageTag: 4d98b1d4-ce77-4065-86c8-2afd6d8ed56c
+		summarizeBy: none
+		sourceColumn: Project #
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_code
+		dataType: string
+		lineageTag: 6469537d-9e17-433b-b22a-eeb920d5ccc3
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_display_name
+		dataType: string
+		lineageTag: 9d78c8c9-7305-48a9-b767-0e7b826d4032
+		summarizeBy: none
+		sourceColumn: customer_display_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_schedule_confirmed
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 65b0a2b5-09bf-4a33-bcff-24f7e84a20d4
+		summarizeBy: none
+		sourceColumn: date_schedule_confirmed
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_schedule_canceled
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9c0d315a-357b-4c35-92d1-33ab61a17440
+		summarizeBy: none
+		sourceColumn: date_schedule_canceled
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 7e6b6a5e-367f-4914-823e-2a6a5835a65d
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_group_id
+		dataType: string
+		lineageTag: 2b9193d3-cbd6-4435-aaae-665caf1626d9
+		summarizeBy: none
+		sourceColumn: schedule_group_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_actual_ready
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 29b475d6-d8cf-46fa-bdfd-d0518a0144fa
+		summarizeBy: none
+		sourceColumn: date_actual_ready
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_client_ready
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 65275242-2046-4048-8307-18790a88f317
+		summarizeBy: none
+		sourceColumn: date_client_ready
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_id
+		dataType: string
+		lineageTag: fd495b4f-73bd-449b-8c21-60e9ea5103b2
+		summarizeBy: none
+		sourceColumn: request_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_deliverables_due
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: af4c568a-751c-45a6-9a55-3532c31ea36a
+		summarizeBy: none
+		sourceColumn: date_deliverables_due
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_deliverable_to_complete
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ca0b9ed-2517-4d41-a2f5-c666d538e7ff
+		summarizeBy: sum
+		sourceColumn: requires_deliverable_to_complete
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 35108e0c-39f5-4b46-98ae-da911f873c86
+		summarizeBy: none
+		sourceColumn: state
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_id
+		dataType: string
+		lineageTag: 96759495-12cb-4c11-a65a-3a191e1819f8
+		summarizeBy: none
+		sourceColumn: project_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_hold_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fa9bad0-b340-4850-990b-ee5763358dcd
+		summarizeBy: sum
+		sourceColumn: total_hold_days
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_customer_id
+		dataType: string
+		lineageTag: 51454ebd-5517-4293-80dc-0335388f1f4e
+		summarizeBy: none
+		sourceColumn: deliverable_customer_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_customer_display_name
+		dataType: string
+		lineageTag: ebeecc28-71e7-4bd8-86f5-e3ab4a9ab46b
+		summarizeBy: none
+		sourceColumn: deliverable_customer_display_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_revenue
+		dataType: double
+		lineageTag: 55d8b44e-bd24-4a02-bcd8-8abb7248b7d4
+		summarizeBy: sum
+		sourceColumn: amount_revenue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column currency_code
+		dataType: string
+		lineageTag: 2fdb4080-ee1a-4aa5-84d2-9890aecea3a9
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_customer_code
+		dataType: string
+		lineageTag: ef5b13d1-c996-4120-b9a5-1b2f86ee7048
+		summarizeBy: none
+		sourceColumn: deliverable_customer_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 32ec2017-17b3-4345-8607-91c48049bd95
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 019d4c6f-71aa-4407-86f6-c933eca99ff4
+		summarizeBy: sum
+		sourceColumn: status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6140554c-8661-4683-a770-133b4e435bb1
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_task_id
+		dataType: string
+		lineageTag: bfba70be-8428-4d67-a800-9a04f875a6c0
+		summarizeBy: none
+		sourceColumn: parent_task_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_actual_complete
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f2f1ab1f-2382-4b57-b989-7509583c3109
+		summarizeBy: none
+		sourceColumn: date_actual_complete
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_schedule_tentative
+		dataType: int64
+		formatString: 0
+		lineageTag: d55bf674-c1b7-49f1-9d9c-6fe9c9ed2e2f
+		summarizeBy: sum
+		sourceColumn: is_schedule_tentative
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column override_standard_working_time
+		dataType: int64
+		formatString: 0
+		lineageTag: 74ada739-830c-44f1-ac1e-4a37c3ebe27d
+		summarizeBy: sum
+		sourceColumn: override_standard_working_time
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column shift_rate
+		dataType: double
+		lineageTag: 346310f6-570a-4976-96f2-b4be87d471e8
+		summarizeBy: sum
+		sourceColumn: shift_rate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column project_scope
+		dataType: string
+		lineageTag: 52047784-650d-4be0-9716-997b034dfcf9
+		summarizeBy: none
+		sourceColumn: project_scope
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_under_test
+		dataType: string
+		lineageTag: ed62bd34-0244-4cfd-b4f3-5a80bbc06b3d
+		summarizeBy: none
+		sourceColumn: equipment_under_test
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_reference_number
+		dataType: string
+		lineageTag: 93894c78-6a66-4f60-ae2f-8b7d89ac66cb
+		summarizeBy: none
+		sourceColumn: request_reference_number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_estimated_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: d86d33a5-1a61-4667-a6d5-5fef58d5f510
+		summarizeBy: sum
+		sourceColumn: total_estimated_hours
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column reservation_comments
+		dataType: string
+		lineageTag: 388dd199-b2bd-40fb-b11b-00aaf52eb1b0
+		summarizeBy: none
+		sourceColumn: reservation_comments
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_resource_id
+		dataType: string
+		lineageTag: 58fa1584-68e5-45e2-a566-87d047308382
+		summarizeBy: none
+		sourceColumn: schedule_resource_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_plan_id
+		dataType: string
+		lineageTag: 02552cf2-a5f3-48b9-b6a2-a0f29c7dbee9
+		summarizeBy: none
+		sourceColumn: test_plan_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_by_resource_id
+		dataType: string
+		lineageTag: 9e447627-7c14-4687-bb3a-b32c8f86f7aa
+		summarizeBy: none
+		sourceColumn: estimated_by_resource_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_scheduled_tasks
+		dataType: int64
+		formatString: 0
+		lineageTag: b84b647b-fd06-4181-9d08-e06718029cd3
+		summarizeBy: sum
+		sourceColumn: total_scheduled_tasks
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_release_activities
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: aa3d7fe3-186a-4cfb-88c9-d06d0158634c
+		summarizeBy: none
+		sourceColumn: date_release_activities
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_trash
+		dataType: int64
+		formatString: 0
+		lineageTag: af2ed9e6-0a7f-4e84-af55-df0b100afe16
+		summarizeBy: sum
+		sourceColumn: in_trash
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column models
+		dataType: string
+		lineageTag: 5c03445c-c4b8-425a-8c76-ce5d1530bf52
+		summarizeBy: none
+		sourceColumn: models
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_health
+		dataType: string
+		lineageTag: 3a791db3-3bbf-4bb8-89ec-d26e54e9fd4d
+		summarizeBy: none
+		sourceColumn: schedule_health
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 9736953f-257a-40a4-9f15-e4d82c0c8206
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sequence_number
+		dataType: int64
+		formatString: 0
+		lineageTag: f4291472-0db4-42f3-91c1-a5c9dbe1a51c
+		summarizeBy: sum
+		sourceColumn: sequence_number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Schedule-bad14bdf-6bb4-449c-b038-235c10011caf = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    Schedule =Dataflow {[entity="schedule"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Schedule,{{"name_text", "name"}, {"entity_reference_code", "Project #"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"date_created", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

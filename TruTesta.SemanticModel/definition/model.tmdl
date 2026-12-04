@@ -1,0 +1,78 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup Functions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup UUID_Tables
+
+	annotation PBI_QueryGroupOrder = 5
+
+queryGroup 'Metadata Table'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup 'Main Queries'
+
+	annotation PBI_QueryGroupOrder = 1
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Calendar","CertificateEvents","CertificateReview","CertificateReviewEventNames","CertificateReviewStates","DeliverableReason","EventsToInclude","LabReviewStatuses","LastTaskEvents","Organization_Loopkup","Resource_Lookup","ResourceType_Lookup","ReviewsBy","ReviewResult","Schedule","ScheduleStates","Site_Lookup","Task","TaskCommentEventNames","TaskEvents","WorkQueue","certificate_review_DBName","certificate_review_DF_Version","RefreshTime","Report_Version","Resource_DF_DBName","ResourceDFLastUpdated","Resource_DF_Version","Schedule DF DBName","getDataflowUUID","getWorkspaceUUID","ToLocal","ScheduleDFLastUpdate","dateStart","Schedule DF Version","StaticStatesDFLastUpdated","Static_States_DF_Version","Version","Dataflow_UUID","environment","workspace","Workspace_UUID","StartDate","EndDate","Certification Rejections","System Failures","schedule_task_aggregated_tags","getSource","getGen2Source","DataflowGen","service_deliverable_instance_standard"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Task
+ref table Schedule
+ref table ReviewResult
+ref table ScheduleStates
+ref table ResourceType_Lookup
+ref table Site_Lookup
+ref table Resource_Lookup
+ref table Calendar
+ref table Organization_Loopkup
+ref table WorkQueue
+ref table CertificateReview
+ref table CertificateReviewStates
+ref table TaskEvents
+ref table CertificateEvents
+ref table TaskCommentEventNames
+ref table CertificateReviewEventNames
+ref table LabReviewStatuses
+ref table CreatedSubmittedRejectedApproved
+ref table ReviewsBy
+ref table DeliverableReason
+ref table RefreshTime
+ref table ScheduleDFLastUpdate
+ref table ResourceDFLastUpdated
+ref table 'Schedule DF DBName'
+ref table 'Schedule DF Version'
+ref table Static_States_DF_Version
+ref table Resource_DF_DBName
+ref table Resource_DF_Version
+ref table StaticStatesDFLastUpdated
+ref table Report_Version
+ref table certificate_review_DBName
+ref table certificate_review_DF_Version
+ref table Dataflow_UUID
+ref table Workspace_UUID
+ref table EventsToInclude
+ref table LastTaskEvents
+ref table 'Certification Rejections'
+ref table 'System Failures'
+ref table Task_Reviews_Disabled
+ref table schedule_task_aggregated_tags
+ref table service_deliverable_instance_standard
+
+ref cultureInfo en-US
+

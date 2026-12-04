@@ -1,0 +1,84 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "Deliverables_DF",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "891e1d14-f031-4100-8979-91e6e003c5f3",
+  "queriesMetadata": {
+    "DBName": {
+      "queryId": "857eb48c-d6ab-4cf7-825c-550bc69855eb",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "DeliverableDFLastUpdate": {
+      "queryId": "c902b013-b3ec-43c3-8d49-564bad2c9c66",
+      "queryName": "DeliverableDFLastUpdate"
+    },
+    "DeliverableOwnershipGroup": {
+      "queryId": "8e8b114a-899a-43d8-8119-79c3f1fd50aa",
+      "queryName": "DeliverableOwnershipGroup"
+    },
+    "DeliverableUser": {
+      "queryId": "35675fd8-49b1-4ed6-abf7-dcd7cc70d132",
+      "queryName": "DeliverableUser"
+    },
+    "Deliverables_DF_DBName": {
+      "queryId": "d58fdd29-c800-4536-aaaf-76eefb0bd28c",
+      "queryName": "Deliverables_DF_DBName"
+    },
+    "Deliverables_DF_Version": {
+      "queryId": "66bf8c07-b7ce-46cb-9af9-00c247d254be",
+      "queryName": "Deliverables_DF_Version"
+    },
+    "URL": {
+      "queryId": "f3b5aab3-082c-4aa0-ae1e-a84fb24a74aa",
+      "queryName": "URL",
+      "loadEnabled": false
+    },
+    "Version": {
+      "queryId": "00508957-9ae9-4946-a9a3-7ec00b321ef7",
+      "queryName": "Version",
+      "loadEnabled": false
+    },
+    "deliverable": {
+      "queryId": "e2240c97-3146-42c4-880d-f9c5fbd81773",
+      "queryName": "deliverable"
+    },
+    "deliverable_hold_reason": {
+      "queryId": "cef21e9e-6bf8-466e-845b-9553afd259b6",
+      "queryName": "deliverable_hold_reason"
+    },
+    "deliverable_tag": {
+      "queryId": "d72f126b-a03b-4ccf-82a2-d972301ea140",
+      "queryName": "deliverable_tag",
+      "loadEnabled": false
+    },
+    "deliverable_type": {
+      "queryId": "97b4800a-cf93-459c-abd0-9baee27f3b29",
+      "queryName": "deliverable_type"
+    },
+    "documents_on_hold": {
+      "queryId": "7ca30bdf-64d9-4662-801e-4f6c845ae75b",
+      "queryName": "documents_on_hold"
+    },
+    "ownership_group": {
+      "queryId": "70dc8dfe-0a2f-4948-9ed8-f4a7dde18742",
+      "queryName": "ownership_group"
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"c15722a0-5385-4163-9253-41d246b402c1\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"e2c28142-3f10-4999-a29b-68530dc78eeb\"}"
+    }
+  ]
+}

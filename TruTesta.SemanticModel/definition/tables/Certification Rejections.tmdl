@@ -1,0 +1,41 @@
+table 'Certification Rejections'
+	lineageTag: 44215c32-7a10-4146-ad44-f72f376bd80a
+
+	column certificate_review_id
+		dataType: string
+		lineageTag: 05576023-e447-48a9-9d40-2e9b4fea7b05
+		summarizeBy: none
+		sourceColumn: certificate_review_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Certification Rejections'
+		dataType: int64
+		formatString: 0
+		lineageTag: 97b6f808-c70b-46ab-ace9-f9537ffd9317
+		summarizeBy: sum
+		sourceColumn: Total Certification Rejections
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Certification Rejections' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Certificate_Review_DF")]}[Data],
+				    CertificateRejections =Dataflow {[entity="Certification Rejections"]}[Data]
+				in
+				    #"CertificateRejections"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

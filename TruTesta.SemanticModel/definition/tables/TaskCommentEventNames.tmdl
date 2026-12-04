@@ -1,0 +1,50 @@
+table TaskCommentEventNames
+	lineageTag: c8f09e25-5c8c-461b-959e-5f0e83172f38
+
+	column event_name
+		dataType: string
+		lineageTag: 400e7da6-fcc0-4e58-b2cf-f9befa7ee7ed
+		summarizeBy: none
+		sourceColumn: event_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column display_name
+		dataType: string
+		lineageTag: 252bbe48-cd25-4126-9387-0aa2c4ceb5a2
+		summarizeBy: none
+		sourceColumn: display_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comment
+		dataType: string
+		lineageTag: 58cd101a-4c76-4e24-bfeb-26adc370ad5f
+		summarizeBy: none
+		sourceColumn: Comment
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TaskCommentEventNames-b2e1e2b5-32a6-4061-a6d0-fe81dd041037 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Static_States_DF")]}[Data],
+				    TaskCommentEventNames_ =Dataflow {[entity="TaskCommentEventNames"]}[Data]
+				in
+				    TaskCommentEventNames_
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

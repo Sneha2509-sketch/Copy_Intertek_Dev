@@ -1,0 +1,652 @@
+table CertificateReview
+	lineageTag: 65e3a9a7-e5ab-41a8-a130-4c24011791f4
+
+	measure 'Total Certificate Reviews' = ```
+			
+			CALCULATE (
+			    COUNTROWS ( CertificateReview )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: ce4616ef-4170-4572-ab08-0bf7932a4063
+
+		changedProperty = IsHidden
+
+	measure 'Total Approved Certificate Reviews' = ```
+			
+			CALCULATE (
+			    COUNTROWS ( CertificateReview ),
+			    USERELATIONSHIP ( CertificateReview[date_approved], 'Calendar'[Date] ),
+			    CertificateReviewStates[Review State] = "Approved"
+			)
+			
+			```
+		formatString: #,0
+		lineageTag: 4d3319f3-5490-4b97-a037-7af73a5f99d9
+
+		changedProperty = IsHidden
+
+	measure 'Total Certificate Reviews PP' =
+			
+			CALCULATE([Total Certificate Reviews],
+			DATEADD('Calendar'[Date],-1,MONTH)
+			)
+		formatString: 0
+		lineageTag: aa49ec7c-46bc-4e9f-b7e3-a5402f552291
+
+		changedProperty = IsHidden
+
+	measure 'Total Active Certificate Reviews' = ```
+			
+			CALCULATE (
+			    COUNTROWS ( CertificateReview ),
+			    CertificateReviewStates[Review State] <> "Approved"
+			        && CertificateReviewStates[Review State] <> "Hold"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 8e5c9d05-c23c-47ca-bfff-5ee30cbf28d8
+
+		changedProperty = IsHidden
+
+	measure 'Total Rejected Certificate Reviews' = ```
+			
+			CALCULATE (
+			    COUNTROWS ( CertificateReview ),
+			    USERELATIONSHIP ( CertificateReview[date_rejected], 'Calendar'[Date] ),
+			    CertificateReviewStates[Review State] = "Rejected"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: d95545d7-eb0c-4a35-98b2-0f58820f532f
+
+		changedProperty = IsHidden
+
+	measure '% Approved Cert Reviews' =
+			
+			DIVIDE(
+			    [Total Approved Certificate Reviews],
+			    CALCULATE(
+			        [Total Certificate Reviews],
+			        REMOVEFILTERS('CertificateReviewStates'[Review State])
+			    ),
+			    BLANK()
+			)
+		formatString: 0%;-0%;0%
+		lineageTag: 7aa1a7a6-3593-4e98-9447-10ce7a345656
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure '% Rejected Cert Reviews' = DIVIDE([Total Rejected Certificate Reviews], [Total Approved Certificate Reviews], BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1a53ad54-c65a-441a-bb9a-0ec43264c2a5
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure '% Accepted First Time' = ```
+			
+			VAR _totalReviewsNotRejected = CALCULATE(
+			    COUNTROWS(CertificateReview),
+			    CertificateReviewStates[Review State] = "Approved",
+			    CertificateReview[total_rejections] = 0 ||  ISBLANK( CertificateReview[total_rejections] ),
+			    USERELATIONSHIP ( CertificateReview[date_approved], 'Calendar'[Date] )
+			)
+			VAR _totalReviews =  CALCULATE(
+			    COUNTROWS(CertificateReview),
+			    CertificateReviewStates[Review State] = "Approved",
+			    USERELATIONSHIP ( CertificateReview[date_approved], 'Calendar'[Date] )
+			)
+			VAR _percentage = _totalReviewsNotRejected / _totalReviews
+			RETURN 
+			IF(ISBLANK(_percentage), 0, _percentage)
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 269b1901-f13a-47eb-b606-aa0936e46aac
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure '% Reviews Rejected Multiple Times' = ```
+			
+			VAR _totalReviewsRejectedMultipleTimes = CALCULATE(
+			    COUNTROWS(CertificateReview),
+			    CertificateReview[total_rejections] > 1,
+			    CertificateReviewStates[Review State] = "Approved",
+			    USERELATIONSHIP ( CertificateReview[date_approved], 'Calendar'[Date] )
+			)
+			VAR _totalReviews =  CALCULATE(
+			    COUNTROWS(CertificateReview),
+			    CertificateReviewStates[Review State] = "Approved",
+			    USERELATIONSHIP ( CertificateReview[date_approved], 'Calendar'[Date] )
+			)
+			VAR _percentage = _totalReviewsRejectedMultipleTimes / _totalReviews
+			RETURN 
+			IF(ISBLANK(_percentage), 0, _percentage)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a43492f7-da2f-4796-9fb4-c2acb434df5b
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure '% Reviews Rejected Once' = ```
+			
+			VAR _totalReviewsRejectedOnce = CALCULATE(
+			    COUNTROWS(CertificateReview),
+			    CertificateReview[total_rejections] = 1,
+			    CertificateReviewStates[Review State] = "Approved",
+			    USERELATIONSHIP ( CertificateReview[date_approved], 'Calendar'[Date] )
+			)
+			VAR _totalApprovedReviews =  CALCULATE(
+			    COUNTROWS(CertificateReview),
+			    CertificateReviewStates[Review State] = "Approved",
+			    USERELATIONSHIP ( CertificateReview[date_approved], 'Calendar'[Date] )
+			)
+			VAR _percentRejectedJustOnce = _totalReviewsRejectedOnce / _totalApprovedReviews
+			
+			RETURN 
+			IF(ISBLANK(_percentRejectedJustOnce), 0, _percentRejectedJustOnce)
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 758c04dd-7e02-4496-ac89-3adb99011071
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Total Approved and Rejected Certificate Reviews' =
+			
+			CALCULATE (
+			    COUNTROWS ( CertificateReview ),
+			    USERELATIONSHIP ( CertificateReview[date_approved], 'Calendar'[Date] ),
+			    CertificateReviewStates[Review State] = "Approved" || CertificateReviewStates[Review State] = "Rejected"
+			)
+		formatString: 0
+		lineageTag: f177228c-e37c-4d02-ada0-36ee38ef633f
+
+		changedProperty = IsHidden
+
+	measure 'Concatenated Standards' = ```
+			
+			CONCATENATEX(
+			    RELATEDTABLE(service_deliverable_instance_standard),
+			    service_deliverable_instance_standard[standard_name],
+			    ", "
+			)
+			
+			
+			
+			```
+		lineageTag: 9bf6b24b-7ff8-457c-ad3b-fd6648eb7808
+
+	column id
+		dataType: string
+		lineageTag: 6d6842ed-8532-42ff-893d-ae346643287a
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column queue_id
+		dataType: string
+		lineageTag: d2f2b1fd-74ec-405a-b575-a1b2e504e51c
+		summarizeBy: none
+		sourceColumn: queue_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_review_id
+		dataType: string
+		lineageTag: 6ca8776c-c230-4f24-a375-bfa249bdf61f
+		summarizeBy: none
+		sourceColumn: task_review_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_state
+		dataType: string
+		lineageTag: b5a95c27-b944-448c-9d98-e6c3b1a4a0f5
+		summarizeBy: none
+		sourceColumn: review_state
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Created'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4d46e807-85cc-45b7-9189-fe578f66832e
+		summarizeBy: none
+		sourceColumn: Date Created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Report Number'
+		dataType: string
+		lineageTag: 99cbe725-2bdf-406b-a852-0e3caba3ae1b
+		summarizeBy: none
+		sourceColumn: Report Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receiving Customer'
+		dataType: string
+		lineageTag: a2cfe2db-cf21-486f-aa5c-52d0fb85f1f2
+		summarizeBy: none
+		sourceColumn: Receiving Customer
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column receive_customer_code
+		dataType: string
+		lineageTag: a6e3cc3f-eac1-45bf-9ec5-196b68294d1e
+		summarizeBy: none
+		sourceColumn: receive_customer_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Report Type'
+		dataType: string
+		lineageTag: b6c062b3-dcb3-43e1-ae18-71477a30f83b
+		summarizeBy: none
+		sourceColumn: Report Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Revision'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 72b409f2-54c3-43aa-acd8-1e99b12d65c2
+		summarizeBy: none
+		sourceColumn: Is Revision
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_approved
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f8a78868-b64a-4eaf-8d18-c0946a61d3d4
+		summarizeBy: none
+		sourceColumn: date_approved
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_rejected
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7a82060b-8942-4438-b882-f11e411207a1
+		summarizeBy: none
+		sourceColumn: date_rejected
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Created Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: a196ae0b-e855-4721-885c-989a6c898df8
+		summarizeBy: sum
+		sourceColumn: Created Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Month Name'
+		dataType: string
+		lineageTag: ce532949-8a62-42d5-8b2c-63356cbdeb75
+		summarizeBy: none
+		sourceColumn: Created Month Name
+		sortByColumn: 'Created Month'
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: cfddf315-5042-4d92-a467-54b55a8f8538
+		summarizeBy: sum
+		sourceColumn: Created Month
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_in_process
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3aca1135-e319-48fa-a446-351401589bab
+		summarizeBy: none
+		sourceColumn: date_in_process
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Certification Queue Time' = ```
+			
+			IF (
+			    ISBLANK ( CertificateReview[date_in_process] ),
+			    BLANK (),
+			    CALCULATE(COUNTROWS ( 'Calendar' ),
+			            DATESBETWEEN ( 'Calendar'[Date], CertificateReview[Date Created], CertificateReview[date_in_process] ),
+			            'Calendar'[Is Working Day] = TRUE
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: a21a7857-bca5-4d41-b4a1-9f504d7ffdb1
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certificate Total Turnaround Time' = ```
+			
+			IF (
+			    CertificateReview[review_state] <> "certificate.review.state.approved"
+			        || ISBLANK ( CertificateReview[date_approved] ),
+			    BLANK (),
+			    CALCULATE(COUNTROWS ( 'Calendar' ),
+			            DATESBETWEEN ( 'Calendar'[Date], CertificateReview[Date Created], CertificateReview[date_approved] ),
+			            'Calendar'[Is Working Day] = TRUE
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 17b966d2-6091-436e-83d6-5a72322ce9a9
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_id
+		dataType: string
+		lineageTag: 891ca92e-6126-491a-ba92-5e6d96812979
+		summarizeBy: none
+		sourceColumn: schedule_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certificate Reviewer' =
+			CALCULATE(
+			    VALUES(Resource_Lookup[Name]),
+			    FILTER(Resource_Lookup, CertificateReview[cert_reviewer_id] = Resource_Lookup[id])
+			)
+		lineageTag: cfc9c485-242b-4d47-930c-600658dfc0c3
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reviewer =
+			CALCULATE(
+			    VALUES(Resource_Lookup[Name]),
+			    FILTER(Resource_Lookup, CertificateReview[lab_reviewer_id] = Resource_Lookup[id])
+			)
+		lineageTag: 36256d81-b6f1-4681-bf13-d4fa5c177410
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Had Rejection' = CertificateReview[total_rejections] > 0
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: df3fbbd7-100c-48f4-ab64-0474ab8d51d0
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comment
+		dataType: string
+		lineageTag: 2c6635b8-4456-4145-a35c-cb1e243ee9ac
+		summarizeBy: none
+		sourceColumn: Comment
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: f5619342-d9e9-46b3-86aa-e100720094a8
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column engineer_id
+		dataType: string
+		lineageTag: 947254e5-0762-4fd5-bdbf-ac42ff4adf3c
+		summarizeBy: none
+		sourceColumn: engineer_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Engineer =
+			
+			CALCULATE(
+			    VALUES(Resource_Lookup[Name]),
+			    FILTER(Resource_Lookup, CertificateReview[engineer_id] = Resource_Lookup[id])
+			)
+		lineageTag: a27ddc04-0d57-4cb4-88cb-4e4d854ae596
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cert_reviewer_id
+		dataType: string
+		lineageTag: 23f5568a-d72c-4de9-8117-ff1fbea98961
+		summarizeBy: none
+		sourceColumn: cert_reviewer_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column lab_reviewer_id
+		dataType: string
+		lineageTag: 7f41cb55-4b8e-4abd-a63f-783b34230f3f
+		summarizeBy: none
+		sourceColumn: lab_reviewer_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_rejections
+		dataType: int64
+		formatString: 0
+		lineageTag: 67fcb375-17f7-445b-b1de-cbc0af18ed42
+		summarizeBy: sum
+		sourceColumn: total_rejections
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column report_type
+		dataType: string
+		lineageTag: c40db5c1-fc4a-4e8d-8019-0da41d07a3c4
+		summarizeBy: none
+		sourceColumn: report_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Type Certification'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5c998008-6ecf-49f0-8afc-1c66b7a8bd6e
+		summarizeBy: none
+		sourceColumn: Is Type Certification
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_task_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: acc5e4e8-dbd3-4bda-9113-885bfe222f8f
+		summarizeBy: none
+		sourceColumn: date_task_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certificate Review Rejections'
+		dataType: int64
+		formatString: 0
+		lineageTag: a89b07c3-bc61-4621-b8ab-b0846ef477bb
+		summarizeBy: sum
+		sourceColumn: Certificate Review Rejections
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: cf2bd856-cd6b-4c3c-abc2-e1ed545c4caa
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column sdi_id
+		dataType: string
+		lineageTag: 2e61b54f-fcad-46c0-8b4b-2cd0ad0a0cb7
+		summarizeBy: none
+		sourceColumn: sdi_id
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Created Hierarchy'
+		lineageTag: 4705bedd-deb4-49eb-8d1a-f24e7292d2fc
+
+		level 'Date Created'
+			lineageTag: 7b9de011-2083-4322-8779-39ca02e83566
+			column: 'Date Created'
+
+		level 'Created Year'
+			lineageTag: 171d993c-b460-43f1-b3e5-475a08ad9084
+			column: 'Created Year'
+
+		level 'Created Month'
+			lineageTag: e1735753-ff5a-4aec-b39c-4ee517e052cd
+			column: 'Created Month'
+
+		level 'Created Month Name'
+			lineageTag: e3cb989a-1482-412d-90d5-275102b8498e
+			column: 'Created Month Name'
+
+		changedProperty = IsHidden
+
+	partition CertificateReview-9133c04b-a303-4e23-aed7-656ffe3ebd76 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Certificate_Review_DF")]}[Data],
+				    Certificate_Review =Dataflow {[entity="Certificate Reviews with Rejections"]}[Data],
+				    RenamedColumns = Table.RenameColumns(Certificate_Review,{{"deliverable_type_display_name", "Report Type"}, {"name_text", "Report Number"}, {"is_revision", "is_revision"}}),
+				    ChangedIsRevisionType = Table.TransformColumnTypes(RenamedColumns,{{"is_revision", type logical}}),
+				    RenamedIsRevision = Table.RenameColumns(ChangedIsRevisionType,{{"is_revision", "Is Revision"}}),
+				    ChangedRecieveCustomerCodeType = Table.TransformColumnTypes(RenamedIsRevision,{{"receive_customer_code", type text}}),
+				    RenamedDateCreated = Table.RenameColumns(ChangedRecieveCustomerCodeType,{{"date_created", "Date Created"}, {"receive_customer_display_name", "Receiving Customer"}}),
+				    ChangedDateApprovedType = Table.TransformColumnTypes(RenamedDateCreated,{{"date_approved", type date}, {"date_rejected", type date}}),
+				    InsertedYear = Table.AddColumn(ChangedDateApprovedType, "Created Year", each Date.Year([Date Created]), Int64.Type),
+				    InsertedMonthName = Table.AddColumn(InsertedYear, "Created Month Name", each Date.MonthName([Date Created]), type text),
+				    InsertedMonth = Table.AddColumn(InsertedMonthName, "Created Month", each Date.Month([Date Created]), Int64.Type),
+				    ChangedDateInProcessType = Table.TransformColumnTypes(InsertedMonth,{{"date_in_process", type date}}),
+				    Custom1 = ChangedDateInProcessType,
+				    RenamedReportComment = Table.RenameColumns(Custom1,{{"report_comment", "Comment"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(RenamedReportComment,{{"Date Created", type date}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"id"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"is_type_certification", "Is Type Certification"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

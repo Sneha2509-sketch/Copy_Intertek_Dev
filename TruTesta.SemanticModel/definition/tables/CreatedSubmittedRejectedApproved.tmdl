@@ -1,0 +1,50 @@
+table CreatedSubmittedRejectedApproved
+	lineageTag: a643841b-320d-4adb-ae6d-74283d182372
+
+	column CreatedSubmittedRejectedApproved
+		lineageTag: f297921d-46c5-4c7a-920b-1e5f337fe542
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'CreatedSubmittedRejectedApproved Order'
+
+		relatedColumnDetails
+			groupByColumn: 'CreatedSubmittedRejectedApproved Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CreatedSubmittedRejectedApproved Fields'
+		lineageTag: dc1ef63c-6aaf-4fe3-99e0-fd7791621d95
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'CreatedSubmittedRejectedApproved Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CreatedSubmittedRejectedApproved Order'
+		formatString: 0
+		lineageTag: 6f7de6a8-686a-44fc-bccb-29b2134d2985
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CreatedSubmittedRejectedApproved-8901d592-d17a-476f-980b-98983457e033 = calculated
+		mode: import
+		source =
+				{
+				    ("Total Reviews MTD (Date Approved)", NAMEOF('Task'[Total Reviews MTD (Date Approved)]), 0),
+				    ("Total Reviews MTD (Date Created)", NAMEOF('Task'[Total Reviews MTD (Date Created)]), 1),
+				    ("Total Reviews MTD (Date Originally Submitted)", NAMEOF('Task'[Total Reviews MTD (Date Originally Submitted)]), 2),
+				    ("Total Reviews PMTD (Date Approved)", NAMEOF('Task'[Total Reviews PMTD (Date Approved)]), 3),
+				    ("Total Reviews PMTD (Date Created)", NAMEOF('Task'[Total Reviews PMTD (Date Created)]), 4),
+				    ("Total Reviews PMTD (Date Originally Submitted)", NAMEOF('Task'[Total Reviews PMTD (Date Originally Submitted)]), 5)
+				}
+
+	annotation PBI_Id = 980ea54d5849410189da5745a9ef66bb
+

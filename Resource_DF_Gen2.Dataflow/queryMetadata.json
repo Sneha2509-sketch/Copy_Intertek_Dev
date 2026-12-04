@@ -1,0 +1,126 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "Resource_DF",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "891e1d14-f031-4100-8979-91e6e003c5f3",
+  "queriesMetadata": {
+    "DBName": {
+      "queryId": "906cf298-3b7a-4cea-8143-18f64583c49e",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "ResourceDFLastUpdated": {
+      "queryId": "c6e48724-8c4d-4425-b3d5-cb4759fbdd7b",
+      "queryName": "ResourceDFLastUpdated"
+    },
+    "Resource_DF_DBName": {
+      "queryId": "51520ef5-c8e3-4151-b30a-e6a3d6346fcf",
+      "queryName": "Resource_DF_DBName",
+      "loadEnabled": false
+    },
+    "Resource_DF_DBName_DataDestination": {
+      "queryId": "c905364d-18d2-441b-874c-29400723ad2a",
+      "queryName": "Resource_DF_DBName_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "Resource_DF_Version": {
+      "queryId": "2d445475-f292-409c-9146-7c82601678c2",
+      "queryName": "Resource_DF_Version",
+      "loadEnabled": false
+    },
+    "Resource_DF_Version_DataDestination": {
+      "queryId": "af5883bf-df50-4975-baca-51499079ed4b",
+      "queryName": "Resource_DF_Version_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "Updated_Resource_DF": {
+      "queryId": "eda8f11a-4357-4795-93e5-595c8ea9fb1b",
+      "queryName": "Updated_Resource_DF",
+      "loadEnabled": false
+    },
+    "Updated_Resource_DF_DataDestination": {
+      "queryId": "5464484b-783f-4a6b-a6ce-93d90bc3c677",
+      "queryName": "Updated_Resource_DF_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "Version": {
+      "queryId": "b7df8db5-2033-4421-ba13-c8117fcac9aa",
+      "queryName": "Version",
+      "loadEnabled": false
+    },
+    "organization": {
+      "queryId": "653bfa1a-0a6c-495b-977b-54762a182b73",
+      "queryName": "organization",
+      "loadEnabled": false
+    },
+    "organization_DataDestination": {
+      "queryId": "0936d9dc-a1e4-404b-bd8b-cef940477631",
+      "queryName": "organization_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "organization_budget_goal": {
+      "queryId": "fc538902-856e-4814-9d28-4e60a3b14577",
+      "queryName": "organization_budget_goal"
+    },
+    "resource": {
+      "queryId": "f7742cde-6ea6-429f-b373-7185f038cc93",
+      "queryName": "resource"
+    },
+    "resource_skill_level": {
+      "queryId": "cd2cf801-eb23-481d-98bc-dc251c31ae4e",
+      "queryName": "resource_skill_level"
+    },
+    "resource_tag": {
+      "queryId": "2bf32ac5-f9ad-4bf2-af02-b72cf7a81f72",
+      "queryName": "resource_tag"
+    },
+    "resource_test_clause_qualification": {
+      "queryId": "4b391ba4-f3b9-46d5-ba83-e303ba513cf8",
+      "queryName": "resource_test_clause_qualification"
+    },
+    "resource_type": {
+      "queryId": "f7507484-3d37-4951-8368-de0558a52628",
+      "queryName": "resource_type"
+    },
+    "site": {
+      "queryId": "6121e7bf-2d0b-4a0b-8094-c42cdbd85910",
+      "queryName": "site",
+      "loadEnabled": false
+    },
+    "site_DataDestination": {
+      "queryId": "f5692ec0-93ed-4ebf-8748-848807579580",
+      "queryName": "site_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "skill_level": {
+      "queryId": "657cc347-be6d-4a4a-9c17-2476cd2d97a8",
+      "queryName": "skill_level"
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"c15722a0-5385-4163-9253-41d246b402c1\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"e2c28142-3f10-4999-a29b-68530dc78eeb\"}"
+    },
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"b67f0f4f-bd27-499b-b96c-d0c85c32cef4\"}"
+    }
+  ]
+}

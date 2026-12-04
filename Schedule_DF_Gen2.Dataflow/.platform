@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "Schedule_DF_Gen2",
+    "description": "Schedule Tables for Production"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "386b442a-7a80-88c7-4eb6-669d4679ebcc"
+  }
+}

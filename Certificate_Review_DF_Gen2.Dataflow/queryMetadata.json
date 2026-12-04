@@ -1,0 +1,110 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "Certificate_Review_DF",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "891e1d14-f031-4100-8979-91e6e003c5f3",
+  "queriesMetadata": {
+    "Certificate Reviews with Rejections": {
+      "queryId": "63dddc35-3560-4a11-adf2-09309033cdcd",
+      "queryName": "Certificate Reviews with Rejections"
+    },
+    "Certification Rejections": {
+      "queryId": "b2e26637-9af0-4970-9e50-264ac6891063",
+      "queryName": "Certification Rejections"
+    },
+    "DBName": {
+      "queryId": "d02660c6-0a61-4fa4-8b0b-7b60f07b5867",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "DF Version": {
+      "queryId": "d51a24da-841f-4641-8427-77d096f32922",
+      "queryName": "DF Version",
+      "loadEnabled": false
+    },
+    "Days In Rejection": {
+      "queryId": "627e122f-5660-471c-bce5-0541844c4b96",
+      "queryName": "Days In Rejection"
+    },
+    "Days In Rejection(Avg)": {
+      "queryId": "d7038afb-f5e1-4e4a-81b5-191a8cb41806",
+      "queryName": "Days In Rejection(Avg)"
+    },
+    "Days In Rejection(SUM)": {
+      "queryId": "64515fa6-4fca-40db-b5c0-07898a593eed",
+      "queryName": "Days In Rejection(SUM)"
+    },
+    "InProcess TAT": {
+      "queryId": "55d6bbc3-38c8-4c7c-ba59-3611879f6144",
+      "queryName": "InProcess TAT"
+    },
+    "NumberOfWorkingDays": {
+      "queryId": "b2dfbe58-c0b1-4cd0-a093-1b2bd9c9f6bf",
+      "queryName": "NumberOfWorkingDays",
+      "loadEnabled": false
+    },
+    "RangeEnd": {
+      "queryId": "7e2bfb69-c12b-448e-871f-6daeb89a1606",
+      "queryName": "RangeEnd"
+    },
+    "RangeStart": {
+      "queryId": "45123f1f-0146-4107-a759-80ac3c379816",
+      "queryName": "RangeStart"
+    },
+    "Rejected Reviews": {
+      "queryId": "de8862ee-4f3c-446e-91f3-7949d59bd5bb",
+      "queryName": "Rejected Reviews",
+      "loadEnabled": false
+    },
+    "TurnAroundTime": {
+      "queryId": "8969eae2-031d-4e16-b403-a1c24b391e19",
+      "queryName": "TurnAroundTime"
+    },
+    "WorkDays": {
+      "queryId": "5af2f975-ae4a-482a-b85b-93e4e5148006",
+      "queryName": "WorkDays",
+      "loadEnabled": false
+    },
+    "certificate_review": {
+      "queryId": "2944696e-6a36-4f67-8bc3-99baeaf426e0",
+      "queryName": "certificate_review"
+    },
+    "certificate_review_DBName": {
+      "queryId": "ff072b54-b340-4f58-a569-817a40f5084c",
+      "queryName": "certificate_review_DBName"
+    },
+    "certificate_review_DF_Version": {
+      "queryId": "1f69d097-7d72-40d8-9a32-7a02b6075d42",
+      "queryName": "certificate_review_DF_Version"
+    },
+    "certificate_review_audit": {
+      "queryId": "37c20984-45df-42e7-b8c3-76360e43973c",
+      "queryName": "certificate_review_audit"
+    },
+    "certificate_review_days_in_rejection": {
+      "queryId": "5188c194-7e38-488c-8e57-0da0df728cb8",
+      "queryName": "certificate_review_days_in_rejection",
+      "loadEnabled": false
+    },
+    "service_deliverable_instance_standard": {
+      "queryId": "a878ff25-72d8-48ed-99f3-1ee2fe43200d",
+      "queryName": "service_deliverable_instance_standard"
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"c15722a0-5385-4163-9253-41d246b402c1\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"e2c28142-3f10-4999-a29b-68530dc78eeb\"}"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+table DeliverableReason
+	lineageTag: f08df133-26c4-4e3d-ac3f-7c9c62a7cadb
+
+	column id
+		dataType: string
+		lineageTag: 73e314fb-8447-4cd5-88ad-d5cee62dfa4e
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reason
+		dataType: string
+		lineageTag: ed142c42-b247-47d8-a098-d937387faa3f
+		summarizeBy: none
+		sourceColumn: Reason
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 87a77df8-13a4-46a1-b206-cb317907c957
+		summarizeBy: none
+		sourceColumn: business_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: cb1e1b3f-b8ac-438e-8f97-0e01e1c4a2b7
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 200f3006-944b-4443-80ea-bcf0bde90fab
+		summarizeBy: sum
+		sourceColumn: status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: c9bda59f-513e-44c7-af18-3b6c115d8a51
+		summarizeBy: none
+		sourceColumn: category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 63008478-a46c-4888-9beb-748d9a886da2
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6bfbe4c1-b2fa-4c5f-9935-1e7bbc2e03ef
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: ad3d1c14-d0ed-44c7-986e-11aca4cf27a1
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 38ab238b-0936-4ddb-a41d-83a24df74d15
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: e3dbe504-4a41-490c-bd25-cdc303a02102
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DeliverableReason-2d08ee4a-a002-477e-a522-69fb5d370326 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    Deliverable_Reason =Dataflow {[entity="deliverable_reason"]}[Data],
+				    RenamedNameTextColumn = Table.RenameColumns(Deliverable_Reason,{{"name_text", "Reason"}})
+				in
+				    RenamedNameTextColumn
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

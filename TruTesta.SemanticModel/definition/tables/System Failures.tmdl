@@ -1,0 +1,37 @@
+table 'System Failures'
+	lineageTag: 5f10e62b-5333-42c9-8f35-edb3cc0a0de3
+
+	column task_id
+		dataType: string
+		lineageTag: af3b0669-fa79-4894-b5c4-74c9d13f7098
+		summarizeBy: none
+		sourceColumn: task_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'System Failures'
+		dataType: int64
+		formatString: 0
+		lineageTag: 92ed72a1-4455-4fd8-b560-a06d71376558
+		summarizeBy: sum
+		sourceColumn: System Failures
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'System Failures' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    SystemFailures =Dataflow {[entity="System Failures"]}[Data]
+				in
+				    #"SystemFailures"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

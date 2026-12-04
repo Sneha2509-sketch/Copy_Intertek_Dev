@@ -1,0 +1,26 @@
+table RefreshTime
+	lineageTag: 4ea5cf60-7135-4f34-836b-d855ef9a76d3
+
+	column LastRefresh
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8bd17da1-bc18-4bfe-9212-13cdd40a98d8
+		summarizeBy: none
+		sourceColumn: LastRefresh
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RefreshTime-5fb57b68-46bc-460b-acd7-0a152c4f9a44 = m
+		mode: import
+		queryGroup: 'Metadata Table'
+		source =
+				let
+				    CurrentTime = DateTime.FixedLocalNow(),
+				    TimeTable = #table(type table[LastRefresh=datetime], {{CurrentTime}})
+				in
+				    TimeTable
+
+	annotation PBI_ResultType = Table
+

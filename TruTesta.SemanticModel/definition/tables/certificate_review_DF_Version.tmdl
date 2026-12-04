@@ -1,0 +1,30 @@
+table certificate_review_DF_Version
+	lineageTag: e77d5e1c-5f99-4aa8-bc0d-79756afdf852
+
+	column 'DF Version'
+		dataType: string
+		lineageTag: 56ef62b3-dfa5-4ca2-9c72-e67fb18154fa
+		summarizeBy: none
+		sourceColumn: DF Version
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition certificate_review_DF_Version = m
+		mode: import
+		queryGroup: 'Metadata Table'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Certificate_Review_DF")]}[Data],
+				    Certificate_Review_DF_Version =Dataflow {[entity="certificate_review_DF_Version"]}[Data]
+				in
+				    Certificate_Review_DF_Version
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
