@@ -1,0 +1,20 @@
+table certificate_review_DF_Version
+	lineageTag: 611974ed-ede6-4122-8c32-a4abad421b46
+	sourceLineageTag: e77d5e1c-5f99-4aa8-bc0d-79756afdf852
+
+	column 'DF Version'
+		dataType: string
+		lineageTag: e6214bc5-8118-4abc-b922-08a445300e91
+		sourceLineageTag: 56ef62b3-dfa5-4ca2-9c72-e67fb18154fa
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: DF Version
+
+		annotation SummarizationSetBy = User
+
+	partition certificate_review_DF_Version = entity
+		mode: directQuery
+		source
+			entityName: certificate_review_DF_Version
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

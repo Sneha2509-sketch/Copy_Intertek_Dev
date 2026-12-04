@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Certification Reviews"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "85ce290f-509d-41bc-a440-a98bd85d3529"
+  }
+}

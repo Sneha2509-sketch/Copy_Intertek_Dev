@@ -1,0 +1,62 @@
+model Model
+	defaultMode: directQuery
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["ToLocal","Certificate Reviews Report Version","Version Number","DirectQuery to AS - TruTesta"]
+
+annotation PBI_ProTooling = ["DevMode","CopilotTooling"]
+
+ref table 'Rejections By'
+ref table 'Version Number'
+ref table Task
+ref table Schedule
+ref table ReviewResult
+ref table ScheduleStates
+ref table ResourceType_Lookup
+ref table Site_Lookup
+ref table Resource_Lookup
+ref table Calendar
+ref table Organization_Loopkup
+ref table WorkQueue
+ref table CertificateReview
+ref table CertificateReviewStates
+ref table TaskEvents
+ref table CertificateEvents
+ref table TaskCommentEventNames
+ref table CertificateReviewEventNames
+ref table LabReviewStatuses
+ref table CreatedSubmittedRejectedApproved
+ref table ReviewsBy
+ref table DeliverableReason
+ref table RefreshTime
+ref table ScheduleDFLastUpdate
+ref table ResourceDFLastUpdated
+ref table 'Schedule DF DBName'
+ref table 'Schedule DF Version'
+ref table Static_States_DF_Version
+ref table Resource_DF_DBName
+ref table Resource_DF_Version
+ref table StaticStatesDFLastUpdated
+ref table Report_Version
+ref table certificate_review_DBName
+ref table certificate_review_DF_Version
+ref table Dataflow_UUID
+ref table Workspace_UUID
+ref table EventsToInclude
+ref table LastTaskEvents
+ref table 'Certification Rejections'
+ref table 'System Failures'
+ref table 'Fields to Export'
+ref table Task_Reviews_Disabled
+ref table schedule_task_aggregated_tags
+ref table service_deliverable_instance_standard
+
+ref cultureInfo en-US
+

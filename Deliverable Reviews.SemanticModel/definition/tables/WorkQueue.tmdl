@@ -1,0 +1,156 @@
+table WorkQueue
+	lineageTag: ea658477-a50d-48d1-9aa7-8ec06985691c
+	sourceLineageTag: ca9bcd80-a96f-42b8-b466-9d0ba25458c5
+
+	column id
+		dataType: string
+		isNullable: false
+		lineageTag: 99a426cb-04b1-4ceb-944c-ac4b80e35445
+		sourceLineageTag: f301e1d4-e268-4d0e-bef2-30bbc4eddc84
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column Queue
+		dataType: string
+		lineageTag: 700f4319-46b6-4380-8286-c7a366aa9678
+		sourceLineageTag: bb6093da-dc13-48d3-9544-0a457b1d7ba5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Queue
+
+		annotation SummarizationSetBy = User
+
+	column business_code
+		dataType: string
+		lineageTag: 869ea4db-8372-4f59-a13d-a5466c50b79d
+		sourceLineageTag: 76a2400e-6a92-4eca-8a57-d75aab3709f5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = User
+
+	column description
+		dataType: string
+		lineageTag: eb16664f-1e55-44b7-9e98-cca766edd63a
+		sourceLineageTag: 24ac2f50-e3a2-4b4a-8046-6b9b9821e607
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d214b6d-0ce8-4078-b991-c7a5eaec4363
+		sourceLineageTag: e3f1b920-d141-4d49-8869-179cd251efc6
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	column is_public
+		dataType: int64
+		formatString: 0
+		lineageTag: ee4ebb8d-e747-4ecf-9334-c23bde830cfb
+		sourceLineageTag: 1dc2afcd-94b4-4c4b-a086-85cff1632a3a
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: is_public
+
+		annotation SummarizationSetBy = User
+
+	column is_pull
+		dataType: int64
+		formatString: 0
+		lineageTag: a8d6f192-2521-43ff-bed6-e0e5088ae277
+		sourceLineageTag: 3a92c48f-8785-44b2-8261-4d0dff0855ee
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: is_pull
+
+		annotation SummarizationSetBy = User
+
+	column date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cda6420d-f4d4-4b14-bec8-9a781f0c10b3
+		sourceLineageTag: 17417e40-0500-437e-bc4f-0a17277ac544
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = User
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ba8e16e5-c9e1-4ed6-8d80-a0416ac738c4
+		sourceLineageTag: 8e9eedd0-fd97-4daf-9cea-c9e79fa88923
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = User
+
+	column application_id
+		dataType: string
+		lineageTag: a58f1d24-f4db-4d1f-9867-f91c4f3e930e
+		sourceLineageTag: 42c6318a-c18e-4b93-b44a-79cdbbff4e95
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: application_id
+
+		annotation SummarizationSetBy = User
+
+	column work_queue_entry_priority_id
+		dataType: string
+		lineageTag: 7b1d0048-c323-481f-a0bd-a5c3dc0c6af9
+		sourceLineageTag: a1b95fb9-278d-4c4f-98a4-62e673ef744e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: work_queue_entry_priority_id
+
+		annotation SummarizationSetBy = User
+
+	column notification_group_id
+		dataType: string
+		lineageTag: 557eaa6a-05fc-49df-a157-bd39d8ff681d
+		sourceLineageTag: f2e20b47-3c05-4f07-807e-9b7cbed694bf
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: notification_group_id
+
+		annotation SummarizationSetBy = User
+
+	column sla_queue_time
+		dataType: string
+		lineageTag: 4a96b645-2519-47cf-9108-a0857d78fe78
+		sourceLineageTag: 29abb2df-5dd8-4b11-9d3d-1ba64aec5cb2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: sla_queue_time
+
+		annotation SummarizationSetBy = User
+
+	column sla_complete_time
+		dataType: string
+		lineageTag: c902ddfb-10d7-4beb-adf3-125ead9f6de7
+		sourceLineageTag: 51760a92-4391-413c-8121-4eae216fb0c8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: sla_complete_time
+
+		annotation SummarizationSetBy = User
+
+	partition WorkQueue = entity
+		mode: directQuery
+		source
+			entityName: WorkQueue
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

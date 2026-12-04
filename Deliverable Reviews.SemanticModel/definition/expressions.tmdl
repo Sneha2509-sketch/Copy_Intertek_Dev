@@ -1,0 +1,31 @@
+expression ToLocal =
+		(theDate as datetimezone) =>
+		let
+		    newDate = DateTimeZone.SwitchZone(theDate, 4),
+		    returnDate = DateTimeZone.RemoveZone(newDate)
+		in
+		    returnDate as datetime
+	lineageTag: 6d505ca5-40a8-4cd1-9c1c-a96e97096ea6
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression 'Deliverable Reviews Version' = "3.0.7" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 59b0e6f7-7565-472c-93ec-4efb055e300a
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'DirectQuery to AS - TruTesta' =
+		let
+		   Source = AnalysisServices.Database("powerbi://://powerbi.com", "TruTesta"),
+		    Cubes = Table.Combine(Source[Data]),
+		    Cube = Cubes{[Id="Model", Kind="Cube"]}[Data]
+		in
+		    Cube
+	lineageTag: 0c9ecc61-dce5-4098-9295-b3676a523aa3
+
+	annotation PBI_IncludeFutureArtifacts = True
+

@@ -1,0 +1,59 @@
+table 'TruCertification Rejections fields'
+	lineageTag: a1032ac1-aab3-43a2-b2b0-885334fac622
+
+	column 'TruCertification Rejections fields'
+		lineageTag: 9673b524-f05f-473b-837d-4f77b8a08a9d
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'TruCertification Rejections fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'TruCertification Rejections fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TruCertification Rejections fields Fields'
+		isHidden
+		lineageTag: 185db77f-48b5-4278-b5fe-8bcf2866c049
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'TruCertification Rejections fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TruCertification Rejections fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: 06f779ca-762a-4a1b-9f81-bdbefedb2d67
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'TruCertification Rejections fields' = calculated
+		mode: import
+		source = ```
+				{
+				    ("Date Event Added", NAMEOF('CertificateEvents'[date_created]), 0),
+				    ("Date Last Actioned",NAMEOF('LastTaskEvents'[Date Last Actioned]),1),
+				     ("Engineer", NAMEOF('CertificateReview'[Engineer]), 2),
+				    ("Is Revision", NAMEOF('CertificateReview'[Is Revision]), 3),
+				    ("Is Type Certification", NAMEOF('CertificateReview'[Is Type Certification]), 4),
+				    ("Reason", NAMEOF('DeliverableReason'[Reason]), 5),
+				    ("Report Number", NAMEOF('CertificateReview'[Report Number]), 6),
+				    ("Report Type", NAMEOF('CertificateReview'[Report Type]), 7),
+				    ("Reviewer", NAMEOF('CertificateReview'[Reviewer]), 8),
+				    ("Review Created",NAMEOF(CertificateReview[Date Created]),9),
+				     ("Rejected Date",NAMEOF(CertificateReview[date_rejected]),10)
+				    
+				}
+				```
+
+	annotation PBI_Id = 1cee829faed34def8f35c7d79e81c203
+

@@ -1,0 +1,32 @@
+table 'System Failures'
+	lineageTag: ea059f70-5df5-40df-a775-196b170fa378
+	sourceLineageTag: 5f10e62b-5333-42c9-8f35-edb3cc0a0de3
+
+	column task_id
+		dataType: string
+		isNullable: false
+		lineageTag: 15472189-5fed-4083-9b38-c34c243ae8fc
+		sourceLineageTag: af3b0669-fa79-4894-b5c4-74c9d13f7098
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: task_id
+
+		annotation SummarizationSetBy = User
+
+	column 'System Failures'
+		dataType: int64
+		formatString: 0
+		lineageTag: ed3bb5dd-a7e9-4ee6-a193-d2a5ab98df93
+		sourceLineageTag: 92ed72a1-4455-4fd8-b560-a06d71376558
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: System Failures
+
+		annotation SummarizationSetBy = User
+
+	partition 'System Failures' = entity
+		mode: directQuery
+		source
+			entityName: System Failures
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

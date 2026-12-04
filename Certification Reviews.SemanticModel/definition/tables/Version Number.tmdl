@@ -1,0 +1,25 @@
+table 'Version Number'
+	lineageTag: d4688795-253d-4207-a236-e784b1f1e788
+
+	column Version
+		dataType: string
+		lineageTag: ab2d24f1-6c34-46b4-bf55-3572e6dac3a2
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Version Number' = m
+		mode: import
+		source =
+				let
+				    Source = #"Certificate Reviews Report Version",
+				    #"Converted to Table" = #table(1, {{Source}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Version"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

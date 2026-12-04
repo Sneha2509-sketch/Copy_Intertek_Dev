@@ -1,0 +1,31 @@
+table schedule_task_aggregated_tags
+	lineageTag: a80980b2-9f31-4b43-a8ce-7e4245a48e7c
+	sourceLineageTag: e87be749-03cc-455f-be5c-828649873f13
+
+	column task_id
+		dataType: string
+		isNullable: false
+		lineageTag: f935ae86-94ff-41f6-bdac-ea2b18458588
+		sourceLineageTag: d2c8ba7c-594f-49e5-b2a3-2ff66f4ff38f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: task_id
+
+		annotation SummarizationSetBy = User
+
+	column tags
+		dataType: string
+		lineageTag: 22e87875-45f4-46b9-b32c-33043ce88c23
+		sourceLineageTag: 5d154e3a-a14d-45a9-b40f-da657823d83c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: tags
+
+		annotation SummarizationSetBy = User
+
+	partition schedule_task_aggregated_tags = entity
+		mode: directQuery
+		source
+			entityName: schedule_task_aggregated_tags
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

@@ -1,0 +1,20 @@
+table Static_States_DF_Version
+	lineageTag: 3beb0d3e-c952-4247-b714-55c07a16cb2e
+	sourceLineageTag: 5734ef24-e26e-447f-bb6c-6d74164586d7
+
+	column Version
+		dataType: string
+		lineageTag: 92847039-1d0b-4e7c-bcf0-bb09002773a5
+		sourceLineageTag: 3cb9e4a2-5b0a-4fcb-baae-6d4269eddafb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = User
+
+	partition Static_States_DF_Version = entity
+		mode: directQuery
+		source
+			entityName: Static_States_DF_Version
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

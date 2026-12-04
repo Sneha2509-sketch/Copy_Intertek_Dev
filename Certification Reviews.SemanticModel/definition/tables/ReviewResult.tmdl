@@ -1,0 +1,115 @@
+table ReviewResult
+	lineageTag: 9e0cb3a0-111e-485c-9513-8f876434fdf0
+	sourceLineageTag: 13a11049-721a-4503-9d48-038c2ff1465d
+
+	column id
+		dataType: string
+		isNullable: false
+		lineageTag: a5e060ae-a1f5-46da-8f4f-4c21bda56702
+		sourceLineageTag: 26baa775-8e31-49c6-b27e-390739e1def1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column 'Review Result'
+		dataType: string
+		lineageTag: c29a52c7-5aed-47d5-942e-9d3b49f4604d
+		sourceLineageTag: 183345c1-a3e0-44bc-b024-f4f5810884c7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Review Result
+
+		annotation SummarizationSetBy = User
+
+	column description
+		dataType: string
+		lineageTag: 193544d0-6573-4a4e-b314-341e65fae0f6
+		sourceLineageTag: 7ec394dc-9c83-4f04-a5fb-2715bb41f7d3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: a1b3249c-ee77-4cd9-94f9-a21cae77e087
+		sourceLineageTag: f582ea2d-018c-428e-b199-7360a8749fc7
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	column date_created
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 12eb4731-4bbc-4a29-ab45-7ada57ac7244
+		sourceLineageTag: 23b49f33-8eb1-436e-a857-dbfa34ff8a84
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = User
+
+	column grade
+		dataType: int64
+		formatString: 0
+		lineageTag: 93659597-bf8b-4d8a-8f78-6c906b0929a8
+		sourceLineageTag: 0cad54fd-9e5a-4010-9951-36eba9197c39
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: grade
+
+		annotation SummarizationSetBy = User
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: b492945d-cd0a-40d5-a12b-55d8cf53160a
+		sourceLineageTag: 7281c475-4cd3-459b-827c-42bf46d2c9bf
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = User
+
+	column tenant_id
+		dataType: string
+		lineageTag: 7ebb1a07-8976-4660-b265-029277a95e20
+		sourceLineageTag: 104bd7b3-736a-40e8-9d6b-0fde3f65f6a9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = User
+
+	column created_by_name
+		dataType: string
+		lineageTag: a6c3293e-7c17-463c-a009-4b49c49a83e9
+		sourceLineageTag: 89a721ce-cdd6-4c60-9808-e0e79112ddea
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = User
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 3f815107-5694-4494-9678-4867cc8cac1b
+		sourceLineageTag: 7ae9509c-b413-45ac-b3b2-93e1c12bd3bb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = User
+
+	partition ReviewResult = entity
+		mode: directQuery
+		source
+			entityName: ReviewResult
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

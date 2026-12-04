@@ -1,0 +1,132 @@
+table Resource_Lookup
+	lineageTag: 6b9bdf9b-bd9d-49cf-bf63-66f97753eaf8
+	sourceLineageTag: 767555d8-eebb-49e5-be31-44e07a100298
+
+	column id
+		dataType: string
+		isNullable: false
+		lineageTag: e4c942e3-659a-4dd9-aa77-913f2ff9475b
+		sourceLineageTag: 81203f4f-2d9e-44ce-8516-6c9b6a4a3098
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column 'Resource Name'
+		dataType: string
+		lineageTag: a9de3a94-8fbd-44de-a016-a27539c31ffa
+		sourceLineageTag: 42d7825d-5794-47c3-aa07-f938cde9f3ed
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Resource Name
+
+		annotation SummarizationSetBy = User
+
+	column resource_type_id
+		dataType: string
+		lineageTag: 4374adb7-4df0-4c95-9801-f0ac7fb6e51e
+		sourceLineageTag: d8ac21a8-18c1-4080-83fd-a56bd3898713
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: resource_type_id
+
+		annotation SummarizationSetBy = User
+
+	column organization_id
+		dataType: string
+		lineageTag: 2ed8f786-760d-46a8-bfeb-321b0f13fb5e
+		sourceLineageTag: 062f510d-edd9-4153-9276-110c3c68ce98
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = User
+
+	column Name
+		dataType: string
+		lineageTag: 4024881d-b546-4efb-bd06-65d65abb8507
+		sourceLineageTag: 206550e3-c6e5-462b-9acf-c1a45f205e98
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = User
+
+	column tenant_id
+		dataType: string
+		lineageTag: 5a04df88-d5c2-4a97-8ab6-7f5d2e2ba81a
+		sourceLineageTag: 9aa54d61-a573-4200-a0b7-e9ab956bfa50
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = User
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: 5a12fef6-0ed9-4121-9df1-6a3fad843136
+		sourceLineageTag: 6c778115-caaa-4ea2-bd69-09c7441eaad6
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = User
+
+	column working_time_zone
+		dataType: string
+		lineageTag: 6f2c062a-1938-4c63-b272-0557c46c451d
+		sourceLineageTag: 4e731a40-a663-405d-b25c-90a72bead603
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: working_time_zone
+
+		annotation SummarizationSetBy = User
+
+	column billable_percent
+		dataType: double
+		lineageTag: e814fae1-237f-4942-80a0-f6c8cd54a590
+		sourceLineageTag: 1a5f99af-7256-4c89-a90c-a97cdb70c2ed
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: billable_percent
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: d98a7caf-ac83-449c-aee4-473da416bd69
+		sourceLineageTag: a607f1c0-ff56-41ba-92f1-4a8a99a83a80
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	column email
+		dataType: string
+		lineageTag: 2c576e2d-d687-45c0-9383-b7e41c03db14
+		sourceLineageTag: 0e3fae37-c6da-4008-b5d0-2e7a5bd0ccd3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = User
+
+	column tenant_user_id
+		dataType: string
+		lineageTag: 03b18f8b-dc8c-4d8e-8054-25e6a3ceed58
+		sourceLineageTag: ac81541d-f952-4fbf-bd9e-0cf6f3826c72
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: tenant_user_id
+
+		annotation SummarizationSetBy = User
+
+	partition Resource_Lookup = entity
+		mode: directQuery
+		source
+			entityName: Resource_Lookup
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

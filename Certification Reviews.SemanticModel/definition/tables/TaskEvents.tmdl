@@ -1,0 +1,175 @@
+table TaskEvents
+	lineageTag: e69215ec-f840-4f5c-8729-26fbfd1f8247
+	sourceLineageTag: a23b440c-d0cd-408d-aede-c0661d65dcee
+
+	measure 'Reviews Created' = EXTERNALMEASURE("Reviews Created", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: fa258f3d-64a3-4e56-8c76-29a8c2a492b7
+		sourceLineageTag: 46f386d3-53b4-4183-9913-9a1aee297314
+		dataCategory: Uncategorized
+
+	measure 'Reviews Pending Cert' = EXTERNALMEASURE("Reviews Pending Cert", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 67eebf6f-323b-4bb9-8518-195124f93abb
+		sourceLineageTag: 9ca5f4c4-857d-4df9-97c1-0b18f6155d2a
+		dataCategory: Uncategorized
+
+	measure 'Reviews Submitted' = EXTERNALMEASURE("Reviews Submitted", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 7d5a6c8c-4a44-419e-97e3-f8b21662a4d8
+		sourceLineageTag: 129f69f8-b974-4b14-a570-f67877a56321
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events' = EXTERNALMEASURE("Total Task Events", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: d61b3185-254f-454a-8406-de232a7109c9
+		sourceLineageTag: b3efc7a4-d820-4464-8c01-4a2dbab6087c
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events (Final Approval)' = EXTERNALMEASURE("Total Task Events (Final Approval)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 23facd29-e788-45b2-8d6a-e5bd6f1b883e
+		sourceLineageTag: a65f73b0-09f8-4e0c-b95f-f162291c95f5
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events (Submitted with Errors)' = EXTERNALMEASURE("Total Task Events (Submitted with Errors)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 90298d72-6b25-4079-abc6-85ce6d3a9822
+		sourceLineageTag: 735cf53b-9bcb-49ec-95a7-5ec21b65486a
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events (Review Submitted)' = EXTERNALMEASURE("Total Task Events (Review Submitted)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: b69ec454-4d06-45c9-b6a8-03db9bd8ade8
+		sourceLineageTag: 9696f75b-e56b-49c7-b0d6-10f6f9bee06f
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events (Review Created)' = EXTERNALMEASURE("Total Task Events (Review Created)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: d2dfb658-45a6-4a80-af8a-5b764dd67bc8
+		sourceLineageTag: 52814209-cf23-4e45-9f82-5dfccd70cc74
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events (Review Canceled)' = EXTERNALMEASURE("Total Task Events (Review Canceled)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: c64cb52a-e6d3-49cb-aaed-04b2c1d8f622
+		sourceLineageTag: e5784bf7-7a9c-484c-b6c3-fcc67ec908dd
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events (Reviewer Rejected Review)' = EXTERNALMEASURE("Total Task Events (Reviewer Rejected Review)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 367fc673-d61e-40ae-94c2-0bcc5577ab7e
+		sourceLineageTag: 66b3030f-5b3f-43b7-8ed2-39723ed4d1e9
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events (Review Placed on Hold)' = EXTERNALMEASURE("Total Task Events (Review Placed on Hold)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: e1bed8fc-38a7-4f76-89d0-b7de1e7815b6
+		sourceLineageTag: 285a473f-ad48-478a-9a42-f07f2dfe888c
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events (Review Resumed from Hold)' = EXTERNALMEASURE("Total Task Events (Review Resumed from Hold)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: b1a150df-c3d0-41ae-a790-d49fcfb5b101
+		sourceLineageTag: 51e4a60f-e2c1-4194-9ba8-33bf4c2155fb
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events (Review Resubmitted)' = EXTERNALMEASURE("Total Task Events (Review Resubmitted)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: d79018ba-805f-4245-856f-a677f05380e3
+		sourceLineageTag: e277c9f9-0516-468f-845e-c8a38aa4a51a
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events (Reviewer Declined Review Request)' = EXTERNALMEASURE("Total Task Events (Reviewer Declined Review Request)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: fe21a5a5-7f2d-4e38-b85c-fb0906414d2f
+		sourceLineageTag: 3b95b00f-3216-428f-ac29-c4536f398a66
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events (Lab Review Approved)' = EXTERNALMEASURE("Total Task Events (Lab Review Approved)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: f0d950f0-dc9e-4874-b881-53b3c90a298a
+		sourceLineageTag: ad8b56e7-ebf6-4fc4-a0c5-a0614c7141a0
+		dataCategory: Uncategorized
+
+	measure RefreshedTime = EXTERNALMEASURE("RefreshedTime", DATETIME, "DirectQuery to AS - TruTesta")
+		formatString: yyyy\-mm\-dd
+		lineageTag: cb816ca9-f32d-4e0d-8c52-419c90b6d171
+		sourceLineageTag: 33b31c0e-32a9-4e64-9513-9581798affb0
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events (Final Approval - Lab)' = EXTERNALMEASURE("Total Task Events (Final Approval - Lab)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 886c9ee5-be30-4792-bcff-1d06e016ad77
+		sourceLineageTag: d7ea49e9-2ce2-42ce-99ff-4a601483c4f0
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events (Final Approval - Certification)' = EXTERNALMEASURE("Total Task Events (Final Approval - Certification)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 60263a08-9d1e-46e9-9d63-b8e38f8a71a6
+		sourceLineageTag: 1f4e8dc0-56fd-477d-9084-43e702c9e91f
+		dataCategory: Uncategorized
+
+	measure 'Total Task Events (Failed Validation)' = EXTERNALMEASURE("Total Task Events (Failed Validation)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 658d37e4-2c0f-4669-be3d-09b502e6af76
+		sourceLineageTag: cb0ad10b-c946-4098-9519-87c8cf20ddb9
+		dataCategory: Uncategorized
+
+	column task_id
+		dataType: string
+		lineageTag: 1fc4c957-9aa7-4b3d-8748-84d8514060fd
+		sourceLineageTag: 02d829bb-d847-42ae-b491-e806546399b2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: task_id
+
+		annotation SummarizationSetBy = User
+
+	column event_name
+		dataType: string
+		lineageTag: 42db4248-0293-405c-a483-7121885100cf
+		sourceLineageTag: 5d718275-d5e3-4ecb-b777-8e4d9a5698a5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = User
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy\-mm\-dd
+		lineageTag: 6c41157a-8587-4f71-bf76-763657cdac3a
+		sourceLineageTag: ea83ff6e-b844-4e56-90f0-efddc4400de9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = User
+
+	column deliverable_reason_id
+		dataType: string
+		lineageTag: 494ddd70-45a2-4377-b2dc-c27262d5e7b6
+		sourceLineageTag: c2bdd706-e79a-4571-bbc3-66ab1e21a706
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: deliverable_reason_id
+
+		annotation SummarizationSetBy = User
+
+	column category
+		dataType: string
+		lineageTag: 2fc2a9c5-9a7a-4ab7-9e2a-464d5bc0fe5a
+		sourceLineageTag: 8257ff70-4c09-4bc3-bb28-5a662e261061
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	partition TaskEvents = entity
+		mode: directQuery
+		source
+			entityName: TaskEvents
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

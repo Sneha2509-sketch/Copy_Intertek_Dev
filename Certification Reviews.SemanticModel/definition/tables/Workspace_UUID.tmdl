@@ -1,0 +1,40 @@
+table Workspace_UUID
+	lineageTag: c42ae353-fc6f-4be3-8873-8fb36abcdfa1
+	sourceLineageTag: c3668944-7c6f-4868-90f0-99e8cf59a666
+
+	column Environment
+		dataType: string
+		lineageTag: cc77b8f2-7543-4574-8a65-ddfddf6736fc
+		sourceLineageTag: 28794141-97ad-424b-824f-88a019ed07d1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Environment
+
+		annotation SummarizationSetBy = User
+
+	column Workspace
+		dataType: string
+		lineageTag: 31c966e0-7bd8-472c-a399-2b3d35ce62c3
+		sourceLineageTag: 00e3f894-84a8-4ddf-aabe-68bd919f11cb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Workspace
+
+		annotation SummarizationSetBy = User
+
+	column UUID
+		dataType: string
+		lineageTag: 10e060fa-97b6-4fc4-a169-4d6f9c2b771a
+		sourceLineageTag: e2ca50e5-bd76-4e99-a134-3bce78ea6251
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: UUID
+
+		annotation SummarizationSetBy = User
+
+	partition Workspace_UUID = entity
+		mode: directQuery
+		source
+			entityName: Workspace_UUID
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

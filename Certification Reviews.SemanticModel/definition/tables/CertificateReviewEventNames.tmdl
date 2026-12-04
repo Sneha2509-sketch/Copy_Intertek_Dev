@@ -1,0 +1,41 @@
+table CertificateReviewEventNames
+	lineageTag: d4fc1155-ddb7-4fec-b2d5-c44787bb6e0d
+	sourceLineageTag: 3e65c04a-0ed3-4d84-bcfd-4894aa68e754
+
+	column event_name
+		dataType: string
+		isNullable: false
+		lineageTag: 2b4757ca-3668-4228-aaff-0c4428cb2cae
+		sourceLineageTag: 1bfd5ba0-0e5d-4b00-9610-cffe2d931475
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = User
+
+	column display_name
+		dataType: string
+		lineageTag: 896b6c77-90a8-4935-b7f8-0ba06e3dbbcc
+		sourceLineageTag: eb9f173a-9735-42f8-94df-c05f9cd629e3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: display_name
+
+		annotation SummarizationSetBy = User
+
+	column comment
+		dataType: string
+		lineageTag: 30c976f3-331b-4c43-808a-aef2c213c66e
+		sourceLineageTag: 43315307-bf38-4721-bea7-a8417cd7b08c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: comment
+
+		annotation SummarizationSetBy = User
+
+	partition CertificateReviewEventNames = entity
+		mode: directQuery
+		source
+			entityName: CertificateReviewEventNames
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

@@ -1,0 +1,61 @@
+table 'Fields to Display'
+	lineageTag: d4929d51-67d5-4712-a6ac-37d4ed1a03a1
+
+	column 'Fields to Display'
+		lineageTag: d482459d-6606-41e2-b3b8-da9f2ebd7acd
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Fields to Display Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Fields to Display Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields to Display Fields'
+		isHidden
+		lineageTag: 3be98bd9-f655-46c4-a76e-d6bab48d030f
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Fields to Display Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields to Display Order'
+		isHidden
+		formatString: 0
+		lineageTag: 3b04bc1c-48c7-42a4-9740-5b1a82df8a36
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fields to Display' = calculated
+		mode: import
+		source =
+				{
+				    ("Report", NAMEOF('Task'[Report]), 0),
+				    ("Report Type", NAMEOF('Task'[Report Type]), 1),
+				    ("Date Created", NAMEOF('Task'[date_created]), 2),
+				    ("Date of Status", NAMEOF('Task'[date_of_state]), 3),
+				    ("Days Since Created", NAMEOF('Task'[Days Since Created]), 4),
+				    ("Days in Current Status", NAMEOF('Task'[Days Since Current State]), 5),
+				    ("Project #", NAMEOF('Schedule'[Project #]), 6),
+				    ("Receiving Customer", NAMEOF('Schedule'[deliverable_customer_display_name]), 7),
+				    ("Receiving Customer Code", NAMEOF('Schedule'[deliverable_customer_code]), 8),
+				    ("Status", NAMEOF('LabReviewStatuses'[Status]), 9),
+				    ("Organization", NAMEOF('Organization_Loopkup'[Organization Name]), 10),
+				    ("Engineer", NAMEOF('Resource_Lookup'[Name]), 11),
+				    ("Reviewer", NAMEOF('Task'[Reviewer]), 12),
+				    ("Latest Comment", NAMEOF('Task'[Latest Comment]), 13),
+				    ("Date Last Actioned", NAMEOF('LastTaskEvents'[Date Last Actioned]), 14)
+				}
+
+	annotation PBI_Id = 0b57d3598a884d2ba6cea6c300f2c1a6
+

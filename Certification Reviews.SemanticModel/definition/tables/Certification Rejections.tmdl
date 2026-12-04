@@ -1,0 +1,32 @@
+table 'Certification Rejections'
+	lineageTag: 0b17e650-dcf7-4d7d-9ad6-7ad49db9f2df
+	sourceLineageTag: 44215c32-7a10-4146-ad44-f72f376bd80a
+
+	column certificate_review_id
+		dataType: string
+		isNullable: false
+		lineageTag: 5ae0404d-b73d-49e7-b92c-3aa5dd7e97fc
+		sourceLineageTag: 05576023-e447-48a9-9d40-2e9b4fea7b05
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: certificate_review_id
+
+		annotation SummarizationSetBy = User
+
+	column 'Total Certification Rejections'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ced968c-ddcf-4426-a403-c896d0046669
+		sourceLineageTag: 97b6f808-c70b-46ab-ace9-f9537ffd9317
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Total Certification Rejections
+
+		annotation SummarizationSetBy = User
+
+	partition 'Certification Rejections' = entity
+		mode: directQuery
+		source
+			entityName: Certification Rejections
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

@@ -1,0 +1,94 @@
+table DeliverableReason
+	lineageTag: 60a8cbdb-3902-4b60-b194-b2e36eab6030
+	sourceLineageTag: f08df133-26c4-4e3d-ac3f-7c9c62a7cadb
+
+	column id
+		dataType: string
+		isNullable: false
+		lineageTag: 2592d124-9d00-440f-976d-2860988b2d76
+		sourceLineageTag: 73e314fb-8447-4cd5-88ad-d5cee62dfa4e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column Reason
+		dataType: string
+		lineageTag: 68b33f21-43d0-41da-82a9-19b98bb6b882
+		sourceLineageTag: ed142c42-b247-47d8-a098-d937387faa3f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Reason
+
+		annotation SummarizationSetBy = User
+
+	column business_code
+		dataType: string
+		lineageTag: 6858ff37-89ba-4ee6-ae6c-e066f4804488
+		sourceLineageTag: 87a77df8-13a4-46a1-b206-cb317907c957
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = User
+
+	column description
+		dataType: string
+		lineageTag: 9afde097-dd59-4385-9cbe-0ffa52394c1c
+		sourceLineageTag: cb1e1b3f-b8ac-438e-8f97-0e01e1c4a2b7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: fa8e9bda-ff65-4145-a5df-cff0772a5743
+		sourceLineageTag: 200f3006-944b-4443-80ea-bcf0bde90fab
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	column category
+		dataType: string
+		lineageTag: 3ab6e8cb-f0e6-4730-9d1f-cf829d9b82f9
+		sourceLineageTag: c9bda59f-513e-44c7-af18-3b6c115d8a51
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	column date_created
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 74cd390c-7038-4c2b-b301-64efe9771bde
+		sourceLineageTag: 63008478-a46c-4888-9beb-748d9a886da2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = User
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: b532430e-a829-4807-b859-3a4111d9ddef
+		sourceLineageTag: 6bfbe4c1-b2fa-4c5f-9935-1e7bbc2e03ef
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = User
+
+	partition DeliverableReason = entity
+		mode: directQuery
+		source
+			entityName: DeliverableReason
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

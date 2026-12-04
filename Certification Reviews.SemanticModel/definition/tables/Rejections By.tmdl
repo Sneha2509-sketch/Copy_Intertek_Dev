@@ -1,0 +1,49 @@
+table 'Rejections By'
+	lineageTag: eff0a460-d7c7-4459-b36b-a3cc4f7ab5d9
+
+	column 'Rejections By'
+		lineageTag: e3127142-1bc0-4c64-9990-dfe8231e1b16
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Review By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Review By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review By Fields'
+		isHidden
+		lineageTag: a5c9cb63-752f-40d7-a656-732d5eb2de95
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Review By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review By Order'
+		isHidden
+		formatString: 0
+		lineageTag: 04ce528b-ed05-4593-9b74-2fee20888af8
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rejections By' = calculated
+		mode: import
+		source =
+				{
+				    ("Reviews", NAMEOF('CertificateReview'[Report Number]), 2),
+				    ("Organization", NAMEOF('Organization_Loopkup'[Organization Name]), 1),
+				    ("Responsible Resource", NAMEOF('Resource_Lookup'[Name]), 0)
+				}
+
+	annotation PBI_Id = d261c4b13a744080bfd27263040a8142
+

@@ -1,0 +1,57 @@
+table 'Fields to Export'
+	lineageTag: 8599f220-8316-4464-9b75-c2e77c50dd9b
+
+	column 'Fields to Export'
+		lineageTag: 1def1394-dd87-49aa-a527-02dc4da1f24c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Fields to Export Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Fields to Export Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields to Export Fields'
+		isHidden
+		lineageTag: b9b49dbc-92fa-4f99-80b6-343d31ca7303
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Fields to Export Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields to Export Order'
+		isHidden
+		formatString: 0
+		lineageTag: 5fca7df3-4a5c-4d55-9964-9c19ce4a66ec
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fields to Export' = calculated
+		mode: import
+		source =
+				{
+				    ("Age",NAMEOF('Task'[Age in Days]),0),
+				    ("Report Type", NAMEOF('Task'[Report Type]), 1),
+				    ("Report", NAMEOF('Task'[Report]), 2),
+				    ("Receiving Customer", NAMEOF('Task'[Receiving Customer]), 3),
+				    ("Status", NAMEOF('Task'[Status]), 4),
+				    ("Description", NAMEOF('Task'[description]), 5),
+				    ("Is Type Certification", NAMEOF('Task'[Is Type Certification]), 6),
+				    ("Latest Comment", NAMEOF('Task'[Latest Comment]), 7),
+				    ("Resource", NAMEOF('Resource_Lookup'[Name]), 8),
+				    ("Site", NAMEOF('Site_Lookup'[Site Name]), 9),
+				    ("Organization", NAMEOF('Organization_Loopkup'[Organization Name]), 10)
+				}
+
+	annotation PBI_Id = 849bcd734374481f8c88db89c411388f
+

@@ -1,0 +1,62 @@
+table Organization_Loopkup
+	lineageTag: 502933a9-39bc-4de3-a3e8-9259856d03ff
+	sourceLineageTag: 7ef357b7-0c11-4251-8806-246948a21e54
+
+	column id
+		dataType: string
+		isNullable: false
+		lineageTag: 5f6ac8f2-0d7d-4867-b589-f534b88b9f31
+		sourceLineageTag: 2ce98b8f-c3c2-4de4-bcff-31dc14464ec7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column site_id
+		dataType: string
+		lineageTag: a9ec96c7-3d49-4fb6-902b-c8a8e50840b7
+		sourceLineageTag: cb83c5ba-4978-47f0-abd9-c50303905534
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = User
+
+	column 'Organization Name'
+		dataType: string
+		lineageTag: d856d724-8c80-4ea8-b3b5-7f34a13cfb90
+		sourceLineageTag: 140aa06d-ce3d-477c-984d-156e2e69a185
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Organization Name
+
+		annotation SummarizationSetBy = User
+
+	column Organization
+		dataType: string
+		lineageTag: dc58c776-c0db-44dc-b7fb-847d672b7b68
+		sourceLineageTag: 82ef7dcb-5ccd-4f1f-921a-2790e635120d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Organization
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 17f99e11-99e3-49e1-a7fb-99be8593498f
+		sourceLineageTag: 589daceb-d048-4105-93b6-5f99b32c7781
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	partition Organization_Loopkup = entity
+		mode: directQuery
+		source
+			entityName: Organization_Loopkup
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

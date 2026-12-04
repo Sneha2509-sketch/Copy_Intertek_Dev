@@ -1,0 +1,21 @@
+table ResourceDFLastUpdated
+	lineageTag: 8481f34b-911c-48dc-9bab-690533c2952d
+	sourceLineageTag: 69e80d1f-3e86-4978-8fbe-ad7ced44b9cb
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 672159e2-75ab-449c-b486-a1afe52e093a
+		sourceLineageTag: e3d2d7d0-deb1-46cf-a415-698b52724614
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		annotation SummarizationSetBy = User
+
+	partition ResourceDFLastUpdated = entity
+		mode: directQuery
+		source
+			entityName: ResourceDFLastUpdated
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

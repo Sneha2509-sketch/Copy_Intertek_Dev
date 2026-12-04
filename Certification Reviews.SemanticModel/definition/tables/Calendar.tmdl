@@ -1,0 +1,225 @@
+table Calendar
+	lineageTag: 6edd5028-f24b-46d1-84d1-de3fb0284af4
+	sourceLineageTag: 6d3a93a7-7bbf-408f-b5dc-ab232c0853b3
+
+	measure DateFilter = EXTERNALMEASURE("DateFilter", STRING, "DirectQuery to AS - TruTesta")
+		lineageTag: 1b55f4a5-6316-48bb-a404-d689fbffbf39
+		sourceLineageTag: 2973391e-9028-45a3-b0a8-ed85d086019d
+		dataCategory: Uncategorized
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: ae817e75-98ab-4986-bcdb-b76222db99e7
+		sourceLineageTag: ca7ad717-bfe8-4944-9b6d-fc592fa6ecea
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 1ce07e0e-90b5-48f9-84ea-1826672df719
+		sourceLineageTag: 70fbd5ee-008f-4243-934e-5a5c36de5894
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Month Name
+		sortByColumn: Month
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 84b11e34-9ff3-4bf2-bd1f-77e6883e5c67
+		sourceLineageTag: a4cfe925-fae0-44ad-92eb-e980a3a2f5b5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Year'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 712fa3ae-6f49-49fc-840f-6504a8a9c038
+		sourceLineageTag: 051a737d-24f3-400c-9e03-de1f17ee127e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Month Year
+
+		annotation SummarizationSetBy = User
+
+	column Week
+		dataType: int64
+		formatString: 0
+		lineageTag: 21478ba0-d749-455c-9022-cc37aa52684f
+		sourceLineageTag: e4992cd1-bdfc-4b0d-a772-e5a9ec789580
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = User
+
+	column Week_ISO
+		dataType: int64
+		formatString: 0
+		lineageTag: a9b9a213-2be2-4154-9f93-3fa4451ff3dc
+		sourceLineageTag: 88cec5b2-9eeb-4415-8d04-51851f6373c8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Week_ISO
+
+		annotation SummarizationSetBy = User
+
+	column Year_ISO
+		dataType: int64
+		formatString: 0
+		lineageTag: e8a2e4e3-cd5d-4392-b011-3e85ff2e19a3
+		sourceLineageTag: fe3b19e7-e89f-41eb-97df-2cd1e3b4476c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Year_ISO
+
+		annotation SummarizationSetBy = User
+
+	column Month_445_ISO
+		dataType: int64
+		formatString: 0
+		lineageTag: c747ac7c-7761-45e2-9d0a-c2f35cbfe621
+		sourceLineageTag: 45d6868b-bbc2-4f42-8b52-f20e1b638cba
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Month_445_ISO
+
+		annotation SummarizationSetBy = User
+
+	column MonthDiff
+		dataType: int64
+		formatString: 0
+		lineageTag: cf030b4c-e3af-41c5-bd22-c91e083ed509
+		sourceLineageTag: 3bbb9c84-b1e7-4cd2-93eb-498384951ed9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: MonthDiff
+
+		annotation SummarizationSetBy = User
+
+	column Max_ISO_Weeks
+		dataType: int64
+		formatString: 0
+		lineageTag: 14e516f0-f4a7-47f0-8fa9-eac70f91514f
+		sourceLineageTag: 6001592d-d3c6-4037-9239-3bf2d36f2a0d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Max_ISO_Weeks
+
+		annotation SummarizationSetBy = User
+
+	column DOW
+		dataType: int64
+		formatString: 0
+		lineageTag: 01620742-cdec-464f-a586-0ea38aca5eeb
+		sourceLineageTag: 46cfa010-f01c-404e-a00e-90f130d80b68
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: DOW
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Working Day'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9c1476e5-d610-4788-a122-fd55c7f4c5ae
+		sourceLineageTag: cc6a0f41-8cef-4648-98bb-ffe9e8975197
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Is Working Day
+
+		annotation SummarizationSetBy = User
+
+	column 'Day of Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 98a185d3-a60c-40f3-85e1-8b174adbd9d9
+		sourceLineageTag: 62176720-a71d-4267-b96c-350a570e418b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Day of Week
+
+		annotation SummarizationSetBy = User
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: cc763649-3e12-40d9-8ac6-eea118c0bc4b
+		sourceLineageTag: 123d5c9d-ffbb-49ea-bbd1-54a5f41f517a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Weekday'
+		dataType: string
+		lineageTag: 53f06cee-6ee0-4ec6-8501-bb282a39fa33
+		sourceLineageTag: 587473cc-416b-4f97-943b-a8ae98eb3949
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Is Weekday
+
+		annotation SummarizationSetBy = User
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f9c46f5-0dbc-4d3b-90b1-a0d33e204647
+		sourceLineageTag: 9a9a20c3-431f-4982-8bc6-145831e27cad
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = User
+
+	column Date
+		dataType: dateTime
+		isNullable: false
+		formatString: yyyy\-mm\-dd
+		lineageTag: 7b411b86-32f7-4b68-af90-d1a5d462581a
+		sourceLineageTag: d89b3c7e-1e20-4229-9d7e-1126f5a5cfbc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 96769c23-3061-4403-81b5-cb7d9b809bd2
+		sourceLineageTag: bc9d5646-8c7b-43c7-8628-2dd7a66d5e8d
+
+		level Year
+			lineageTag: dfde0cdd-93f3-4299-9bc1-eabfe3471d42
+			sourceLineageTag: 2ba54752-90a1-42b6-9d7f-934be88404ac
+			column: Year
+
+		level Month
+			lineageTag: eeebe6cf-4dfe-4530-b17f-d8653fdec6c7
+			sourceLineageTag: 63cf4aa2-5300-46e9-bc37-4b86a2e0aeb4
+			column: Month
+
+		level 'Month Name'
+			lineageTag: e226a678-c10f-4b44-9c0f-7f8f9d5c9024
+			sourceLineageTag: 89ac11f5-3971-48b3-8e88-cc9d4c141649
+			column: 'Month Name'
+
+		level Day
+			lineageTag: b304698a-abf6-4365-8747-8b53d874c7bd
+			sourceLineageTag: dde2a5f2-7e20-4b6f-9809-16a013d43218
+			column: Day
+
+	partition Calendar = entity
+		mode: directQuery
+		source
+			entityName: Calendar
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

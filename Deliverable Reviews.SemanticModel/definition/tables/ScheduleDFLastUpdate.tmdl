@@ -1,0 +1,21 @@
+table ScheduleDFLastUpdate
+	lineageTag: f6ea8fc8-5ce5-4edb-9b71-ed1c67534414
+	sourceLineageTag: 24013d85-ca21-4aae-b073-b4623866ffb7
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: b4296e49-b6b8-43ac-8eed-08a49b315f32
+		sourceLineageTag: 7a3a24ab-73a7-4a58-960e-9357bed43f0a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		annotation SummarizationSetBy = User
+
+	partition ScheduleDFLastUpdate = entity
+		mode: directQuery
+		source
+			entityName: ScheduleDFLastUpdate
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

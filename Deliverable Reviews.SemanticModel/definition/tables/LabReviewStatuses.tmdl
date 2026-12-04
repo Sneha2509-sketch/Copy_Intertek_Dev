@@ -1,0 +1,31 @@
+table LabReviewStatuses
+	lineageTag: 68522b8d-1f11-4ba0-852c-69610bd261a9
+	sourceLineageTag: 361de69a-b66f-4ebe-8e85-a3a4d84acb95
+
+	column status_code
+		dataType: string
+		isNullable: false
+		lineageTag: e38509d2-1247-43c0-873b-9fd1515de4d9
+		sourceLineageTag: 2f6f7b5e-ed1d-4292-b68e-a728b9aedcf8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: status_code
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: 5ba2b857-c36d-45e9-a8c9-3331bebd4313
+		sourceLineageTag: 54c66a8b-155d-4c85-8511-431ef3ad6e10
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	partition LabReviewStatuses = entity
+		mode: directQuery
+		source
+			entityName: LabReviewStatuses
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

@@ -1,0 +1,46 @@
+table CreatedSubmittedRejectedApproved
+	lineageTag: 4bd09508-a66b-47d4-87ac-571af6c9a6ec
+	sourceLineageTag: a643841b-320d-4adb-ae6d-74283d182372
+
+	column CreatedSubmittedRejectedApproved
+		dataType: string
+		lineageTag: bc91493c-978d-4f1a-a2fc-bb62d655b07b
+		sourceLineageTag: f297921d-46c5-4c7a-920b-1e5f337fe542
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: CreatedSubmittedRejectedApproved
+		sortByColumn: 'CreatedSubmittedRejectedApproved Order'
+
+		relatedColumnDetails
+			groupByColumn: 'CreatedSubmittedRejectedApproved Fields'
+
+		annotation SummarizationSetBy = User
+
+	column 'CreatedSubmittedRejectedApproved Fields'
+		dataType: string
+		lineageTag: 8b375480-ff5e-4035-b451-360ce861204a
+		sourceLineageTag: dc1ef63c-6aaf-4fe3-99e0-fd7791621d95
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: CreatedSubmittedRejectedApproved Fields
+		sortByColumn: 'CreatedSubmittedRejectedApproved Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'CreatedSubmittedRejectedApproved Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: e7101c56-b333-4489-9aa5-e3c129d31d7f
+		sourceLineageTag: 6f7de6a8-686a-44fc-bccb-29b2134d2985
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: CreatedSubmittedRejectedApproved Order
+
+		annotation SummarizationSetBy = User
+
+	partition CreatedSubmittedRejectedApproved = entity
+		mode: directQuery
+		source
+			entityName: CreatedSubmittedRejectedApproved
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

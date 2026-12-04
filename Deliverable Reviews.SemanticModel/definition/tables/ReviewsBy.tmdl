@@ -1,0 +1,20 @@
+table ReviewsBy
+	lineageTag: d820e40b-cc81-4542-a61e-1b4c406f871d
+	sourceLineageTag: fc6ee631-18e6-49b9-9938-c6275d0f3968
+
+	column 'Report type'
+		dataType: string
+		lineageTag: c28b4d97-4cf6-453e-bfa0-e14e3005cadc
+		sourceLineageTag: 4ff49267-39dc-4cc7-bd30-8f8f2f7f522c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Report type
+
+		annotation SummarizationSetBy = User
+
+	partition ReviewsBy = entity
+		mode: directQuery
+		source
+			entityName: ReviewsBy
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

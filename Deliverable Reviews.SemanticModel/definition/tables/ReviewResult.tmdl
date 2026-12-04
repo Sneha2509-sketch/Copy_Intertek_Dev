@@ -1,0 +1,85 @@
+table ReviewResult
+	lineageTag: d2afd301-7774-42c2-a63b-658f09a6290c
+	sourceLineageTag: 13a11049-721a-4503-9d48-038c2ff1465d
+
+	column id
+		dataType: string
+		isNullable: false
+		lineageTag: cf866eb3-fb1f-42a6-8b2a-95067e6674a4
+		sourceLineageTag: 26baa775-8e31-49c6-b27e-390739e1def1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column 'Review Result'
+		dataType: string
+		lineageTag: bbebee1c-443a-4d4e-87d9-79f390fafdb9
+		sourceLineageTag: 183345c1-a3e0-44bc-b024-f4f5810884c7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Review Result
+
+		annotation SummarizationSetBy = User
+
+	column description
+		dataType: string
+		lineageTag: 9b75f1ce-648c-4398-9261-5ce1e821298c
+		sourceLineageTag: 7ec394dc-9c83-4f04-a5fb-2715bb41f7d3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c1504a0-fca6-464e-9c49-2d5b42cf2727
+		sourceLineageTag: f582ea2d-018c-428e-b199-7360a8749fc7
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	column date_created
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 955219c2-f21b-4a45-8adb-cd79ef10a96e
+		sourceLineageTag: 23b49f33-8eb1-436e-a857-dbfa34ff8a84
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = User
+
+	column grade
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fb970f3-6910-4251-a78f-adf9a4adbe13
+		sourceLineageTag: 0cad54fd-9e5a-4010-9951-36eba9197c39
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: grade
+
+		annotation SummarizationSetBy = User
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: b6a6e2e0-0e5e-484f-ac5c-7d7848f51054
+		sourceLineageTag: 7281c475-4cd3-459b-827c-42bf46d2c9bf
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = User
+
+	partition ReviewResult = entity
+		mode: directQuery
+		source
+			entityName: ReviewResult
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

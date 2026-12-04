@@ -1,0 +1,122 @@
+table service_deliverable_instance_standard
+	lineageTag: afab049b-0cdc-4b9c-9021-638a5c9ffa0a
+	sourceLineageTag: 504d38c5-6cc7-4db0-a1c6-13ead994ff61
+
+	column id
+		dataType: string
+		lineageTag: d61b099b-ec31-48c5-9573-a772c4febe81
+		sourceLineageTag: 3563ccd9-7c1f-40e4-aab7-f3895e9b8aef
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column tenant_id
+		dataType: string
+		lineageTag: 379b8a43-5af3-46a6-ba66-7fee0271e8e7
+		sourceLineageTag: f5aaebb8-401f-4520-b4f5-da5b9418fa45
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = User
+
+	column service_deliverable_instance_id
+		dataType: string
+		lineageTag: 84ee05b7-4ed1-4d1c-9ce1-7395b3e01d99
+		sourceLineageTag: fb537eaf-b6eb-4033-ac97-e64772f34165
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: service_deliverable_instance_id
+
+		annotation SummarizationSetBy = User
+
+	column standard_id
+		dataType: string
+		lineageTag: 94cb34fc-2f89-4ed1-a3ff-f366cec805c4
+		sourceLineageTag: d3922adc-b73d-4b4a-8c97-8e2f0a7d3fa3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: standard_id
+
+		annotation SummarizationSetBy = User
+
+	column standard_name
+		dataType: string
+		lineageTag: 45f18a23-4922-4de7-b28c-88956e00cd11
+		sourceLineageTag: 29589455-dcfd-436e-8b85-3735b7bf53cc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: standard_name
+
+		annotation SummarizationSetBy = User
+
+	column standard_edition
+		dataType: string
+		lineageTag: 038803ef-cab2-4e24-b126-c8681e631818
+		sourceLineageTag: 81d70aaf-fbb2-4d4e-97fc-828459b99903
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: standard_edition
+
+		annotation SummarizationSetBy = User
+
+	column standard_description
+		dataType: string
+		lineageTag: ff57af1a-cd5c-42fb-8952-45a657e2e18f
+		sourceLineageTag: 01c1df0e-c32e-4f36-b954-943e57cdc663
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: standard_description
+
+		annotation SummarizationSetBy = User
+
+	column date_created
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: c9a8e482-9125-4fa8-bf74-116141f26df2
+		sourceLineageTag: 7f2848f1-0243-47ea-998f-744fe17e07cd
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = User
+
+	column created_by_name
+		dataType: string
+		lineageTag: 14377518-e3c2-4d76-8953-062da6258257
+		sourceLineageTag: 958c6206-26da-4a74-9df6-c700835bdbbb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = User
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: d1447bc3-1e43-467a-9549-242d0fbc75ab
+		sourceLineageTag: 65b7b7fc-6830-4d50-b586-db7b0c8ed644
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = User
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 55070927-2647-4b76-bb9b-101cbf380cca
+		sourceLineageTag: e14669a2-3d79-4044-a0e1-34daaa04ab32
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = User
+
+	partition service_deliverable_instance_standard = entity
+		mode: directQuery
+		source
+			entityName: service_deliverable_instance_standard
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

@@ -1,0 +1,60 @@
+table Dataflow_UUID
+	lineageTag: a2f58f7a-1f9e-4700-aa72-6aaa87d7129a
+	sourceLineageTag: 7bcd519d-81a9-4142-bf8f-edd95a46c703
+
+	column Environment
+		dataType: string
+		lineageTag: dcd1c56e-341c-4ec9-83bd-6c43197e93d8
+		sourceLineageTag: 1c49c178-d8c7-476c-9c67-e6f0d37cc913
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Environment
+
+		annotation SummarizationSetBy = User
+
+	column Workspace
+		dataType: string
+		lineageTag: 3e6b25a1-b2ec-4096-8cfe-9b5d80ef6458
+		sourceLineageTag: 962ccd6d-1376-4a4e-9998-a131e1627c22
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Workspace
+
+		annotation SummarizationSetBy = User
+
+	column Dataflow
+		dataType: string
+		lineageTag: b106136f-132b-4b3e-a95b-2383843d5847
+		sourceLineageTag: 0ae5938c-eb05-4a28-8d18-9d5d3d7b4c49
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Dataflow
+
+		annotation SummarizationSetBy = User
+
+	column UUID
+		dataType: string
+		lineageTag: 250f7437-b29f-45cb-bcb1-9ddc93e129a8
+		sourceLineageTag: 6412bad9-ba5e-4ca4-88b9-e5f27b49949b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: UUID
+
+		annotation SummarizationSetBy = User
+
+	column Gen2UUID
+		dataType: string
+		lineageTag: dc24ac16-1e4f-4fd8-b77b-3579c6e67452
+		sourceLineageTag: aaf224c8-4eba-41d1-a593-52d9c300096a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Gen2UUID
+
+		annotation SummarizationSetBy = User
+
+	partition Dataflow_UUID = entity
+		mode: directQuery
+		source
+			entityName: Dataflow_UUID
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

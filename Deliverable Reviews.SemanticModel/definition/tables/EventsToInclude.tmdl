@@ -1,0 +1,20 @@
+table EventsToInclude
+	lineageTag: 09d52eff-2fce-483e-ad36-d66dd2a2c752
+	sourceLineageTag: 68f7eaa0-9bfb-400f-a8e8-5989d5d52d69
+
+	column Event_Name
+		dataType: string
+		lineageTag: 8263752a-35c2-4a78-b4b3-b4fc6d1a811c
+		sourceLineageTag: 775cb7ca-4af1-4fb9-a15d-0fbcdc06bc9c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Event_Name
+
+		annotation SummarizationSetBy = User
+
+	partition EventsToInclude = entity
+		mode: directQuery
+		source
+			entityName: EventsToInclude
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

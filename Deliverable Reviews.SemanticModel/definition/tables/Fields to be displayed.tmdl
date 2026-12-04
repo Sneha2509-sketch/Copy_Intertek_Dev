@@ -1,0 +1,69 @@
+table 'Fields to be displayed'
+	lineageTag: b35c67b1-4aaf-4010-ab46-60186f16afb6
+
+	column 'Fields to Display'
+		lineageTag: 616b11bc-e308-4ec1-b17b-e7e3b8817e94
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Fields to Display Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Fields to Display Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields to Display Fields'
+		isHidden
+		lineageTag: f3f2f2f1-faec-42fa-a14b-31f30fe64d81
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Fields to Display Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields to Display Order'
+		isHidden
+		formatString: 0
+		lineageTag: 4cfc4d31-6f6b-45be-9f12-259cdb109ad1
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fields to be displayed' = calculated
+		mode: import
+		source =
+				{
+				    ("Report", NAMEOF('Task'[Report]), 0),
+				    ("Report Type", NAMEOF('Task'[Report Type]), 1),
+				    ("Project #", NAMEOF('Schedule'[Project #]), 2),
+				    ("Status", NAMEOF('LabReviewStatuses'[Status]), 3),
+				    ("Is Type Certification", NAMEOF('Task'[Is Type Certification]), 4),
+				    ("Engineer", NAMEOF('Resource_Lookup'[Name]), 5),
+				    ("Certification  Reviewer", NAMEOF('Task'[Certification  Reviewer]), 6),
+				    ("Reviewer", NAMEOF('Task'[Reviewer]), 7),
+				    ("Date Original Submitted", NAMEOF('Task'[date_original_submitted]), 8),
+				    ("Date Submitted", NAMEOF('Task'[date_submitted]), 9),
+				    ("Date Last Actioned", NAMEOF('LastTaskEvents'[Date Last Actioned]), 10),
+				    ("Date Approved", NAMEOF('Task'[date_approved]), 11),
+				    ("Date Approved by Certification", NAMEOF('Task'[date_approved_by_certification]), 12),
+				    ("Iterations", NAMEOF('Task'[total_review_iterations]), 13),
+				    ("Is Revision", NAMEOF('Task'[Is Revision]), 14),
+				    ("Organization", NAMEOF('Organization_Loopkup'[Organization]), 15),
+				    ("Site", NAMEOF('Site_Lookup'[Site Name]), 16),
+				    ("Days Since Current State", NAMEOF('Task'[Days Since Current State]), 17),
+				    ("Certification Rejections", NAMEOF('Task'[total_certification_rejections]), 18),
+				    ("Certification State", NAMEOF('CertificateReviewStates'[Review State]), 19),
+				    ("System Failures", NAMEOF('System Failures'[System Failures]), 20),
+				    ("Lab Rejections",NAMEOF('Task'[Total Reviews (Date Rejected)]),21),
+				    ("Tags",NAMEOF('schedule_task_aggregated_tags'[tags]),22)
+				}
+
+	annotation PBI_Id = fe4e4714bcac41c390a5fa0ef9cdd783
+

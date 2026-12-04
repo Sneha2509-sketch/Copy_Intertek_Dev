@@ -1,0 +1,511 @@
+table Schedule
+	lineageTag: bbe56935-c413-433a-90ac-47ee69b268fb
+	sourceLineageTag: cc0982d5-8290-410e-b434-0c638c00b388
+
+	column id
+		dataType: string
+		isNullable: false
+		lineageTag: 61badc2c-9522-43fa-bd5c-6e060e25d174
+		sourceLineageTag: b1809c40-3b5d-4645-bcdd-68881dccc8e4
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column name
+		dataType: string
+		lineageTag: 8ac3d5cd-aec2-4363-8784-da71e8c9bbff
+		sourceLineageTag: 10163da1-48c1-4ef5-845f-5e2a643fec78
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = User
+
+	column date_scheduled_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 567147e8-331c-4798-b254-59065c548156
+		sourceLineageTag: b5ebc153-79b1-4915-aff3-1d6169b92343
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_scheduled_start
+
+		annotation SummarizationSetBy = User
+
+	column date_scheduled_complete
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 31a65472-5e04-4891-9fad-bb4117b1e055
+		sourceLineageTag: 11e460d6-8c01-4717-89ff-2b182512ca99
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_scheduled_complete
+
+		annotation SummarizationSetBy = User
+
+	column date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 194a3291-ce4b-486f-a2bb-58b76f54dd16
+		sourceLineageTag: aae29b59-8402-4ad8-9ec0-1e0111319e91
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = User
+
+	column 'Project #'
+		dataType: string
+		lineageTag: 607fad15-588d-44cc-a8fc-70c274a4b849
+		sourceLineageTag: 4d98b1d4-ce77-4065-86c8-2afd6d8ed56c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Project #
+
+		annotation SummarizationSetBy = User
+
+	column customer_code
+		dataType: string
+		lineageTag: 5f0289b0-fb17-41e5-bf50-d11448543f5f
+		sourceLineageTag: 6469537d-9e17-433b-b22a-eeb920d5ccc3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = User
+
+	column customer_display_name
+		dataType: string
+		lineageTag: d18e6ede-cfb2-4e5b-80c2-45159efd449c
+		sourceLineageTag: 9d78c8c9-7305-48a9-b767-0e7b826d4032
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: customer_display_name
+
+		annotation SummarizationSetBy = User
+
+	column date_schedule_confirmed
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a60612be-ca67-4ffe-a547-9944f8eaaba4
+		sourceLineageTag: 65b0a2b5-09bf-4a33-bcff-24f7e84a20d4
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_schedule_confirmed
+
+		annotation SummarizationSetBy = User
+
+	column date_schedule_canceled
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3171e03e-f6aa-43f5-9661-2be173e20759
+		sourceLineageTag: 9c0d315a-357b-4c35-92d1-33ab61a17440
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_schedule_canceled
+
+		annotation SummarizationSetBy = User
+
+	column customer_id
+		dataType: string
+		lineageTag: 6771fadf-b1d0-41e2-88de-8bf339aad3b0
+		sourceLineageTag: 7e6b6a5e-367f-4914-823e-2a6a5835a65d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = User
+
+	column schedule_group_id
+		dataType: string
+		lineageTag: aa6fa7cd-862d-42be-a44b-3d3d4f87d490
+		sourceLineageTag: 2b9193d3-cbd6-4435-aaae-665caf1626d9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: schedule_group_id
+
+		annotation SummarizationSetBy = User
+
+	column date_actual_ready
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 457d7c8e-2ddc-4667-be64-e8af16236181
+		sourceLineageTag: 29b475d6-d8cf-46fa-bdfd-d0518a0144fa
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_actual_ready
+
+		annotation SummarizationSetBy = User
+
+	column date_client_ready
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 97e4bac0-9352-4b86-bb04-ef1cc6233d35
+		sourceLineageTag: 65275242-2046-4048-8307-18790a88f317
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_client_ready
+
+		annotation SummarizationSetBy = User
+
+	column request_id
+		dataType: string
+		lineageTag: 2b3f27b3-648c-41b0-80e5-0fe9dfbba835
+		sourceLineageTag: fd495b4f-73bd-449b-8c21-60e9ea5103b2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: request_id
+
+		annotation SummarizationSetBy = User
+
+	column date_deliverables_due
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b39ae1ac-edef-4b64-aab8-5b3551029340
+		sourceLineageTag: af4c568a-751c-45a6-9a55-3532c31ea36a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_deliverables_due
+
+		annotation SummarizationSetBy = User
+
+	column requires_deliverable_to_complete
+		dataType: int64
+		formatString: 0
+		lineageTag: d2042e76-62ed-46cb-ae72-ea2c08ae2cd8
+		sourceLineageTag: 0ca0b9ed-2517-4d41-a2f5-c666d538e7ff
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: requires_deliverable_to_complete
+
+		annotation SummarizationSetBy = User
+
+	column state
+		dataType: string
+		lineageTag: ccf829bb-a3ef-4407-afc6-3e259c0ea643
+		sourceLineageTag: 35108e0c-39f5-4b46-98ae-da911f873c86
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = User
+
+	column project_id
+		dataType: string
+		lineageTag: ff88141e-9b91-4135-be25-84bb36bc0a95
+		sourceLineageTag: 96759495-12cb-4c11-a65a-3a191e1819f8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = User
+
+	column total_hold_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e44b3e3-41ed-4ac1-9c8d-c850172ce44b
+		sourceLineageTag: 1fa9bad0-b340-4850-990b-ee5763358dcd
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: total_hold_days
+
+		annotation SummarizationSetBy = User
+
+	column deliverable_customer_id
+		dataType: string
+		lineageTag: ba89f6d5-0c22-4d45-a73e-fb84feae0712
+		sourceLineageTag: 51454ebd-5517-4293-80dc-0335388f1f4e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: deliverable_customer_id
+
+		annotation SummarizationSetBy = User
+
+	column deliverable_customer_display_name
+		dataType: string
+		lineageTag: 6130f459-f781-4ef4-a459-cee22f9a0f91
+		sourceLineageTag: ebeecc28-71e7-4bd8-86f5-e3ab4a9ab46b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: deliverable_customer_display_name
+
+		annotation SummarizationSetBy = User
+
+	column amount_revenue
+		dataType: double
+		lineageTag: c45c91dc-7a7c-42d7-9dbf-ef4124564edd
+		sourceLineageTag: 55d8b44e-bd24-4a02-bcd8-8abb7248b7d4
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: amount_revenue
+
+		annotation SummarizationSetBy = User
+
+	column currency_code
+		dataType: string
+		lineageTag: 8c6ca1a8-527e-437d-b2ef-a33674385697
+		sourceLineageTag: 2fdb4080-ee1a-4aa5-84d2-9890aecea3a9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = User
+
+	column deliverable_customer_code
+		dataType: string
+		lineageTag: 5a9d50e2-10b4-4bf2-af99-60bdb449805a
+		sourceLineageTag: ef5b13d1-c996-4120-b9a5-1b2f86ee7048
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: deliverable_customer_code
+
+		annotation SummarizationSetBy = User
+
+	column description
+		dataType: string
+		lineageTag: 1898b06e-6fc0-44ee-87de-4d4520b7e88c
+		sourceLineageTag: 32ec2017-17b3-4345-8607-91c48049bd95
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: e17db887-6e0f-48a2-abdc-20764dde7703
+		sourceLineageTag: 019d4c6f-71aa-4407-86f6-c933eca99ff4
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 646285b6-2ac4-4be6-a8e1-fe961af74162
+		sourceLineageTag: 6140554c-8661-4683-a770-133b4e435bb1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = User
+
+	column parent_task_id
+		dataType: string
+		lineageTag: c5eebbc5-4e22-45ad-bce6-5c600aacb05e
+		sourceLineageTag: bfba70be-8428-4d67-a800-9a04f875a6c0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: parent_task_id
+
+		annotation SummarizationSetBy = User
+
+	column date_actual_complete
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 6a47bd1f-d907-44c5-86c4-ec68ae4de8e7
+		sourceLineageTag: f2f1ab1f-2382-4b57-b989-7509583c3109
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_actual_complete
+
+		annotation SummarizationSetBy = User
+
+	column is_schedule_tentative
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f4bff22-3fe5-4171-bc48-a0269ab7f6b7
+		sourceLineageTag: d55bf674-c1b7-49f1-9d9c-6fe9c9ed2e2f
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: is_schedule_tentative
+
+		annotation SummarizationSetBy = User
+
+	column override_standard_working_time
+		dataType: int64
+		formatString: 0
+		lineageTag: e5a9050f-311d-494e-8467-c684f4387175
+		sourceLineageTag: 74ada739-830c-44f1-ac1e-4a37c3ebe27d
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: override_standard_working_time
+
+		annotation SummarizationSetBy = User
+
+	column shift_rate
+		dataType: double
+		lineageTag: 5d046970-86a5-40e9-8c55-5a3f66b80123
+		sourceLineageTag: 346310f6-570a-4976-96f2-b4be87d471e8
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: shift_rate
+
+		annotation SummarizationSetBy = User
+
+	column project_scope
+		dataType: string
+		lineageTag: 16e31c6f-6336-4f2b-bb33-f2e0744693ea
+		sourceLineageTag: 52047784-650d-4be0-9716-997b034dfcf9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: project_scope
+
+		annotation SummarizationSetBy = User
+
+	column equipment_under_test
+		dataType: string
+		lineageTag: d71bd734-7332-4e20-ae00-eb17a29f35c4
+		sourceLineageTag: ed62bd34-0244-4cfd-b4f3-5a80bbc06b3d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: equipment_under_test
+
+		annotation SummarizationSetBy = User
+
+	column request_reference_number
+		dataType: string
+		lineageTag: a4bf4822-88b0-40b0-a7e1-2ef6515e9685
+		sourceLineageTag: 93894c78-6a66-4f60-ae2f-8b7d89ac66cb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: request_reference_number
+
+		annotation SummarizationSetBy = User
+
+	column total_estimated_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f3e06a4-2a6e-49b4-a94f-d883a2521a8f
+		sourceLineageTag: d86d33a5-1a61-4667-a6d5-5fef58d5f510
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: total_estimated_hours
+
+		annotation SummarizationSetBy = User
+
+	column reservation_comments
+		dataType: string
+		lineageTag: 9da45f34-ecda-46be-8bc1-1a3e9778f1c5
+		sourceLineageTag: 388dd199-b2bd-40fb-b11b-00aaf52eb1b0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: reservation_comments
+
+		annotation SummarizationSetBy = User
+
+	column schedule_resource_id
+		dataType: string
+		lineageTag: 4ec2bc3e-048a-41fa-8c67-6a20254d6458
+		sourceLineageTag: 58fa1584-68e5-45e2-a566-87d047308382
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: schedule_resource_id
+
+		annotation SummarizationSetBy = User
+
+	column test_plan_id
+		dataType: string
+		lineageTag: 679b95e9-ae73-400f-b991-ab25d9bb2d15
+		sourceLineageTag: 02552cf2-a5f3-48b9-b6a2-a0f29c7dbee9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: test_plan_id
+
+		annotation SummarizationSetBy = User
+
+	column estimated_by_resource_id
+		dataType: string
+		lineageTag: f9217f3a-d749-4098-9eda-c67b6497f889
+		sourceLineageTag: 9e447627-7c14-4687-bb3a-b32c8f86f7aa
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: estimated_by_resource_id
+
+		annotation SummarizationSetBy = User
+
+	column total_scheduled_tasks
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bd5a913-4370-40d0-a8a1-c46d32bf1c99
+		sourceLineageTag: b84b647b-fd06-4181-9d08-e06718029cd3
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: total_scheduled_tasks
+
+		annotation SummarizationSetBy = User
+
+	column date_release_activities
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: db853b3c-7aec-43c1-8bdd-dbed81ea660f
+		sourceLineageTag: aa3d7fe3-186a-4cfb-88c9-d06d0158634c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_release_activities
+
+		annotation SummarizationSetBy = User
+
+	column in_trash
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a847211-5cb9-4a54-874e-3552cf2c9c34
+		sourceLineageTag: af2ed9e6-0a7f-4e84-af55-df0b100afe16
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: in_trash
+
+		annotation SummarizationSetBy = User
+
+	column models
+		dataType: string
+		lineageTag: bbc4ba83-bb6b-4931-9f69-34a323fbc2c8
+		sourceLineageTag: 5c03445c-c4b8-425a-8c76-ce5d1530bf52
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: models
+
+		annotation SummarizationSetBy = User
+
+	column schedule_health
+		dataType: string
+		lineageTag: 1006d214-4d4f-4fe4-93ad-e319d6aca656
+		sourceLineageTag: 3a791db3-3bbf-4bb8-89ec-d26e54e9fd4d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: schedule_health
+
+		annotation SummarizationSetBy = User
+
+	column tenant_id
+		dataType: string
+		lineageTag: 56bf535f-e410-4389-873f-8f1ad7b29147
+		sourceLineageTag: 9736953f-257a-40a4-9f15-e4d82c0c8206
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = User
+
+	column sequence_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 26567ece-511d-4f44-8d98-8031d0b61796
+		sourceLineageTag: f4291472-0db4-42f3-91c1-a5c9dbe1a51c
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: sequence_number
+
+		annotation SummarizationSetBy = User
+
+	partition Schedule = entity
+		mode: directQuery
+		source
+			entityName: Schedule
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

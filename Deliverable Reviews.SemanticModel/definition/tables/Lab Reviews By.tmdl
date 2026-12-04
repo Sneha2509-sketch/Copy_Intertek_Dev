@@ -1,0 +1,50 @@
+table 'Lab Reviews By'
+	lineageTag: b608ef53-bf55-4d22-b70e-d481c20af52a
+
+	column 'Lab Reviews By'
+		lineageTag: 725aa988-dab0-4b19-a2f6-bf8e9c48a907
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Lab Reviews By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Lab Reviews By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lab Reviews By Fields'
+		isHidden
+		lineageTag: 572b8a0a-25c2-44b3-8231-ef60b0df926c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Lab Reviews By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lab Reviews By Order'
+		isHidden
+		formatString: 0
+		lineageTag: 5dd52c6a-0bce-4cfd-8196-529089531db0
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Lab Reviews By' = calculated
+		mode: import
+		source =
+				{
+				    ("Approved", NAMEOF('Task'[Total Reviews (Date Approved)]), 0),
+				    ("Created", NAMEOF('Task'[Total Reviews (Date Created)]), 1),
+				    ("Submitted", NAMEOF('Task'[Total Reviews (Date Originally Submitted)]), 2),
+				    ("Rejected", NAMEOF('Task'[Total Reviews (Date Rejected)]), 3)
+				}
+
+	annotation PBI_Id = 214ee33c0c35431fa5e3482cc569f3f0
+

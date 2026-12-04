@@ -1,0 +1,20 @@
+table 'Schedule DF Version'
+	lineageTag: bfd6f3fb-7087-45d7-a946-ee5f2836db96
+	sourceLineageTag: 4ed9d5c7-c227-47f7-9cc0-a2bd8000dc7a
+
+	column Version
+		dataType: string
+		lineageTag: 926c06de-5fd8-44e1-884e-99b64e8e2749
+		sourceLineageTag: 752f1f1d-0432-4842-8f20-66c20042360a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = User
+
+	partition 'Schedule DF Version' = entity
+		mode: directQuery
+		source
+			entityName: Schedule DF Version
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

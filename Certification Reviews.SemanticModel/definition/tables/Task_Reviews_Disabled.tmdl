@@ -1,0 +1,765 @@
+table Task_Reviews_Disabled
+	lineageTag: 1d85af74-b722-4617-a934-b2186f542107
+	sourceLineageTag: e1ed24b4-5d67-405f-8171-0cf77f9d73f2
+
+	column id
+		dataType: string
+		lineageTag: 9d90895b-fe4a-4d9e-931d-7b63c4720b80
+		sourceLineageTag: e58b6853-672b-4dd3-8e20-1d5c0c3b4407
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column task_type_id
+		dataType: string
+		lineageTag: 1be2c4bc-746f-4cdf-8747-c437e764b3fb
+		sourceLineageTag: 87db98f0-8b72-4aff-83bc-5a02bad6f033
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: task_type_id
+
+		annotation SummarizationSetBy = User
+
+	column schedule_id
+		dataType: string
+		lineageTag: 866e0499-b2d3-4601-a0f8-fb979bed2fb6
+		sourceLineageTag: 7193c5ad-13e6-4c24-83af-20e0d62170ba
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: schedule_id
+
+		annotation SummarizationSetBy = User
+
+	column date_created
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 024d4b0d-db90-469d-b886-4c65175ccd78
+		sourceLineageTag: 687b8c3a-80bb-4518-b4d4-0428d88d026b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = User
+
+	column date_promised_complete
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 8909725b-2cfd-4c40-9bbc-23bf0556a28b
+		sourceLineageTag: e222a8b5-b8cf-4bdb-b373-d2d5f36861a0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_promised_complete
+
+		annotation SummarizationSetBy = User
+
+	column date_actual_complete
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: ac382a88-fb41-4339-9220-fb33382ce432
+		sourceLineageTag: f528432e-cbae-4bc4-b2da-099f98c9daf0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_actual_complete
+
+		annotation SummarizationSetBy = User
+
+	column date_submitted
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: a203d53e-7651-4c1b-96da-603338f8e821
+		sourceLineageTag: 6cd89281-91da-40af-b295-e8a4aab8d179
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_submitted
+
+		annotation SummarizationSetBy = User
+
+	column date_approved
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: a2d23bf4-25f6-45f9-9b0a-8eb539aece5b
+		sourceLineageTag: f2cd565d-8a2b-42fd-ba96-5009f57219f4
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_approved
+
+		annotation SummarizationSetBy = User
+
+	column date_rejected
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 4e0ca6c1-4d87-4f8b-b07d-0091a0445c11
+		sourceLineageTag: e838f046-8b28-4aac-bb88-5f49c296b845
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_rejected
+
+		annotation SummarizationSetBy = User
+
+	column is_scheduled
+		dataType: int64
+		formatString: 0
+		lineageTag: 0184e034-f398-4004-a126-16f9ad5f51ef
+		sourceLineageTag: 603e32c1-a8ff-4167-8eb3-896ae823cbd8
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: is_scheduled
+
+		annotation SummarizationSetBy = User
+
+	column date_task_starts
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: f645246c-3eac-44bf-bfdf-78d03e7b2c0e
+		sourceLineageTag: 396b24a1-ac73-42e1-819a-41f2dc6956a5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_task_starts
+
+		annotation SummarizationSetBy = User
+
+	column date_task_ends
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: a7e570f2-d9e3-4e8b-808c-eabedf5ca96f
+		sourceLineageTag: 3a5d2476-9527-4d00-a5d2-164ebc17ddb4
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_task_ends
+
+		annotation SummarizationSetBy = User
+
+	column responsible_resource_id
+		dataType: string
+		lineageTag: 265110d1-9d31-4e9d-8a18-f97ec24d0335
+		sourceLineageTag: f0a414d2-7ffe-4c36-b362-d2d746e596cb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: responsible_resource_id
+
+		annotation SummarizationSetBy = User
+
+	column reviewer_resource_id
+		dataType: string
+		lineageTag: 0943cbd6-fd44-4421-a898-ad49eed38bd5
+		sourceLineageTag: ef0c21e8-6d68-4165-909d-c1f6b616b33c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: reviewer_resource_id
+
+		annotation SummarizationSetBy = User
+
+	column status_code
+		dataType: string
+		lineageTag: eb9a2891-efca-483c-ac0f-735bb3676323
+		sourceLineageTag: 977c2e20-a658-4507-95fc-931416df5045
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: status_code
+
+		annotation SummarizationSetBy = User
+
+	column in_trash
+		dataType: int64
+		formatString: 0
+		lineageTag: 59e201e6-9afe-4ad4-a208-3354470ee8c2
+		sourceLineageTag: 49a05159-241e-4ade-b3db-7f54d6ccc8a8
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: in_trash
+
+		annotation SummarizationSetBy = User
+
+	column review_result_id
+		dataType: string
+		lineageTag: 0bcecaa7-649c-4db7-ad66-b52736bb162a
+		sourceLineageTag: 381a94c0-0668-4675-8691-9741d357573b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: review_result_id
+
+		annotation SummarizationSetBy = User
+
+	column Reviewer
+		dataType: string
+		lineageTag: 75487976-0d49-42c1-91ea-41cce61df256
+		sourceLineageTag: 06af7c7a-1045-49f4-8c2d-afec24c6b85d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Reviewer
+
+		annotation SummarizationSetBy = User
+
+	column date_approved_by_certification
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 1b629d10-7fee-4c57-bdf6-f77738fcadfd
+		sourceLineageTag: 5364c791-7df6-4bc9-8473-c5dc15a87230
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_approved_by_certification
+
+		annotation SummarizationSetBy = User
+
+	column grade
+		dataType: int64
+		formatString: 0
+		lineageTag: 950999b1-2f1c-47aa-ac37-6431282b1a9c
+		sourceLineageTag: a037f422-10ce-4bed-a155-0f008c4612d0
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: grade
+
+		annotation SummarizationSetBy = User
+
+	column total_hold_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a57b1b6-2f2e-46ca-ae9e-95e76ad5c4e4
+		sourceLineageTag: 80cf69c5-75df-4129-83bf-8089ed21a20e
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: total_hold_days
+
+		annotation SummarizationSetBy = User
+
+	column total_hold_days_reviewer
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fedfa70-eafd-4b45-84d2-f98116c3b92f
+		sourceLineageTag: bc1e1b99-aae1-479d-9980-5d0892524676
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: total_hold_days_reviewer
+
+		annotation SummarizationSetBy = User
+
+	column task_name
+		dataType: string
+		lineageTag: 92642a7f-97df-4996-b559-e26bd3bf9f15
+		sourceLineageTag: c2cc37a0-b130-4c03-848d-652367478266
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: task_name
+
+		annotation SummarizationSetBy = User
+
+	column total_review_iterations
+		dataType: int64
+		formatString: 0
+		lineageTag: 41f83e50-7c55-41ff-8404-06af849650ec
+		sourceLineageTag: 25d212c4-fa96-4c15-a90d-504c0a78c3c9
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: total_review_iterations
+
+		annotation SummarizationSetBy = User
+
+	column 'Days To Prepare'
+		dataType: int64
+		formatString: 0
+		lineageTag: bd7cce7f-9f4d-429e-8e66-6d9b22717d83
+		sourceLineageTag: 942c6f06-84b6-46a0-864c-48c2d03d29c1
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Days To Prepare
+
+		annotation SummarizationSetBy = User
+
+	column 'Days To Review'
+		dataType: int64
+		formatString: 0
+		lineageTag: c0f8693e-d7e5-4ba6-b5d1-7e94ec325ba5
+		sourceLineageTag: d7fb35e4-aced-4e5a-a954-d489ffd662a7
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Days To Review
+
+		annotation SummarizationSetBy = User
+
+	column 'Lab Turn around days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4459d1e9-af3f-4359-a2c6-1956e74e60b3
+		sourceLineageTag: f49239bf-b7b5-4f34-a99b-f1e6836b5032
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Lab Turn around days
+
+		annotation SummarizationSetBy = User
+
+	column Organization
+		dataType: string
+		lineageTag: d87e5782-7792-4f82-b319-ed3e02aac901
+		sourceLineageTag: 436b60ed-9747-4127-80ff-ae6d5583edab
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Organization
+
+		annotation SummarizationSetBy = User
+
+	column Satisfactory
+		dataType: string
+		lineageTag: 40f8351e-4fc9-41cf-9a7e-5cd397c10b74
+		sourceLineageTag: 8fed784e-6fbc-4205-9502-1cf0bb20ddfa
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Satisfactory
+
+		annotation SummarizationSetBy = User
+
+	column amount_forecast
+		dataType: double
+		lineageTag: 81436853-4a11-4ecf-afd0-a93ce32a39a7
+		sourceLineageTag: 25274cbb-d5be-48a4-96a2-64306a709827
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: amount_forecast
+
+		annotation SummarizationSetBy = User
+
+	column description
+		dataType: string
+		lineageTag: 6f0b3249-b9e0-403d-a854-e0f22c8dd01f
+		sourceLineageTag: 2ea9c3d0-e5aa-4a2e-9c19-6025376a267f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = User
+
+	column parent_task_id
+		dataType: string
+		lineageTag: 643145db-40fa-4112-ac23-94fbc378034b
+		sourceLineageTag: ca006ac6-3032-4763-a41b-c263ace5e303
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: parent_task_id
+
+		annotation SummarizationSetBy = User
+
+	column date_original_submitted
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 938c6f2c-b8fd-4129-986d-d8fee4b036c9
+		sourceLineageTag: e8ff6b86-8b13-4d92-a1f1-d45b4b0938c8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_original_submitted
+
+		annotation SummarizationSetBy = User
+
+	column date_queued_to_certification
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: a71a7906-133c-4061-a1d6-d43362dff6b3
+		sourceLineageTag: 2feb5da8-06c4-4630-ae48-b6f5ea215140
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_queued_to_certification
+
+		annotation SummarizationSetBy = User
+
+	column date_paused
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 9dfc53f8-2ccf-44c3-aa03-ebce638476a2
+		sourceLineageTag: f95a2016-4a38-42fd-8156-eef421b68013
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_paused
+
+		annotation SummarizationSetBy = User
+
+	column 'Task Queue Time'
+		dataType: int64
+		formatString: 0
+		lineageTag: 67f79f74-8a14-44aa-9233-8e3d7beb924c
+		sourceLineageTag: c49d3d6d-3508-4165-bd1a-9c61308a591d
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Task Queue Time
+
+		annotation SummarizationSetBy = User
+
+	column 'Reviewer Turnaround Time'
+		dataType: int64
+		formatString: 0
+		lineageTag: a95ada60-1750-4e41-8612-3765fa92f5a3
+		sourceLineageTag: e952e3f3-be23-46cd-8e92-e651302ee46e
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Reviewer Turnaround Time
+
+		annotation SummarizationSetBy = User
+
+	column 'Date of Current State'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: fe1735fd-e088-4009-8483-b46595820850
+		sourceLineageTag: 34aefca5-aac9-4051-b61a-a9962613761b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date of Current State
+
+		annotation SummarizationSetBy = User
+
+	column 'Days Since Current State'
+		dataType: int64
+		formatString: 0
+		lineageTag: 53a8bbd7-d006-4894-9ec4-a85a96795dc8
+		sourceLineageTag: 9841d58e-4a0c-444b-841e-9a915e283e76
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Days Since Current State
+
+		annotation SummarizationSetBy = User
+
+	column 'Days Since Created'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8aefc7be-2398-4b5d-9eb1-196ff4ea09d0
+		sourceLineageTag: 13d88da6-bab6-43b9-b3ef-02440d352546
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Days Since Created
+
+		annotation SummarizationSetBy = User
+
+	column date_of_state
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 823aab1e-edda-492b-be5a-f379caf3c212
+		sourceLineageTag: 03f6f109-f609-4477-881d-5b46b36f9e8a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_of_state
+
+		annotation SummarizationSetBy = User
+
+	column 'Complete Turn Around Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 76ccc682-9c3c-4b3b-930a-eda02a0f50ec
+		sourceLineageTag: 772a0761-e34d-406f-ac8b-a8f8d6888ba5
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Complete Turn Around Days
+
+		annotation SummarizationSetBy = User
+
+	column 'Review Time'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8faa8eb8-1d7f-4119-a19c-efa17e385b3c
+		sourceLineageTag: 620d5586-662c-43cb-bca8-db442761cd7c
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Review Time
+
+		annotation SummarizationSetBy = User
+
+	column 'Days To Review (Working)'
+		dataType: int64
+		formatString: 0
+		lineageTag: dcbba6f5-ebff-4ab9-9507-0802803a1afe
+		sourceLineageTag: eedfa3cb-057f-4eb0-b6aa-1ef87658ab68
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Days To Review (Working)
+
+		annotation SummarizationSetBy = User
+
+	column 'Lab Late'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2e4561c0-7d78-4098-9bb8-c57d1d61dae7
+		sourceLineageTag: 82d9f994-67f7-41b5-be51-a2e1eb1940bc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Lab Late
+
+		annotation SummarizationSetBy = User
+
+	column 'Review State'
+		dataType: string
+		lineageTag: fbbc72e8-9992-46f1-aa44-3d75af3e4266
+		sourceLineageTag: a5f29e5d-e538-4098-bc87-6be9ba033a67
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Review State
+
+		annotation SummarizationSetBy = User
+
+	column 'Had Rejection'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 52d79279-0ad6-4919-875d-dbd85eb9cbc8
+		sourceLineageTag: 5418dc7e-793f-4204-ac65-e5903b511a1b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Had Rejection
+
+		annotation SummarizationSetBy = User
+
+	column 'Days to Prepare (NetDays)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 88e490de-682e-4d93-8c5e-c707536836d8
+		sourceLineageTag: 41df7195-dccf-4484-b085-349657befe76
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Days to Prepare (NetDays)
+
+		annotation SummarizationSetBy = User
+
+	column 'Working Days Not Equal'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a14b9ec6-d21e-4be3-8195-a9b8d35d9d08
+		sourceLineageTag: d93738cb-6dc3-473b-8f41-038f69f0c200
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Working Days Not Equal
+
+		annotation SummarizationSetBy = User
+
+	column 'Days To Review (NETDAYS)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d45bd10-74aa-43a4-8323-6056097253e3
+		sourceLineageTag: 7b84f43f-5690-47fe-b6f7-c142c0c6d2b6
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Days To Review (NETDAYS)
+
+		annotation SummarizationSetBy = User
+
+	column task_id
+		dataType: string
+		lineageTag: dfae138b-ca68-4bce-b7a8-7564d95a46fc
+		sourceLineageTag: e126d005-fe44-4c9c-ba70-248fda313800
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: task_id
+
+		annotation SummarizationSetBy = User
+
+	column date_actual_ready
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: e4691b73-c0f4-4a20-ad58-5d4014847791
+		sourceLineageTag: 8b1ddff4-d7e6-4ec9-811a-19da7ea9fb4b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_actual_ready
+
+		annotation SummarizationSetBy = User
+
+	column date_client_ready
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 1d90a1ba-3e3b-4be6-91ea-272f3495a9bc
+		sourceLineageTag: 69e6afc5-1933-40bb-8d39-beeb7afc8c9d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_client_ready
+
+		annotation SummarizationSetBy = User
+
+	column review_total_attempts
+		dataType: int64
+		formatString: 0
+		lineageTag: 9154c8a3-9215-4404-b559-5ffe26097761
+		sourceLineageTag: 3505dde8-5035-4d82-b0be-b5f3a4d3e674
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: review_total_attempts
+
+		annotation SummarizationSetBy = User
+
+	column date_declined_by_certification
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 6245f4f1-e876-4b66-8d10-765babdcf145
+		sourceLineageTag: a5201eaa-5d82-422a-8fba-fa53af92bb37
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_declined_by_certification
+
+		annotation SummarizationSetBy = User
+
+	column total_certification_rejections
+		dataType: int64
+		formatString: 0
+		lineageTag: 78413d56-03be-42e9-982c-ff972f8cf5ea
+		sourceLineageTag: fbf49343-1498-47ed-b4c6-18305a49a4e9
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: total_certification_rejections
+
+		annotation SummarizationSetBy = User
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: cb73f5bc-b902-40c6-aa88-194f50e297d4
+		sourceLineageTag: 518558c9-6590-4ea9-87a8-dd676399b37d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = User
+
+	column task_reference_id
+		dataType: string
+		lineageTag: 7f3223b7-7bbe-47e5-9aa1-68946252c0b0
+		sourceLineageTag: 27b98f29-76a9-401f-998a-9d667f2fd8d9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: task_reference_id
+
+		annotation SummarizationSetBy = User
+
+	column tenant_id
+		dataType: string
+		lineageTag: 79e62121-ebdd-48de-965a-bb2c3d654445
+		sourceLineageTag: 5803e5dc-d774-46c6-8d79-c8c06b386829
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Type Certification'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0499a8cc-08a5-432e-a487-92a9b2c2c8f5
+		sourceLineageTag: 7b7339c8-884a-4bbe-a8a1-9fdc381c7263
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Is Type Certification
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Revision'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d1db7490-dcc2-4cb9-bd65-7647f6664734
+		sourceLineageTag: e6f96109-cab4-4e35-adfb-6108faa6c310
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Is Revision
+
+		annotation SummarizationSetBy = User
+
+	column 'Report Type'
+		dataType: string
+		lineageTag: eedcf255-93f0-4754-ba37-438074cb1abe
+		sourceLineageTag: 203ab398-ed7a-4fb7-9940-7bd312ca503a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Report Type
+
+		annotation SummarizationSetBy = User
+
+	column Workflow
+		dataType: string
+		lineageTag: 3e64cd11-cbdf-4b6c-8d9e-d6348ec89b9d
+		sourceLineageTag: b7892d10-d826-4598-b7f6-b8262c9c48f5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Workflow
+
+		annotation SummarizationSetBy = User
+
+	column 'Latest Comment'
+		dataType: string
+		lineageTag: dd5607f0-cae2-490c-b111-a79f688950df
+		sourceLineageTag: afcf96f5-f9f6-421b-adc0-cc1c1c77b0ca
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Latest Comment
+
+		annotation SummarizationSetBy = User
+
+	column Report
+		dataType: string
+		lineageTag: c81d21c7-de19-4abf-bf8a-b0dcb5d5da90
+		sourceLineageTag: b326d2eb-d097-4c98-ad30-8c8361bf26f7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Report
+
+		annotation SummarizationSetBy = User
+
+	column date_task_last_updated
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 92c93297-a38a-4833-bbad-e7e7f4a8f3c9
+		sourceLineageTag: 2a6b9303-74b0-45b9-892e-910aed90a350
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_task_last_updated
+
+		annotation SummarizationSetBy = User
+
+	column 'Receiving Customer'
+		dataType: string
+		lineageTag: eafbd61c-9032-46f0-8e3c-e338dfd5ca05
+		sourceLineageTag: 720aa4fa-a3c4-4b8e-8e2b-c6d1b17c0a21
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Receiving Customer
+
+		annotation SummarizationSetBy = User
+
+	column 'Certificate Reviewer'
+		dataType: string
+		lineageTag: d84c838b-5bf9-4efa-b99a-d96ac3565e79
+		sourceLineageTag: 9cd4420d-0277-41aa-8128-823aca47900c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Certificate Reviewer
+
+		annotation SummarizationSetBy = User
+
+	column 'Technical Rejections'
+		dataType: double
+		lineageTag: 8c57a42f-9688-4238-b98a-89a3da94b612
+		sourceLineageTag: c142e797-c93a-4365-a716-6def4d6c5eb2
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Technical Rejections
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: 349ea2a9-a370-4ff2-af9c-5e4585e92adb
+		sourceLineageTag: 1e00295c-d36e-4391-aea0-f7b4f362fef3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	column 'Age in Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: a5fc232c-cdab-4ea9-932e-82a7ce00e326
+		sourceLineageTag: 52a9ada1-c546-475a-9718-90d27bba25ff
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Age in Days
+
+		annotation SummarizationSetBy = User
+
+	partition Task_Reviews_Disabled = entity
+		mode: directQuery
+		source
+			entityName: Task_Reviews_Disabled
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

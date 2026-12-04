@@ -1,0 +1,23 @@
+table 'Version Number'
+	lineageTag: 8c34e406-01f8-4860-992f-ffaed35ab27c
+
+	column Version
+		dataType: string
+		lineageTag: 6878a6d0-0303-457c-8ccf-bcc628539f22
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Version Number' = m
+		mode: import
+		source =
+				let
+				    Source = #"Deliverable Reviews Version",
+				    #"Converted to Table" = #table(1, {{Source}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Version"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

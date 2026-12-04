@@ -1,0 +1,72 @@
+table ResourceType_Lookup
+	lineageTag: a1e3e473-1eb0-4ba4-9d1d-9e78ffcfff2f
+	sourceLineageTag: 7ff1e805-9227-4e7f-aa7f-c8219f69ca6b
+
+	column id
+		dataType: string
+		isNullable: false
+		lineageTag: 8a608d77-fb3b-45cb-9bfe-617df46b7c6f
+		sourceLineageTag: 1017a55c-7183-47e1-94d1-da430c0ed1e6
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column name_value
+		dataType: string
+		lineageTag: c7d92039-950f-4bfd-b538-8d7704cd984a
+		sourceLineageTag: a7f2b41d-d2cb-43bd-b04b-693f0d2f7831
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: name_value
+
+		annotation SummarizationSetBy = User
+
+	column tenant_id
+		dataType: string
+		lineageTag: 7f9c600d-fd51-442c-9110-298d184c3f75
+		sourceLineageTag: 2ee2365c-6369-48ed-b632-9a4bb0d413a9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = User
+
+	column description
+		dataType: string
+		lineageTag: dc6f0a2d-a75b-4753-9399-5b65be10e6df
+		sourceLineageTag: 5f393573-d5af-4715-a4f3-e073cabc5f2c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: ebd9da34-8709-412f-802c-2aee7e543be6
+		sourceLineageTag: fa06eeab-22d4-479c-b07a-73be6a7c6464
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	column business_code
+		dataType: string
+		lineageTag: d0526dd8-9248-48f4-a3e7-c565caad7f41
+		sourceLineageTag: 4ba83b2b-c446-4406-9b36-1c58386e2075
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = User
+
+	partition ResourceType_Lookup = entity
+		mode: directQuery
+		source
+			entityName: ResourceType_Lookup
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

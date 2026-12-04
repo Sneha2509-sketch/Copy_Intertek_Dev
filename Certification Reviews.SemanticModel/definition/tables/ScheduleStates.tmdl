@@ -1,0 +1,31 @@
+table ScheduleStates
+	lineageTag: 46608613-92c6-4c96-a976-00fc3de0b5a2
+	sourceLineageTag: 1fb5a10b-89b2-4c75-bc4b-6fcea4162b00
+
+	column State_Code
+		dataType: string
+		isNullable: false
+		lineageTag: 2166e28c-f508-4265-ab7e-b2ae51060fd8
+		sourceLineageTag: aad286b9-97e5-452c-abcd-a59238288212
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: State_Code
+
+		annotation SummarizationSetBy = User
+
+	column Name
+		dataType: string
+		lineageTag: f4b2fe91-e181-481d-aa1d-e7e74b2d5528
+		sourceLineageTag: 1b004f3e-a673-4d17-a911-45faed6a8128
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = User
+
+	partition ScheduleStates = entity
+		mode: directQuery
+		source
+			entityName: ScheduleStates
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

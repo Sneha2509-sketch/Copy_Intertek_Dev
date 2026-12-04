@@ -1,0 +1,20 @@
+table Resource_DF_Version
+	lineageTag: ebb8952b-d85a-49c0-a05e-4f8cb7128605
+	sourceLineageTag: b760dc50-e746-47fc-bb17-a174d49b56e5
+
+	column Version
+		dataType: string
+		lineageTag: ffde923c-4c4c-4eed-b9b0-b326f2688199
+		sourceLineageTag: 349959de-60ca-4f6d-91a2-4ae928a09836
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = User
+
+	partition Resource_DF_Version = entity
+		mode: directQuery
+		source
+			entityName: Resource_DF_Version
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

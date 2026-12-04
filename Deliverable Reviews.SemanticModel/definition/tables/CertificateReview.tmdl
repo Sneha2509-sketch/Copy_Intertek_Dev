@@ -1,0 +1,474 @@
+table CertificateReview
+	lineageTag: 3894ed37-9645-40ba-9329-0ef67ffc490a
+	sourceLineageTag: 65e3a9a7-e5ab-41a8-a130-4c24011791f4
+
+	measure 'Total Certificate Reviews' = EXTERNALMEASURE("Total Certificate Reviews", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 5df3012c-4f65-438f-a22c-7282513be5f4
+		sourceLineageTag: ce4616ef-4170-4572-ab08-0bf7932a4063
+		dataCategory: Uncategorized
+
+	measure 'Total Approved Certificate Reviews' = EXTERNALMEASURE("Total Approved Certificate Reviews", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: #,0
+		lineageTag: d9604cd3-8a48-428a-aafe-5a6a5f8b729e
+		sourceLineageTag: 4d3319f3-5490-4b97-a037-7af73a5f99d9
+		dataCategory: Uncategorized
+
+	measure 'Total Certificate Reviews PP' = EXTERNALMEASURE("Total Certificate Reviews PP", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: b236d95c-d83d-407c-a4a1-f4ecdb373021
+		sourceLineageTag: aa49ec7c-46bc-4e9f-b7e3-a5402f552291
+		dataCategory: Uncategorized
+
+	measure 'Total Active Certificate Reviews' = EXTERNALMEASURE("Total Active Certificate Reviews", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 0db6e7cf-1d04-493f-b3ff-a442a237f6a2
+		sourceLineageTag: 8e5c9d05-c23c-47ca-bfff-5ee30cbf28d8
+		dataCategory: Uncategorized
+
+	measure 'Total Rejected Certificate Reviews' = EXTERNALMEASURE("Total Rejected Certificate Reviews", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: f78c0a3f-9c5f-4e3e-a839-09a833438419
+		sourceLineageTag: d95545d7-eb0c-4a35-98b2-0f58820f532f
+		dataCategory: Uncategorized
+
+	measure '% Approved Cert Reviews' = EXTERNALMEASURE("% Approved Cert Reviews", DOUBLE, "DirectQuery to AS - TruTesta")
+		formatString: 0%;-0%;0%
+		lineageTag: 49e877e3-1759-44de-b2f1-cf8d328e1b75
+		sourceLineageTag: 7aa1a7a6-3593-4e98-9447-10ce7a345656
+		dataCategory: Uncategorized
+
+	measure '% Rejected Cert Reviews' = EXTERNALMEASURE("% Rejected Cert Reviews", DOUBLE, "DirectQuery to AS - TruTesta")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 869b8a89-e249-49ea-92df-22348cf40d7e
+		sourceLineageTag: 1a53ad54-c65a-441a-bb9a-0ec43264c2a5
+		dataCategory: Uncategorized
+
+	measure '% Accepted First Time' = EXTERNALMEASURE("% Accepted First Time", DOUBLE, "DirectQuery to AS - TruTesta")
+		formatString: 0%;-0%;0%
+		lineageTag: cd93c00c-8197-4203-9a74-3d04107b7c83
+		sourceLineageTag: 269b1901-f13a-47eb-b606-aa0936e46aac
+		dataCategory: Uncategorized
+
+	measure '% Reviews Rejected Multiple Times' = EXTERNALMEASURE("% Reviews Rejected Multiple Times", DOUBLE, "DirectQuery to AS - TruTesta")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 9f96edf2-cb7e-48bf-93f2-5add3b66ae02
+		sourceLineageTag: a43492f7-da2f-4796-9fb4-c2acb434df5b
+		dataCategory: Uncategorized
+
+	measure '% Reviews Rejected Once' = EXTERNALMEASURE("% Reviews Rejected Once", DOUBLE, "DirectQuery to AS - TruTesta")
+		formatString: 0%;-0%;0%
+		lineageTag: ee5d2aed-a73d-41ca-abcd-fecc74885052
+		sourceLineageTag: 758c04dd-7e02-4496-ac89-3adb99011071
+		dataCategory: Uncategorized
+
+	measure 'Total Approved and Rejected Certificate Reviews' = EXTERNALMEASURE("Total Approved and Rejected Certificate Reviews", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: d2918b4f-80b8-4111-918f-8f53d36adaf5
+		sourceLineageTag: f177228c-e37c-4d02-ada0-36ee38ef633f
+		dataCategory: Uncategorized
+
+	measure TooltipTrigger = "              "
+		lineageTag: fad05b98-39e7-46bc-8034-b38d3fcafb8b
+
+		changedProperty = Name
+
+	column id
+		dataType: string
+		isNullable: false
+		lineageTag: fab01a27-5079-4de3-a936-0b23411675cc
+		sourceLineageTag: 6d6842ed-8532-42ff-893d-ae346643287a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column queue_id
+		dataType: string
+		lineageTag: 4d5898e5-ce7d-421a-a25c-3064dbd46e82
+		sourceLineageTag: d2f2b1fd-74ec-405a-b575-a1b2e504e51c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: queue_id
+
+		annotation SummarizationSetBy = User
+
+	column task_review_id
+		dataType: string
+		isNullable: false
+		lineageTag: 1a28977f-1c66-4be6-a41f-4cd2120e38c4
+		sourceLineageTag: 6ca8776c-c230-4f24-a375-bfa249bdf61f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: task_review_id
+
+		annotation SummarizationSetBy = User
+
+	column review_state
+		dataType: string
+		lineageTag: 6938fcd5-791c-4f48-af49-677f415dbdb4
+		sourceLineageTag: b5a95c27-b944-448c-9d98-e6c3b1a4a0f5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: review_state
+
+		annotation SummarizationSetBy = User
+
+	column 'Date Created'
+		dataType: dateTime
+		formatString: yyyy\-mm\-dd
+		lineageTag: 04499a1d-a194-4eb2-a1e3-1605868b306e
+		sourceLineageTag: 4d46e807-85cc-45b7-9189-fe578f66832e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date Created
+
+		annotation SummarizationSetBy = User
+
+	column 'Report Number'
+		dataType: string
+		lineageTag: 19af45a2-d873-4c35-9903-05cda86163e1
+		sourceLineageTag: 99cbe725-2bdf-406b-a852-0e3caba3ae1b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Report Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Receiving Customer'
+		dataType: string
+		lineageTag: 2b34927c-55fc-45e4-9fca-8933a5c3ff37
+		sourceLineageTag: a2cfe2db-cf21-486f-aa5c-52d0fb85f1f2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Receiving Customer
+
+		annotation SummarizationSetBy = User
+
+	column receive_customer_code
+		dataType: string
+		lineageTag: 565da581-1a08-47d9-bdb8-3d518a48482c
+		sourceLineageTag: a6e3cc3f-eac1-45bf-9ec5-196b68294d1e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: receive_customer_code
+
+		annotation SummarizationSetBy = User
+
+	column 'Report Type'
+		dataType: string
+		lineageTag: 07cac27e-b3a2-4825-82b7-4c1ca2ac3c57
+		sourceLineageTag: b6c062b3-dcb3-43e1-ae18-71477a30f83b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Report Type
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Revision'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2d9cc0d1-bb3c-4413-bc31-5269ae63afac
+		sourceLineageTag: 72b409f2-54c3-43aa-acd8-1e99b12d65c2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Is Revision
+
+		annotation SummarizationSetBy = User
+
+	column date_approved
+		dataType: dateTime
+		formatString: yyyy\-mm\-dd
+		lineageTag: d523c97d-0723-4bec-9e58-22bd75994a35
+		sourceLineageTag: f8a78868-b64a-4eaf-8d18-c0946a61d3d4
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_approved
+
+		annotation SummarizationSetBy = User
+
+	column date_rejected
+		dataType: dateTime
+		formatString: yyyy\-mm\-dd
+		lineageTag: 5fccd184-94fb-4145-8f37-2e378b163952
+		sourceLineageTag: 7a82060b-8942-4438-b882-f11e411207a1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_rejected
+
+		annotation SummarizationSetBy = User
+
+	column 'Created Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 826c2a3e-b605-447e-b28a-b14308c1ebbd
+		sourceLineageTag: a196ae0b-e855-4721-885c-989a6c898df8
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Created Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Created Month Name'
+		dataType: string
+		lineageTag: 497f153e-35d7-4460-8c75-ea5999a80174
+		sourceLineageTag: ce532949-8a62-42d5-8b2c-63356cbdeb75
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Created Month Name
+		sortByColumn: 'Created Month'
+
+		annotation SummarizationSetBy = User
+
+	column 'Created Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f0c3f1a-552f-4ff0-9bd4-c876dd557670
+		sourceLineageTag: cfddf315-5042-4d92-a467-54b55a8f8538
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Created Month
+
+		annotation SummarizationSetBy = User
+
+	column date_in_process
+		dataType: dateTime
+		formatString: yyyy\-mm\-dd
+		lineageTag: 3197bebd-e74e-4cf9-9c3c-872a4ae9f428
+		sourceLineageTag: 3aca1135-e319-48fa-a446-351401589bab
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_in_process
+
+		annotation SummarizationSetBy = User
+
+	column 'Certification Queue Time'
+		dataType: int64
+		formatString: 0
+		lineageTag: cf74cdb4-9a88-4c23-a71d-45d4b51b63aa
+		sourceLineageTag: a21a7857-bca5-4d41-b4a1-9f504d7ffdb1
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Certification Queue Time
+
+		annotation SummarizationSetBy = User
+
+	column 'Certificate Total Turnaround Time'
+		dataType: int64
+		formatString: 0
+		lineageTag: d74216d1-c306-46f2-98ab-afb4f6a668b1
+		sourceLineageTag: 17b966d2-6091-436e-83d6-5a72322ce9a9
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Certificate Total Turnaround Time
+
+		annotation SummarizationSetBy = User
+
+	column schedule_id
+		dataType: string
+		lineageTag: 52eb5f4c-a29d-4703-8ebe-026e1ef0e0ca
+		sourceLineageTag: 891ca92e-6126-491a-ba92-5e6d96812979
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: schedule_id
+
+		annotation SummarizationSetBy = User
+
+	column 'Certificate Reviewer'
+		dataType: string
+		lineageTag: 9a57a330-ca2d-4408-a5b8-8c899433da72
+		sourceLineageTag: cfc9c485-242b-4d47-930c-600658dfc0c3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Certificate Reviewer
+
+		annotation SummarizationSetBy = User
+
+	column Reviewer
+		dataType: string
+		lineageTag: a862232d-8b4d-4b1e-88c9-3c5cf2d622bc
+		sourceLineageTag: 36256d81-b6f1-4681-bf13-d4fa5c177410
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Reviewer
+
+		annotation SummarizationSetBy = User
+
+	column 'Had Rejection'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ebf89107-7604-4210-a5b9-065540fd1053
+		sourceLineageTag: df3fbbd7-100c-48f4-ab64-0474ab8d51d0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Had Rejection
+
+		annotation SummarizationSetBy = User
+
+	column Comment
+		dataType: string
+		lineageTag: ed86861e-55b4-46e1-b478-3af69141e9df
+		sourceLineageTag: 2c6635b8-4456-4145-a35c-cb1e243ee9ac
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Comment
+
+		annotation SummarizationSetBy = User
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: yyyy\-mm\-dd hh:nn:ss
+		lineageTag: bb405752-bb95-498d-94fb-2046dbb2664b
+		sourceLineageTag: f5619342-d9e9-46b3-86aa-e100720094a8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = User
+
+	column engineer_id
+		dataType: string
+		lineageTag: 5402c00f-3b67-4394-b378-0e0ac0edeb63
+		sourceLineageTag: 947254e5-0762-4fd5-bdbf-ac42ff4adf3c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: engineer_id
+
+		annotation SummarizationSetBy = User
+
+	column Engineer
+		dataType: string
+		lineageTag: d04c2cb9-24ca-49cc-ae83-56fb71abfeae
+		sourceLineageTag: a27ddc04-0d57-4cb4-88cb-4e4d854ae596
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Engineer
+
+		annotation SummarizationSetBy = User
+
+	column cert_reviewer_id
+		dataType: string
+		lineageTag: 4ed36be9-3b42-42bc-b4f6-3e0af1a1de68
+		sourceLineageTag: 23f5568a-d72c-4de9-8117-ff1fbea98961
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: cert_reviewer_id
+
+		annotation SummarizationSetBy = User
+
+	column lab_reviewer_id
+		dataType: string
+		lineageTag: c34c1c4b-4d1a-4e1e-946e-6960b3c7ab9a
+		sourceLineageTag: 7f41cb55-4b8e-4abd-a63f-783b34230f3f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: lab_reviewer_id
+
+		annotation SummarizationSetBy = User
+
+	column total_rejections
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f7cb13b-1efa-4122-a611-344accc0dc12
+		sourceLineageTag: 67fcb375-17f7-445b-b1de-cbc0af18ed42
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: total_rejections
+
+		annotation SummarizationSetBy = User
+
+	column report_type
+		dataType: string
+		lineageTag: 0d0de77d-a0f6-49fa-86ed-13117b3b40a4
+		sourceLineageTag: c40db5c1-fc4a-4e8d-8019-0da41d07a3c4
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: report_type
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Type Certification'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0ad9bed2-6c6f-4eba-8f56-9e91a14ffca3
+		sourceLineageTag: 5c998008-6ecf-49f0-8afc-1c66b7a8bd6e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Is Type Certification
+
+		annotation SummarizationSetBy = User
+
+	column date_task_last_updated
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: f0195227-4c38-4136-bc87-3a0f9ed4d42e
+		sourceLineageTag: acc5e4e8-dbd3-4bda-9113-885bfe222f8f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_task_last_updated
+
+		annotation SummarizationSetBy = User
+
+	column 'Certificate Review Rejections'
+		dataType: int64
+		formatString: 0
+		lineageTag: c955bfca-0d9c-460e-b2af-404bf6dd8bef
+		sourceLineageTag: a89b07c3-bc61-4621-b8ab-b0846ef477bb
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Certificate Review Rejections
+
+		annotation SummarizationSetBy = User
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 5014205c-5a3e-43e1-91b2-8e976bf8bba2
+		sourceLineageTag: cf2bd856-cd6b-4c3c-abc2-e1ed545c4caa
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = User
+
+	column sdi_id
+		dataType: string
+		lineageTag: ed436781-371d-4932-8de5-c2007ffdc8cb
+		sourceLineageTag: 2e61b54f-fcad-46c0-8b4b-2cd0ad0a0cb7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: sdi_id
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Date Created Hierarchy'
+		lineageTag: 12ea06fc-147a-40e9-9337-15f92fc6728c
+		sourceLineageTag: 4705bedd-deb4-49eb-8d1a-f24e7292d2fc
+
+		level 'Date Created'
+			lineageTag: ec374b84-fb36-4b98-bb5b-4f3891632757
+			sourceLineageTag: 7b9de011-2083-4322-8779-39ca02e83566
+			column: 'Date Created'
+
+		level 'Created Year'
+			lineageTag: b069038f-623c-4cb2-8c1c-36c7e08849b5
+			sourceLineageTag: 171d993c-b460-43f1-b3e5-475a08ad9084
+			column: 'Created Year'
+
+		level 'Created Month'
+			lineageTag: 05c46e47-a760-45a7-add7-5a04443adaf3
+			sourceLineageTag: e1735753-ff5a-4aec-b39c-4ee517e052cd
+			column: 'Created Month'
+
+		level 'Created Month Name'
+			lineageTag: fd860300-7618-46ea-b1b7-c26acd15adf6
+			sourceLineageTag: e3cb989a-1482-412d-90d5-275102b8498e
+			column: 'Created Month Name'
+
+	partition CertificateReview = entity
+		mode: directQuery
+		source
+			entityName: CertificateReview
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

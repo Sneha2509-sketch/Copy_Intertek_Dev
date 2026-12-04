@@ -1,0 +1,20 @@
+table certificate_review_DBName
+	lineageTag: 3576dd3a-deb4-4ce2-aa31-82c0e48f52e8
+	sourceLineageTag: 13825d54-e418-4f10-a101-993085e3ad3f
+
+	column DBName
+		dataType: string
+		lineageTag: bd24e53c-732e-4ed0-8379-2066525091b9
+		sourceLineageTag: 502c811f-ecd1-4af1-bc32-5e6737892155
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: DBName
+
+		annotation SummarizationSetBy = User
+
+	partition certificate_review_DBName = entity
+		mode: directQuery
+		source
+			entityName: certificate_review_DBName
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

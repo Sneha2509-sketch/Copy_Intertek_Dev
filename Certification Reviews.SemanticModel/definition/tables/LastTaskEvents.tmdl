@@ -1,0 +1,53 @@
+table LastTaskEvents
+	lineageTag: 4df8310a-3ce8-4810-8106-05967906893e
+	sourceLineageTag: 833967d3-bf9d-4cbb-a514-e6af7e063e89
+
+	column task_id
+		dataType: string
+		isNullable: false
+		lineageTag: 9aba08d1-a4d9-45e5-bd54-b8a459164b37
+		sourceLineageTag: 3f752941-11a6-4531-a1c0-33f0cd952052
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: task_id
+
+		annotation SummarizationSetBy = User
+
+	column 'Date Last Actioned'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 70e81380-2331-4ccd-b626-7f1481e7a171
+		sourceLineageTag: 37442446-42d7-4141-a129-194c2d1c044c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date Last Actioned
+
+		annotation SummarizationSetBy = User
+
+	column event_name
+		dataType: string
+		lineageTag: 7470ae8c-b02d-43ae-9192-46ef2824d2e8
+		sourceLineageTag: 492fc083-bbe5-488b-b8bc-bd94a6a4fe6e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = User
+
+	column sequence_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b66ad40-fde2-4973-8d95-331fcd2a6b2b
+		sourceLineageTag: eb1bf71d-cd06-4c7f-9147-93e8ac040cf9
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: sequence_number
+
+		annotation SummarizationSetBy = User
+
+	partition LastTaskEvents = entity
+		mode: directQuery
+		source
+			entityName: LastTaskEvents
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

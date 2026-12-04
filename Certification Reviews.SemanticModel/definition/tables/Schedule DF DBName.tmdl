@@ -1,0 +1,20 @@
+table 'Schedule DF DBName'
+	lineageTag: 2e3e51cf-0b4a-459c-86c4-a382304249cb
+	sourceLineageTag: 3e292101-a944-4427-947b-b97e01b5a070
+
+	column DBName
+		dataType: string
+		lineageTag: 906a789b-2332-4c9c-bdb4-86dcfe92025b
+		sourceLineageTag: d2a38b4c-dd6f-484e-a575-1df3a82f3812
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: DBName
+
+		annotation SummarizationSetBy = User
+
+	partition 'Schedule DF DBName' = entity
+		mode: directQuery
+		source
+			entityName: Schedule DF DBName
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

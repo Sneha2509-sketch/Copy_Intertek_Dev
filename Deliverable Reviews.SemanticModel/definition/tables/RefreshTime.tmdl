@@ -1,0 +1,21 @@
+table RefreshTime
+	lineageTag: d5dab6d3-6507-4fab-b913-eea1af96b1b3
+	sourceLineageTag: 4ea5cf60-7135-4f34-836b-d855ef9a76d3
+
+	column LastRefresh
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 7c0a8aa8-561b-497a-a63b-5be1cc4dfe6d
+		sourceLineageTag: 8bd17da1-bc18-4bfe-9212-13cdd40a98d8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: LastRefresh
+
+		annotation SummarizationSetBy = User
+
+	partition RefreshTime = entity
+		mode: directQuery
+		source
+			entityName: RefreshTime
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

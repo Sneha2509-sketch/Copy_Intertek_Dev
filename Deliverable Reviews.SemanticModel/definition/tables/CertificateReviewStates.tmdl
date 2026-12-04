@@ -1,0 +1,31 @@
+table CertificateReviewStates
+	lineageTag: de5a96a5-3475-4cf6-ac2a-77ddc6289f22
+	sourceLineageTag: ed7b91fd-202b-4dd3-bf24-5dbd4a2010bf
+
+	column code
+		dataType: string
+		isNullable: false
+		lineageTag: a43a2636-60a5-46af-afbd-9fc625d3f511
+		sourceLineageTag: 3916893b-cfc5-4c1f-8c89-43acc9e485f9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = User
+
+	column 'Review State'
+		dataType: string
+		lineageTag: db9da04e-c862-4e10-a7e9-7cc520f4af3f
+		sourceLineageTag: 5ca017bb-8136-46fb-bee7-d1d199411bcb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Review State
+
+		annotation SummarizationSetBy = User
+
+	partition CertificateReviewStates = entity
+		mode: directQuery
+		source
+			entityName: CertificateReviewStates
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

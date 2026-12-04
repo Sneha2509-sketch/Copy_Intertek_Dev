@@ -1,0 +1,58 @@
+table 'Disabled Reviews Export'
+	lineageTag: 76ae0805-8e57-485d-b52b-31c045f2c1f4
+
+	column 'Disabled Reviews Export'
+		lineageTag: cfb350c5-3ab2-464f-bb8b-970a8b838526
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Disabled Reviews Export Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Disabled Reviews Export Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Disabled Reviews Export Fields'
+		isHidden
+		lineageTag: a0dc46fe-0bb1-40e4-87ed-a548ebf94b40
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Disabled Reviews Export Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Disabled Reviews Export Order'
+		isHidden
+		formatString: 0
+		lineageTag: 5aac9c3d-9823-4716-ae5d-a803c0cb78f9
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Disabled Reviews Export' = calculated
+		mode: import
+		source =
+				{
+				    ("Report Type", NAMEOF('Task_Reviews_Disabled'[Report Type]), 0),
+				    ("Report", NAMEOF('Task_Reviews_Disabled'[Report]), 1),
+				    ("Receiving Customer", NAMEOF('Task_Reviews_Disabled'[Receiving Customer]), 2),
+				    ("Latest Comment", NAMEOF('Task_Reviews_Disabled'[Latest Comment]), 3),
+				    ("Status", NAMEOF('Task_Reviews_Disabled'[Status]), 4),
+				    ("Reviewer", NAMEOF('Task_Reviews_Disabled'[Reviewer]), 5),
+				    ("Is Type Certification", NAMEOF('Task_Reviews_Disabled'[Is Type Certification]), 6),
+				    ("Description", NAMEOF('Task_Reviews_Disabled'[description]), 7),
+				    ("Resource", NAMEOF('Resource_Lookup'[Name]), 8),
+				    ("Organization", NAMEOF('Organization_Loopkup'[Organization]), 9),
+				    ("Site", NAMEOF('Site_Lookup'[Site]), 10),
+				    ("Age in Days", NAMEOF('Task_Reviews_Disabled'[Age in Days]), 11)
+				}
+
+	annotation PBI_Id = 6dd98b4f4e424ebba5410351cb6d4386
+

@@ -1,0 +1,21 @@
+table StaticStatesDFLastUpdated
+	lineageTag: 9e7c9b00-27d3-434e-9689-3adea145b164
+	sourceLineageTag: 5a8983e1-ab60-4d4a-a099-9b0497b8c128
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 917d513f-a5a0-4406-80d6-580094d4a3a6
+		sourceLineageTag: 0c5ca15b-b0a4-4bf2-87ed-ae6cbfa45ff7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		annotation SummarizationSetBy = User
+
+	partition StaticStatesDFLastUpdated = entity
+		mode: directQuery
+		source
+			entityName: StaticStatesDFLastUpdated
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

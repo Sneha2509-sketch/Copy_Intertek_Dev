@@ -1,0 +1,41 @@
+table TaskCommentEventNames
+	lineageTag: cf497838-6b2d-4218-9748-eb9cb2164bb5
+	sourceLineageTag: c8f09e25-5c8c-461b-959e-5f0e83172f38
+
+	column event_name
+		dataType: string
+		isNullable: false
+		lineageTag: 8fc85186-9b59-48dd-bef7-73a7d200cd2c
+		sourceLineageTag: 400e7da6-fcc0-4e58-b2cf-f9befa7ee7ed
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = User
+
+	column display_name
+		dataType: string
+		lineageTag: 09a2ba7a-093a-4569-9c2a-0fcfc9a0a747
+		sourceLineageTag: 252bbe48-cd25-4126-9387-0aa2c4ceb5a2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: display_name
+
+		annotation SummarizationSetBy = User
+
+	column Comment
+		dataType: string
+		lineageTag: a27d6bf8-8d08-43cb-941e-e0aa90bef4d8
+		sourceLineageTag: 58cd101a-4c76-4e24-bfeb-26adc370ad5f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Comment
+
+		annotation SummarizationSetBy = User
+
+	partition TaskCommentEventNames = entity
+		mode: directQuery
+		source
+			entityName: TaskCommentEventNames
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

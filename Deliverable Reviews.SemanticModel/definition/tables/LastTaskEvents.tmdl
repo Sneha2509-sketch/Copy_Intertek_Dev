@@ -1,0 +1,57 @@
+table LastTaskEvents
+	lineageTag: 52defa5a-cab0-4637-9cf1-75605f28c537
+	sourceLineageTag: 833967d3-bf9d-4cbb-a514-e6af7e063e89
+
+	column task_id
+		dataType: string
+		isNullable: false
+		lineageTag: 1cdd70a4-a844-454c-8a7e-03480438e76b
+		sourceLineageTag: 3f752941-11a6-4531-a1c0-33f0cd952052
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: task_id
+
+		annotation SummarizationSetBy = User
+
+	column 'Date Last Actioned'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 363078ed-97c6-49ce-a199-f4719707e1d3
+		sourceLineageTag: 37442446-42d7-4141-a129-194c2d1c044c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date Last Actioned
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column event_name
+		dataType: string
+		lineageTag: faf4298c-bb0e-4111-a22e-2ec77c4db4c7
+		sourceLineageTag: 492fc083-bbe5-488b-b8bc-bd94a6a4fe6e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = User
+
+	column sequence_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 1aec3a82-ea9f-424b-bcb2-09cf49b6c2ad
+		sourceLineageTag: eb1bf71d-cd06-4c7f-9147-93e8ac040cf9
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: sequence_number
+
+		annotation SummarizationSetBy = User
+
+	partition LastTaskEvents = entity
+		mode: directQuery
+		source
+			entityName: LastTaskEvents
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

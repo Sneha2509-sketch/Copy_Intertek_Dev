@@ -1,0 +1,51 @@
+table Site_Lookup
+	lineageTag: 8a5a43b5-b11e-42ab-85ae-e2115e402d58
+	sourceLineageTag: fa9bc8c5-7ad6-49d8-a85b-49b32acbd8f5
+
+	column id
+		dataType: string
+		isNullable: false
+		lineageTag: 7159e0b0-1e72-408f-a879-85a869fbfa2c
+		sourceLineageTag: 23396058-2d7d-4c51-9af8-c44de9ca765e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column tenant_id
+		dataType: string
+		lineageTag: 7453e1d8-fe6f-447a-aa85-c0869ebe80b6
+		sourceLineageTag: 7fcb5168-21fb-4e3d-8174-f52e5d0e3e71
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = User
+
+	column 'Site Name'
+		dataType: string
+		lineageTag: 37502948-7e08-4989-96e5-f55d5ade0b6d
+		sourceLineageTag: 458b5578-885c-404d-812c-8a4bad0b9b11
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Site Name
+
+		annotation SummarizationSetBy = User
+
+	column Site
+		dataType: string
+		lineageTag: d1570d56-fd9b-4044-b9ed-b376fa269438
+		sourceLineageTag: 5903cb8d-1135-4e79-b420-0e57ec29433f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = User
+
+	partition Site_Lookup = entity
+		mode: directQuery
+		source
+			entityName: Site_Lookup
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

@@ -1,0 +1,66 @@
+table 'Fields to Export'
+	lineageTag: 13470f35-86fa-4748-a8e1-2c55d853001c
+
+	column 'Fields to Export'
+		lineageTag: f0fba85f-f289-4ae9-8e10-734de0e922f5
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Fields to Export Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Fields to Export Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields to Export Fields'
+		isHidden
+		lineageTag: 840349b6-2422-4a1e-bb4f-e905127789e1
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Fields to Export Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields to Export Order'
+		isHidden
+		formatString: 0
+		lineageTag: 8e32bcd8-5b05-4aaa-a8ce-51f6d0659f4d
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fields to Export' = calculated
+		mode: import
+		source = ```
+				{
+				    ("Report Number", NAMEOF('CertificateReview'[Report Number]), 0),
+				    ("Report Type", NAMEOF('CertificateReview'[Report Type]), 1),
+				    ("Is Revision", NAMEOF('CertificateReview'[Is Revision]), 2),
+				    ("Date Created", NAMEOF('CertificateReview'[Date Created]), 3),
+				    ("Date Approved",NAMEOF('CertificateReview'[date_approved]),4),
+				    ("Process Date", NAMEOF('CertificateReview'[date_in_process]), 4),
+				    ("Receiving Customer", NAMEOF('CertificateReview'[Receiving Customer]), 5),
+				    ("Receiving Customer Code", NAMEOF('CertificateReview'[receive_customer_code]), 6),
+				    ("Lab Reviewer", NAMEOF('CertificateReview'[Reviewer]), 7),
+				    ("Engineer", NAMEOF('CertificateReview'[Engineer]), 8),
+				    ("Review State", NAMEOF('CertificateReviewStates'[Review State]), 9),
+				    ("Cert Reviewer", NAMEOF('CertificateReview'[Certificate Reviewer]), 10),
+				    ("Project #", NAMEOF('Schedule'[Project #]), 11),
+				    ("Comment", NAMEOF('CertificateReview'[Comment]), 12),
+				    ("Total Times Rejected", NAMEOF('CertificateReview'[total_rejections]), 13),
+				    ("Queue", NAMEOF('WorkQueue'[Queue]), 14)
+				    
+				
+				  
+				}
+				```
+
+	annotation PBI_Id = ae9c1c4d935c4117baa499447c5a8a3c
+

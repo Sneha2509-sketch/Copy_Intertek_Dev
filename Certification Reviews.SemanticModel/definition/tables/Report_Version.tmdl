@@ -1,0 +1,20 @@
+table Report_Version
+	lineageTag: 51f7b0cf-5db2-4adf-aded-06a9df97d36c
+	sourceLineageTag: ae7d5760-ee54-4a4d-8982-a4ea45e3de10
+
+	column Version
+		dataType: string
+		lineageTag: e365a55c-7d8a-4205-82f4-da859a7d28a3
+		sourceLineageTag: 2fe70195-0a95-48d3-8d13-aa14447cb915
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = User
+
+	partition Report_Version = entity
+		mode: directQuery
+		source
+			entityName: Report_Version
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

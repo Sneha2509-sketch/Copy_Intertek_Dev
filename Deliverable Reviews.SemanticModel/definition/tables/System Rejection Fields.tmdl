@@ -1,0 +1,54 @@
+table 'System Rejection Fields'
+	lineageTag: c7bbccab-8934-47b7-a7db-2439ebcae2fd
+
+	column 'System Rejection Fields'
+		lineageTag: 6f1dbedf-c7ba-4b88-ae64-34e533626c4b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'System Rejection Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'System Rejection Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'System Rejection Fields Fields'
+		isHidden
+		lineageTag: 0da34f4d-4b63-4b60-8722-ecab330c2251
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'System Rejection Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'System Rejection Fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: 6aba0c17-9085-43a1-8f51-0fd307c22e3c
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'System Rejection Fields' = calculated
+		mode: import
+		source =
+				{
+				    ("Certificate Reviewer", NAMEOF('Task'[Certification  Reviewer]), 0),
+				    ("Date Created", NAMEOF('TaskEvents'[date_created]), 1),
+				    ("Is Revision", NAMEOF('Task'[Is Revision]), 2),
+				    ("Is Type Certification", NAMEOF('Task'[Is Type Certification]), 3),
+				    ("Reviewer", NAMEOF('Task'[Reviewer]), 4),
+				    ("Task Name", NAMEOF('Task'[task_name]), 5),
+				    ("Total Certification Rejections", NAMEOF('Task'[total_certification_rejections]), 6),
+				    ("Workflow", NAMEOF('Task'[Workflow]), 7)
+				}
+
+	annotation PBI_Id = f2e6f38d0f984999accc905d8fa849e5
+

@@ -1,0 +1,179 @@
+table CertificateEvents
+	lineageTag: c65ec8f3-62dd-4a73-b50f-1a615571a4a6
+	sourceLineageTag: 62949b73-ace6-44fd-bfd4-9482734ce768
+
+	measure 'Total Certificate Events' = EXTERNALMEASURE("Total Certificate Events", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: b95b0079-3a0f-44a3-ae34-56e2aea8507b
+		sourceLineageTag: 475a65ad-3bd2-4222-85cf-0cd4d0a371af
+		dataCategory: Uncategorized
+
+	measure 'Total Certificate Events (Review In Process)' = EXTERNALMEASURE("Total Certificate Events (Review In Process)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 2be484f4-52b2-4db2-ad18-ad22b69b65d7
+		sourceLineageTag: f715bfec-a3bf-4a27-b628-dc3dec262b09
+		dataCategory: Uncategorized
+
+	measure 'Total Certificate Events (Certification Review Approved)' = EXTERNALMEASURE("Total Certificate Events (Certification Review Approved)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 0e13907d-8d11-4cd7-92c4-2cb22bc1ed53
+		sourceLineageTag: 878beff2-53ef-4604-a85f-4a5de046e3c6
+		dataCategory: Uncategorized
+
+	measure 'Total Certificate Events (Certification Review Resumed)' = EXTERNALMEASURE("Total Certificate Events (Certification Review Resumed)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: d68e7f7a-a08b-4c35-8ec5-b867ac98cc83
+		sourceLineageTag: 468dcfaf-db5d-45a9-8049-fa9e7ddf49a9
+		dataCategory: Uncategorized
+
+	measure 'Total Certificate Events (Certification Reviews Rejected)' = EXTERNALMEASURE("Total Certificate Events (Certification Reviews Rejected)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 28876b35-75a5-41d2-a29f-93a48aa214a0
+		sourceLineageTag: 7cc74b81-87c4-46c5-a454-e3c009f68147
+		dataCategory: Uncategorized
+
+	measure 'Total Certificate Events (Certification Review Queued)' = EXTERNALMEASURE("Total Certificate Events (Certification Review Queued)", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 1a42c49a-80c5-4539-94b0-1b102f2d44f9
+		sourceLineageTag: df9d6b71-e036-4e11-9871-8342e5a5ab47
+		dataCategory: Uncategorized
+
+	measure '% Cert Approved' = EXTERNALMEASURE("% Cert Approved", DOUBLE, "DirectQuery to AS - TruTesta")
+		formatString: 0%;-0%;0%
+		lineageTag: 278f0364-c68d-4c95-bc96-8d6ecc430dd3
+		sourceLineageTag: 08c88cdb-e548-4f76-9392-7f1f81408fc3
+		dataCategory: Uncategorized
+
+	measure '% Cert Rejected' = EXTERNALMEASURE("% Cert Rejected", DOUBLE, "DirectQuery to AS - TruTesta")
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6b69d330-1abe-4c82-afb8-f66d1433320c
+		sourceLineageTag: 3e8b3765-31cc-4d2c-891c-339702614f31
+		dataCategory: Uncategorized
+
+	measure 'Total Certificate Events Rejected by Reviewer' = EXTERNALMEASURE("Total Certificate Events Rejected by Reviewer", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 438eacd3-c0d3-4872-97cf-253ba4f70f36
+		sourceLineageTag: 1bf8283b-8543-4d85-b7eb-e408fb67dd73
+		dataCategory: Uncategorized
+
+	measure 'Total Certificate Events For Reviewer' = EXTERNALMEASURE("Total Certificate Events For Reviewer", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: b681e7e1-b26a-40e0-888d-3d7c40d38dd8
+		sourceLineageTag: 4b52163d-5d6d-453c-a712-d33c0711c3b9
+		dataCategory: Uncategorized
+
+	measure '% Cert Rejected (Reviewer)' = EXTERNALMEASURE("% Cert Rejected (Reviewer)", DOUBLE, "DirectQuery to AS - TruTesta")
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 54d53102-c4b7-4c3c-90f4-2a390b72ee90
+		sourceLineageTag: b3113167-a051-422f-821e-1e8ce57440f2
+		dataCategory: Uncategorized
+
+	measure 'Total Certificate Events For Engineer' = EXTERNALMEASURE("Total Certificate Events For Engineer", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 9192c5e1-5b5a-4c16-b594-9cc1362a8cba
+		sourceLineageTag: 5d9a5405-b365-4210-b450-ff9a12791dd0
+		dataCategory: Uncategorized
+
+	measure 'Total Certificate Events Rejected for Engineer' = EXTERNALMEASURE("Total Certificate Events Rejected for Engineer", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 000052a6-2fdc-4c67-8f2c-dc7e00ce2d35
+		sourceLineageTag: 4ac0f4d2-1fc8-4a90-9be5-d4dbc7d2834a
+		dataCategory: Uncategorized
+
+	measure '% Cert Rejected (Engineer)' = EXTERNALMEASURE("% Cert Rejected (Engineer)", DOUBLE, "DirectQuery to AS - TruTesta")
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 33f0d6a2-554a-4bbe-99f0-bb0b14753f15
+		sourceLineageTag: d4e5651f-af0e-4339-8c3f-1b4380c7dfad
+		dataCategory: Uncategorized
+
+	measure 'Total Certificate Events Approved for Engineer' = EXTERNALMEASURE("Total Certificate Events Approved for Engineer", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: b2f28db1-5aec-42ca-b1c6-44cf61c191b0
+		sourceLineageTag: 96976cd1-1295-4fab-ad18-9585e9f3bacc
+		dataCategory: Uncategorized
+
+	measure 'Total Certificate Events Approved for Reviewer' = EXTERNALMEASURE("Total Certificate Events Approved for Reviewer", INTEGER, "DirectQuery to AS - TruTesta")
+		formatString: 0
+		lineageTag: 7cc821f3-7708-4c6e-82d1-6f4efee64eff
+		sourceLineageTag: 74fcb24b-bfae-47d6-b0c0-6c551d78bfa7
+		dataCategory: Uncategorized
+
+	column certificate_review_id
+		dataType: string
+		lineageTag: 9913ad07-2a0f-4eaf-880f-557bf6ecb719
+		sourceLineageTag: 515a8f60-0c6d-4805-8e26-ff206107e589
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: certificate_review_id
+
+		annotation SummarizationSetBy = User
+
+	column event_name
+		dataType: string
+		lineageTag: 7e05901e-25d3-4d6d-bca8-9847097b55bc
+		sourceLineageTag: 6b697d9a-05be-4d22-bff9-cd413b3c715a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = User
+
+	column date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 48ae2e95-4c78-49f3-8b1c-e8dd6ad5cd5c
+		sourceLineageTag: 2db249ce-c355-4a7b-998d-c0411fda3dc2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = User
+
+	column time_created
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 06c3a66f-1314-4f5f-ac68-4e9e0564d2ef
+		sourceLineageTag: b184773d-da67-4296-bae2-09fd0ef1342e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: time_created
+
+		annotation SummarizationSetBy = User
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: c919f951-d4f4-4c47-b227-3c628bc85547
+		sourceLineageTag: 19090d93-ff46-45a0-b651-b935ad97c8bd
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = User
+
+	column deliverable_reason_id
+		dataType: string
+		lineageTag: ea124860-ea03-49ac-b2b5-7c7889946dba
+		sourceLineageTag: 0e7fb63d-eb78-46a0-a3fd-03ee01648f17
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: deliverable_reason_id
+
+		annotation SummarizationSetBy = User
+
+	column category
+		dataType: string
+		lineageTag: b6391336-dd11-4387-90e6-536e8dcc3769
+		sourceLineageTag: c28e9980-5088-4e14-91c8-18ab4899e9c8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	partition CertificateEvents = entity
+		mode: directQuery
+		source
+			entityName: CertificateEvents
+			expressionSource: 'DirectQuery to AS - TruTesta'
+

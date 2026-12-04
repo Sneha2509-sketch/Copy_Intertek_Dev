@@ -1,0 +1,20 @@
+table Resource_DF_DBName
+	lineageTag: a78d457d-ada1-4cd2-84aa-530f1ed69d73
+	sourceLineageTag: 03b08dfc-7a65-4d58-91d1-d673e6a6cac8
+
+	column DBName
+		dataType: string
+		lineageTag: 943bd942-687a-4295-b701-bb255bf87cea
+		sourceLineageTag: c993fac0-146b-4eb3-8698-22e964036e33
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: DBName
+
+		annotation SummarizationSetBy = User
+
+	partition Resource_DF_DBName = entity
+		mode: directQuery
+		source
+			entityName: Resource_DF_DBName
+			expressionSource: 'DirectQuery to AS - TruTesta'
+
