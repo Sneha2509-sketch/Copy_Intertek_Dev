@@ -1,0 +1,371 @@
+table deliverable_type
+	lineageTag: f7501983-2140-48b2-be40-a622940291cc
+	sourceLineageTag: [dbo].[deliverable_type]
+
+	measure 'Total deliverable type' = COUNTROWS(deliverable_type)
+		formatString: 0
+		lineageTag: 0ca6e840-3323-4a06-a3db-52ef5766d3b6
+
+		changedProperty = Name
+
+	column id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 60d162ad-a9c7-4d46-bb53-576961d90e64
+		sourceLineageTag: id
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8a6388fb-9839-472f-8350-a048f4e4fa5d
+		sourceLineageTag: tenant_id
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deliverable Type'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c249352a-0475-4a9c-b181-ec19e2ebb970
+		sourceLineageTag: name_text
+		summarizeBy: none
+		sourceColumn: name_text
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: db0fadaa-a6f5-4290-9d93-f8ce0b3e8807
+		sourceLineageTag: business_code
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7fc692c9-a437-4e91-a276-e0a50f4003d1
+		sourceLineageTag: description
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a6d39f03-9b02-4505-80a8-cbf4785bf699
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 63280bea-9b9b-4831-99f6-b78f4216bb7f
+		sourceLineageTag: date_created
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2c57ca42-89c8-409b-a154-ecd32a613577
+		sourceLineageTag: created_by_name
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: d983e6a6-c8e2-41c5-a326-a56f0c9586ec
+		sourceLineageTag: date_last_updated
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 16a12012-f31f-4355-b022-f56ab35ca891
+		sourceLineageTag: lastupdated_by_name
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9dc847d3-fbe2-4861-bd47-b5dca81983d3
+		sourceLineageTag: deliverable_category
+		summarizeBy: none
+		sourceColumn: deliverable_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_tags
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 10a64fe0-5211-4d5d-ab77-ada9e1637f9b
+		sourceLineageTag: requires_tags
+		summarizeBy: none
+		sourceColumn: requires_tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column can_be_revised
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a968b7ff-42cf-4072-a9f7-66251495294a
+		sourceLineageTag: can_be_revised
+		summarizeBy: none
+		sourceColumn: can_be_revised
+
+		annotation SummarizationSetBy = Automatic
+
+	column expire_duration
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 18f506c7-2856-4271-8a69-dbd29a821d30
+		sourceLineageTag: expire_duration
+		summarizeBy: none
+		sourceColumn: expire_duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column approval_review_workflow_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ce570caf-d30e-49e0-b8e7-aa04759c1d19
+		sourceLineageTag: approval_review_workflow_id
+		summarizeBy: none
+		sourceColumn: approval_review_workflow_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column approval_review_workflow_revision_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 977d048b-0344-43b8-8a2f-31248f51b8b8
+		sourceLineageTag: approval_review_workflow_revision_id
+		summarizeBy: none
+		sourceColumn: approval_review_workflow_revision_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supports_approval_workflow
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ed9e3d70-7d0f-4666-9917-cc7429f92be6
+		sourceLineageTag: supports_approval_workflow
+		summarizeBy: none
+		sourceColumn: supports_approval_workflow
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_name_case
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1e17a69d-9583-449e-9b21-dce605846445
+		sourceLineageTag: deliverable_name_case
+		summarizeBy: none
+		sourceColumn: deliverable_name_case
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_name_reg_ex
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9342b4e3-fc12-4fb3-9731-6cc2a6bff50d
+		sourceLineageTag: deliverable_name_reg_ex
+		summarizeBy: none
+		sourceColumn: deliverable_name_reg_ex
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_placeholder_template_group_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c485f4ff-4b16-4fc2-8a08-db113a40b90b
+		sourceLineageTag: document_placeholder_template_group_id
+		summarizeBy: none
+		sourceColumn: document_placeholder_template_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column template_library_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2c3ef861-e9b0-45f2-9e98-67e74d1ca6b7
+		sourceLineageTag: template_library_id
+		summarizeBy: none
+		sourceColumn: template_library_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column template_tag_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b369ad4f-d16f-4856-af89-e1f6d56bf02d
+		sourceLineageTag: template_tag_id
+		summarizeBy: none
+		sourceColumn: template_tag_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column template_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 41edccdc-6de1-499e-819d-4176a9463d1a
+		sourceLineageTag: template_id
+		summarizeBy: none
+		sourceColumn: template_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column checklist_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8d521b89-b793-4237-a459-8fcc278422a6
+		sourceLineageTag: checklist_id
+		summarizeBy: none
+		sourceColumn: checklist_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_expiration_policy_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: eca9c42c-f4c7-490d-9ba2-cc29ac372046
+		sourceLineageTag: deliverable_expiration_policy_id
+		summarizeBy: none
+		sourceColumn: deliverable_expiration_policy_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_upload_policy_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a636ce7a-cd5d-4c1a-8f95-b58b10c53a8b
+		sourceLineageTag: document_upload_policy_id
+		summarizeBy: none
+		sourceColumn: document_upload_policy_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column revision_rule_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 64ef2877-bc46-4b2b-913f-3308ba301b02
+		sourceLineageTag: revision_rule_id
+		summarizeBy: none
+		sourceColumn: revision_rule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_type_certification
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: acc58d50-44a7-4f0a-a42c-4d55de56d7da
+		sourceLineageTag: is_type_certification
+		summarizeBy: none
+		sourceColumn: is_type_certification
+
+		annotation SummarizationSetBy = Automatic
+
+	column surveillance_policy_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 34dc8eff-f125-490e-8cbf-bf04694b81a0
+		sourceLineageTag: surveillance_policy_id
+		summarizeBy: none
+		sourceColumn: surveillance_policy_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column report_revision_form_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4946941e-89f3-4788-bce6-776a36720674
+		sourceLineageTag: report_revision_form_id
+		summarizeBy: none
+		sourceColumn: report_revision_form_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column audit_entity_component_scheme_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 648cf709-7acd-44c4-87f5-443f90bb94a7
+		sourceLineageTag: audit_entity_component_scheme_id
+		summarizeBy: none
+		sourceColumn: audit_entity_component_scheme_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supports_internal_audits
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 709327dc-65c4-4300-a7dc-77c6f697ebbe
+		sourceLineageTag: supports_internal_audits
+		summarizeBy: none
+		sourceColumn: supports_internal_audits
+
+		annotation SummarizationSetBy = Automatic
+
+	column supports_external_audits
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0b886e04-5aa2-47ba-9765-38426d5bb843
+		sourceLineageTag: supports_external_audits
+		summarizeBy: none
+		sourceColumn: supports_external_audits
+
+		annotation SummarizationSetBy = Automatic
+
+	column allow_report_metadata_integration
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2d829165-0178-4f26-b20e-4944f6817fc3
+		sourceLineageTag: allow_report_metadata_integration
+		summarizeBy: none
+		sourceColumn: allow_report_metadata_integration
+
+		annotation SummarizationSetBy = Automatic
+
+	partition deliverable_type = entity
+		mode: directLake
+		source
+			entityName: deliverable_type
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

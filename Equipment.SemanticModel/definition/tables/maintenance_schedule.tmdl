@@ -1,0 +1,377 @@
+/// Maintenance Schedule is a master table that stores preventive maintenance schedules, service frequencies, due dates, maintenance history, and overdue status for equipment assets.
+table maintenance_schedule
+	lineageTag: dc202f3a-41fb-4232-ac01-dfd43e4b3a8f
+
+	/// Returns the most recent calibration service date by calculating the maximum 'date_last_service' where the service type is marked as calibration.
+	measure 'Last Cal' =
+			
+			CALCULATE(
+			    MAX('maintenance_schedule'[date_last_service]),
+			    'service_type'[is_type_calibration] = 1
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: 2d1e6310-46a5-43c7-92f8-42945a686760
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Cal Due' =
+			
+			CALCULATE(
+			    MAX('maintenance_schedule'[date_calculated_service_due]),
+			    'service_type'[is_type_calibration] = 1
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: 58360920-6918-436e-ba7a-323b94c141c5
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure PM_Due =
+			
+			CALCULATE(
+			    MAX('maintenance_schedule'[date_calculated_service_due]),
+			    'service_type'[is_type_calibration] = 0
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: 7363226f-903d-47fe-b7d2-7afaeec9281b
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Last PM' =
+			
+			CALCULATE(
+			    MAX('maintenance_schedule'[date_last_service]),
+			    'service_type'[is_type_calibration] = 0
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: 1b27c55b-cc55-4a39-8ff8-a25c31c38823
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column id
+		dataType: string
+		isHidden
+		lineageTag: 66bc8b7e-a59a-4589-b2f4-7311104574b5
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_id
+		dataType: string
+		isHidden
+		lineageTag: ef975a54-7133-4f10-9a63-b08290c0f215
+		summarizeBy: none
+		sourceColumn: equipment_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_type_id
+		dataType: string
+		isHidden
+		lineageTag: 5eff051a-8bae-4442-9d6d-e8739f49f8a7
+		summarizeBy: none
+		sourceColumn: service_type_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_calculated_service_due
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f0670601-5ba4-4bfc-bb1b-d2cbdf36cfa7
+		summarizeBy: none
+		sourceColumn: date_calculated_service_due
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column status_code
+		dataType: string
+		isHidden
+		lineageTag: 03ee498a-fb65-42a7-b422-bfaa54d4a589
+		summarizeBy: none
+		sourceColumn: status_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Due' = ```
+			
+			VAR DueDate = maintenance_schedule[date_calculated_service_due]
+			VAR DaysUntilDue =
+			  IF (
+			        NOT ISBLANK(DueDate),
+			        DATEDIFF(TODAY(), DueDate, DAY),
+			        BLANK()
+			  )
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(DueDate), "No Due Date",
+			        DaysUntilDue >= 0 && DaysUntilDue <= 30, "Due in 30 days",
+			        DaysUntilDue > 30 && DaysUntilDue <= 60, "Due in 60 days",
+			        DaysUntilDue > 60 && DaysUntilDue <= 90, "Due in 90 days",
+			        DaysUntilDue > 90, "Beyond 90 days",
+			        DaysUntilDue < 0, "Past Due"
+			    
+			    )
+			```
+		lineageTag: e06028ac-6a42-4cb0-8c09-73bb02972c80
+		summarizeBy: none
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Service Completed'
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 7c87de75-2a8a-4301-a673-88581bde8dbd
+		summarizeBy: none
+		sourceColumn: Date Service Completed
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Total_OverDue_Days_Calibration = ```
+			
+			CALCULATE(
+			    SUMX(
+			        'maintenance_schedule',
+			        VAR DueDate = 'maintenance_schedule'[date_calculated_service_due]
+			        VAR CompletedDate = 'maintenance_schedule'[Date Service Completed]
+			        RETURN
+			            IF(
+			                ISBLANK(CompletedDate)
+			                && TODAY() > DueDate,
+			                DATEDIFF(DueDate, TODAY(), DAY),
+			                0
+			            )
+			    ),
+			    'service_type'[is_type_calibration] = 1
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 859a4278-2d19-421e-bea8-7ee3132d4e89
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_OverDue_Days_Maintenance = ```
+			
+			CALCULATE(
+			    SUMX(
+			        'maintenance_schedule',
+			        VAR DueDate = 'maintenance_schedule'[date_calculated_service_due]
+			        VAR CompletedDate = 'maintenance_schedule'[Date Service Completed]
+			        RETURN
+			            IF(
+			                NOT ISBLANK(CompletedDate)
+			                && TODAY() > DueDate,
+			                DATEDIFF(DueDate, TODAY(), DAY),
+			                0
+			            )
+			    ),
+			    'service_type'[is_type_calibration] = 0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 9c024610-c2bb-4f6f-9d57-d55dc0ea91b3
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServiceStatus = ```
+			
+			VAR DueDate = 'maintenance_schedule'[date_calculated_service_due]
+			VAR CompletedDate = 'maintenance_schedule'[Date Service Completed]
+			VAR IsCalibration = RELATED(service_type[is_type_calibration])
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			
+			    -- ✅ THIS LINE HANDLES YOUR CASE
+			    NOT(ISBLANK(CompletedDate)), "Completed",
+			
+			    -- Overdue
+			    IsCalibration = 1 && DueDate < TODAY(), "Calibration Overdue",
+			    IsCalibration = 0 && DueDate < TODAY(), "Maintenance Overdue",
+			
+			    -- Due in 30 days
+			    IsCalibration = 1 && DueDate >= TODAY() && DueDate <= TODAY() + 30, "Calibration Due in 30 Days",
+			    IsCalibration = 0 && DueDate >= TODAY() && DueDate <= TODAY() + 30, "Maintenance Due in 30 Days",
+			
+			    -- Due in 60 days
+			    IsCalibration = 1 && DueDate > TODAY() + 30 && DueDate <= TODAY() + 60, "Calibration Due in 60 Days",
+			    IsCalibration = 0 && DueDate > TODAY() + 30 && DueDate <= TODAY() + 60, "Maintenance Due in 60 Days",
+			
+			    "On Track"
+			)
+			
+			
+			```
+		lineageTag: e6fb74fc-d8e5-4280-9972-118d9914fd40
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Overdue Days Calibration' = ```
+			
+			VAR DueDate = 'maintenance_schedule'[date_calculated_service_due]
+			VAR CompletedDate = 'maintenance_schedule'[Date Service Completed]
+			RETURN
+			IF (
+			    ISBLANK ( CompletedDate )
+			        && TODAY () > DueDate,
+			    DATEDIFF ( DueDate, TODAY (), DAY )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 73593238-bc31-46b4-b9f2-19c0079c44ae
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calibration Overdue Flag' = ```
+			
+			VAR DueDate = 'maintenance_schedule'[date_calculated_service_due]
+			VAR CompletedDate = 'maintenance_schedule'[Date Service Completed]
+			RETURN
+			IF (
+			    (
+			        ISBLANK(CompletedDate) && TODAY() > DueDate
+			    )
+			    ||
+			    (
+			        NOT ISBLANK(CompletedDate) && CompletedDate > DueDate
+			    ),
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 9cb9a2ce-0a85-44c8-8ce4-cd5adf571d9d
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Service Due' = ```
+			
+			   SWITCH(TRUE(),
+			    'maintenance_schedule'[date_calculated_service_due]=TODAY() && ISBLANK('maintenance_schedule'[Date Service Completed]),0,
+			    'maintenance_schedule'[date_calculated_service_due] > TODAY() ,DATEDIFF(TODAY(),'maintenance_schedule'[date_calculated_service_due],DAY),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		lineageTag: 35a62e04-4e81-409b-904e-87dd96fd0aaf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_vendor_id
+		dataType: string
+		lineageTag: ebdd13cf-473d-4dfb-8352-315bcb8fe165
+		summarizeBy: none
+		sourceColumn: service_vendor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_calculated_alert
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b442f488-04ad-41fc-85e8-8f47fc390c81
+		summarizeBy: none
+		sourceColumn: date_calculated_alert
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_last_service
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: db131cee-22cd-4481-afe4-5ace34ccf52b
+		summarizeBy: none
+		sourceColumn: date_last_service
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Freq
+		dataType: string
+		lineageTag: f292d6fe-a62c-414a-af5e-e6c1352a5b9c
+		summarizeBy: none
+		sourceColumn: Freq
+
+		annotation SummarizationSetBy = Automatic
+
+	partition maintenance_schedule = m
+		mode: import
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    maintenance_schedule_ = Dataflow{[entity="maintenance_schedule",version=""]}[Data],
+				    #"Merged Queries" = Table.NestedJoin(maintenance_schedule_, {"id"}, Calibration_date, {"maintenance_schedule_id"}, "Calibration_date", JoinKind.LeftOuter),
+				    #"Expanded Calibration_date" = Table.ExpandTableColumn(#"Merged Queries", "Calibration_date", {"Date Service Completed"}, {"Date Service Completed"}),
+				    #"Added Custom" = Table.AddColumn(#"Expanded Calibration_date", "Freq", each let
+				    Unit = List.Last(Text.Split([frequency_unit], ".")),
+				    DisplayUnit =
+				        if [frequency] = 1 then
+				            if Unit = "years" then "year"
+				            else if Unit = "months" then "month"
+				            else if Unit = "days" then "day"
+				            else Unit
+				        else
+				            Unit
+				in
+				    Text.From([frequency]) & " " & DisplayUnit),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Added Custom",{{"Freq", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

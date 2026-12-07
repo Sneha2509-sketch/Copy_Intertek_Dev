@@ -1,0 +1,126 @@
+table deliverable_reason
+	lineageTag: 358cef0c-b8fa-48e4-85e0-c81f1e35050f
+
+	column id
+		dataType: string
+		lineageTag: 0e06dc4e-1bec-4496-b1d3-31c03f04f9d7
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reason
+		dataType: string
+		lineageTag: 4c07d7b7-eaa1-42a8-a559-e86e188a06f6
+		summarizeBy: none
+		sourceColumn: Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 1a0ffebe-08bd-4012-ad09-7f5c950c1542
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 37b51f52-6fbf-49af-943a-77cc33a20f50
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e14c61b-553d-4d1d-b00c-8c0f0f8d0ffc
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 8a08d1e8-0864-4b22-863c-a196dc28f036
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ed3a6a1e-424e-4ca6-828c-88e6b1f8c77e
+		summarizeBy: none
+		sourceColumn: date_created
+
+		variation Variation
+			isDefault
+			relationship: 83ad247f-d906-4402-8e7d-5240d43b9580
+			defaultHierarchy: LocalDateTable_cb516725-b815-416d-ab65-82d8dc1b2dd7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6c3db13a-279a-4751-b76a-90a55d87a40b
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		variation Variation
+			isDefault
+			relationship: 5ec72505-9548-43cf-ae62-a35664b7d434
+			defaultHierarchy: LocalDateTable_6ed64174-b9d8-4710-a152-dd0816fede8b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column tenant_id
+		dataType: string
+		lineageTag: 9d940a8d-f102-4113-87fb-5b092ae98c9b
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 4d676ba2-f887-4648-82ab-423de68438d2
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: b9d93fd8-7483-448e-b015-728f3f3cd97d
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition deliverable_reason = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    Deliverable_Reason =Dataflow {[entity="deliverable_reason"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Deliverable_Reason,{{"description", "description"}, {"name_text", "Reason"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

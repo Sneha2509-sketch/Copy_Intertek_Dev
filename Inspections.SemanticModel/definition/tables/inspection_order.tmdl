@@ -1,0 +1,236 @@
+table inspection_order
+	lineageTag: 305c98d3-bf00-47a0-81ad-4b6c6c2e8223
+
+	measure 'Total Inspection Orders' = COUNTROWS(inspection_order)
+		formatString: #,0
+		lineageTag: 6654ae69-e9b9-489b-b947-e5900c0cfff4
+
+	column id
+		dataType: string
+		lineageTag: b6cdaf8e-a00e-41ed-aafc-94ea058a012f
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 7a87f1d2-4690-42d3-98b4-649548b043e7
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inspection Order'
+		dataType: string
+		lineageTag: 495ac28c-0fad-48ce-a017-a00f18f3db38
+		summarizeBy: none
+		sourceColumn: Inspection Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 4e67faaa-32ce-4a4b-882a-336a1280bce3
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_number
+		dataType: string
+		lineageTag: e61f04cf-4c0a-4bf3-887b-d95727ff0731
+		summarizeBy: none
+		sourceColumn: order_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_control_number
+		dataType: string
+		lineageTag: ec5cc620-be82-4ae7-8266-5b6432fd8348
+		summarizeBy: none
+		sourceColumn: order_control_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_notes
+		dataType: string
+		lineageTag: c4ec4274-4318-4ee1-88ee-68c03f9472fd
+		summarizeBy: none
+		sourceColumn: order_notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column inspection_order_type_id
+		dataType: string
+		lineageTag: 63868417-2bd2-4cd0-97a3-0d85dd7fbe7d
+		summarizeBy: none
+		sourceColumn: inspection_order_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column inspection_template_id
+		dataType: string
+		lineageTag: 8eba7db9-e089-4852-8c90-6134d8b89d97
+		summarizeBy: none
+		sourceColumn: inspection_template_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column manufacturer_id
+		dataType: string
+		lineageTag: a01fa068-01a3-4202-984e-95b4c1e3ded9
+		summarizeBy: none
+		sourceColumn: manufacturer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column manufacturer_display_name
+		dataType: string
+		lineageTag: 854d74d6-2075-468a-a73b-7f1f6aad3465
+		summarizeBy: none
+		sourceColumn: manufacturer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: a2cc3ad8-9cba-421f-9851-b5075b654aca
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_display_name
+		dataType: string
+		lineageTag: 2bd1c771-3d29-457b-9f0b-8c91380ee09e
+		summarizeBy: none
+		sourceColumn: customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: 99fa2090-7eb7-4dbe-8631-8b55e89ce4f6
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_completed
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bd60625f-ab1e-42bf-b357-8c7a093ce0dc
+		summarizeBy: none
+		sourceColumn: date_completed
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_canceled
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 88802331-a4fe-48af-b75e-987e219170d1
+		summarizeBy: none
+		sourceColumn: date_canceled
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_id
+		dataType: string
+		lineageTag: 57a9e85d-3c2c-4066-9d5d-909cf6197f94
+		summarizeBy: none
+		sourceColumn: request_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 74ecbadf-8596-466c-9c2f-653992b621bc
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column inspector_id
+		dataType: string
+		lineageTag: 49953d4e-0572-4ede-83f3-bb371eb977b7
+		summarizeBy: none
+		sourceColumn: inspector_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_book_id
+		dataType: string
+		lineageTag: 6ee375fa-e503-465e-b260-1fe834277090
+		summarizeBy: none
+		sourceColumn: price_book_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 6cc625dc-5816-4544-bf8b-e60342799a1d
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column manufacturer_customer_code
+		dataType: string
+		lineageTag: 2722678a-289e-43d3-a2b0-1398f417ad94
+		summarizeBy: none
+		sourceColumn: manufacturer_customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_code
+		dataType: string
+		lineageTag: 1ac0ab4a-c9e6-439c-9388-7c45af329dd6
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_of_first_inspection
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8cd2eba4-edab-42ee-b69b-aab95f7780c7
+		summarizeBy: none
+		sourceColumn: date_of_first_inspection
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column auto_renew_inspections
+		dataType: int64
+		formatString: 0
+		lineageTag: 19b9e76b-e2e9-409c-b084-b88cda443cbd
+		summarizeBy: sum
+		sourceColumn: auto_renew_inspections
+
+		annotation SummarizationSetBy = Automatic
+
+	partition inspection_order-3eab7085-ea4b-4cb7-8e91-98aa388f0964 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source = ```
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Inspections_DF")]}[Data],
+				    Inspection_Order =Dataflow {[entity="inspection_order"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Inspection_Order,{{"name_text", "Inspection Order"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"date_of_first_inspection", type date}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"created_by_name", "date_last_updated", "lastupdated_by_name"})
+				    
+				in
+				    #"Removed Columns"
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

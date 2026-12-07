@@ -1,0 +1,25 @@
+table Report_Version
+	lineageTag: 8ef96476-5d58-4d0a-ae8c-69356c1b8cc7
+
+	column Version
+		dataType: string
+		lineageTag: 346d2d2e-5084-46b6-b9cd-1ffcb05fae0d
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Report_Version = m
+		mode: import
+		source =
+				let
+				    Source = #"Version",
+				    #"Converted to Table" = #table(1, {{Source}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Version"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

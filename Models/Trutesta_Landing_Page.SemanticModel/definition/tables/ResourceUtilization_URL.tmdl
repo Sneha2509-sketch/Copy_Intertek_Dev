@@ -1,0 +1,23 @@
+table ResourceUtilization_URL
+	lineageTag: 5152253d-ca7a-4f8c-8dd0-1fbc61e57ba0
+
+	column ResourceUtilization_URL
+		dataType: string
+		lineageTag: dcfe10e9-0ec9-4ddc-a17f-e4e39edc0357
+		summarizeBy: none
+		sourceColumn: ResourceUtilization_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ResourceUtilization_URL = m
+		mode: import
+		source =
+				let
+				    Source = getReportURL("Resource Utilization")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

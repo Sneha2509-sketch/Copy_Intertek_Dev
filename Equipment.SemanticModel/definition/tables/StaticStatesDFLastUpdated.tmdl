@@ -1,0 +1,37 @@
+/// Displays when the DF was last updated
+/// 
+table StaticStatesDFLastUpdated
+	isHidden
+	lineageTag: 4035713a-24f9-46ca-9b17-4fea8845ed8d
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: c8bab8d0-3d4c-4026-b252-c5ed5359f5d0
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition StaticStatesDFLastUpdated = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Static_States_DF")]}[Data],
+				    StaticStatesDFLastUpdated =Dataflow {[entity="StaticStatesDFLastUpdated"]}[Data]
+				in
+				    StaticStatesDFLastUpdated
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

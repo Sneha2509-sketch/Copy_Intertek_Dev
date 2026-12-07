@@ -1,0 +1,23 @@
+table CertificationReviews_URL
+	lineageTag: 4875c169-de7a-4382-8c62-a53142bad5bc
+
+	column CertificationReviews_URL
+		dataType: string
+		lineageTag: bab2adb6-0160-409e-8d1e-dda9c58652bb
+		summarizeBy: none
+		sourceColumn: CertificationReviews_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CertificationReviews_URL = m
+		mode: import
+		source =
+				let
+				    Source = getReportURL("Certification Reviews")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

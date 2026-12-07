@@ -1,0 +1,117 @@
+table work_queue_resource
+	lineageTag: 6b4c0418-a28b-434d-888e-07f964ec6d45
+
+	column id
+		dataType: string
+		lineageTag: f13d960a-ad00-428d-8b07-ed64af847325
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 88cb0336-82af-4395-9a31-2ce1683db5d5
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column work_queue_id
+		dataType: string
+		lineageTag: 3990ade4-7f29-4e74-bed3-47ff59cee9d9
+		summarizeBy: none
+		sourceColumn: work_queue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_id
+		dataType: string
+		lineageTag: acc9e97f-8fde-4671-88c0-6937ac9a440e
+		summarizeBy: none
+		sourceColumn: resource_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_name
+		dataType: string
+		lineageTag: 554c68f4-ca8c-4f25-bb4d-074458514722
+		summarizeBy: none
+		sourceColumn: resource_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c7d5f3de-66c8-4b8f-b290-475f9f4b5750
+		summarizeBy: none
+		sourceColumn: date_created
+
+		variation Variation
+			isDefault
+			relationship: 5db6069c-8810-45e4-866a-c57dfc960bca
+			defaultHierarchy: LocalDateTable_753d1a6b-f8e8-44c8-9855-35d72103a9b4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column created_by_name
+		dataType: string
+		lineageTag: a64c7ec0-3767-4b56-a195-d06ba645bc27
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f9a26b87-d46e-4fca-bbd1-57b670105084
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		variation Variation
+			isDefault
+			relationship: 0bdacfe9-bb18-4833-8c10-d7f85f65af1b
+			defaultHierarchy: LocalDateTable_9c8f12c3-caf4-4d39-9c00-33e1fd24c051.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: eab8f177-9c5a-4ca0-a923-8d3de35d8694
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_name
+		dataType: string
+		lineageTag: 4e9f8873-7782-4b69-8a36-0df916cce62c
+		summarizeBy: none
+		sourceColumn: role_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition work_queue_resource = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    Work_Queue_Resource =Dataflow {[entity="work_queue_resource"]}[Data],
+				    #"Removed Duplicates" = Table.Distinct(Work_Queue_Resource, {"resource_id"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

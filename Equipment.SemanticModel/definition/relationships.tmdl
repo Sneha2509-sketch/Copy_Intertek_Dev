@@ -1,0 +1,102 @@
+relationship 5a6619f8-4acd-4c3f-a4e9-43540536749e
+	fromColumn: equipment.equipment_type_id
+	toColumn: equipment_type.id
+
+relationship 4c336332-4e44-c73e-52e1-ab4bbe548bd1
+	fromColumn: equipment.calibration_category_id
+	toColumn: calibration_category.id
+
+relationship 89ba4f04-6162-82e7-5301-b10798b81e69
+	fromColumn: equipment.status_code
+	toColumn: Equipment_States.Code
+
+relationship b9d84439-e41a-4557-579d-198ed424af2d
+	fromColumn: 'Service Event'.equipment_id
+	toColumn: equipment.id
+
+relationship ddd06082-9a1d-3eb7-33b8-14d109d533cf
+	fromColumn: 'Service Event'.Date
+	toColumn: Calendar.Date
+
+relationship 0ddb31cd-2f60-a797-0220-b452c27f16b1
+	isActive: false
+	fromColumn: 'Service Event'.service_type_id
+	toColumn: service_type.id
+
+relationship 8f2ed098-ac4b-4d6b-93f9-7442865d5d06
+	isActive: false
+	fromColumn: calibration_category.calibration_service_type_id
+	toColumn: service_type.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship b3799ec0-7ff9-4474-ae97-7db33f9bdc42
+	isActive: false
+	fromColumn: service_type.calibration_category_id
+	toColumn: calibration_category.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 6bc97a26-2070-be33-7233-a2b4ea16100a
+	fromColumn: equipment_checkout_log.equipment_id
+	toColumn: equipment.id
+
+relationship d5bc531b-2646-27c1-dd1a-69b661a2d7dd
+	fromColumn: equipment_checkout_log.checkout_type_id
+	toColumn: equipment_checkout_type.id
+
+relationship da133dff-f162-d809-d801-1db94226b8dc
+	fromColumn: equipment_checkout_log.check_out_condition_id
+	toColumn: equipment_check_out_condition.id
+
+relationship 244dbcb1-a3c9-a530-967c-c008190eea6c
+	fromColumn: equipment_checkout_log.created_by_name
+	toColumn: 'Check Out Resource'.email
+
+relationship 65f00cff-9ec7-47f2-e223-abaab4c71726
+	fromColumn: 'Service Event'.service_result_id
+	toColumn: service_result.id
+
+relationship 5ca7cb35-7834-2bbe-5c14-66367e33e71b
+	isActive: false
+	fromColumn: equipment.equipment_location_id
+	toColumn: equipment_location.id
+
+relationship 2b2af84d-69a5-7c19-91d3-97489928602b
+	isActive: false
+	fromColumn: equipment.department_id
+	toColumn: Department.id
+
+relationship bbf7aba7-2dd4-49d9-3d29-3f812279ad50
+	crossFilteringBehavior: bothDirections
+	fromColumn: maintenance_schedule.equipment_id
+	toColumn: equipment.id
+
+relationship d95a58bc-bde8-129a-9de3-6760ad4711f3
+	fromColumn: maintenance_schedule.service_type_id
+	toColumn: service_type.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship a1534298-a8e0-4de2-b65c-356099c2a812
+	isActive: false
+	fromColumn: 'Service Event'.maintenance_schedule_id
+	toColumn: maintenance_schedule.id
+
+relationship e6c2d744-d772-2384-18b5-c7d336f90235
+	fromColumn: equipment_checkout_log.check_in_condition_id
+	toColumn: equipment_check_in_condition.id
+
+relationship 04884225-3e6c-8ab1-50f2-50adbd112fce
+	fromColumn: equipment_source.equipment_id
+	toColumn: equipment.id
+
+relationship b36dc7e6-2fc8-4381-aa36-db32a421d39e
+	crossFilteringBehavior: bothDirections
+	fromColumn: Department.site_id
+	toColumn: site.id
+
+relationship 0edd6d89-3dba-4172-d28c-720a1e6b4e17
+	fromColumn: equipment.site_id
+	toColumn: site.id
+

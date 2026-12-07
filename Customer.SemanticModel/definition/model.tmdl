@@ -1,0 +1,51 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Functions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Main Queries'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Metadata table'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup UUID_Tables
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["customer","finance_system","organization","Customer_DF_DBName","customer_DF_lastupdated","Customer_DF_Version","Resource_DF_DBName","ResourceDFLastUpdated","Resource_DF_Version","environment","Version","Updated_Version","Dataflow_UUID","getDataflowUUID","Workspace_UUID","getWorkspaceUUID","workspace","site","DataflowGen","getSource","getGen2Source"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table customer
+ref table finance_system
+ref table customer_DF_lastupdated
+ref table Updated_Version
+ref table Customer_DF_DBName
+ref table Customer_DF_Version
+ref table Dataflow_UUID
+ref table Workspace_UUID
+ref table Resource_DF_DBName
+ref table Resource_DF_Version
+ref table ResourceDFLastUpdated
+ref table site
+ref table organization
+ref table Calendar
+
+ref cultureInfo en-US
+

@@ -1,0 +1,41 @@
+table Engineer_site
+	lineageTag: bc6bf38b-3bdd-4a89-918d-9adf2f34fa37
+
+	column id
+		lineageTag: a0a439b1-8fb3-4249-ad2e-a4d2dbe69577
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer_site[id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		lineageTag: efefee24-5829-4852-85c7-dbde1727a0cf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer_site[tenant_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_name
+		lineageTag: 61cf44c8-de99-4643-b3d8-06ce54f11c07
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer_site[site_name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		lineageTag: 46349c86-3b0c-4b35-b6f7-cb68bac09424
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer_site[Site]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Engineer_site = calculated
+		mode: import
+		source = 'Reviewer_site'
+
+	annotation PBI_Id = aabb4732b8994a61ad0f15c6007b0075
+

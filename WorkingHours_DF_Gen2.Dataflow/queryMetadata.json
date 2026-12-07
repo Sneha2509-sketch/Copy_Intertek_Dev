@@ -1,0 +1,50 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "WorkingHours_DF",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "7c2d9ebd-9713-405c-95e3-a619e4c02358",
+  "queriesMetadata": {
+    "DBName": {
+      "queryId": "07c94dbc-b782-4ad8-a7ed-63f4aa7b128b",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "Version": {
+      "queryId": "643e2600-adc2-4ae6-adf4-2d2926a1af8c",
+      "queryName": "Version",
+      "loadEnabled": false
+    },
+    "WorkingHoursLastUpdate": {
+      "queryId": "db6e99e2-e3a2-40b7-b2e8-bd68d34274f2",
+      "queryName": "WorkingHoursLastUpdate"
+    },
+    "Working_Hours_DF_DBName": {
+      "queryId": "dfe6df7a-145c-4268-9a93-8aa8dc15bc52",
+      "queryName": "Working_Hours_DF_DBName"
+    },
+    "Working_Hours_DF_Version": {
+      "queryId": "ff123550-4d0b-41d2-a221-4f8fdc995946",
+      "queryName": "Working_Hours_DF_Version"
+    },
+    "deliverable_audit": {
+      "queryId": "8cd05203-ca02-4063-9a1b-80078b644bc8",
+      "queryName": "deliverable_audit"
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"c15722a0-5385-4163-9253-41d246b402c1\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"7c2d9ebd-9713-405c-95e3-a619e4c02358\",\"DatasourceId\":\"ecaa5d8e-8d7d-4a24-a14b-36bebdd0a573\"}"
+    }
+  ]
+}

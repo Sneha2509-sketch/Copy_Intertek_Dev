@@ -1,0 +1,114 @@
+expression Version = "3.0.5" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bf4568a1-0257-4911-b87c-298752e9acab
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression environment = "Intertek" meta [IsParameterQuery=true, List={"SemaTree", "Intertek"}, DefaultValue="SemaTree", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a5bc5b4c-3ef0-4cfd-9d41-8c389152fb63
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression workspace = "TEAM Electrical Applications Reporting (DEV)" meta [IsParameterQuery=true, List={"Trutesta QA", "Trutesta Sandbox", "Trutesta Production", "TEAM Electrical Applications Reporting (DEV)", "TEAM Electrical Applications Reporting (STAGE)", "TEAM Electrical Applications Reporting", "Experimental", "Trutesta Devops"}, DefaultValue="Trutesta QA", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a7d51ee5-bb9f-4c74-b190-2c99c79e23c0
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression getWorkspaceUUID = ```
+		() as text => 
+		let
+		    Source = Workspace_UUID,
+		     _workspace = Text.Trim(workspace),
+		    _environment = Text.Trim(environment),
+		    Filtered_Rows = Table.SelectRows(Source, each ( ([Environment]=environment) and ([Workspace] = workspace))),
+		    SingleRow = if Table.RowCount(Filtered_Rows) = 1 then Filtered_Rows else null
+		in
+		    SingleRow{0}[UUID]
+		```
+	lineageTag: 1d8169bd-7162-4be3-8164-2000f2ab9a1b
+	queryGroup: Functions
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression getDataflowUUID =
+		(dataflow as text) as text =>
+		let
+		    Source = Dataflow_UUID,
+		    Filtered_Rows = Table.SelectRows(Source, each ( ([Environment] = environment) and ([Workspace] = workspace) and ([Dataflow] = dataflow))),
+		    SingleRow = if Table.RowCount(Filtered_Rows) = 1 then Filtered_Rows else null
+		in
+		    if DataflowGen = 1 then Text.From(SingleRow{0}[UUID]) else Text.From(SingleRow{0}[Gen2UUID])
+	lineageTag: a1604777-751b-4653-be1f-c1476ea2783c
+	queryGroup: Functions
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression DataflowGen = 1 meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Number", List = {1, 2}, DefaultValue = 1]
+	lineageTag: 3f283868-02cf-4e87-8f77-e1e846cdeba8
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Number
+
+expression getGen2Source =
+		() as table=>
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		   Workspaces = Source{[Id="Workspaces"]}[Data]
+		in
+		    Workspaces
+	lineageTag: 643e6d00-72fe-4451-9b87-92189b724efc
+	queryGroup: 'Main Queries'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression getSource =
+		() as table =>
+		let
+		    Source = if DataflowGen=1 then PowerBI.Dataflows(null) else getGen2Source()
+		in
+		    Source
+	lineageTag: 2be0063d-bb7e-4ef8-8600-2974e4774d4d
+	queryGroup: 'Main Queries'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression 'Errors in StandardsDFLastUpdate' =
+		let
+		Source = StandardsDFLastUpdate,
+		  #"Detected Type Mismatches" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Source, Table.ColumnsOfType(Source, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "The type of the value does not match the type of the column.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Source, pairs),
+		  #"Added Index" = Table.AddIndexColumn(#"Detected Type Mismatches", "Row Number" ,1),
+		  #"Kept Errors" = Table.SelectRowsWithErrors(#"Added Index", {"Updated Time in UTC"}),
+		  #"Reordered Columns" = Table.ReorderColumns(#"Kept Errors", {"Row Number", "Updated Time in UTC"})
+		in
+		  #"Reordered Columns"
+	lineageTag: efbe387e-828c-46fe-b36d-8a2731504a1c
+	queryGroup: 'Query Errors - 11-02-2026 20:32:29'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

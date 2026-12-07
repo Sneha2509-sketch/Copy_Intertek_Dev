@@ -6,7 +6,7 @@
   "name": "Certificate_Review_DF",
   "queryGroups": [],
   "documentLocale": "en-US",
-  "gatewayObjectId": "891e1d14-f031-4100-8979-91e6e003c5f3",
+  "gatewayObjectId": "7c2d9ebd-9713-405c-95e3-a619e4c02358",
   "queriesMetadata": {
     "Certificate Reviews with Rejections": {
       "queryId": "63dddc35-3560-4a11-adf2-09309033cdcd",
@@ -104,7 +104,7 @@
     {
       "path": "localhost;gbs-trutesta-sandbox-prod",
       "kind": "PostgreSQL",
-      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"e2c28142-3f10-4999-a29b-68530dc78eeb\"}"
+      "connectionId": "{\"ClusterId\":\"7c2d9ebd-9713-405c-95e3-a619e4c02358\",\"DatasourceId\":\"ecaa5d8e-8d7d-4a24-a14b-36bebdd0a573\"}"
     }
   ]
 }

@@ -1,0 +1,57 @@
+table 'Export Fields'
+	lineageTag: b99aa15c-eba0-46e4-9b18-c3fb205d7de6
+
+	column 'Review By'
+		lineageTag: f38a4159-b47a-41fc-93f5-737c37c24a7f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Review By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Review By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review By Fields'
+		isHidden
+		lineageTag: 405c6950-94e3-4916-b221-df58abd6c47b
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Review By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review By Order'
+		isHidden
+		formatString: 0
+		lineageTag: 9a703344-34bd-4e6c-9dc9-8944fefe99e4
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Export Fields' = calculated
+		mode: import
+		source =
+				{
+				    ("Date Approved", NAMEOF('TPQ'[date_approved]), 0),
+				    ("Date Approved by Certification", NAMEOF('TPQ'[date_approved_by_certification]), 1),
+				    ("Engineer", NAMEOF('TPQ'[Engineer]), 2),
+				    ("Organization",NAMEOF('organization'[Organization]),3),
+				    ("Recommendation", NAMEOF('TPQ'[Recommendation]), 4),
+				    ("Review Comments",NAMEOF('TPQ'[review_comments]),5),
+				    ("Project", NAMEOF('TPQ'[project]), 6),
+				    ("Report", NAMEOF('TPQ'[report]), 7),
+				    ("Reviewer", NAMEOF('TPQ'[reviewer]), 8),
+				    ("Standard Description", NAMEOF('TPQ'[standard_description]), 9),
+				    ("Standard Name", NAMEOF('TPQ'[standard_name]), 10)
+				}
+
+	annotation PBI_Id = 13a08ab83fae4a639db3e2804aaeaf1f
+

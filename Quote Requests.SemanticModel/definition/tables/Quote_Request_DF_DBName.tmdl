@@ -1,0 +1,28 @@
+table Quote_Request_DF_DBName
+	lineageTag: 5a99ecb6-cf7d-4574-9a01-56a00101dcc4
+
+	column DBName
+		dataType: string
+		lineageTag: 24cd19eb-3126-42af-899f-c4ecc8061444
+		summarizeBy: none
+		sourceColumn: DBName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Quote_Request_DF_DBName = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Quote_Request_DF")]}[Data],
+				    QuoteRequest_DBName =Dataflow {[entity="Quote_Request_DF_DBName"]}[Data]
+				in
+				    QuoteRequest_DBName
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

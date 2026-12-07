@@ -1,0 +1,172 @@
+relationship fe38e8ae-1ff8-43c9-8a64-0c64356ce531
+	isActive: false
+	fromColumn: organization.site_id
+	toColumn: site.id
+
+relationship 098f23cf-f3f1-41ce-98e9-42d5437cb535
+	crossFilteringBehavior: bothDirections
+	fromColumn: Samples.shipment_id
+	toColumn: Shipments.id
+
+relationship 2d02ff53-e544-4b47-a430-d2be68fdea37
+	fromColumn: Shipments.organization_id
+	toColumn: organization.id
+
+relationship b1865aa3-ebd6-4e13-8a70-b8720bc8dd89
+	isActive: false
+	fromColumn: Shipments.shipment_disposition_type_id
+	toColumn: sample_disposition_type.id
+
+relationship 388d3612-be6d-4243-9fbc-d61c09a2f471
+	fromColumn: Samples.shipment_location_id
+	toColumn: sample_location.id
+
+relationship 3c4e24c9-a059-4cee-9b1e-00ad1ef1e616
+	fromColumn: Shipments.shipment_type_id
+	toColumn: shipment_type.id
+
+relationship d50c91cd-8f33-50f9-4f50-6c8975ae9990
+	fromColumn: Samples.disposition_type_id
+	toColumn: sample_disposition_type.id
+
+relationship 6f4cef31-0ce6-4d8b-86b7-99ba0c362398
+	fromColumn: Samples.required_storage_condition_type_id
+	toColumn: storage_condition_type.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 7ae64216-2be5-4827-bedd-f606e8e64b36
+	isActive: false
+	fromColumn: shipment_type.required_storage_condition_type_id
+	toColumn: storage_condition_type.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship b0f785a6-3a3d-fd82-9575-52e054392330
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: sample_disposition_log_shipment_piece_instance.shipment_piece_id
+	toColumn: Samples.id
+
+relationship 0cf4a77a-7a2d-f117-de53-9583a8eae3b8
+	fromColumn: sample_disposition_log_shipment_piece_instance.sample_disposition_log_id
+	toColumn: sample_disposition_log.id
+
+relationship 986bcec2-f652-d719-f21f-a0142a191494
+	fromColumn: sample_disposition_log.disposal_shipping_carrier_id
+	toColumn: shipment_carrier.id
+
+relationship 8f861b63-d10e-0bd9-5781-2e6c77daa9ae
+	fromColumn: Samples.damage_type_id
+	toColumn: sample_condition_type.id
+
+relationship 4bef297c-65ac-3453-af2c-697e278fb2f9
+	fromColumn: facility.site_id
+	toColumn: site.id
+
+relationship 4e41ac3e-7758-b641-8774-c4f7368f913b
+	crossFilteringBehavior: bothDirections
+	fromColumn: Samples.facility_id
+	toColumn: facility.id
+
+relationship 62f2412f-12a5-682a-d927-d63acc892d57
+	fromColumn: Samples.sample_location_place_id
+	toColumn: sample_location_place.id
+
+relationship a2d68e9c-fbfd-46ce-c2ff-54954f8f31bd
+	fromColumn: SampleAudit_DailySnapshot.id
+	toColumn: Samples.id
+
+relationship 40286750-91e5-bd4b-130f-8085fffbdb96
+	isActive: false
+	fromColumn: SampleAudit_DailySnapshot.Date
+	toColumn: Calendar.Date
+
+relationship 25bac16e-37c2-0387-5868-e5069fa83d65
+	fromColumn: Samples.date_created
+	toColumn: Calendar.Date
+
+relationship 0c71a060-4ef3-9eb1-604d-82d2a98b75a8
+	isActive: false
+	fromColumn: Samples.date_disposition_requested
+	toColumn: Calendar.Date
+
+relationship cd656c6a-7200-9990-b8b8-6b12d2e13fe1
+	isActive: false
+	fromColumn: Samples.date_received
+	toColumn: Calendar.Date
+
+relationship f3490306-2e90-cb9f-355a-49d52837eb85
+	isActive: false
+	fromColumn: Samples.date_scheduled_disposition
+	toColumn: Calendar.Date
+
+relationship 83b0c773-c834-b5af-a477-ca3c94c46469
+	isActive: false
+	fromColumn: Samples.date_shipped
+	toColumn: Calendar.Date
+
+relationship 99401bc4-03c7-cde6-491d-71c792694e8c
+	isActive: false
+	fromColumn: Samples.date_state
+	toColumn: Calendar.Date
+
+relationship 34cec58d-754e-8a7d-6f43-9f4b6fa307ba
+	isActive: false
+	fromColumn: Samples.'Date Destroyed'
+	toColumn: Calendar.Date
+
+relationship 068444e1-f873-dc25-640a-671d0ba0384e
+	fromColumn: Shipments.package_type_id
+	toColumn: package_type.id
+
+relationship c83e4a4f-182b-1013-2653-121db0b90255
+	isActive: false
+	fromColumn: Shipments.transfer_location_when_received_id
+	toColumn: sample_location.id
+
+relationship 615df413-1229-9be3-efb0-e9efce917db0
+	isActive: false
+	fromColumn: Shipments.date_created
+	toColumn: Calendar.Date
+
+relationship 190e7ccc-9a24-8a9b-8834-279f3aebeb78
+	isActive: false
+	fromColumn: Shipments.date_destroyed
+	toColumn: Calendar.Date
+
+relationship ba037be5-4597-a3c2-5e3e-d320ef9eb992
+	isActive: false
+	fromColumn: Shipments.date_received
+	toColumn: Calendar.Date
+
+relationship bd353437-a5aa-e32f-1186-1d9849bf9894
+	isActive: false
+	fromColumn: Shipments.date_shipped
+	toColumn: Calendar.Date
+
+relationship 143235a1-a6ee-315e-4646-2481e808bb5a
+	isActive: false
+	fromColumn: Shipments.date_state
+	toColumn: Calendar.Date
+
+relationship 29b0ec8d-3a60-3ebc-74ae-112cf5481b05
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Samples.id
+	toColumn: LatestLog.sample_piece_id
+
+relationship 74e991de-6c7c-d338-c354-0b29f5f6d658
+	crossFilteringBehavior: bothDirections
+	fromColumn: Sample_Audit.sample_piece_id
+	toColumn: Samples.id
+
+relationship c69829a6-7b7e-91a0-78b1-8d9b0affe05a
+	crossFilteringBehavior: bothDirections
+	fromColumn: chain_of_custody_log.sample_piece_id
+	toColumn: Samples.id
+
+relationship f7c7219e-ed3e-c0e5-ab14-2b0700993445
+	fromColumn: LatestLog.confirmed_receipt_tenant_user_id
+	toColumn: tenant_user.id
+

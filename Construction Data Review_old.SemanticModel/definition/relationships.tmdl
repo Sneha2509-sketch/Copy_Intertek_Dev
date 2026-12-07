@@ -1,0 +1,106 @@
+relationship 11a14aae-89c3-4caf-9248-836cc87a6e3c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_93f29d85-86f4-4d02-adee-50308f7ef95a.Date
+
+relationship 199df060-a12f-4b7e-a069-a3a1cff4c193
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cdr_section_2.date_created
+	toColumn: LocalDateTable_3f6a961f-b8a6-4e44-893a-66696a9ebcef.Date
+
+relationship 6a311e2c-251f-4508-a479-c2dc4cb4dc45
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cdr_section_2.date_last_updated
+	toColumn: LocalDateTable_d027a661-5beb-41a8-9ec0-9df41a5c5059.Date
+
+relationship 641e7014-ba59-43f4-92c4-ec2726325fd8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cdr_section_4.date_created
+	toColumn: LocalDateTable_984dc9f2-83bb-40ed-b131-88c9054582d5.Date
+
+relationship fb39becd-f822-47ea-9bca-e7617fdc6207
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cdr_section_4.date_last_updated
+	toColumn: LocalDateTable_f03d3995-23bf-4a47-94c9-ffb7b6a38404.Date
+
+relationship 0053f0a8-f74d-9c29-aebc-d07c9d677a75
+	crossFilteringBehavior: bothDirections
+	fromColumn: cdr_section_4.cdr_section_2_id
+	toColumn: cdr_section_2.id
+
+relationship 9c49bf33-071d-48b1-829c-7fad6624abb9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CDR_DF_LastUpdated.'Updated Time in UTC'
+	toColumn: LocalDateTable_485758e2-2bd3-495e-bea3-aecceb9efe2d.Date
+
+relationship AutoDetected_e186778b-7c77-4e03-ad68-fa5e88c9a759
+	crossFilteringBehavior: bothDirections
+	fromColumn: cdr_section_2.product
+	toColumn: CDR_Products.product
+
+relationship AutoDetected_425208d2-b0dc-4919-abe1-34cf4f0a71cf
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: CDR_ProductCategoryMap.product
+	toColumn: CDR_Products.product
+
+relationship 3b4b5963-21e6-04d4-de15-2615f6a31319
+	crossFilteringBehavior: bothDirections
+	fromColumn: Marks_of_conformity.id
+	toColumn: cdr_section_4.id
+
+relationship f10f3683-db18-36a3-15b0-862cf52954f7
+	crossFilteringBehavior: bothDirections
+	fromColumn: Marks_of_conformity.'Mark Of Conformity'
+	toColumn: UL_Mark_of_conformity.RawValue
+
+relationship AutoDetected_2a9c2300-b092-4963-b87d-59930316f355
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Cleaned_MOC.RAW_MOC
+	toColumn: ChatGPT_mark_of_conformity.RAW_MOC
+
+relationship 6c2c21f1-3461-d476-fba2-61b55b74bba7
+	fromColumn: Distinct_Marks.'Mark Of Conformity'
+	toColumn: Cleaned_MOC.RAW_MOC
+
+relationship 33bbb9a6-1d33-609d-a000-02f38c6f85f4
+	crossFilteringBehavior: bothDirections
+	fromColumn: Marks_of_conformity.'Mark Of Conformity'
+	toColumn: Cleaned_MOC.RAW_MOC
+
+relationship AutoDetected_46b4602e-68c8-45b3-acbb-81b7a685dcb2
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'CDR_MOC to UL_MOC Map'.'UL MOC Code'
+	toColumn: DIM_UL_MOC.'UL MOC Code'
+
+relationship 33714c15-dbb8-6e65-8cff-242f4333f592
+	crossFilteringBehavior: bothDirections
+	fromColumn: Marks_of_conformity.'Mark Of Conformity'
+	toColumn: 'CDR_MOC to UL_MOC Map'.'CDR Mark of Conformity'
+
+relationship 71233685-2b34-7ee7-114c-42eb5d4648c6
+	crossFilteringBehavior: bothDirections
+	fromColumn: cdr_section_4.component_name
+	toColumn: component_categorization.component_name
+
+relationship c15fbf27-09c0-ddb6-6631-b757f0df052f
+	crossFilteringBehavior: bothDirections
+	fromColumn: cdr_section_4.'manufacturer - Cleaned'
+	toColumn: manufacturer_address.original_manufacturer
+
+relationship AutoDetected_14894191-eac3-4ca8-a07b-23ca2afa9d02
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: manufacturer.original_manufacturer
+	toColumn: manufacturer_address.original_manufacturer
+
+relationship AutoDetected_39ac8089-2930-4639-b223-4a9350ee67cd
+	crossFilteringBehavior: bothDirections
+	fromColumn: component_categorization.component_category
+	toColumn: component_category_rules.component_category
+
+relationship c0d9fe36-c315-940e-2959-147abd1508a9
+	fromColumn: Grouping.Value4
+	toColumn: 'Fields Required'.'Fields Required Fields'
+

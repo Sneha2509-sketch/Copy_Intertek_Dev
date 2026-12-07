@@ -1,0 +1,66 @@
+expression workspace = "TEAM Electrical Applications Reporting (DEV)" meta [IsParameterQuery=true, List={"Trutesta QA", "Trutesta Sandbox", "Trutesta Production", "TEAM Electrical Applications Reporting (DEV)", "TEAM Electrical Applications Reporting (STAGE)", "TEAM Electrical Applications Reporting ", "Experimental"}, DefaultValue="Trutesta QA", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 81d1ab6c-0b92-495d-96e2-f7d24b705668
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression environment = "Intertek" meta [IsParameterQuery=true, List={"SemaTree", "Intertek"}, DefaultValue="SemaTree", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d0326eb8-13db-4248-8a3e-1b539b216c51
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression getWorkspaceUUID = ```
+		() as text => 
+		let
+		    Source = Workspace_UUID,
+		    _workspace = Text.Trim(workspace),
+		    _environment = Text.Trim(environment),
+		    Filtered_Rows = Table.SelectRows(Source, each ( ([Environment]=environment) and ([Workspace] = workspace))),
+		    SingleRow = if Table.RowCount(Filtered_Rows) = 1 then Filtered_Rows else null
+		in
+		    SingleRow{0}[UUID]
+		```
+	lineageTag: 6fe5efb0-8134-4492-858a-e7587a2dccf6
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression getDataflowUUID =
+		(dataflow as text) as text =>
+		let
+		    Source = Dataflow_UUID,
+		    Filtered_Rows = Table.SelectRows(Source, each ( ([Environment] = environment) and ([Workspace] = workspace) and ([Dataflow] = dataflow))),
+		    SingleRow = if Table.RowCount(Filtered_Rows) = 1 then Filtered_Rows else null
+		in
+		    Text.From(SingleRow{0}[UUID])
+	lineageTag: 1c807de1-8da2-4ceb-bced-75f24c725ba1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression StartDate = #date(2024, 1, 1) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+	lineageTag: fc925727-e0f3-40da-bb53-3edf8b1e758b
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Date
+
+expression EndDate = #date(2026, 12, 31) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+	lineageTag: 53fa675b-bd05-4cdb-bb58-731e77de8d26
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Date
+
+expression Version = "1.0.3" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 300e56a4-d799-415a-84a9-3d7dfe8c350a
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

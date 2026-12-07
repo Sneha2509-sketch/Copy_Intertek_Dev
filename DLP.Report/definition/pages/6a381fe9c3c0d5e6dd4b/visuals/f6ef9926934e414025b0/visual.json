@@ -1,0 +1,329 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "f6ef9926934e414025b0",
+  "position": {
+    "x": 10.491803278688524,
+    "y": 0,
+    "z": 0,
+    "height": 720.4371584699453,
+    "width": 1269.5081967213114,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "listing_number"
+                }
+              },
+              "queryRef": "directory_entry.listing_number",
+              "nativeQueryRef": "listing_number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "name_text"
+                }
+              },
+              "queryRef": "deliverable.name_text",
+              "nativeQueryRef": "name_text"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "formatted_marks"
+                }
+              },
+              "queryRef": "directory_entry.formatted_marks",
+              "nativeQueryRef": "formatted_marks"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry_mark"
+                    }
+                  },
+                  "Property": "Mark"
+                }
+              },
+              "queryRef": "directory_entry_mark.Mark",
+              "nativeQueryRef": "Mark"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry_mark"
+                    }
+                  },
+                  "Property": "Match Status"
+                }
+              },
+              "queryRef": "directory_entry_mark.Match Status",
+              "nativeQueryRef": "Match Status"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "243.39652689980596D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "directory_entry.formatted_marks"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "191.00368364126714D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "directory_entry.listing_number"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8111acb19c1be086507e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "deliverable"
+              }
+            },
+            "Property": "certificate_mark"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "deliverable",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "d"
+                              }
+                            },
+                            "Property": "certificate_mark"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "''"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "31824236e494e4538668",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "directory_entry"
+              }
+            },
+            "Property": "listing_number"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8bb2970b9841db606035",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "directory_entry"
+              }
+            },
+            "Property": "formatted_marks"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "directory_entry",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "d"
+                              }
+                            },
+                            "Property": "formatted_marks"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "''"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "3419baa7422225ccad3b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "directory_entry_mark"
+              }
+            },
+            "Property": "Mark"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "99c6eabfb8a186026a7b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "directory_entry_mark"
+              }
+            },
+            "Property": "Match Status"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

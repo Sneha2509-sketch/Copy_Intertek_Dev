@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "Inspections_DF_Gen2",
+    "description": ""
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "03df4e2f-8bbe-9e8e-4f28-0056b176f729"
+  }
+}

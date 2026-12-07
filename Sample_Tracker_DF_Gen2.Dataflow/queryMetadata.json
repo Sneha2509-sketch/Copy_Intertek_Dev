@@ -1,0 +1,119 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "Sample_Tracker_DF",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "7c2d9ebd-9713-405c-95e3-a619e4c02358",
+  "queriesMetadata": {
+    "DBName": {
+      "queryId": "c6b17238-9376-480f-9385-b2320a851061",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "LastAuditTransfer": {
+      "queryId": "f7612323-dc1f-4c52-a295-2bdfb30edfbc",
+      "queryName": "LastAuditTransfer"
+    },
+    "Sample Audit Daily": {
+      "queryId": "c5e076ac-a75f-416f-930f-27643545dde1",
+      "queryName": "Sample Audit Daily"
+    },
+    "Sample_Tracker_DF_DBName": {
+      "queryId": "03fed639-9988-4b48-ba9c-d263c5ad17da",
+      "queryName": "Sample_Tracker_DF_DBName"
+    },
+    "Sample_Tracker_DF_Version": {
+      "queryId": "91fc1815-e3d6-4d78-bae7-03816df8d5fd",
+      "queryName": "Sample_Tracker_DF_Version"
+    },
+    "Sample_old": {
+      "queryId": "2dfe8710-c143-4bca-893f-50077b1ba941",
+      "queryName": "Sample_old",
+      "loadEnabled": false
+    },
+    "Samples": {
+      "queryId": "8d5c9b0f-f604-42dc-99cf-4e15dd880d16",
+      "queryName": "Samples"
+    },
+    "Shipments": {
+      "queryId": "cc208ed0-50e5-45a3-b26a-14fff764e2a0",
+      "queryName": "Shipments"
+    },
+    "Version": {
+      "queryId": "ab2d3663-e649-489f-a908-ca3d7d07e631",
+      "queryName": "Version",
+      "loadEnabled": false
+    },
+    "chain_of_custody_sample_piece": {
+      "queryId": "fe8c695a-4f6c-4bef-8b1e-c949cd72d6f7",
+      "queryName": "chain_of_custody_sample_piece"
+    },
+    "custody_audit_event_policy": {
+      "queryId": "649d1880-cdf7-4b23-a4b4-45d0da5abc7e",
+      "queryName": "custody_audit_event_policy"
+    },
+    "facility": {
+      "queryId": "2ed3efe5-a797-4a3a-a9a5-2d50c7b97560",
+      "queryName": "facility"
+    },
+    "package_type": {
+      "queryId": "c70271bd-b7e9-4d8b-bbf5-26b0560f1213",
+      "queryName": "package_type"
+    },
+    "sample_audit": {
+      "queryId": "faeed514-1e80-471a-8264-d4338dd111fc",
+      "queryName": "sample_audit"
+    },
+    "sample_condition_type": {
+      "queryId": "95743dec-18e2-4cc3-b847-85ff784843be",
+      "queryName": "sample_condition_type"
+    },
+    "sample_disposition_log": {
+      "queryId": "9d085a34-9418-41d2-b9e2-87643e98e0d1",
+      "queryName": "sample_disposition_log"
+    },
+    "sample_disposition_log_shipment_piece_instance": {
+      "queryId": "a42ccb19-2b73-4e5d-9b96-7af5d062a80e",
+      "queryName": "sample_disposition_log_shipment_piece_instance"
+    },
+    "sample_disposition_type": {
+      "queryId": "0a1aee4b-9c7b-4c1b-a6c7-3c7626bfb781",
+      "queryName": "sample_disposition_type"
+    },
+    "sample_location": {
+      "queryId": "f220705c-104a-4834-9d49-3deb5b37f41c",
+      "queryName": "sample_location"
+    },
+    "sample_location_place": {
+      "queryId": "eb46d93b-1b35-4b90-8194-2b49f1dc8e63",
+      "queryName": "sample_location_place"
+    },
+    "shipment_carrier": {
+      "queryId": "45726996-ee57-482e-9cc3-65dad6b7f6a0",
+      "queryName": "shipment_carrier"
+    },
+    "shipment_type": {
+      "queryId": "af8ac44e-f2ae-4978-815a-b6611234d31f",
+      "queryName": "shipment_type"
+    },
+    "storage_condition_type": {
+      "queryId": "b087dac5-0aa2-4344-8ae2-1263aa0ed98c",
+      "queryName": "storage_condition_type"
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"c15722a0-5385-4163-9253-41d246b402c1\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"7c2d9ebd-9713-405c-95e3-a619e4c02358\",\"DatasourceId\":\"ecaa5d8e-8d7d-4a24-a14b-36bebdd0a573\"}"
+    }
+  ]
+}

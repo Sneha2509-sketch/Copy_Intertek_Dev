@@ -1,0 +1,50 @@
+table 'Sample Date Types'
+	lineageTag: cf53ec51-46a6-4e87-a59a-0c158a98fca6
+
+	column 'Sample Date Types'
+		lineageTag: 01579723-e53b-4a5b-a18c-06d3e52dc664
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Sample Date Types Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Sample Date Types Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sample Date Types Fields'
+		isHidden
+		lineageTag: ba01196f-23b0-4f86-a9af-6e35ea52e1cd
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Sample Date Types Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sample Date Types Order'
+		isHidden
+		formatString: 0
+		lineageTag: 86ca5b65-10ac-488d-906b-3138e484aa76
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sample Date Types' = calculated
+		mode: import
+		source =
+				{
+				    ("Date Destroyed", NAMEOF('Samples'[Date Destroyed]), 0),
+				    ("date_created", NAMEOF('Samples'[date_created]), 1),
+				    ("date_disposition_requested", NAMEOF('Samples'[date_disposition_requested]), 2),
+				    ("date_cancelled", NAMEOF('Samples'[date_cancelled]), 3)
+				}
+
+	annotation PBI_Id = 283bf6f076ca420ab7865853434f9e9c
+

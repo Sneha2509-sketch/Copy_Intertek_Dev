@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBIDesktopVersion = 2.123.742.0 (23.11)
+
+annotation PBI_QueryOrder = ["Version","environment","workspace","Report_URL","getReportURL","CertificationReviews_URL","Deliverables_URL","Projects_URL","Schedules_URL","Standards_URL","QuoteRequests_URL","Estimates_URL","Inspections_URL","SampleTracker_URL","Components_URL","DeliverableReviews_URL","ResourceUtilization_URL"]
+
+ref table Report_URL
+ref table CertificationReviews_URL
+ref table Deliverables_URL
+ref table Projects_URL
+ref table Schedules_URL
+ref table Standards_URL
+ref table QuoteRequests_URL
+ref table Estimates_URL
+ref table Inspections_URL
+ref table SampleTracker_URL
+ref table Components_URL
+ref table DeliverableReviews_URL
+ref table ResourceUtilization_URL
+
+ref cultureInfo en-US
+

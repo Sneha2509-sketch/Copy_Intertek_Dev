@@ -1,0 +1,166 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "6e0ae23d1f68caf28cf8",
+  "position": {
+    "x": 9.9555555555555557,
+    "y": 290.13333333333333,
+    "z": 1000,
+    "height": 280.17777777777781,
+    "width": 1161.9555555555555,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificates"
+                    }
+                  },
+                  "Property": "cert_name"
+                }
+              },
+              "queryRef": "Certificates.cert_name",
+              "nativeQueryRef": "cert_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificates"
+                    }
+                  },
+                  "Property": "deliverable_name"
+                }
+              },
+              "queryRef": "Certificates.deliverable_name",
+              "nativeQueryRef": "deliverable_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificates"
+                    }
+                  },
+                  "Property": "ownership_group_id"
+                }
+              },
+              "queryRef": "Certificates.ownership_group_id",
+              "nativeQueryRef": "ownership_group_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ownership_group"
+                    }
+                  },
+                  "Property": "id"
+                }
+              },
+              "queryRef": "ownership_group.id",
+              "nativeQueryRef": "id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ownership_group"
+                    }
+                  },
+                  "Property": "Owner"
+                }
+              },
+              "queryRef": "ownership_group.name_text",
+              "nativeQueryRef": "Owner",
+              "displayName": "Owner"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateRegion_Lookup"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "CertificateRegion_Lookup.Region",
+              "nativeQueryRef": "Region"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "dc7153d7cccf8abc1092",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Certificates"
+              }
+            },
+            "Property": "cert_name"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "c",
+              "Entity": "Certificates",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "c"
+                          }
+                        },
+                        "Property": "cert_name"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'105829054ATL-001A'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+table DeliverableReviews_URL
+	lineageTag: 6616de11-f123-4d09-b19a-d0ed90dd10ee
+
+	column DeliverableReviews_URL
+		dataType: string
+		lineageTag: 62d916b3-6299-48a3-93ee-f622053255a6
+		summarizeBy: none
+		sourceColumn: DeliverableReviews_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DeliverableReviews_URL = m
+		mode: import
+		source =
+				let
+				    Source = getReportURL("Deliverable Reviews")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

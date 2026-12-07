@@ -1,0 +1,53 @@
+/// References equipment condition table
+table equipment_check_out_condition
+	lineageTag: f6e31913-6ff9-4882-b31e-55ff1ec65d0f
+
+	column id
+		dataType: string
+		isHidden
+		lineageTag: 9e217224-2cab-4d55-8071-9efa334dba8a
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Check_out_condtion
+		dataType: string
+		lineageTag: d63aec57-6e40-49f2-85ef-5b6a04204353
+		summarizeBy: none
+		sourceColumn: Check_out_condtion
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		isHidden
+		lineageTag: ba5421dc-8a19-460c-ac45-78cec3bd27fa
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition equipment_check_out_condition = m
+		mode: import
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    equipment_condition = Dataflow{[entity="equipment_condition"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(equipment_condition,{{"name_text", "Check_out_condtion"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

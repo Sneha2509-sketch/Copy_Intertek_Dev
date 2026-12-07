@@ -1,0 +1,49 @@
+table 'Date Fields'
+	lineageTag: 8b1b2d41-cf8f-437c-a753-d301650f68db
+
+	column 'Date Fields'
+		lineageTag: 61eb2ba6-2ce8-4484-ae99-62eea699841b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Date Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Date Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Fields Fields'
+		isHidden
+		lineageTag: c598736a-b408-4b87-8bc6-c5ef6feb5453
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Date Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: d63ece14-dbea-405c-8455-cb3c792b84ac
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Date Fields' = calculated
+		mode: import
+		source =
+				{
+				    ("Date Issued", NAMEOF('deliverable'[Date Issued]), 0),
+				    ("Date Revised", NAMEOF('deliverable'[Date Revised]), 1),
+				    ("Date Expires", NAMEOF('deliverable'[Date Expires]), 2)
+				}
+
+	annotation PBI_Id = 2981277ae0b24ce0aecb8769108c5942
+

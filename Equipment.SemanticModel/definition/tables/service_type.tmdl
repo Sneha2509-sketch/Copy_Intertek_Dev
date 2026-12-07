@@ -1,0 +1,74 @@
+/// The Service Type table is a master/reference table that defines the different types of services that can be performed on equipment assets. These services may include calibration and preventive maintenance
+table service_type
+	lineageTag: f5ad2004-52f8-461d-8405-33e2ed06885b
+
+	column id
+		dataType: string
+		isHidden
+		lineageTag: cb78dd9b-7719-4fe9-aeec-b90d9c235d7b
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Type'
+		dataType: string
+		lineageTag: 0783c240-6835-4753-8ee9-c0a12944aedb
+		summarizeBy: none
+		sourceColumn: Service Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 29a54aac-f8f9-4722-866b-769488601879
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_type_calibration
+		dataType: int64
+		formatString: 0
+		lineageTag: f0e57459-fa95-4255-8c2d-ffdd958e882a
+		summarizeBy: none
+		sourceColumn: is_type_calibration
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column calibration_category_id
+		dataType: string
+		isHidden
+		lineageTag: adee7be9-998e-45d2-b316-bf6c819fb1c2
+		summarizeBy: none
+		sourceColumn: calibration_category_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition service_type = m
+		mode: import
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    service_type = Dataflow{[entity="service_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(service_type,{{"name_text", "Service Type"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

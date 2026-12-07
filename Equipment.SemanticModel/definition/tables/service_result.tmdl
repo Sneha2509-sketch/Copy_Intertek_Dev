@@ -1,0 +1,62 @@
+/// Service Result is a reference table that defines the possible outcomes of maintenance and calibration
+table service_result
+	lineageTag: 2a3f13ac-86c4-4487-b0e2-fe1882874280
+
+	column id
+		dataType: string
+		isHidden
+		lineageTag: 5e4a9da7-f186-4fe9-99a3-e350a247a31d
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Result'
+		dataType: string
+		lineageTag: 4d8b2845-105f-48a2-bcc3-ca60b80f3fc8
+		summarizeBy: none
+		sourceColumn: Service Result
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 9180f781-34b0-4603-9ad7-9f6c5b6ca092
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column compliance_status
+		dataType: string
+		lineageTag: 035cb180-19de-456b-8048-69df59385abe
+		summarizeBy: none
+		sourceColumn: compliance_status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition service_result = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    service_result= Dataflow{[entity="service_result"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(service_result,{{"name_text", "Service Result"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

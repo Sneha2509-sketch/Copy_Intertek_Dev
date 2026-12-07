@@ -1,0 +1,91 @@
+table sample_location_place
+	lineageTag: 9398de41-a7ac-4b61-82b3-7f99c202a917
+
+	column id
+		dataType: string
+		lineageTag: 45fa0f49-c555-42f6-ba89-13a98f3887a9
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 64eb7cce-4fdd-4f65-a623-531b890f1fad
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sample_location_id
+		dataType: string
+		lineageTag: 946c9eba-0e62-4144-81df-4276c4120b38
+		summarizeBy: none
+		sourceColumn: sample_location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shelf
+		dataType: string
+		lineageTag: c37054a8-1c75-4a32-8677-4099a20b912a
+		summarizeBy: none
+		sourceColumn: Shelf
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7b7e0c97-4c20-49ea-94d0-dfd6e2dfdac1
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column created_by_name
+		dataType: string
+		lineageTag: 7f52fce1-916d-42cb-9f06-92c39113432b
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f59a5841-daa3-4e77-b3ab-137636bef3df
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 4489c79b-fecc-4eee-a12c-3a4714592677
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sample_location_place = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Sample_Tracker_DF")]}[Data],
+				    Sample_Location_Place = Dataflow{[entity="sample_location_place"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Sample_Location_Place,{{"name_text", "Shelf"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

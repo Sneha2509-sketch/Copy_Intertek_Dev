@@ -1,0 +1,78 @@
+table OrganizationGoals
+	lineageTag: 98496a67-6dd2-4a8a-8187-b41e52899d8e
+
+	measure Goal =
+			
+			VAR goal_USD =
+			    CALCULATE (
+			        SUMX (
+			            OrganizationGoals,
+			            DIVIDE ( OrganizationGoals[monetary_goal], RELATED ( 'Currency'[exchange_rate] ), 0 )
+			        )
+			    )
+			VAR exchange_rate =
+			    SELECTEDVALUE ( 'Destination Currency'[exchange_rate] )
+			RETURN
+			    exchange_rate * goal_USD
+		lineageTag: 18246542-c200-4ca5-8e7c-bd952010215f
+
+	column id
+		dataType: string
+		lineageTag: 190bd6f0-41d1-451c-9d75-35a2fd14dc9c
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		lineageTag: b5700bbb-1315-4a5f-8a4a-8e9782765dfb
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_period_ends
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6e444978-5cbd-477e-b3fb-89cf5ecfaccb
+		summarizeBy: none
+		sourceColumn: date_period_ends
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: f6a3fcc4-ac23-497b-92fc-9ab352797787
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column monetary_goal
+		dataType: double
+		lineageTag: 7c90a736-c657-457c-8a7a-462c6f4a3dd9
+		summarizeBy: sum
+		sourceColumn: monetary_goal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition OrganizationGoals = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Resource_Utilization_DF")]}[Data],
+				    #"OrganizationGoals" = Dataflow{[entity="organizationGoals"]}[Data]
+				in
+				    #"OrganizationGoals"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

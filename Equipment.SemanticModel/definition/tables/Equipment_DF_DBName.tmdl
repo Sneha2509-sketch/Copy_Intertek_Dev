@@ -1,0 +1,35 @@
+/// Corresponds to the DB it is connected to.
+table Equipment_DF_DBName
+	isHidden
+	lineageTag: 2725d68b-b5b7-44f1-ad2c-586952113bf0
+
+	column DBName
+		dataType: string
+		isHidden
+		lineageTag: 3ca6b6c1-597b-4e69-abee-dcf4c53cf1f9
+		summarizeBy: none
+		sourceColumn: DBName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Equipment_DF_DBName = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    Equipment_DF_DBName =Dataflow {[entity="Equipment_DF_DBName"]}[Data]
+				in
+				    Equipment_DF_DBName
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,38 @@
+expression Version = "1.0.2" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bc663869-9dd8-43b0-bae8-2ddf576f79af
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression environment = "SemaTree" meta [IsParameterQuery=true, List={"SemaTree", "Intertek"}, DefaultValue="SemaTree", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0ab9f9bf-3b93-4671-85b6-438dc8563c91
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression workspace = "Trutesta QA" meta [IsParameterQuery=true, List={"Trutesta QA", "Trutesta Sandbox", "Trutesta Production", "TEAM Electrical Applications Reporting (DEV)", "TEAM Electrical Applications Reporting (STAGE)", "TEAM Electrical Applications Reporting"}, DefaultValue="Trutesta QA", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 251e64fd-2be0-4cab-bdf8-0abcf2588937
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression getReportURL =
+		(report as text) as text =>
+		let
+		    Source = Report_URL,
+		    _workspace = Text.Trim(workspace),
+		    _environment = Text.Trim(environment),
+		    _report=Text.Trim(report),
+		    Filtered_Rows = Table.SelectRows(Source, each ( ([Environment] = environment) and ([Workspace] = workspace) and ([Report_Name] = report))),
+		    SingleRow = if Table.RowCount(Filtered_Rows) = 1 then Filtered_Rows else null
+		in
+		    Text.From(SingleRow{0}[URL])
+	lineageTag: 90d0539a-8dc0-48e4-ac51-927daad53cb3
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+

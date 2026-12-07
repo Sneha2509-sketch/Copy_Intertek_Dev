@@ -1,0 +1,54 @@
+/// The Equipment Type table is a master/reference table that categorizes equipment into standardized types.
+table equipment_type
+	lineageTag: 6f9a4606-3337-4bf1-8feb-dd1d04977be4
+
+	column id
+		dataType: string
+		isHidden
+		lineageTag: bd207171-1588-46c2-80c5-ca79aed871b0
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Equipment Type'
+		dataType: string
+		lineageTag: eae7068a-32d1-49fd-ba21-edd381e1fbe6
+		summarizeBy: none
+		sourceColumn: Equipment Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		isHidden
+		lineageTag: b47425d6-f8f5-469b-9201-69ca293c3655
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition equipment_type = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				   Equipment_Type =Dataflow {[entity="equipment_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Equipment_Type,{{"name_text", "Equipment Type"}})
+				    in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,42 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {},
+  "name": "SampleAuditTable",
+  "queryGroups": [],
+  "documentLocale": "en-GB",
+  "gatewayObjectId": "891e1d14-f031-4100-8979-91e6e003c5f3",
+  "queriesMetadata": {
+    "DBName": {
+      "queryId": "7df4d7f9-fc60-42d0-aa55-83b7391e2780",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "SampleAudit_DailySnapshot": {
+      "queryId": "27d3d138-c226-4d5a-9acb-c07d5ca63920",
+      "queryName": "SampleAudit_DailySnapshot"
+    },
+    "SampleAudit_DailySnapshot_DataDestination": {
+      "queryId": "2f47c0bf-47cb-42a5-8746-fceb1df13fe2",
+      "queryName": "SampleAudit_DailySnapshot_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"c15722a0-5385-4163-9253-41d246b402c1\"}"
+    },
+    {
+      "path": "Warehouse",
+      "kind": "Warehouse",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"681a8637-86fd-4b2f-945b-c9c3d51a215b\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"e2c28142-3f10-4999-a29b-68530dc78eeb\"}"
+    }
+  ]
+}

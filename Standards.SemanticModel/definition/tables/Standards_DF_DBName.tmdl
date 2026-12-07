@@ -1,0 +1,28 @@
+table Standards_DF_DBName
+	lineageTag: aa7de2cf-88c6-4abe-819f-2a00147fe710
+
+	column DBName
+		dataType: string
+		lineageTag: af9edd73-5464-4b94-a266-7101ccbae93a
+		summarizeBy: none
+		sourceColumn: DBName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Standards_DF_DBName = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Standards_DF")]}[Data],
+				    Standards_DF_DBName =Dataflow {[entity="Standards_DF_DBName"]}[Data]
+				in
+				    Standards_DF_DBName
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,40 @@
+table Workspace_UUID
+	lineageTag: 963c2999-6eda-47e0-9f44-2ec7da8d6af4
+
+	column Environment
+		dataType: string
+		lineageTag: e432a35c-1645-433d-a71d-228db57a5a5f
+		summarizeBy: none
+		sourceColumn: Environment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Workspace
+		dataType: string
+		lineageTag: 1add0f0d-34b7-44b7-abf1-b79c98a84459
+		summarizeBy: none
+		sourceColumn: Workspace
+
+		annotation SummarizationSetBy = Automatic
+
+	column UUID
+		dataType: string
+		lineageTag: 4370a65c-6245-496c-9ccf-ebd0c2a2ca97
+		summarizeBy: none
+		sourceColumn: UUID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Workspace_UUID = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("nZFNSwNBDIb/yrInhQbmeybHBRfxIKgtXqSHyUxGFttt2U6hP9+pR9FLD4EkhOd9k3x89Gvex83C3K/6zXKufKqxex1axYVRlqAh5KDAKOcgUJQgdPImEwapTb9d/U1YxznT4dJaJoqiTYlAMWswLANgRIYkMmaLpLTK/2JelkM+pzod5taNsnhUwoO0FsFgEUAkGlMr57WW0ib/mzRejrxMe55r3F0RPobmxULkksBIxIbIBFaRiKUEmVL5QTzNlZfKX1cz4/DcjTtOdZlS3HXD8bhrydXUqXvj42Gp0/zZ3T2M7/dtPIgkVTAMLQIYQgfRWQYkj+1oubAXt0qsN8PjeBVJlrC0L4BQlKFthIBOJXBBCRk4SSZ1m0gbJCZtrDHALhGYyO1IKBq8pOx0Tl462W+33w==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Environment = _t, Workspace = _t, UUID = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Environment", type text}, {"Workspace", type text}, {"UUID", type text}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

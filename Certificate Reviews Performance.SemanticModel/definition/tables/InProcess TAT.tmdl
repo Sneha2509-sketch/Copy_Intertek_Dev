@@ -1,0 +1,86 @@
+table 'InProcess TAT'
+	lineageTag: e276fafb-ccf5-45b3-9eab-4038b71dc004
+
+	measure 'Avg InProcess_TAT' =
+			
+			CALCULATE(AVERAGE('InProcess TAT'[InProcess TAT]),
+			USERELATIONSHIP('InProcess TAT'[date_created],'Calendar'[Date])
+			)
+		lineageTag: 20a20d2c-2ef3-4846-b97a-a1f7ed07b655
+
+	column certificate_review_id
+		dataType: string
+		lineageTag: e8492ba0-0b85-4dda-9efb-7230ac446e51
+		summarizeBy: none
+		sourceColumn: certificate_review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_end
+		dataType: string
+		lineageTag: 842d9203-96e1-4bc2-bf99-ae2eb7d8132e
+		summarizeBy: none
+		sourceColumn: start_end
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 314d36db-df3b-463f-80be-8b1a76867966
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column previous_date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7ab57efc-93dd-4963-883d-86942d62c58b
+		summarizeBy: none
+		sourceColumn: previous_date_created
+
+		variation Variation
+			isDefault
+			relationship: 070ccf6d-e1f8-4dcb-892c-75b5efcac257
+			defaultHierarchy: LocalDateTable_1f7730b9-f1de-4728-ad0b-ed105d34480c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column previous_certificate_review_id
+		dataType: string
+		lineageTag: 6bfcedb8-454c-4abb-868b-b4fcc11ea0f5
+		summarizeBy: none
+		sourceColumn: previous_certificate_review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'InProcess TAT' = NETWORKDAYS('InProcess TAT'[previous_date_created],'InProcess TAT'[date_created])
+		formatString: 0
+		lineageTag: ac510fd9-8f91-4972-a229-a50d1ee29f31
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'InProcess TAT' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Certificate_Review_DF")]}[Data],
+				    #"InProcess TAT" = Dataflow{[entity="InProcess TAT"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(#"InProcess TAT",{{"date_created", type date}, {"previous_date_created", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

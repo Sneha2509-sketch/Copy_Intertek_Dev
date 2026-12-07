@@ -1,0 +1,50 @@
+table Engineer_Organization
+	lineageTag: e9b9da00-8596-4773-a767-5bc3b2d5ba90
+
+	column id
+		lineageTag: 20faf586-4c38-497f-a19e-c51ab92a42b6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer_organization[id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_name
+		lineageTag: 26f038ba-3cc0-468b-b7ed-853374c54a64
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer_organization[organization_name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		lineageTag: 0d200a0f-a0ea-4a4a-b596-ff8f759f95bd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer_organization[site_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Organization
+		lineageTag: 9b624148-845f-4228-9d25-8f6b18009402
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer_organization[Organization]
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		formatString: 0
+		lineageTag: fc783080-3d9d-459f-b17a-6f23b5e74e8d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Reviewer_organization[status]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Engineer_Organization = calculated
+		mode: import
+		source = 'Reviewer_organization'
+
+	annotation PBI_Id = 6a55ae68e03e43d6ac1a7cb34bb742bd
+

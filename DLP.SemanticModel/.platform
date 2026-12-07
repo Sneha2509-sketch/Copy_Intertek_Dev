@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "DLP"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2d7d94fe-9e68-b55b-47d7-e1de045539b7"
+  }
+}

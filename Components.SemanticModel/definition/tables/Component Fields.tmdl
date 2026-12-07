@@ -1,0 +1,79 @@
+table 'Component Fields'
+	lineageTag: f7baab5e-6459-4d57-903f-b8d4b5b04474
+
+	column 'Component Fields'
+		lineageTag: 731c50b2-2a77-4a3a-a3ea-e29ac1db4926
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Export Components Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Export Components Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Export Components Fields Fields'
+		isHidden
+		lineageTag: 6328da2e-15db-4a15-ad0d-c4036cb7be97
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Export Components Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Export Components Fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: c536c01b-02eb-4233-86d4-818580ae250e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Component Fields-98f2e5e5-bb22-4696-85ba-ab1d18dcf8a1' = calculated
+		mode: import
+		source = ```
+				{
+				    ("Actual Model Tested", NAMEOF('Certificate_Critical_Component'[actual_model_tested]), 0),
+				    ("Amount", NAMEOF('Certificate_Critical_Component'[amount_fee]), 1),
+				    ("Applicant Name", NAMEOF('Certificates'[applicant_name]), 2),
+				    ("Canceled User Name",NAMEOF('Critical Components'[processed_by_username]),3),
+				    ("Comments",NAMEOF('Critical Components'[comments]),4),
+				    ("Canceled Reason",NAMEOF('Critical Components'[reason]),5),
+				    ("Certification Body", NAMEOF('CertificationBody_Lookup'[Certification Body]), 6),
+				    ("Certificate Number", NAMEOF('Certificates'[certificate_number]), 7),
+				    ("Component Name", NAMEOF('Certificate_Critical_Component'[Component Name]), 9),
+				    ("Component Code", NAMEOF('Certificate_Critical_Component'[component_code]), 10),
+				    ("Component Model", NAMEOF('Certificate_Critical_Component'[model]), 11),
+				     ("Component Status",NAMEOF('Critical Components'[Component Status]),12),
+				    ("Currency Code", NAMEOF('Certificate_Critical_Component'[currency_iso_code]), 13),
+				    ("Customer Code", NAMEOF('Certificates'[customer_code]), 14),
+				     ("Date Canceled", NAMEOF('Certificate_Critical_Component'[date_canceled]), 15),
+				    ("Date Created",NAMEOF('Certificates'[date_created]),16),
+				    ("Date Marked Exempt", NAMEOF('Certificate_Critical_Component'[date_marked_exempt]), 17),
+				    ("Deliverable Status",NAMEOF('Certificates'[deliverable_status]),18),
+				    ("Frequency", NAMEOF('Certificate_Critical_Component'[frequency_text]), 19),
+				    ("Line Item Code", NAMEOF('Certificate_Critical_Component'[line_item_code]), 20),
+				    ("Manufacturer", NAMEOF('Certificate_Critical_Component'[manufacturer]),21),
+				    ("Photo Number", NAMEOF('Certificate_Critical_Component'[photo_number]), 22),
+				    ("Product Type", NAMEOF('Certificate_Critical_Component'[component_type]), 23),
+				    ("Product",NAMEOF(certificate_product[product_name]),24),
+				    ("Quantity", NAMEOF('Certificate_Critical_Component'[quantity]), 25),
+				    ("Quantity Text", NAMEOF('Certificate_Critical_Component'[quantity_text]), 26),
+				    ("Region", NAMEOF('CertificateRegion_Lookup'[Region]), 27),
+				    ("Owner",NAMEOF(ownership_group[Owner]),28),
+				    ("Report Model",NAMEOF(certificate_model[model_name]),29),
+				    ("Selection Year",NAMEOF('Critical Components'[Selection Year]),30),
+				    ("Testing Location", NAMEOF('Component_Test_Location'[Testing Location]), 31)
+				}
+				
+				```
+
+	annotation PBI_Id = bdd22e0a1b9b43f4bf65da5bceede475
+

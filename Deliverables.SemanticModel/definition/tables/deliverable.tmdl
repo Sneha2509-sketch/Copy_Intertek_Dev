@@ -1,0 +1,562 @@
+table deliverable
+	lineageTag: 5272d6ff-1050-4ade-af7b-b9c458659b95
+
+	measure 'Total Reports' = COUNTROWS('deliverable')
+		formatString: #,0
+		lineageTag: c022cd73-3268-4463-a1ba-8735aaf5fd69
+
+	measure 'Total Not Revised' = ```
+			
+			VAR numRevised = CALCULATE([Total Reports], deliverable[Has Revision] == FALSE())
+			RETURN
+			    IF(
+			        ISBLANK(numRevised), 
+			        0, 
+			        numRevised
+			    )
+			```
+		formatString: #,0
+		lineageTag: 8d2ee1dd-e0ba-46f1-8de8-8ae1fe60a55e
+
+	measure 'Total Revised' =
+			
+			CALCULATE(
+			    [Total Reports],
+			    NOT ISBLANK(deliverable[local_date_revised]),
+			    USERELATIONSHIP(deliverable[local_date_revised],'Calendar'[Date])
+			)
+		formatString: #,0
+		lineageTag: 19cb6a7c-5669-4e5b-93cf-9b30c393198d
+
+	measure 'Total Expired' =
+			
+			CALCULATE(
+			    [Total Reports],
+			    NOT ISBLANK(deliverable[Date Expires]),
+			    USERELATIONSHIP(deliverable[Date Expires],'Calendar'[Date])
+			)
+		formatString: 0
+		isHidden
+		lineageTag: f67b3873-1aef-41d4-bbeb-3b819379afc2
+
+		changedProperty = IsHidden
+
+	measure 'Total to Expire' =
+			
+			VAR numExpired = CALCULATE([Total Reports], deliverable[Date Expires] > TODAY())
+			RETURN
+			    IF(ISBLANK(numExpired), 0, numExpired)
+		formatString: #,0
+		isHidden
+		lineageTag: 33f15b01-4191-4439-8c21-3b032215767e
+
+		changedProperty = IsHidden
+
+	measure 'Total Active Deliverables' =
+			COUNTROWS
+			(
+			    FILTER
+			    (
+			    deliverable,deliverable[deliverable_state]<>"deliverable.state.withdrawn"
+			    )
+			    )
+		formatString: #,0
+		lineageTag: bcce0a1d-2d67-4005-b3b7-8d047b26ce90
+
+	measure 'User Name' = USERNAME()
+		lineageTag: 5fe404c2-ef33-4485-8456-715518c208fb
+
+	measure 'Total deliverables to expire in 30 days' =
+			
+			VAR numExpired = CALCULATE([Total to Expire], deliverable[Date Expires]<TODAY()+30)
+			RETURN
+			    IF(ISBLANK(numExpired), 0, numExpired)
+		formatString: #,0
+		isHidden
+		lineageTag: 403b3912-289d-4b8e-b983-075faa47a790
+
+		changedProperty = IsHidden
+
+	measure 'Total deliverables to expire in 60 days' =
+			
+			VAR numExpired = CALCULATE([Total to Expire], deliverable[Date Expires]<TODAY()+60)
+			RETURN
+			    IF(ISBLANK(numExpired), 0, numExpired)
+		formatString: #,0
+		isHidden
+		lineageTag: b621e8dd-a032-41b2-997d-5b1bde0b7834
+
+		changedProperty = IsHidden
+
+	measure 'Total deliverables to expire in 90 days' =
+			
+			VAR numExpired = CALCULATE([Total to Expire], deliverable[Date Expires]<TODAY()+90)
+			RETURN
+			    IF(ISBLANK(numExpired), 0, numExpired)
+		formatString: #,0
+		isHidden
+		lineageTag: fe01024f-0e5a-4b70-bb38-2acd1d67f7cb
+
+		changedProperty = IsHidden
+
+	measure 'Total deliverables to expire in 120 days' =
+			
+			VAR numExpired = CALCULATE([Total to Expire], deliverable[Date Expires] <TODAY()+120)
+			RETURN
+			    IF(ISBLANK(numExpired), 0, numExpired)
+		formatString: #,0
+		isHidden
+		lineageTag: 555cf444-58dc-48d8-8a85-95b2b54557e7
+
+		changedProperty = IsHidden
+
+	measure 'User Name Principal' = USERPRINCIPALNAME()
+		lineageTag: fa834b4b-af2e-441b-b97f-c604b23b1d86
+
+	measure 'Total Issued' =
+			
+			CALCULATE(
+			    [Total Reports],
+			    NOT ISBLANK(deliverable[local_date_issued]),
+			    USERELATIONSHIP(deliverable[local_date_issued],'Calendar'[Date])
+			)
+		formatString: #,0
+		lineageTag: da53552f-4bb6-4d42-9264-dcb59bb87749
+
+	measure TooltipTrigger = ```
+			"              "
+			
+			```
+		lineageTag: 7b2040b4-7129-47bc-870b-7ecc299c41bf
+
+	measure SelectedDeliverableURL = SELECTEDVALUE('deliverable'[URL])
+		lineageTag: 42bfb370-1e75-4a80-8ea5-2c71b699e0ab
+
+	column id
+		dataType: string
+		lineageTag: ecadb8e9-58e4-4212-bab4-7c438b4f543b
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: dcab9fa1-bfd7-41fa-837d-2ad690497d26
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_type_id
+		dataType: string
+		lineageTag: 94d2f2b0-ebbf-4c0d-95bb-0374bc1ee827
+		summarizeBy: none
+		sourceColumn: deliverable_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transacting_customer_display_name
+		dataType: string
+		lineageTag: 8dd14729-e0c0-48cd-bad8-8831abef2832
+		summarizeBy: none
+		sourceColumn: transacting_customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column receive_customer_display_name
+		dataType: string
+		lineageTag: 5e2985b8-d84b-4f95-b0b0-b9e0bec1aa34
+		summarizeBy: none
+		sourceColumn: receive_customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_state
+		dataType: string
+		lineageTag: 3ed2e2a8-ec82-47b4-9fd7-04e8b1a9613d
+		summarizeBy: none
+		sourceColumn: deliverable_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f8481b48-bec0-4711-a5d0-5596ed6dd1de
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: c023dad5-9789-44e9-b7d9-eb4eaaa082bf
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column is_legacy
+		dataType: int64
+		formatString: 0
+		lineageTag: 18708da5-c63b-4f6c-a269-7585521a9632
+		summarizeBy: sum
+		sourceColumn: is_legacy
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_number
+		dataType: string
+		lineageTag: d3aec462-ce7c-494f-bb4a-49d949a7fe70
+		summarizeBy: none
+		sourceColumn: project_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_withdrawn
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3a5c7751-9439-4c77-8c16-6d3ddb294bbf
+		summarizeBy: none
+		sourceColumn: date_withdrawn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_under_revision
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6584916c-a00c-42cf-9512-34427f3d1477
+		summarizeBy: none
+		sourceColumn: date_under_revision
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column revision_project_number
+		dataType: string
+		lineageTag: 5ea83bc3-d55a-44cc-9792-859708e6b1ac
+		summarizeBy: none
+		sourceColumn: revision_project_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column models
+		dataType: string
+		lineageTag: fe5acaf0-a396-417c-8daf-931437c0c6bb
+		summarizeBy: none
+		sourceColumn: models
+
+		annotation SummarizationSetBy = Automatic
+
+	column engineering_resource_name
+		dataType: string
+		lineageTag: 740d8c14-e303-4e6f-97d5-8a84859273cb
+		summarizeBy: none
+		sourceColumn: engineering_resource_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column reviewer_resource_name
+		dataType: string
+		lineageTag: 9f05e9bf-4b6b-43bc-b7dd-d8bc4d3106da
+		summarizeBy: none
+		sourceColumn: reviewer_resource_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column search_name
+		dataType: string
+		lineageTag: bed3116c-fd5d-4c2e-83b7-ea4224e6ca65
+		summarizeBy: none
+		sourceColumn: search_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuing_organization_name
+		dataType: string
+		lineageTag: 72a2267b-551b-4595-9cf8-5c9185e05df2
+		summarizeBy: none
+		sourceColumn: issuing_organization_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column responsible_organization_name
+		dataType: string
+		lineageTag: 41d3b7a1-e87c-4b32-a449-5ee78dc5d38c
+		summarizeBy: none
+		sourceColumn: responsible_organization_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column reviewer_organization_name
+		dataType: string
+		lineageTag: f1b09c8f-59ca-46d4-8419-d78b5d662235
+		summarizeBy: none
+		sourceColumn: reviewer_organization_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_made_official
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 1d094fd8-4a04-4af8-8bfb-8411565a458a
+		summarizeBy: none
+		sourceColumn: date_made_official
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_hold
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: cc617a25-8699-455a-bffe-eac166811791
+		summarizeBy: none
+		sourceColumn: date_hold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Has Revision' = ```
+			
+			    IF(
+			        ISBLANK(deliverable[Date Revised]),
+			        FALSE(),
+			        TRUE()
+			    )
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3a512e11-1596-4df7-ba87-1803a635cdab
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Report Number'
+		dataType: string
+		lineageTag: 26d8e9ec-72ab-453b-9d86-9c40fdbe03cf
+		summarizeBy: none
+		sourceColumn: Report Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Products
+		dataType: string
+		lineageTag: 6202ce49-9909-4a84-8d5c-80c194c21266
+		summarizeBy: none
+		sourceColumn: Products
+
+		annotation SummarizationSetBy = Automatic
+
+	column Standards
+		dataType: string
+		lineageTag: 7c4a1d4b-b46b-4bc1-b5b8-1eca0871da0a
+		summarizeBy: none
+		sourceColumn: Standards
+
+		annotation SummarizationSetBy = Automatic
+
+	column receiving_customer_code
+		dataType: string
+		lineageTag: 5f4381ec-facc-4166-8547-b20639ea2de3
+		summarizeBy: none
+		sourceColumn: receiving_customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column receive_customer_id
+		dataType: string
+		lineageTag: b9db9bec-272f-47c7-8821-4c0d0781c41f
+		summarizeBy: none
+		sourceColumn: receive_customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Issued'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e08d886e-8e9e-4d01-8d8c-8db6b4c3b6f7
+		summarizeBy: none
+		sourceColumn: Date Issued
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date Revised'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 94b05132-ae8e-4b4f-9df7-943185dfc488
+		summarizeBy: none
+		sourceColumn: Date Revised
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date Expires'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f36bd83a-ecb4-4d45-8925-ad37051b7230
+		summarizeBy: none
+		sourceColumn: Date Expires
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column tag
+		dataType: string
+		lineageTag: f39f8181-e241-4954-af44-45c694140944
+		summarizeBy: none
+		sourceColumn: tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL
+		dataType: string
+		lineageTag: fee92d7c-5973-4ee9-bcda-d22a84ed1855
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column RevisedDiffHours = ```
+			
+			DATEDIFF(deliverable[Date Revised], deliverable[local_date_revised], HOUR)
+			
+			```
+		formatString: 0
+		lineageTag: e10c9c9f-4f0c-42a7-97b0-5bd76a46f9d9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column local_date_issued
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3f1bac4f-5cfe-405e-b570-e8ccdbdf45cf
+		summarizeBy: none
+		sourceColumn: local_date_issued
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column local_date_revised
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 900cd037-dd9e-4cc7-b4bd-a412ea0a3ddc
+		summarizeBy: none
+		sourceColumn: local_date_revised
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column country_iso_code
+		dataType: string
+		lineageTag: 8ad42f50-6ade-4e95-ae07-1d9715d38a72
+		summarizeBy: none
+		sourceColumn: country_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownership_group_id
+		dataType: string
+		lineageTag: ebcd13d1-a93a-4153-8cfd-225352b284d3
+		summarizeBy: none
+		sourceColumn: ownership_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Local Date Issued Month' = FORMAT(deliverable[local_date_issued], "mmmm")
+		lineageTag: defa7ca7-414d-48dc-b6e8-5acfc50394be
+		summarizeBy: none
+		sortByColumn: 'Local Date Issued Month Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Revised Month' = FORMAT(deliverable[local_date_revised], "mmmm")
+		lineageTag: 61f3d30a-e986-4b70-98f8-8cbd73112ad4
+		summarizeBy: none
+		sortByColumn: 'Local Date Revised Month Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Local Date Issued Year' = YEAR('deliverable'[local_date_issued])
+		formatString: 0
+		lineageTag: c0288cd4-ac76-4446-9bb2-c57c75ca86fe
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Local Date Revised Year' = YEAR('deliverable'[local_date_revised])
+		formatString: 0
+		lineageTag: b4d7f03b-2ee5-4812-b32c-07069dc8b0b0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Local Date Issued Month Number' = Month('deliverable'[local_date_issued])
+		formatString: 0
+		lineageTag: f204a1c2-49e9-45ab-ad05-a4392748687b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Local Date Revised Month Number' = Month('deliverable'[local_date_revised])
+		formatString: 0
+		lineageTag: e5779d34-43b6-4e0b-be30-f91fdf8f6506
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column certificate_mark
+		dataType: string
+		lineageTag: bb6cbe03-9b9a-4d16-84e1-8f3bbcc5210f
+		summarizeBy: none
+		sourceColumn: certificate_mark
+
+		annotation SummarizationSetBy = Automatic
+
+	partition deliverable-aecedb0d-80fc-4dcd-a056-553e750c4fd5 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Deliverables_DF")]}[Data],
+				    Deliverable_ =Dataflow {[entity="deliverable"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Deliverable_,{{"products_covered", "Products"}, {"formatted_standards", "Standards"}, {"tag_names", "tag"}, {"name_text", "Report Number"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

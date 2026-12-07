@@ -1,0 +1,346 @@
+table tenant_user
+	lineageTag: 8b443d81-f0e9-4d1c-890c-35e37f7b430f
+
+	measure 'Total Tenant_User' = COUNTROWS(tenant_user)
+		formatString: 0
+		lineageTag: 2122e74b-c419-433c-bd4f-f6c70ff7602b
+
+	measure TooltipTrigger = "              "
+		lineageTag: 124bf7fc-a4f2-45aa-afe0-90e84e58c1db
+
+	measure 'Last Login Date' = ```
+			
+			CALCULATE(
+			    MAX(tenant_user_log[date_created])
+			)
+			
+			```
+		formatString: yyyy-mm-dd
+		lineageTag: 29a37c41-be26-430c-b8ab-88111d837aee
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column id
+		dataType: string
+		lineageTag: 7a691c47-f9f7-4466-9980-7aa9518a6f00
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 4548dc9e-010e-4a69-8bab-8d0730925d53
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column email_address
+		dataType: string
+		lineageTag: 2d98c088-7165-455b-9ff1-e69ecf81a2db
+		summarizeBy: none
+		sourceColumn: email_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: e52db29e-8413-418b-befe-453e3e22cda2
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: d3963c16-f658-470d-8459-cf233b64b752
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_administrator
+		dataType: int64
+		formatString: 0
+		lineageTag: 0890940c-fb13-4982-8a5e-61b2dd48b373
+		summarizeBy: sum
+		sourceColumn: is_administrator
+
+		annotation SummarizationSetBy = Automatic
+
+	column office_phone_number
+		dataType: string
+		lineageTag: 110a60fb-c89e-4841-8dee-6d1c19168f4e
+		summarizeBy: none
+		sourceColumn: office_phone_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column mobile_phone_number
+		dataType: string
+		lineageTag: 1605c649-e466-43da-ab3c-69fd4e9844df
+		summarizeBy: none
+		sourceColumn: mobile_phone_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_title
+		dataType: string
+		lineageTag: b6dd72b5-f262-415d-9e64-51f0c01aa799
+		summarizeBy: none
+		sourceColumn: job_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column extra_contact_information
+		dataType: string
+		lineageTag: a195de3a-72fd-4038-abb5-e1fac510377e
+		summarizeBy: none
+		sourceColumn: extra_contact_information
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_image_file_name
+		dataType: string
+		lineageTag: 3326ae6b-9acb-45ea-9e61-e3e127e40924
+		summarizeBy: none
+		sourceColumn: user_image_file_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: 95f57c35-c743-49d3-96ee-9ea35e6cfbee
+		summarizeBy: sum
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column sso_user_id
+		dataType: string
+		lineageTag: 93685f89-cf1a-4748-bdb0-876d132bfd0e
+		summarizeBy: none
+		sourceColumn: sso_user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a6c9edbf-bd72-4d6b-b64a-e75970f64c8b
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column created_by_name
+		dataType: string
+		lineageTag: 3855e9bc-d7f8-4c88-9df4-d8afa4d1608f
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1608f3ae-9c86-4f47-92c0-8a7fa5f89e0f
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 3c28727d-c08e-4cc6-a25f-83afba7d8248
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: 5fd2d5db-63d9-4398-9ab7-9ce5db163b47
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		lineageTag: e034c63b-d331-443e-acca-ec86b8845616
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_zone
+		dataType: string
+		lineageTag: f55d6639-793d-47f7-91fa-101e1190c24e
+		summarizeBy: none
+		sourceColumn: time_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_invitation_sent
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 51116598-70e6-47fe-a172-6b9490e08465
+		summarizeBy: none
+		sourceColumn: date_invitation_sent
+
+		annotation SummarizationSetBy = Automatic
+
+	column preferred_language_code
+		dataType: string
+		lineageTag: 06b0a81a-3bb0-49f0-94f4-66d5783dac23
+		summarizeBy: none
+		sourceColumn: preferred_language_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_id
+		dataType: string
+		lineageTag: 0851cbc9-efde-4f37-aa3c-f3ae0627024f
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column provisioning_status
+		dataType: string
+		lineageTag: 8d93fcb2-f7ed-4548-a200-8a85e7e9d362
+		summarizeBy: none
+		sourceColumn: provisioning_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_test_account
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d24669e-4afb-4464-b3d5-266032af97aa
+		summarizeBy: sum
+		sourceColumn: is_test_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_display_name
+		dataType: string
+		lineageTag: ef45b8c7-43a9-42ac-8385-559a0947a144
+		summarizeBy: none
+		sourceColumn: organization_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column signature_block
+		dataType: string
+		lineageTag: 6db68e2f-fcac-4fd8-8300-658bd6a05b45
+		summarizeBy: none
+		sourceColumn: signature_block
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User Name'
+		dataType: string
+		lineageTag: 9c4e5a05-0c81-4e6c-beec-fc8e08fe8a10
+		summarizeBy: none
+		sourceColumn: User Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		lineageTag: ff4b3527-fb4f-474d-b342-41f43b087a2e
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_group_id
+		dataType: string
+		lineageTag: 4d902ed8-ba52-4030-91a9-f46170b7185a
+		summarizeBy: none
+		sourceColumn: business_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status =
+			
+			IF(
+			    'tenant_user'[is_active] = 0,
+			    "Inactive",
+			    "Active"
+			)
+		lineageTag: b4604827-2175-42f9-be0f-139171be5e30
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Since Last Login' = ```
+			
+			DATEDIFF(
+			    [Last Login Date],
+			    TODAY(),
+			    DAY
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 2f528579-ed87-47c3-afd6-3a9cd551eb19
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Has Never Logged' =
+			
+			IF([Total Logins]=0,TRUE(),FALSE())
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e1ac59bb-0efd-4b1e-af6b-087b4d28e0e2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column UserApp =
+			Calculate(
+			CONCATENATEX(
+			    VALUES('application'[Application]),
+			    'application'[Application],
+			    ", "
+			),
+			RELATEDTABLE('application')
+			)
+		lineageTag: 6f0728d9-8fe7-4b32-bdb4-0da49e9a17dd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tenant_user = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Tenant_DF")]}[Data],
+				    TenantUser =Dataflow {[entity="tenant_user"]}[Data],
+				    #"Inserted Text Before Delimiter" = Table.AddColumn(TenantUser, "Text Before Delimiter", each Text.BeforeDelimiter([email_address], "@"), type text),
+				    #"Replaced Value" = Table.ReplaceValue(#"Inserted Text Before Delimiter","."," ",Replacer.ReplaceText,{"Text Before Delimiter"}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Replaced Value",{{"Text Before Delimiter", Text.Proper, type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Capitalized Each Word",{{"Text Before Delimiter", "User Name"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"user_name"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,50 @@
+table 'Drill Down Hierarchy'
+	lineageTag: f8096dbe-edd9-4d33-942b-b3db2a646677
+
+	column 'Drill Down Hierarchy'
+		lineageTag: 89e6bcb7-50b2-4bf6-9ea6-dda7e8c78f6a
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Drill Down Hierarchy Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Drill Down Hierarchy Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Drill Down Hierarchy Fields'
+		isHidden
+		lineageTag: d80587b8-8185-4828-b784-a32104287de6
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Drill Down Hierarchy Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Drill Down Hierarchy Order'
+		isHidden
+		formatString: 0
+		lineageTag: cc585648-ec7f-4598-a65e-65317f206d64
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Drill Down Hierarchy' = calculated
+		mode: import
+		source =
+				{
+				    ("Year", NAMEOF('Calendar'[Year]), 0),
+				    ("Month", NAMEOF('Calendar'[Month]), 1),
+				    ("Week of Year", NAMEOF('Calendar'[Week of Year]), 2),
+				    ("Day", NAMEOF('Calendar'[Day]), 3)
+				}
+
+	annotation PBI_Id = 4622e2a7af8f4d4b9a127ed1418bd576
+

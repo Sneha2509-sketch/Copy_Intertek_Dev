@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "64f81aa31a2e16ba8dcb",
+  "position": {
+    "x": 36.016589612325674,
+    "y": 52.173913043478251,
+    "z": 4000,
+    "height": 667.82608695652175,
+    "width": 236.33123647463086,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Page Navigation",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "isHidden": true
+}

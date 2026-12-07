@@ -1,0 +1,53 @@
+table 'Fields Required'
+	lineageTag: 826440e1-ea25-4de4-bd9c-f23ba555681b
+
+	column 'Fields Required'
+		lineageTag: fea75766-3448-4d7b-8480-39e49205245b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Fields Required Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Fields Required Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields Required Fields'
+		isHidden
+		lineageTag: e026ba2a-2340-486c-96cb-75691e1a7dc5
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Fields Required Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields Required Order'
+		isHidden
+		formatString: 0
+		lineageTag: cba984dc-4af4-4b1d-a439-98d3ff6f0aa8
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fields Required' = calculated
+		mode: import
+		source =
+				{
+				    ("CDR Section-2","CDR Section-2" ,0),
+				    ("CDR Section-4","CDR Section-4",1),
+				    ("Product Category Mapping","Product Category Mapping",2),
+				    ("Mark Of Conformity","Mark Of Conformity",3),
+				    ("Component Categorization","Component Categorization",4),
+				    ("Manufacturer Address","Manufacturer Address",5)
+				
+				}
+
+	annotation PBI_Id = 4a54a0233b474c458c2bd3f93ebff9cd
+

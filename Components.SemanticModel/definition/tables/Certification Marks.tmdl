@@ -1,0 +1,45 @@
+table 'Certification Marks'
+	lineageTag: 43054821-ed2d-45f4-ae7b-3784a47a5f96
+
+	column certificate_id
+		dataType: string
+		lineageTag: e010624d-c0cd-4f8f-b7f6-0517af02505d
+		summarizeBy: none
+		sourceColumn: certificate_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column mark_id
+		dataType: string
+		lineageTag: 4a4adb44-d15e-4b59-837e-fc53968f30d9
+		summarizeBy: none
+		sourceColumn: mark_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mark
+		dataType: string
+		lineageTag: 187ca503-b675-4d73-861a-8a51a8695dd7
+		summarizeBy: none
+		sourceColumn: Mark
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Certification Marks-b3526321-71f3-45a5-bb4f-3d368c48cad0' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Component-DF")]}[Data],
+				    CertificateMarks =Dataflow {[entity="certificateMarks"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(CertificateMarks,{{"mark_name", "Mark"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

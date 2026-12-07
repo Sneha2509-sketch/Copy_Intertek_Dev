@@ -1,0 +1,287 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "3aaf7ab7b21c74489b82",
+  "position": {
+    "x": 259.88595293550719,
+    "y": 77.307846759296453,
+    "z": 7000,
+    "height": 626.687013091318,
+    "width": 983.61898642679307,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "listing_number"
+                }
+              },
+              "queryRef": "directory_entry.listing_number",
+              "nativeQueryRef": "Listing Number",
+              "displayName": "Listing Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "applicant_name"
+                }
+              },
+              "queryRef": "directory_entry.applicant_name",
+              "nativeQueryRef": "Applicant",
+              "displayName": "Applicant"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory"
+                    }
+                  },
+                  "Property": "directory"
+                }
+              },
+              "queryRef": "directory.directory",
+              "nativeQueryRef": "Directory",
+              "displayName": "Directory"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "directory_entry.Status",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "date_created"
+                }
+              },
+              "queryRef": "directory_entry.date_created",
+              "nativeQueryRef": "Date Created",
+              "displayName": "Date Created"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "Days Since Created"
+                }
+              },
+              "queryRef": "directory_entry.Days Since Created",
+              "nativeQueryRef": "Days Since Created",
+              "displayName": "Days Since Created"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ownership_group"
+                    }
+                  },
+                  "Property": "Owner"
+                }
+              },
+              "queryRef": "ownership_group.Owner",
+              "nativeQueryRef": "Owner",
+              "displayName": "Owner"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Aging By"
+                    }
+                  },
+                  "Property": "Aging By"
+                }
+              },
+              "index": 1,
+              "length": 6
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "111.70137863307625D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "directory_entry.Days Since Created"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "393.52342089315226D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "directory_entry.applicant_name"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "webURL": {
+              "expr": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "directory_entry"
+                        }
+                      },
+                      "Property": "URL"
+                    }
+                  },
+                  "Function": 3
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "directory_entry.listing_number"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a41d91622b398a509387",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "directory_entry"
+              }
+            },
+            "Property": "Status"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d1",
+              "Entity": "directory_entry",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d1"
+                          }
+                        },
+                        "Property": "Status"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Ready'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Error'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

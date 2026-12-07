@@ -1,0 +1,191 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection475de3dfcd3ce13e8130",
+  "displayName": "Testing Revenue",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filteraf61179668020bedc09b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DestinationCurrency"
+              }
+            },
+            "Property": "currency"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DestinationCurrency",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "currency"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Canadian dollar'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Euro'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Indian rupee'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Swedish krona/kronor'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'United States dollar'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "Pod",
+    "type": "Default",
+    "parameters": []
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'LightGreyGradient.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "LightGreyGradient4553644963399781.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "7D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "355L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "20ab3e6aacb8391003a8",
+      "target": "844fdc03b89ab009bbc0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "20ab3e6aacb8391003a8",
+      "target": "19160dd6c88b370700d6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "364f93a0025a05ede6a7",
+      "target": "844fdc03b89ab009bbc0",
+      "type": "DataFilter"
+    },
+    {
+      "source": "364f93a0025a05ede6a7",
+      "target": "19160dd6c88b370700d6",
+      "type": "DataFilter"
+    },
+    {
+      "source": "364f93a0025a05ede6a7",
+      "target": "20ab3e6aacb8391003a8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "364f93a0025a05ede6a7",
+      "target": "63c4e18f19955ba98d3d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "20ab3e6aacb8391003a8",
+      "target": "63c4e18f19955ba98d3d",
+      "type": "NoFilter"
+    }
+  ]
+}

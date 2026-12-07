@@ -1,0 +1,50 @@
+table 'Revenue By'
+	lineageTag: c93f0d90-49d2-4b94-95bd-988ab9623ff6
+
+	column 'Revenue By'
+		lineageTag: b35a78bc-8f2a-48d1-99c4-53df12d1298f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Revenue By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Revenue By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Revenue By Fields'
+		isHidden
+		lineageTag: 516d1723-35f5-444a-85fb-c95f345f8783
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Revenue By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Revenue By Order'
+		isHidden
+		formatString: 0
+		lineageTag: eefc149c-5ca7-4f82-989a-cc94511b6f76
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Revenue By' = calculated
+		mode: import
+		source =
+				{
+				    ("Project Revenue",NAMEOF('project'[Project Revenue]),0),
+				    ("Invoiced Revenue", NAMEOF('project'[Total Invoiced Revenue]), 1),
+				    ("Non-Invoiced Revenue", NAMEOF('project'[Total Non-Invoiced Revenue]), 2),
+				    ("Unallocated Revenue", NAMEOF('project'[Total Unallocated Revenue]), 3)
+				}
+
+	annotation PBI_Id = 4d0fb00aa4ba4ecfa6fb49d7c60c8ffd
+

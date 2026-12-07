@@ -1,0 +1,76 @@
+table site
+	lineageTag: 4feee7cc-8e91-4d5d-8f2d-c542eafc44f7
+
+	column id
+		dataType: string
+		lineageTag: 0b7759a1-8785-417f-b294-fa45903a2aae
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: f944d14c-d2a6-4e32-8307-5b6033a11592
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_name
+		dataType: string
+		lineageTag: 84f9ab39-5f6c-47d3-a6b0-658e8200aeb9
+		summarizeBy: none
+		sourceColumn: site_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		lineageTag: 1a745806-afd1-40f0-9101-786ae86cf656
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column HasDepartment =
+			
+			If(COUNTROWS(RELATEDTABLE(Department))>0,
+			1,
+			0
+			)
+		formatString: 0
+		lineageTag: 9d3cf9ae-a4e8-4460-afc8-c510c9e5ea95
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 21120765-8bc1-4991-8124-86d5af84ed65
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	partition site = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    Site =Dataflow {[entity="site"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Site,{{"nice_name", "Site"}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Renamed Columns", {"id"}, Department, {"site_id"}, "Department", JoinKind.LeftOuter),
+				    #"Expanded Department" = Table.ExpandTableColumn(#"Merged Queries", "Department", {"Department"}, {"Department.1"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Expanded Department",{{"Department.1", "Department"}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns1", {"id"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

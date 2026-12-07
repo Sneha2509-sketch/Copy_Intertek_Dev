@@ -1,0 +1,80 @@
+table Calendar
+	lineageTag: 4a6c12fc-728a-448d-9ac8-1bd1f2038ebd
+
+	column Date
+		formatString: Long Date
+		lineageTag: 20038bad-dcfc-4db4-89a7-cb67800ded76
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Day = Day('Calendar'[Date])
+		formatString: 0
+		lineageTag: 45a05596-f46f-4914-86ce-e4f1db5c9fe1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Number = Month('Calendar'[Date])
+		formatString: 0
+		lineageTag: 824e41fc-6d48-4649-b9c0-2c39052fe805
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = Year('Calendar'[Date])
+		formatString: 0
+		lineageTag: eceb89b1-b205-431a-9a5f-75ae330e2425
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT('Calendar'[Date],"MMMM")
+		lineageTag: 411eaffe-0e40-4fe5-b780-007477d0c952
+		summarizeBy: none
+		sortByColumn: Month_Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = FORMAT('Calendar'[Date],"\Qq")
+		lineageTag: ea35fe19-8c69-4502-a11b-9e9303b966e2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 303f1982-8098-446b-b9dc-7748284aebd2
+
+		level Year
+			lineageTag: 6ca563e7-db16-4b63-848d-6396d6358b9c
+			column: Year
+
+		level Month
+			lineageTag: 79beb46d-c097-42ee-94bc-36c5d920e517
+			column: Month
+
+		level Quarter
+			lineageTag: cf2f03cd-7ec7-4426-99b9-ad5bd67727ce
+			column: Quarter
+
+		level Day
+			lineageTag: fd48e83e-b4e7-4791-8b9a-f1f079cb9500
+			column: Day
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				VAR startDate=MIN('Resource Capacity'[Date])
+				VAR maxCapacityDate=MAX('Resource Capacity'[Date])
+				VAR maxTaskDate=MAX('Resource_Tasks'[task_date])
+				VAR endDate=MAX(maxCapacityDate,maxTaskDate)
+				VAR Cal=CALENDAR(startDate,endDate)
+				RETURN Cal
+
+	annotation PBI_Id = 29cca05a791c4cacaf1bbdf339430f6a
+

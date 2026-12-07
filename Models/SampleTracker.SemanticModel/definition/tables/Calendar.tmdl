@@ -1,0 +1,83 @@
+table Calendar
+	lineageTag: 95b44417-a271-4561-9f34-3ab4de5ee053
+
+	column Date
+		formatString: Long Date
+		lineageTag: ae561f91-f1d1-472a-80b2-61cde3f62b7f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Day = Day('Calendar'[Date])
+		formatString: 0
+		lineageTag: de83d7a8-2431-4252-a44a-9e6ec5a0208a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR('Calendar'[Date])
+		formatString: 0
+		lineageTag: c9ad058e-7352-40ff-9275-f3de774f97a7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Number = MONTH('Calendar'[Date])
+		formatString: 0
+		lineageTag: b69113ca-a472-4b56-a873-5dff8fa8d632
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT('Calendar'[Date],"MMMM")
+		lineageTag: ef2c927b-e63d-4b82-913b-51a6c17075ff
+		summarizeBy: none
+		sortByColumn: Month_Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter_Number = QUARTER('Calendar'[Date])
+		formatString: 0
+		lineageTag: f0ea7992-4bce-40a9-be81-ffa8c9c2f275
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = FORMAT('Calendar'[Date],"\Qq")
+		lineageTag: ee67a2bd-e8a3-4b76-ac50-863fe150f580
+		summarizeBy: none
+		sortByColumn: Quarter_Number
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: f02f7515-d7ef-4e9f-ac16-0ddc8890dd18
+
+		level Year
+			lineageTag: c7ba9fa6-7582-42d1-a967-7b30e09533c5
+			column: Year
+
+		level Quarter
+			lineageTag: be4ae422-360c-46ca-96b0-fdceeb96ccd4
+			column: Quarter
+
+		level Month
+			lineageTag: 849fd864-508f-416c-8e40-c4e1a1806c0b
+			column: Month
+
+		level Day
+			lineageTag: 01b3256c-db88-4db0-b0a3-8bf7481dcaac
+			column: Day
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				CALENDARAUTO()
+
+	annotation PBI_Id = b9ab0803161e4146aef4d613fdef9302
+

@@ -1,0 +1,44 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Functions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Main Queries'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Metadata Queries'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'UUID Tables'
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Dataflow_UUID","Workspace_UUID","deliverable_audit","Report_Version","Working_Hours_DF_DBName","WorkingHoursLastUpdate","environment","Version","Working_Hours_DF_Version","workspace","getDataflowUUID","getWorkspaceUUID","DataflowGen","getSource","getGen2Source"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table WorkingHoursLastUpdate
+ref table Report_Version
+ref table Working_Hours_DF_DBName
+ref table Working_Hours_DF_Version
+ref table Workspace_UUID
+ref table Dataflow_UUID
+ref table deliverable_audit
+
+ref cultureInfo en-US
+

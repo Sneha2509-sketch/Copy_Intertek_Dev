@@ -1,0 +1,28 @@
+table DeliverableDFLastUpdate
+	lineageTag: 0fe0b2c6-90cb-4263-835b-34713b907926
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7e0ad7c4-97dd-45d5-b8a5-3af1dfa85899
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DeliverableDFLastUpdate = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Deliverables_DF")]}[Data],
+				    DeliverableDFLastUpdate_ = Dataflow{[entity="DeliverableDFLastUpdate",version=""]}[Data]
+				in
+				    DeliverableDFLastUpdate_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

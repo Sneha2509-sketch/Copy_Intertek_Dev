@@ -1,0 +1,66 @@
+table Component_Details
+	lineageTag: 4ecccf25-396e-4aec-8995-c760201e5e51
+
+	column Parameter
+		lineageTag: acee1767-11c7-4bbd-b089-9ee0540e5ebd
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: d4cd323e-aed7-4fc7-93e1-5ab7613498b5
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 13cf5dee-1769-42c0-8955-77ab14fbd9d6
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Component_Details = calculated
+		mode: import
+		source = ```
+				{
+				 ("Cleaned Component Name", NAMEOF('component_categorization'[cleaned_component_name]), 1),
+				    ("Component Category", NAMEOF('component_categorization'[component_category]), 2),
+				    ("Category Group", NAMEOF('component_categorization'[category_group]), 3),
+				    
+				    ("Categorization Notes", NAMEOF('component_categorization'[categorization_note]), 5),
+				    ("Confidence Band", NAMEOF('component_categorization'[Confidence Band]), 6),
+				    ("Confidence Level", NAMEOF('component_categorization'[category_confidence]), 7),
+				    ("Address Type", NAMEOF('manufacturer_address'[address_type]), 8),
+				    ("Country", NAMEOF('manufacturer_address'[country]), 9),
+				    ("Company Address Confidence", NAMEOF('manufacturer_address'[company_address_confidence]), 10),
+				    ("Factory Address Confidence", NAMEOF('manufacturer_address'[factory_address_confidence]), 11),
+				    ("Needs Manual Verification", NAMEOF('manufacturer_address'[needs_manual_verification]), 12),
+				    ("Probable Address", NAMEOF('manufacturer_address'[probable_address]), 13),
+				    ("Reason Address Was Chosen", NAMEOF('manufacturer_address'[reason_address_was_chosen]), 14),
+				    ("Cleaned Manufacturer", NAMEOF('manufacturer_address'[cleaned_manufacturer]), 15),
+				    --("Product",NAMEOF('CDR_ProductCategoryMap'[product]),16),
+				    --("Product Category",NAMEOF('CDR_ProductCategoryMap'[Category]),17),
+				    ("Product SubCategory",NAMEOF('CDR_ProductCategoryMap'[SubCategory]),18)
+				
+				}
+				```
+
+	annotation PBI_Id = f4a4f5149fd14e0db09d40ecc4e3cb5b
+

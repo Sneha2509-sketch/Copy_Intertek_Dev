@@ -1,0 +1,95 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Functions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Main Queries'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Metadata Table'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup UUID_Table
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation PBI_QueryOrder = ["Dataflow_UUID","Workspace_UUID","Certificates","CertificationBody_Lookup","Certificate_Critical_Component","Certification Marks","certificate_model","certificate_product","CertificateRegion_Lookup","Certification States","Certification Tags","Component_Test_Location","Critical Components","Component_DF_DBName","ComponentDFLastUpdate","Component_DF_Version","Currency_DF_DBName","CurrencyDFLastUpdated","Currency_DF_Version","Currency","Report_Version","environment","workspace","Version","getDataflowUUID","getWorkspaceUUID","critical_component_log","DataflowGen","ownership_group","deliverable"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_8ba0d7f8-c032-4832-ac58-715f16ba7303
+ref table CertificateRegion_Lookup
+ref table CertificationBody_Lookup
+ref table 'Critical Components'
+ref table LocalDateTable_00cd1ace-78b9-4815-a88e-46d1169c47a0
+ref table LocalDateTable_4cfdce5e-c659-46d4-81e8-e1eeaa7ee969
+ref table Certificates
+ref table LocalDateTable_7ecf91fc-ef56-4718-a12b-944a3acfe523
+ref table LocalDateTable_cd7c08c5-6e64-477a-903d-66cacd34d106
+ref table LocalDateTable_dfe03174-2867-4f4a-a34b-9b64ef970bb9
+ref table LocalDateTable_6d6a6733-a822-4163-b1b5-e89630d80f46
+ref table 'Certification States'
+ref table 'Certification Marks'
+ref table 'Certification Tags'
+ref table Certificate_Critical_Component
+ref table Component_Test_Location
+ref table 'Component Fields'
+ref table 'Certificates By'
+ref table 'Components By'
+ref table LocalDateTable_a421f729-e4c9-4906-94bd-82a470b3772f
+ref table LocalDateTable_596d13b7-e432-463a-be54-69412523fcd4
+ref table LocalDateTable_80bbd016-0856-480d-ad0e-a71adfd49640
+ref table ComponentDFLastUpdate
+ref table LocalDateTable_b3b12337-683c-43c3-a064-1a23e46823ce
+ref table Currency
+ref table DestinationCurrency
+ref table Report_Version
+ref table Component_DF_DBName
+ref table Component_DF_Version
+ref table Currency_DF_Version
+ref table CurrencyDFLastUpdated
+ref table LocalDateTable_50c0ba06-54a1-4c7a-b73f-54f351e0531d
+ref table Currency_DF_DBName
+ref table Workspace_UUID
+ref table Dataflow_UUID
+ref table certificate_model
+ref table certificate_product
+ref table LocalDateTable_0e34c87a-1dd1-424c-b761-9414e4973757
+ref table LocalDateTable_724dc1e5-841c-456f-b4d7-64d90203d7ba
+ref table Calendar
+ref table LocalDateTable_86cea8d1-30b6-4704-b9c5-4ae637a4486d
+ref table LocalDateTable_33102eea-90f5-461d-92c4-863f93edbd8a
+ref table critical_component_log
+ref table ownership_group
+ref table LocalDateTable_33936d00-2641-4ba4-9b5d-0bafa9701e31
+ref table LocalDateTable_8e30647f-d92d-4ef1-ac4b-446e6dc59254
+ref table deliverable
+ref table LocalDateTable_20a7800b-e6d7-4ef6-a2b0-2f5f55bf0358
+ref table LocalDateTable_08ceb488-37f4-4a0a-89b8-e2e8f7fd05a4
+ref table LocalDateTable_764d40ee-2f45-4c19-87d3-83abee8e7bf2
+ref table LocalDateTable_81db0d5d-1b68-409c-bb23-a7cdc0b4ef2e
+ref table LocalDateTable_b0a739ec-4ed0-46a3-82cd-c99533300ad4
+ref table LocalDateTable_7fed8957-2e8a-42f9-9840-d07b4096bbfb
+ref table LocalDateTable_3857fa76-7df5-4ca3-936e-d94c077cdf0f
+ref table LocalDateTable_1fc6f838-f062-43e1-87a5-16e740ae6b98
+ref table LocalDateTable_37b18f39-e683-4142-a0e2-aace38d63816
+ref table LocalDateTable_02ea9fe2-c399-40dd-a019-f44ee254cd91
+ref table LocalDateTable_0b73fa57-1661-4f33-add3-0b3e334c285f
+
+ref cultureInfo en-US
+

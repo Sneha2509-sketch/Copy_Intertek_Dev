@@ -1,0 +1,149 @@
+table sample_location
+	lineageTag: 3a9ab170-c490-4e41-a609-884a15df365c
+
+	column business_code
+		dataType: string
+		lineageTag: b0d0b7a5-dba3-412d-a8d8-531a97fdf277
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 1e02e297-86f6-4f94-95c6-7b41ea3abb93
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sample_Location
+		dataType: string
+		lineageTag: 75dc8422-9e40-44f0-8291-1920aa543935
+		summarizeBy: none
+		sourceColumn: Sample_Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 19343042-2e85-4072-9c3c-f798d23adb4c
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column id
+		dataType: string
+		lineageTag: 6483ceec-00a4-48ef-b23e-7ec29ef2c773
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: fd5905bd-83c0-41b9-a1f2-24aaa7d28c68
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 1b934028-1ac6-4da3-9ac8-d0db997e4a0c
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column created_by_name
+		dataType: string
+		lineageTag: 15826f2a-a81b-40df-9f79-6cd6ee963f0e
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 03a51e74-9e55-40f2-a809-370a86f73829
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: c434813b-a005-467d-ac35-f20b2d242235
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		lineageTag: 3eede8ab-ff54-47d7-bfc4-865d169589be
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_id
+		dataType: string
+		lineageTag: 2638a02d-8f2a-4054-80a9-765f2e9a09ac
+		summarizeBy: none
+		sourceColumn: facility_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_default_location
+		dataType: int64
+		formatString: 0
+		lineageTag: d047faad-baab-4af8-99ae-3866ca253ac7
+		summarizeBy: none
+		sourceColumn: is_default_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column sample_location_type_id
+		dataType: string
+		lineageTag: 50f7a2bb-92a2-45b7-823b-0ecfd0fc39cd
+		summarizeBy: none
+		sourceColumn: sample_location_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column group_notification_email_address
+		dataType: string
+		lineageTag: ffed96f6-dd97-460c-9694-92459571974b
+		summarizeBy: none
+		sourceColumn: group_notification_email_address
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sample_location = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Sample_Tracker_DF")]}[Data],
+				    Sample_Location=Dataflow {[entity="sample_location"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Sample_Location,{{"name_text", "Sample_Location"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

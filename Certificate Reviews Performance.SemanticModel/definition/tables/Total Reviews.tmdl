@@ -1,0 +1,49 @@
+table 'Total Reviews'
+	lineageTag: 229b9ea9-67b9-4f00-b7a8-74dacdfb2408
+
+	column 'Total Reviews '
+		lineageTag: d6ce9434-8822-4d35-8b9b-4741df808f1f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Total Reviews  Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Total Reviews  Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Reviews  Fields'
+		isHidden
+		lineageTag: a5aebc1a-ff18-42ed-ad23-da366bb87c90
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Total Reviews  Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Reviews  Order'
+		isHidden
+		formatString: 0
+		lineageTag: 51e71fb6-f70c-417d-9d8b-abfea62536cd
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Total Reviews' = calculated
+		mode: import
+		source =
+				{
+				    ("Avg TAT", NAMEOF('certificate_review'[Avg TAT]), 0),
+				    ("Total Approved Reviews", NAMEOF('certificate_review'[Total Approved Reviews]), 1),
+				    ("Total Rejected_Reviews", NAMEOF('Rejected Certificate Reviews'[Total Reviews Rejected]), 2)
+				}
+
+	annotation PBI_Id = 864a7b0db41a49c691888879e512ad01
+

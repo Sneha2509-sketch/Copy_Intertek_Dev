@@ -1,0 +1,366 @@
+/// The Equipment table stores information about physical assets and equipment used within the organization. It contains identifying details, location information, ownership, status, maintenance settings, and lifecycle tracking data for each piece of equipment.
+table equipment
+	lineageTag: 4cf7b77d-15ca-499d-b33f-da62b48fa11d
+
+	measure 'CalibrationDue Within 30 Days Using Eqpt' =
+			
+			CALCULATE(
+			    COUNT('maintenance_schedule'[equipment_id]),
+			       NOT ISBLANK( maintenance_schedule[Days Service Due]) &&
+			        maintenance_schedule[Days Service Due] <=30,
+			        service_type[is_type_calibration]=1
+			    )
+		formatString: 0
+		isHidden
+		lineageTag: 1ed8e5d3-a887-4c2f-97f5-304b3fff0b73
+
+		changedProperty = IsHidden
+
+	measure 'Calibration Due within 60 Days Using equpt' =
+			
+			CALCULATE(
+			    COUNT('maintenance_schedule'[equipment_id]),
+			       NOT ISBLANK( maintenance_schedule[Days Service Due]) &&
+			        maintenance_schedule[Days Service Due] <= 60,
+			        service_type[is_type_calibration]=1
+			    )
+		formatString: 0
+		isHidden
+		lineageTag: 251678fc-e18a-401d-b5ed-f649ef6b4b20
+
+		changedProperty = IsHidden
+
+	column equipment_type_id
+		dataType: string
+		isHidden
+		lineageTag: 8c48f8d3-fb5c-4c3e-95e4-30be150f1a18
+		summarizeBy: none
+		sourceColumn: equipment_type_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_location_id
+		dataType: string
+		isHidden
+		lineageTag: 34f1a6a8-8a4f-4d8f-9e40-0b47a09ac6e0
+		summarizeBy: none
+		sourceColumn: equipment_location_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_id
+		dataType: string
+		isHidden
+		lineageTag: a8fd8df3-3e9a-41fd-be0b-a3022fa39b7f
+		summarizeBy: none
+		sourceColumn: resource_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 6fef8cc4-1982-4903-8547-b654f6299e0f
+		summarizeBy: none
+		sourceColumn: Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		isHidden
+		lineageTag: ff82e31d-58fe-4510-9974-eccac4ced08b
+		summarizeBy: none
+		sourceColumn: Description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bc147cc0-8a63-4cfe-b640-a6edcb78f023
+		summarizeBy: sum
+		sourceColumn: status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column manufacturer_name
+		dataType: string
+		lineageTag: 019a1f4c-54c2-4196-9426-bb23789dd9ac
+		summarizeBy: none
+		sourceColumn: manufacturer_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Model#
+		dataType: string
+		lineageTag: 0ee10846-5565-4d00-9880-0e905f56e871
+		summarizeBy: none
+		sourceColumn: Model#
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Serial#
+		dataType: string
+		lineageTag: 33edeacd-9e41-48df-a495-c1f4259bc09d
+		summarizeBy: none
+		sourceColumn: Serial#
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2a22bbb6-5056-4b8f-8ad9-fab3c381f239
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column organization_id
+		dataType: string
+		isHidden
+		lineageTag: 7a1d92ad-4c64-4655-9d79-3c6f42ef9e64
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Activated'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8730cd36-9982-4e5d-bb29-2f5c278d9582
+		summarizeBy: none
+		sourceColumn: Date Activated
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Date Retired'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e11f8be2-21c9-443a-9784-c841260d7fa3
+		summarizeBy: none
+		sourceColumn: Date Retired
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Current Usage'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8482d5c3-c7d8-46ae-ab03-c48b8bb2c17d
+		summarizeBy: sum
+		sourceColumn: Current Usage
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_code
+		dataType: string
+		isHidden
+		lineageTag: ba622185-00df-4a36-8c7a-d7747a89dc2d
+		summarizeBy: none
+		sourceColumn: status_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Has Resource' = ```
+			
+			VAR _Noblanks=TRIM(equipment[resource_id])
+			VAR _numcharacters=LEN(_Noblanks)
+			return 
+			IF(_numcharacters=0,FALSE(),TRUE())
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c5bbd94e-9e09-4ce5-8ba3-820d2c4a773c
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column calibration_category_id
+		dataType: string
+		isHidden
+		lineageTag: e4de91b5-eb72-4394-9858-c56b2c97d8b8
+		summarizeBy: none
+		sourceColumn: calibration_category_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Auto Recommend Service'
+		dataType: string
+		isHidden
+		lineageTag: 138fc0d4-3606-49f0-9f22-d58a8578aa44
+		summarizeBy: none
+		sourceColumn: Auto Recommend Service
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Verify Before Use'
+		dataType: string
+		lineageTag: 8a57e5eb-b8a6-495f-9968-b99bb1265732
+		summarizeBy: none
+		sourceColumn: Verify Before Use
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Available for Timesheet'
+		dataType: string
+		lineageTag: 237d4273-6e15-4995-85b3-8517ab31db1c
+		summarizeBy: none
+		sourceColumn: Available for Timesheet
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_tag
+		dataType: string
+		lineageTag: f7a2e8d8-0b8f-4e92-9ba4-adba4cfeaf2c
+		summarizeBy: none
+		sourceColumn: asset_tag
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id
+		dataType: string
+		isHidden
+		lineageTag: 16015fcf-2644-4afc-ae19-e4a6834a3293
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL
+		dataType: string
+		lineageTag: 775071ea-6656-4576-8881-3e66dd676625
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: URL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column department_id
+		dataType: string
+		isHidden
+		lineageTag: 2f019ee2-ce17-4dba-836f-b7e73edcd6f2
+		summarizeBy: none
+		sourceColumn: department_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_status_code
+		dataType: string
+		lineageTag: 7efdf917-7747-47c9-85fa-36828667f687
+		summarizeBy: none
+		sourceColumn: sub_status_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		isHidden
+		lineageTag: 4c29797a-6c07-4728-a578-99a09d9f4cf0
+		summarizeBy: none
+		sourceColumn: site_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition equipment = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    Equipment =Dataflow {[entity="equipment"]}[Data],
+				    #"Sorted Rows" = Table.Sort(Equipment,{{"date_created", Order.Descending}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Sorted Rows",{{"name_text", "Name"}, {"description", "Description"}, {"equipment_type_id", "Equipment Type"}, {"model_no", "Model#"}, {"serial_no", "Serial#"}, {"date_active", "Date Activated"}, {"date_retired", "Date Retired"},  {"current_usage", "Current Usage"}, {"auto_recommend_maintenance", "Auto Recommend Service"}, {"verify_before_use", "Verify Before Use"},  {"available_timesheet", "Available for Timesheet"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Auto Recommend Service", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","0","No",Replacer.ReplaceText,{"Auto Recommend Service"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","1","Yes",Replacer.ReplaceText,{"Auto Recommend Service"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value1",{{"Verify Before Use", type text}}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Changed Type1","0","No",Replacer.ReplaceText,{"Verify Before Use"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","1","Yes",Replacer.ReplaceText,{"Verify Before Use"}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Replaced Value3",{{"Available for Timesheet", type text}}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Changed Type3","0","No",Replacer.ReplaceText,{"Available for Timesheet"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","1","Yes",Replacer.ReplaceText,{"Available for Timesheet"}),
+				    #"Added Custom" = Table.AddColumn(#"Replaced Value7", "URL", each Text.Format(URL, {[id]})),
+				    #"Extracted Text After Delimiter1" = Table.TransformColumns(#"Added Custom", {{"sub_status_code", each Text.AfterDelimiter(_, ".", 2), type text}}),
+				    #"Capitalized Each Word1" = Table.TransformColumns(#"Extracted Text After Delimiter1",{{"sub_status_code", Text.Proper, type text}}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Capitalized Each Word1","."," ",Replacer.ReplaceText,{"sub_status_code"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Replaced Value8",{{"Equipment Type", "equipment_type_id"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

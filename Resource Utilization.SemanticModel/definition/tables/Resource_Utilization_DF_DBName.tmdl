@@ -1,0 +1,28 @@
+table Resource_Utilization_DF_DBName
+	lineageTag: 7e526704-540e-45db-a874-83e501fd5474
+
+	column DBName
+		dataType: string
+		lineageTag: 588fd80f-0298-448c-84f1-80ccfe05ecbc
+		summarizeBy: none
+		sourceColumn: DBName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Resource_Utilization_DF_DBName = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_Utilization_DF")]}[Data],
+				    Resource_Utilization_DF_DBName =Dataflow {[entity="Resource_Utilization_DF_DBName"]}[Data]
+				in
+				    Resource_Utilization_DF_DBName
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

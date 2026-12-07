@@ -1,0 +1,112 @@
+table skill_level
+	lineageTag: ac20ed4e-89c7-44d0-92d5-90c81133c500
+
+	column id
+		dataType: string
+		lineageTag: cf9180a3-b0ca-4790-a0cd-f22878676a3b
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 8c2432fe-ff74-4c43-87cc-ea2fb581c75b
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Skill Level'
+		dataType: string
+		lineageTag: f3e734b7-44c3-4772-b176-8a3fdd8b2740
+		summarizeBy: none
+		sourceColumn: Skill Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 422c2e21-6c42-40e3-acc3-f650f69a0e83
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 1cee6ef1-eb41-4db5-bd7f-f3f5ff348586
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f0272ca-264a-431e-bd5b-a32820b6d535
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3dde3379-31ce-4d33-a680-7f57ed46579e
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 6dc53924-085a-44ec-9201-3373ab9f4804
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a50005e6-cfd8-4217-a1a9-d0fa0a2c5b5d
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 85a76c18-289e-4a02-b065-268e4bb775c5
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column skill_level_key
+		dataType: int64
+		formatString: 0
+		lineageTag: de4d1865-05a3-4c88-b99e-6d0683d5a689
+		summarizeBy: none
+		sourceColumn: skill_level_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition skill_level = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    skill_level = Dataflow{[entity="skill_level"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(skill_level,{{"name_text", "Skill Level"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

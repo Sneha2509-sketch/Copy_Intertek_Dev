@@ -1,0 +1,35 @@
+/// Displays the database to which Resource DF is currently connected .
+table Resource_DF_DBName
+	isHidden
+	lineageTag: cc44d64c-d1e1-45bc-92eb-4660fa732252
+
+	column DBName
+		dataType: string
+		isHidden
+		lineageTag: a2c0fec5-e5d2-4550-8c34-925f4804b700
+		summarizeBy: none
+		sourceColumn: DBName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Resource_DF_DBName = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    Resource_DF_DBName =Dataflow {[entity="Resource_DF_DBName"]}[Data]
+				in
+				    Resource_DF_DBName
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

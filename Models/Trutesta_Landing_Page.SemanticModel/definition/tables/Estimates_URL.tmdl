@@ -1,0 +1,23 @@
+table Estimates_URL
+	lineageTag: 3e4bee98-aaf6-4abe-9f1e-727bea137401
+
+	column Estimates_URL
+		dataType: string
+		lineageTag: 2d0827e5-84bf-4def-949e-e97e7639f396
+		summarizeBy: none
+		sourceColumn: Estimates_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Estimates_URL = m
+		mode: import
+		source =
+				let
+				    Source = getReportURL("Estimates")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

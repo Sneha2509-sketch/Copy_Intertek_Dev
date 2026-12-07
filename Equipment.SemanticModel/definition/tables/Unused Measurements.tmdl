@@ -1,0 +1,148 @@
+/// Measurements created but not used inside the model
+/// 
+table 'Unused Measurements'
+	isHidden
+	lineageTag: c9b37061-d743-41cf-8af5-8ab1d8b063f9
+
+	measure 'Calibration Overdue' = ```
+			
+			CALCULATE(
+			    COUNTROWS('equipment'),
+			        maintenance_schedule[date_calculated_service_due] < TODAY() &&
+			        ISBLANK(maintenance_schedule[Date Service Completed]),
+			        service_type[is_type_calibration]=1
+			    )
+			
+			```
+		formatString: 0
+		isHidden
+		lineageTag: 89773d63-4796-4bdb-99f4-cbd7a0ddf353
+
+	measure 'Calibration Overdue Using MS' =
+			
+			CALCULATE(
+			    COUNTROWS('maintenance_schedule'),
+			        maintenance_schedule[date_calculated_service_due] < TODAY() &&
+			        ISBLANK(maintenance_schedule[Date Service Completed]),
+			        service_type[is_type_calibration]=1
+			    )
+		formatString: 0
+		isHidden
+		lineageTag: a08e89aa-99df-4da9-8c19-936363e2ffb8
+
+		changedProperty = IsHidden
+
+	measure 'CalibrationDue Within 30 Days Using MS' =
+			
+			CALCULATE(
+			    COUNTROWS('maintenance_schedule'),
+			       NOT ISBLANK( maintenance_schedule[Days Service Due]) &&
+			        maintenance_schedule[Days Service Due] <=30,
+			        service_type[is_type_calibration]=1
+			    )
+		formatString: 0
+		isHidden
+		lineageTag: 479123ce-8fad-4bb5-bba0-1ceaf5973e3f
+
+		changedProperty = IsHidden
+
+	measure 'CalibrationDue Within 60 Days Using MS' =
+			
+			CALCULATE(
+			    COUNTROWS('maintenance_schedule'),
+			       NOT ISBLANK( maintenance_schedule[Days Service Due]) &&
+			        maintenance_schedule[Days Service Due] <=60,
+			        service_type[is_type_calibration]=1
+			    )
+		formatString: 0
+		isHidden
+		lineageTag: 49b1eb36-6e63-459f-a6b1-5736823563db
+
+		changedProperty = IsHidden
+
+	/// Counts the number of maintenance schedule records where the schedule status code matches a specific value and the related equipment has one of the specified status codes.
+	measure TotalEquipment = ```
+			
+			CALCULATE(
+			    COUNTROWS('maintenance_schedule'),
+			    'maintenance_schedule'[status_code] = "maintenance.state.pending",
+			    FILTER(
+			        RELATEDTABLE('equipment'),
+			        'equipment'[status_code] IN {
+			            "equipment.state.available", 
+			            "equipment.state.requires.service"
+			        }
+			    )
+			)
+			
+			
+			```
+		formatString: 0
+		lineageTag: 1ace32d9-0e00-4419-8d84-7269f69a91d0
+
+		changedProperty = IsHidden
+
+	/// Counts the number of equipment records that are pending by filtering to specific equipment status codes and a specified maintenance schedule status.
+	measure TotalPendingEquipment = ```
+			
+			CALCULATE(
+			    COUNTROWS('Equipment'),
+			    'maintenance_schedule'[status_code] = "maintenance.state.pending",
+			    'equipment'[status_code] IN {
+			        "equipment.state.available", 
+			        "equipment.state.requires.service"
+			    }
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 1a3c5d7a-c268-4692-b1fd-6392a65c2090
+
+		changedProperty = IsHidden
+
+	measure 'Count of Services' = ```
+			
+			COUNTROWS('Service Event')
+			    
+			
+			
+			```
+		formatString: 0
+		lineageTag: 38bdbb5c-8e2e-405e-a8ed-842344472660
+
+		changedProperty = IsHidden
+
+	measure 'Equipment_Calibration_Overdue Using eqpt' =
+			
+			CALCULATE(
+			    COUNT('maintenance_schedule'[equipment_id]),
+			    'maintenance_schedule'[date_calculated_service_due] < TODAY(),
+			    ISBLANK('maintenance_schedule'[Date Service Completed]),
+			    'service_type'[is_type_calibration] = 1)
+		formatString: 0
+		lineageTag: 7c08d1f2-f0ed-452e-a908-2a76aa74f009
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: dc3b47d7-e289-4ca8-90ea-d99761f71e26
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Unused Measurements' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = ca3cb1a077714695a64ed9c725b0d8b5
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":"{}"}
+
+	annotation 277cc1b9-af89-4597-8e15-cacc25c0886b = ```
+			An Evaluate statement cannot return a table without columns.
+			The current operation was cancelled because another operation in the transaction failed.
+			
+			```
+

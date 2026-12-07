@@ -1,0 +1,37 @@
+/// Shows the dataflow version number
+/// 
+/// 
+table Equipment_DF_Version
+	isHidden
+	lineageTag: 13ad34f7-ab24-485f-b2a0-88efd978dcce
+
+	column Version
+		dataType: string
+		isHidden
+		lineageTag: 0e834ecc-3fdc-4bf1-8fde-aadd2daadec3
+		summarizeBy: none
+		sourceColumn: Version
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Equipment_DF_Version = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    Equipment_DF_Version =Dataflow {[entity="Equipment_DF_Version"]}[Data]
+				in
+				    Equipment_DF_Version
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,23 @@
+table 'Invoked Function'
+	lineageTag: 6386d235-e32b-466e-b2b7-735a1984392c
+
+	column 'Invoked Function'
+		dataType: string
+		lineageTag: a595ee44-ff17-4a30-bc91-bf0a21fe82c7
+		summarizeBy: none
+		sourceColumn: Invoked Function
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Invoked Function' = m
+		mode: import
+		source =
+				let
+				    Source = getDataflowUUID("Sample_Tracker_DF")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

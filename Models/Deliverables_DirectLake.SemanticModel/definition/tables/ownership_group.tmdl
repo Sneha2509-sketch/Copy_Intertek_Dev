@@ -1,0 +1,116 @@
+table ownership_group
+	lineageTag: 57457d71-c32a-4f0d-aa0e-14d7e1c37b41
+	sourceLineageTag: [dbo].[ownership_group]
+
+	column id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fb0bc640-07cd-4d39-9324-fca2b535d411
+		sourceLineageTag: id
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6dd144d9-98db-4c55-9921-078720f60229
+		sourceLineageTag: tenant_id
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_text
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 01f91d5a-e0ae-4bd8-8eb1-ef91a8d60716
+		sourceLineageTag: name_text
+		summarizeBy: none
+		sourceColumn: name_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 97b26a0a-75bf-48a5-9848-4242b6e1b3fb
+		sourceLineageTag: business_code
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 10fb153b-67c9-4088-b2a1-069efe92dfcb
+		sourceLineageTag: description
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 4dd73991-3375-40e1-911e-5854927d0339
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 496a3a16-e3df-4800-a436-9d62a368d380
+		sourceLineageTag: date_created
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b044e5b6-7066-42f6-ba6b-d305a9bd8468
+		sourceLineageTag: created_by_name
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: e75ae9b1-28c5-4fc6-8024-04faa37775fa
+		sourceLineageTag: date_last_updated
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: edb89371-ac9e-4204-ade0-af0e4a0a6348
+		sourceLineageTag: lastupdated_by_name
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ownership_group = entity
+		mode: directLake
+		source
+			entityName: ownership_group
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

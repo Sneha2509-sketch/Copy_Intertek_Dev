@@ -1,0 +1,48 @@
+table 'Components By'
+	lineageTag: 5802ae4f-b7d9-48f1-965c-302b94208357
+
+	column 'Components By'
+		lineageTag: 2762cedd-bf63-46e2-ae71-5c41c90e7e5d
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Components By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Components By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Components By Fields'
+		isHidden
+		lineageTag: db7f912d-c1ad-44d3-89c2-069faed159c8
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Components By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Components By Order'
+		isHidden
+		formatString: 0
+		lineageTag: 1aa1c313-2bd4-4996-926c-e22ac1199aff
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Components By-6b87b581-5576-4238-88b8-7bb4ea726c33' = calculated
+		mode: import
+		source =
+				{
+				    ("Testing Location", NAMEOF('Critical Components'[Testing Location]), 0),
+				    ("Component Status", NAMEOF('Critical Components'[Component Status]), 1)
+				}
+
+	annotation PBI_Id = 299769cbfa784df58e94e9b83b95937b
+

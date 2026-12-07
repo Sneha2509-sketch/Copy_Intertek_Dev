@@ -1,0 +1,64 @@
+table 'Billing Activities Fields'
+	lineageTag: f85e0eff-b618-4ca8-8af9-29039542a350
+
+	column 'Billing Activities Fields'
+		lineageTag: e1bf5f4d-0368-4d79-b73f-8bdb6d978ab7
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Billing Activities Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Billing Activities Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Billing Activities Fields Fields'
+		isHidden
+		lineageTag: eeaf05fe-fce4-40f5-94a3-4ec386396bbf
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Billing Activities Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Billing Activities Fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: 4b71aae2-2ef6-4664-894d-757771dffc7c
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Billing Activities Fields' = calculated
+		mode: import
+		source =
+				{
+				
+				    ("Request Name", NAMEOF('billing_activities'[request_name]), 1),
+				    ("Request Type", NAMEOF('billing_activities'[request_type]), 2),
+				    ("Resource Name", NAMEOF('billing_activities'[resource_name]), 3),
+				    ("RFQ Code", NAMEOF('billing_activities'[rfq_code]), 4),
+				    ("Service Type", NAMEOF('billing_activities'[service_type]), 5),
+				    ("Task Duration", NAMEOF('billing_activities'[task_duration]), 6),
+				    ("Task Name", NAMEOF('billing_activities'[task_name]), 7),
+				    ("Task Type Name", NAMEOF('billing_activities'[task_type_name]), 8),
+				    ("Owner Username", NAMEOF('billing_activities'[owner_username]), 9),
+				    ("Organization", NAMEOF('billing_activities'[Organization]), 10),
+				    ("Date Task Starts", NAMEOF('billing_activities'[date_task_starts]), 11),
+				    ("Date Task Ends", NAMEOF('billing_activities'[date_task_ends]), 12),
+				    ("customer Name", NAMEOF('billing_activities'[Customer]), 13),
+				    ("Cost Center", NAMEOF('billing_activities'[cost_center]), 14),
+				    ("Client Reference Number", NAMEOF('billing_activities'[client_reference_number]), 15),
+				    ("Amount sg Shift Rate", NAMEOF('billing_activities'[amount_sg_shift_rate]), 16),
+				    ("Amount Schedule Shift Rate", NAMEOF('billing_activities'[amount_schedule_shift_rate]), 17)
+				}
+
+	annotation PBI_Id = 3662159dcab34f739382dc0fca4001d5
+

@@ -1,0 +1,50 @@
+relationship 0d09f90d-c487-4e5f-ae83-1d2d56daef93
+	fromColumn: standard.publisher_id
+	toColumn: publisher.id
+
+relationship f0cecb1e-f301-4767-acb2-94b66e0b8b60
+	fromColumn: standard.standard_category_id
+	toColumn: standard_category.id
+
+relationship ae408203-998a-4ae2-8206-4c3e9c799046
+	fromColumn: standard_delivery_organization.standard_id
+	toColumn: standard.id
+
+relationship b545379d-f8ae-4fba-af0f-43323d509021
+	fromColumn: standard_delivery_organization.organization_id
+	toColumn: organization.id
+
+relationship fe38e8ae-1ff8-43c9-8a64-0c64356ce531
+	fromColumn: organization.site_id
+	toColumn: site.id
+
+relationship 785cf400-b7ad-6611-acf4-06632a9b0094
+	fromColumn: standard.date_created
+	toColumn: Calendar.Date
+
+relationship 46aaf521-9897-936f-e2e1-58ecad55b304
+	fromColumn: resource_test_clause_qualification.resource_id
+	toColumn: resource.id
+
+relationship 5f6d7ddf-06a9-0170-d06a-90f3a539ec96
+	fromColumn: resource_test_clause_qualification.standard_id
+	toColumn: standard.id
+
+relationship 4e422b72-95e2-4ccf-0e12-28a3991f5b77
+	fromColumn: resource_skill_level.skill_level_id
+	toColumn: skill_level.id
+
+relationship 2ecc0c75-be68-5390-667b-b8448013635d
+	fromColumn: resource.organization_id
+	toColumn: organization.id
+
+relationship ce6235b4-fa90-4345-cd41-3890bcb7a901
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: resource_test_clause_qualification.id
+	toColumn: resource_skill_level.test_clause_qualified_id
+
+relationship 709fbafa-e622-8d6b-4012-18d151702208
+	fromColumn: test_clause.standard_id
+	toColumn: standard.id
+

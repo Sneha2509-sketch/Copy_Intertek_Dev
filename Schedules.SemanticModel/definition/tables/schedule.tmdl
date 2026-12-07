@@ -1,0 +1,590 @@
+table schedule
+	lineageTag: ca0ade2d-ff39-4dfc-831d-35c315a072ba
+
+	measure 'Total Schedules' = COUNTROWS(schedule)
+		formatString: 0
+		lineageTag: 47f0fd51-ca06-4960-a8b1-cb4d4b7aeb53
+
+	measure 'Total Healthy Schedules' =
+			
+			VAR total = CALCULATE([Total Schedules], schedule[Is Healthy] = TRUE())
+			
+			RETURN
+			    IF(ISBLANK(total), 0, total)
+		formatString: 0
+		lineageTag: 64087ea4-665e-4224-9378-802eca5bc815
+
+	measure 'Total Unhealthy Schedules' =
+			
+			VAR total = CALCULATE([Total Schedules], schedule[Is Healthy] = FALSE())
+			
+			RETURN
+			    IF(ISBLANK(total), 0, total)
+		formatString: 0
+		lineageTag: e2967e87-c6fb-420f-ba81-754f9713c212
+
+	measure TooltipTrigger = "              "
+		lineageTag: ad950873-486a-4061-ba88-42421a031de9
+
+	column id
+		dataType: string
+		lineageTag: c8235a92-09dd-460f-b342-1b1eba182462
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_text
+		dataType: string
+		lineageTag: bcf5244e-fba2-4d9d-a0e6-e31141068d7b
+		summarizeBy: none
+		sourceColumn: name_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 7ade3619-5fe8-4267-96f4-618881527ef1
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_scheduled_start
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 532709c8-0778-4bee-9cb1-8cc216f0887c
+		summarizeBy: none
+		sourceColumn: date_scheduled_start
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_scheduled_complete
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2f083b8b-a6ad-49d0-8865-52739c813169
+		summarizeBy: none
+		sourceColumn: date_scheduled_complete
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: cd1edcee-afe6-4263-91d5-3835882de3a9
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 553ca1ec-86ea-4185-aca2-3171abf34a4f
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column parent_task_id
+		dataType: string
+		lineageTag: 0f1258e9-87b4-4640-82b1-43c0abcff50a
+		summarizeBy: none
+		sourceColumn: parent_task_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_code
+		dataType: string
+		lineageTag: c086d5df-a2cd-45e4-936b-91b5e23bd6aa
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column entity_reference_code
+		dataType: string
+		lineageTag: 50388a92-0719-41e9-b76e-97e6184f1ff8
+		summarizeBy: none
+		sourceColumn: entity_reference_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_code
+		dataType: string
+		lineageTag: a730b0c4-3ca2-4e97-8d89-320bd7b076a2
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_display_name
+		dataType: string
+		lineageTag: 0effbfa0-1121-4590-86bb-82edae533d16
+		summarizeBy: none
+		sourceColumn: customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_schedule_confirmed
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c884248b-e8bd-41f3-b9b2-cd12ee7b6bf5
+		summarizeBy: none
+		sourceColumn: date_schedule_confirmed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_schedule_canceled
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1f818ae9-d91e-45fc-b298-f94d2eb2f400
+		summarizeBy: none
+		sourceColumn: date_schedule_canceled
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_id
+		dataType: string
+		lineageTag: fff6ac03-1678-4b11-8f76-48e34ead411a
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_actual_complete
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d08e1bd9-c554-4c38-89c6-4e7a6badb207
+		summarizeBy: none
+		sourceColumn: date_actual_complete
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column amount_revenue
+		dataType: double
+		lineageTag: d50a9f2f-f15d-418d-be48-1e12ea299381
+		summarizeBy: sum
+		sourceColumn: amount_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_schedule_tentative
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0715dc5e-c35b-4eea-9b99-39faa9f9daa8
+		summarizeBy: none
+		sourceColumn: is_schedule_tentative
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column override_standard_working_time
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 280ca4c5-075e-460a-a1fe-cea17fd2a12a
+		summarizeBy: none
+		sourceColumn: override_standard_working_time
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_group_id
+		dataType: string
+		lineageTag: f7494472-d342-4972-becf-ccdf08e31717
+		summarizeBy: none
+		sourceColumn: schedule_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_actual_ready
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: eeb5b83e-8110-4d2f-ac6f-161d8ab24e56
+		summarizeBy: none
+		sourceColumn: date_actual_ready
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column shift_rate
+		dataType: double
+		lineageTag: 5f2dab32-c44e-481a-872b-2e396bea8d45
+		summarizeBy: sum
+		sourceColumn: shift_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column date_client_ready
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ed505fbf-517e-4863-a3ad-7e5d3b0c1767
+		summarizeBy: none
+		sourceColumn: date_client_ready
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column project_scope
+		dataType: string
+		lineageTag: 84299ca2-9ee8-45d8-a456-0073e380e910
+		summarizeBy: none
+		sourceColumn: project_scope
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_id
+		dataType: string
+		lineageTag: a3f44650-ac6c-4c20-80e0-ea8befca648d
+		summarizeBy: none
+		sourceColumn: request_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_reference_number
+		dataType: string
+		lineageTag: 659eb791-54fd-4f98-8c95-0597b47c88cc
+		summarizeBy: none
+		sourceColumn: request_reference_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_deliverables_due
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0a812db6-d61a-43e2-b063-7178cf4e6e87
+		summarizeBy: none
+		sourceColumn: date_deliverables_due
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column total_estimated_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: e0878dcd-5b76-4767-8e83-aca8fb1fe4ba
+		summarizeBy: sum
+		sourceColumn: total_estimated_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column reservation_comments
+		dataType: string
+		lineageTag: eb934802-74bd-42f3-a331-024f5f4533cf
+		summarizeBy: none
+		sourceColumn: reservation_comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_resource_id
+		dataType: string
+		lineageTag: 525309de-32d5-4d2c-8089-ca040bf86597
+		summarizeBy: none
+		sourceColumn: schedule_resource_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_by_resource_id
+		dataType: string
+		lineageTag: b31b40dd-82cc-43aa-b2f5-7971291ef4f1
+		summarizeBy: none
+		sourceColumn: estimated_by_resource_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_deliverable_to_complete
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3612ba42-0f45-47b2-97cd-23324260d4fd
+		summarizeBy: none
+		sourceColumn: requires_deliverable_to_complete
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_scheduled_tasks
+		dataType: int64
+		formatString: 0
+		lineageTag: b2f2cfa3-f1e1-4131-a5c4-40e931c94e1a
+		summarizeBy: sum
+		sourceColumn: total_scheduled_tasks
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_release_activities
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 46a19914-573d-45ab-a16d-e288b48b4707
+		summarizeBy: none
+		sourceColumn: date_release_activities
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: f776ac91-7c4f-4d10-b1ce-9cef8577c4cd
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_id
+		dataType: string
+		lineageTag: 6ad3a266-4630-4960-a4e4-a06986c7fa10
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_trash
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2dd61d48-f646-4539-b232-cc75c37e4cc7
+		summarizeBy: none
+		sourceColumn: in_trash
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column models
+		dataType: string
+		lineageTag: 870ff903-86f1-48ea-83bf-ae0152529b2f
+		summarizeBy: none
+		sourceColumn: models
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_hold_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 20e95b8e-8aeb-456b-927a-0eec4df87ad8
+		summarizeBy: sum
+		sourceColumn: total_hold_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_customer_id
+		dataType: string
+		lineageTag: 36beb643-ce32-4603-9fbc-0fb0a1925c44
+		summarizeBy: none
+		sourceColumn: deliverable_customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_customer_display_name
+		dataType: string
+		lineageTag: 42f8914c-f9e0-4013-a647-2de96dfbf9b0
+		summarizeBy: none
+		sourceColumn: deliverable_customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_customer_code
+		dataType: string
+		lineageTag: 1ff06cba-9ebd-4aa5-bfa4-ffebe91217f5
+		summarizeBy: none
+		sourceColumn: deliverable_customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Healthy' = ```
+			
+			VAR tentitiveHealthy =
+			    IF (
+			        schedule[date_client_ready] < schedule[date_scheduled_start]
+			            && ISBLANK ( schedule[date_actual_ready] ),
+			        TRUE (),
+			        FALSE ()
+			    )
+			VAR inprocessHealthy =
+			    IF (
+			        RELATED ( schedule_kpi[date_actual_start] ) <= schedule[date_scheduled_start]
+			            && schedule[date_scheduled_complete] < TODAY (),
+			        TRUE (),
+			        FALSE ()
+			    )
+			VAR confirmedHealthy =
+			    IF (
+			        ISBLANK ( schedule[date_actual_ready] ) = FALSE ()
+			            && schedule[date_actual_ready] <= schedule[date_scheduled_start]
+			            && schedule[date_scheduled_start] > TODAY(),
+			        TRUE,
+			        FALSE ()
+			    )
+			VAR isHealthy =
+			    SWITCH (
+			        schedule[state],
+			        "schedule.state.tentative", tentitiveHealthy,
+			        "schedule.state.confirmed", confirmedHealthy,
+			        "schedule.state.inprocess", inprocessHealthy,
+			        FALSE ()
+			    )
+			RETURN
+			    isHealthy
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5b2c2a31-93c3-44f4-9a20-cd064b7b9fe6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateBefore = schedule[date_actual_ready] < schedule[date_scheduled_start]
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 924d1f47-adbc-4504-9e7c-84563381f123
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column health_status_code = ```
+			
+			VAR isRunningOverSchedule =
+			    IF (
+			        schedule[state] = "schedule.state.inprocess"
+			            && schedule[date_scheduled_complete] < UTCTODAY (),
+			        TRUE (),
+			        FALSE ()
+			    )
+			VAR isTentitiveOrConfirmed =
+			    IF (
+			        schedule[state] = "schedule.state.tentative"
+			            || schedule[state] = "schedule.state.confirmed",
+			        TRUE (),
+			        FALSE ()
+			    )
+			VAR isWaitingOnLab =
+			    IF (
+			        isTentitiveOrConfirmed
+			            && ISBLANK ( RELATED ( schedule_kpi[date_actual_start] ) )
+			            && schedule[date_scheduled_start] < UTCTODAY ()
+			            && ISBLANK ( schedule[date_actual_ready] ) = FALSE (),
+			        TRUE (),
+			        FALSE ()
+			    )
+			VAR isBlankActualStart =
+			    ISBLANK ( RELATED ( schedule_kpi[date_actual_start] ) )
+			VAR isWaitingOnClient =
+			    IF (
+			        isTentitiveOrConfirmed && isBlankActualStart
+			            && schedule[date_scheduled_start] < UTCTODAY ()
+			            && ISBLANK ( schedule[date_actual_ready] ),
+			        TRUE (),
+			        FALSE ()
+			    )
+			VAR isStartedWaitingOnClient =
+			    IF (
+			        isTentitiveOrConfirmed
+			            && ( isBlankActualStart == FALSE () )
+			            && schedule[date_scheduled_start] < UTCTODAY ()
+			            && ISBLANK ( schedule[date_actual_ready] ),
+			        TRUE (),
+			        FALSE ()
+			    )
+			VAR result =
+			    IF (
+			        isRunningOverSchedule,
+			        "running.over",
+			        IF (
+			            isWaitingOnLab,
+			            "waiting.lab",
+			            IF (
+			                isWaitingOnClient,
+			                "waiting.client",
+			                IF ( isStartedWaitingOnClient, "started.waiting.client", "unknown" )
+			            )
+			        )
+			    )
+			RETURN
+			    result
+			
+			```
+		lineageTag: 0bd8173b-f680-403c-ab14-a566a353acbe
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualStartBeforeScheduledStart = RELATED(schedule_kpi[date_actual_start]) <= schedule[date_scheduled_start]
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fc8da2e2-024f-4aec-9f74-3982ca8923c9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_under_test
+		dataType: string
+		lineageTag: 47086946-9485-44b0-bbb8-8658cf007744
+		summarizeBy: none
+		sourceColumn: equipment_under_test
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_plan_id
+		dataType: string
+		lineageTag: 0f9edd70-f1e6-409d-802c-9c205a50a84d
+		summarizeBy: none
+		sourceColumn: test_plan_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_health
+		dataType: string
+		lineageTag: 72d34c0a-201f-4513-9d84-276abfe55319
+		summarizeBy: none
+		sourceColumn: schedule_health
+
+		annotation SummarizationSetBy = Automatic
+
+	partition schedule-ebde9403-616b-4fe0-9ffe-6fda9b522e02 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    Schedule =Dataflow {[entity="schedule"]}[Data],
+				    ChangedType = Table.TransformColumnTypes(Schedule,{{"date_created", type date}}),
+				    RemoveInTrash = Table.SelectRows(ChangedType, each ([in_trash] = 0)),
+				    RemoveStatusesNotInterestedIn = Table.SelectRows(RemoveInTrash, each [state] = "schedule.state.tentative" or [state] = "schedule.state.confirmed" or [state] = "schedule.state.inprocess"),
+				    #"Changed Type" = Table.TransformColumnTypes(RemoveStatusesNotInterestedIn,{{"date_scheduled_complete", type date}, {"date_scheduled_start", type date}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"date_last_updated"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Columns",{{"date_schedule_confirmed", type date}, {"date_schedule_canceled", type date}, {"date_actual_complete", type date}, {"date_actual_ready", type date}, {"date_client_ready", type date}, {"date_deliverables_due", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

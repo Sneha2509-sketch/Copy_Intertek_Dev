@@ -1,0 +1,52 @@
+table DeliverableUser
+	lineageTag: 65a7513e-ee4e-447a-a660-6af91175bd9c
+
+	measure 'Total Reports by User' = ```
+			CountRows(DeliverableUser) 
+			```
+		formatString: #,0
+		lineageTag: 301ae81d-ed72-4a4a-ab01-63d38e2853dd
+
+	measure '%Managed By User' = DIVIDE([Total Reports by User],[Total Reports],0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 965d9451-4b05-43ca-bccc-4ff9b447c038
+
+	measure 'My Total Reports by User' =
+			
+			CALCULATE([Total Reports by User], tenant_user[email_address] = USERPRINCIPALNAME())
+		formatString: #,0
+		lineageTag: 7cffc9f6-7286-402e-bb88-f9d0e7e3894c
+
+	column deliverable_id
+		dataType: string
+		lineageTag: 9ac0eafc-a679-43ba-82a9-ee566f587d0e
+		summarizeBy: none
+		sourceColumn: deliverable_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_user_id
+		dataType: string
+		lineageTag: 77cba652-f37d-4902-a60b-7e8a4b1cf254
+		summarizeBy: none
+		sourceColumn: tenant_user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DeliverableUser = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Deliverables_DF")]}[Data],
+				    Deliverable_User =Dataflow {[entity="DeliverableUser"]}[Data]
+				in
+				    Deliverable_User
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,112 @@
+table shipment_carrier
+	lineageTag: 63fe1c26-b802-46b9-8c23-10e5cd5f675f
+
+	column id
+		dataType: string
+		lineageTag: 1e82c367-da12-494b-9721-673a2f992b19
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: b8899222-eddf-4d78-8cf1-32a5557bfbc2
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_text
+		dataType: string
+		lineageTag: b919bbbe-1fe3-4e86-95fb-264cf5217e1b
+		summarizeBy: none
+		sourceColumn: name_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: e7727d45-587f-4fff-b944-42a313c88a83
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: b0c9571b-84ac-42cc-8391-66f88a97573a
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: a406935f-2213-4e5d-977d-82d98b2f10ae
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7882f56f-f84c-4fdf-9771-d858f5210f26
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 6f67ca3d-1bb2-4f20-843f-93589f8b3db6
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8e8abe69-aee8-43a4-993d-a5b01e957bda
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 0940fcc7-b519-45e0-98a9-ab5668021533
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheme_only
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d49ec89-28b4-48ed-b1ec-80b0bf635517
+		summarizeBy: none
+		sourceColumn: scheme_only
+
+		annotation SummarizationSetBy = Automatic
+
+	partition shipment_carrier = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				   Dataflow = Workspace{[dataflowId=getDataflowUUID("Sample_Tracker_DF")]}[Data],
+				   Shipment_Carrier = Dataflow{[entity="shipment_carrier"]}[Data]
+				in
+				    Shipment_Carrier
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

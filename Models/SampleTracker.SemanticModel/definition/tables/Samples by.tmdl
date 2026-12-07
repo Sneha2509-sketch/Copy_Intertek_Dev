@@ -1,0 +1,48 @@
+table 'Samples by'
+	lineageTag: e9fe59c7-6cea-4757-970f-3b2af6849bac
+
+	column 'Samples by'
+		lineageTag: b18b2229-e132-4fc6-8901-5108dccf436c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Samples by Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Samples by Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Samples by Fields'
+		isHidden
+		lineageTag: c608f676-1a22-42ba-b8c1-51af13418e89
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Samples by Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Samples by Order'
+		isHidden
+		formatString: 0
+		lineageTag: 0e5c4892-51ff-4c8e-bdb2-767ccc607bb1
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Samples by' = calculated
+		mode: import
+		source =
+				{
+				    ("Shipment Type", NAMEOF('shipment_type'[Shipment Type]), 1),
+				    ("Site", NAMEOF('site'[Site]), 2)
+				}
+
+	annotation PBI_Id = bef5f018c70640989dce04bc163bbfe3
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Quote Requests"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6adef50e-4c18-8b44-443f-03aab8f0f250"
+  }
+}

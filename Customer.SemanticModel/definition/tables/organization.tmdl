@@ -1,0 +1,61 @@
+table organization
+	lineageTag: a55dd69e-4537-4ae2-94da-bc52453ffca5
+
+	column id
+		dataType: string
+		lineageTag: e6d1c92a-56ac-41fc-905a-7dd74dea9997
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_name
+		dataType: string
+		lineageTag: 3e89d916-6b98-474d-be47-1dcbbcc6c1fb
+		summarizeBy: none
+		sourceColumn: organization_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		lineageTag: ee195757-fc94-49fa-a4a8-2ed4d2e46b42
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nice_name
+		dataType: string
+		lineageTag: bcdc1584-acd8-403a-b365-f1c329369b2c
+		summarizeBy: none
+		sourceColumn: nice_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: e2a0f47b-d90f-4a8a-9422-18a999ef43cc
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition organization = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    Organization =Dataflow {[entity="organization"]}[Data]
+				in
+				    Organization
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

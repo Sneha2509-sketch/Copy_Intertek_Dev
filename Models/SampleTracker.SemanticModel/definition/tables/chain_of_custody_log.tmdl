@@ -1,0 +1,264 @@
+table chain_of_custody_log
+	lineageTag: 2f29a9ad-0fd3-49de-bc13-f9d8cf276939
+
+	column id
+		dataType: string
+		lineageTag: cd5fadfa-2505-4143-802a-2e176807d461
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: b0ebb5ac-e4b9-4a44-934b-a83f8f98817f
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_id
+		dataType: string
+		lineageTag: c3829876-74a7-4595-a7ca-30862737f80d
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sample_piece_id
+		dataType: string
+		lineageTag: c956d679-19b2-47d1-b217-da8577a42237
+		summarizeBy: none
+		sourceColumn: sample_piece_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column piece_id
+		dataType: string
+		lineageTag: 5b0dbfe1-54ff-476f-9fbc-2713a1648132
+		summarizeBy: none
+		sourceColumn: piece_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: d29d3f38-3bdc-4a23-85a1-c4318f9ce835
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		lineageTag: ea7ef000-af9e-4ef1-b961-677709356f20
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_name
+		dataType: string
+		lineageTag: ed800896-11b1-4e93-bb6a-ad4253ad4e17
+		summarizeBy: none
+		sourceColumn: site_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_id
+		dataType: string
+		lineageTag: c7a9b411-bf81-42ac-8d8c-67b7b5dd5486
+		summarizeBy: none
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_name
+		dataType: string
+		lineageTag: 89a05ee5-5360-4981-a0e8-6ffcf60fa9c1
+		summarizeBy: none
+		sourceColumn: location_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column confirmed_receipt_tenant_user_id
+		dataType: string
+		lineageTag: 2bd1ce80-193c-4c4b-b60c-e0b056984b8a
+		summarizeBy: none
+		sourceColumn: confirmed_receipt_tenant_user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column confirmed_receipt_user_name
+		dataType: string
+		lineageTag: f1030952-4a88-4477-ab44-a80e41280a61
+		summarizeBy: none
+		sourceColumn: confirmed_receipt_user_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column confirmed_receipt_condition_id
+		dataType: string
+		lineageTag: 6fb7b536-8e7e-4838-8a79-33f461a3cc7b
+		summarizeBy: none
+		sourceColumn: confirmed_receipt_condition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_confirmed_receipt
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ba2e05f5-7ea5-4739-9eea-86bd08bedd3b
+		summarizeBy: none
+		sourceColumn: date_confirmed_receipt
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column comment
+		dataType: string
+		lineageTag: ba13e528-60e2-4483-a364-34b343562888
+		summarizeBy: none
+		sourceColumn: comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_code
+		dataType: string
+		lineageTag: 6f8d9919-5569-4993-b5f5-3f2c8335555b
+		summarizeBy: none
+		sourceColumn: status_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4888a4ff-82cd-4afc-8566-aa0d3c47ef2e
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column created_by_name
+		dataType: string
+		lineageTag: 6e81d3b6-7306-42bf-8251-145881bd6fc0
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c935d1cb-64a9-4c21-b03b-69d6c323f062
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 507b29a9-9679-491a-85b2-84e19b521860
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column message
+		dataType: string
+		lineageTag: 00f81710-aaf6-44dd-8789-6c824a53cd63
+		summarizeBy: none
+		sourceColumn: message
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfer_type
+		dataType: string
+		lineageTag: 5ef5643f-f895-4524-9bf6-6ed7d0a0ba1c
+		summarizeBy: none
+		sourceColumn: transfer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column geo_latitude
+		dataType: double
+		lineageTag: 526b4088-2be4-44cd-8a56-602c13bb0814
+		summarizeBy: sum
+		sourceColumn: geo_latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column geo_longitude
+		dataType: double
+		lineageTag: 85d05389-7f87-4864-aad0-cd771a91e8dc
+		summarizeBy: sum
+		sourceColumn: geo_longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column digital_signature_file_name
+		dataType: string
+		lineageTag: 1b3fe6f4-f8df-482c-8b5e-7f1e9d80d4d7
+		summarizeBy: none
+		sourceColumn: digital_signature_file_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column samples_transfer_request_id
+		dataType: string
+		lineageTag: c3d47928-b8ec-48ec-a784-94bd8fcef866
+		summarizeBy: none
+		sourceColumn: samples_transfer_request_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column confirmed_receipt_condition_name
+		dataType: string
+		lineageTag: ff3a56ee-0f53-4034-8faf-cc05ae7ad612
+		summarizeBy: none
+		sourceColumn: confirmed_receipt_condition_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sequence_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fb53490-b309-4d34-a115-37458c9db6a8
+		summarizeBy: sum
+		sourceColumn: sequence_number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition chain_of_custody_log = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Sample_Tracker_DF")]}[Data],
+				    chain_of_custody_log_ = Dataflow{[entity="chain_of_custody_log",version=""]}[Data]
+				in
+				    chain_of_custody_log_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

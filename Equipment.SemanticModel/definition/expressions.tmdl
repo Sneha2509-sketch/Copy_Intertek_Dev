@@ -1,0 +1,98 @@
+expression Version = "3.1.0" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8be527a6-05be-476e-9e85-a4012d6da3c8
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression getDataflowUUID =
+		(dataflow as text) as text =>
+		let
+		    Source = Dataflow_UUID,
+		    Filtered_Rows = Table.SelectRows(Source, each ( ([Environment] = environment) and ([Workspace] = workspace) and ([Dataflow] = dataflow))),
+		    SingleRow = if Table.RowCount(Filtered_Rows) = 1 then Filtered_Rows else null
+		in
+		    if DataflowGen = 1 then Text.From(SingleRow{0}[UUID]) else Text.From(SingleRow{0}[Gen2UUID])
+	lineageTag: 2a0a067c-b817-4e20-ba3f-9604b6b0027b
+	queryGroup: Functions
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression environment = "Intertek" meta [IsParameterQuery=true, List={"SemaTree", "Intertek"}, DefaultValue="SemaTree", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 35b72190-61f3-49c7-bb1f-d90bdfba45a9
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression workspace = "TEAM Electrical Applications Reporting (DEV)" meta [IsParameterQuery=true, List={"Trutesta QA", "Trutesta Sandbox", "Trutesta Production", "TEAM Electrical Applications Reporting (DEV)", "TEAM Electrical Applications Reporting (STAGE)", "TEAM Electrical Applications Reporting", "Experimental", "Trutesta Devops"}, DefaultValue="Trutesta QA", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0094dbd0-9e35-4c3f-bf81-48bef7e33192
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression getWorkspaceUUID = ```
+		() as text => 
+		let
+		    Source = Workspace_UUID,
+		    _workspace = Text.Trim(workspace),
+		    _environment = Text.Trim(environment),
+		    Filtered_Rows = Table.SelectRows(Source, each ( ([Environment]=environment) and ([Workspace] = workspace))),
+		    SingleRow = if Table.RowCount(Filtered_Rows) = 1 then Filtered_Rows else null
+		in
+		    SingleRow{0}[UUID]
+		```
+	lineageTag: 43a24446-9b32-4655-a364-d50ded193ebc
+	queryGroup: Functions
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression URL = "https://trutesta.intertek.com/truequipment.mdb5/equipment/#{0}/details" meta [IsParameterQuery=true, List={"https://intertek-sandbox.trutesta.io/truequipment.mdb5/equipment/#{0}/details", "https://trutesta.intertek.com/truequipment.mdb5/equipment/#{0}/details"}, DefaultValue="https://intertek-sandbox.trutesta.io/truequipment.mdb5/equipment/#{0}/details", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 83bbab98-0a2b-4c30-9b3c-1be308fd87a5
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression DataflowGen = 1 meta [IsParameterQuery=true, List={1, 2}, DefaultValue=1, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 11538852-1cbc-4633-b098-85fe58b2cc19
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Number
+
+expression getGen2Source =
+		() as table=>
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		   Workspaces = Source{[Id="Workspaces"]}[Data]
+		in
+		    Workspaces
+	lineageTag: aadeef9d-3955-4360-b09c-d9e2524478a9
+	queryGroup: 'UUID Tables'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression getSource =
+		() as table =>
+		let
+		    Source = if DataflowGen=1 then PowerBI.Dataflows(null) else getGen2Source()
+		in
+		    Source
+	lineageTag: e6d303fb-ae09-4d1f-b368-5cb44f98f785
+	queryGroup: 'UUID Tables'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+

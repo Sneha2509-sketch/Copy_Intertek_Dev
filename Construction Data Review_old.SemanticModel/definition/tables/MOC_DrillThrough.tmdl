@@ -1,0 +1,57 @@
+table MOC_DrillThrough
+	isHidden
+	lineageTag: aeb6c864-6656-4280-880e-d58877752deb
+
+	column MOC_DrillThrough
+		isHidden
+		lineageTag: 0b1d4735-ccbb-4f8c-be80-8d62512a1000
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'MOC_DrillThrough Order'
+
+		relatedColumnDetails
+			groupByColumn: 'MOC_DrillThrough Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MOC_DrillThrough Fields'
+		isHidden
+		lineageTag: eaf9aecc-4834-4ec8-978f-e4a8dbd8e1a4
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'MOC_DrillThrough Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MOC_DrillThrough Order'
+		isHidden
+		formatString: 0
+		lineageTag: 08d7d42e-bda5-4592-9638-11627d9dd321
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MOC_DrillThrough = calculated
+		mode: import
+		source =
+				{
+				    ("Applicant Name", NAMEOF('cdr_section_2'[applicant_name]), 0),
+				    ("Applicant Country", NAMEOF('cdr_section_2'[applicant_country]), 1),
+				    ("Engineering Office Name", NAMEOF('cdr_section_2'[engineering_office_name]), 2),
+				    ("Manufacturer", NAMEOF('cdr_section_4'[manufacturer]), 3),
+				    ("Marks Of Conformity", NAMEOF('cdr_section_4'[marks_of_conformity]), 4),
+				    ("Mapped Flag", NAMEOF('CDR_MOC to UL_MOC Map'[Mapped Flag]), 5),
+				    ("Mapping Probability", NAMEOF('CDR_MOC to UL_MOC Map'[Mapping Probability]), 6),
+				    ("Mark Type", NAMEOF('DIM_UL_MOC'[Type of Mark of Conformity]), 7),
+				    ("Probability Group", NAMEOF('CDR_MOC to UL_MOC Map'[Probability Group]), 8)
+				}
+
+	annotation PBI_Id = 26fcc9c5467048038c8ecd6163986ab2
+

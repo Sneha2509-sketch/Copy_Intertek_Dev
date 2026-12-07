@@ -1,0 +1,207 @@
+table Cleaned_MOC
+	isHidden
+	lineageTag: f6173d7d-7e4c-44d2-87c8-0b21fd565fd7
+
+	measure 'Total Components by Cleaned Input' = ```
+			
+			CALCULATE(
+			    COUNTROWS(cdr_section_4),
+			    TREATAS(
+			        VALUES(Cleaned_MOC[RAW_MOC]),
+			        Marks_of_conformity[Mark Of Conformity]
+			    )
+			)
+			
+			
+			```
+		formatString: 0
+		isHidden
+		lineageTag: aeb597f7-9c53-4d34-acc9-dd3d438037ab
+
+		changedProperty = IsHidden
+
+	measure 'Distinct Cleaned Marks' = ```
+			
+			DISTINCTCOUNT(Cleaned_MOC[Cleaned Input])
+			
+			```
+		formatString: 0
+		isHidden
+		lineageTag: 081ebd14-e892-47e5-a2b8-def715deee6f
+
+		changedProperty = IsHidden
+
+	measure 'Mapped Marks' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(Cleaned_MOC[Cleaned Input]),
+			    Cleaned_MOC[Mapped?] = "Yes"
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		lineageTag: 730a0339-b6a5-45ae-9cc4-683a8129bed7
+
+		changedProperty = IsHidden
+
+	measure 'Unmapped Marks' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(Cleaned_MOC[Cleaned Input]),
+			    Cleaned_MOC[Mapped?] = "No"
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		lineageTag: 9f93fd8e-3dbb-4a86-88dc-65b6174b5531
+
+		changedProperty = IsHidden
+
+	column RAW_MOC
+		dataType: string
+		isHidden
+		lineageTag: 64be98a4-bc7d-48c7-9b71-d81ffd33931d
+		summarizeBy: none
+		sourceColumn: RAW_MOC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cleaned Input'
+		dataType: string
+		isHidden
+		lineageTag: 4d42c73e-e362-481d-885b-01f38403e7b9
+		summarizeBy: none
+		sourceColumn: Cleaned Input
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Normalized Key'
+		dataType: string
+		isHidden
+		lineageTag: 244e3a11-7158-4137-add7-bea94bfe51b2
+		summarizeBy: none
+		sourceColumn: Normalized Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mapped UL Mark'
+		dataType: string
+		isHidden
+		lineageTag: 5c4e65c7-c88c-43b8-845a-3afc071c8ae9
+		summarizeBy: none
+		sourceColumn: Mapped UL Mark
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type of Mark of Conformity'
+		dataType: string
+		isHidden
+		lineageTag: 19ee9a69-af48-4e61-9f6a-981897d77863
+		summarizeBy: none
+		sourceColumn: Type of Mark of Conformity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Short Description'
+		dataType: string
+		isHidden
+		lineageTag: 3142f790-02ee-4ea1-a597-cbebacf40d53
+		summarizeBy: none
+		sourceColumn: Short Description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mapped?
+		dataType: string
+		isHidden
+		lineageTag: 00584199-748e-496c-b51a-a75ed03af107
+		summarizeBy: none
+		sourceColumn: Mapped?
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		isHidden
+		lineageTag: cae75755-c167-4420-b2a0-6e6fb20e867f
+		summarizeBy: none
+		sourceColumn: Region
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		isHidden
+		lineageTag: 4ebc958f-d85e-4cd7-b8ac-176e60c574cc
+		summarizeBy: none
+		sourceColumn: Description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Same
+		dataType: string
+		isHidden
+		lineageTag: 796ec87a-4527-4058-a249-32b130ccaabc
+		summarizeBy: none
+		sourceColumn: Same
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cleaned_MOC = m
+		mode: import
+		source = ```
+				let
+				    Source = ChatGPT_mark_of_conformity,
+				
+				    // Add Region column
+				    AddRegion = Table.AddColumn(Source, "Region", each 
+				        if Text.Contains([#"Mapped UL Mark"], "Canada and U.S.") then "Canada & U.S."
+				        else if Text.Contains([#"Mapped UL Mark"], "Canada") then "Canada"
+				        else if Text.Contains([#"Mapped UL Mark"], "U.S.") then "U.S."
+				        else if [#"Mapped?"] = "No" then "Other / Non-UL scheme"
+				        else null),
+				
+				    // Add Description column
+				    AddDescription = Table.AddColumn(AddRegion, "Description", each 
+				        if [#"Mapped?"] = "Yes" and [#"Type of Mark of Conformity"] = "Recognized Component" then 
+				            "Component evaluated by UL for safe integration into larger UL Certified products in " & [Region]
+				        else if [#"Mapped?"] = "Yes" and [#"Type of Mark of Conformity"] = "Listed" then 
+				            "Complete product tested and certified by UL to applicable safety requirements in " & [Region]
+				        else if [#"Mapped?"] = "Yes" and [#"Type of Mark of Conformity"] = "Classified" then 
+				            "Product tested for specific hazards or performance aspects, certified by UL in " & [Region]
+				        else if [#"Mapped?"] = "No" then 
+				            [Notes] // reuse your existing notes like "Appears to reference another certification body"
+				        else null),
+				    #"Removed Columns" = Table.RemoveColumns(AddDescription,{"Notes"})
+				in
+				    #"Removed Columns"
+				```
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

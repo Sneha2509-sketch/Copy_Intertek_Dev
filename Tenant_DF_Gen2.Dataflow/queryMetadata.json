@@ -1,0 +1,66 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "Tenant_DF",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "891e1d14-f031-4100-8979-91e6e003c5f3",
+  "queriesMetadata": {
+    "DBName": {
+      "queryId": "587a363f-a2aa-4311-97d0-197163ccfc6e",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "TenantDFLastUpdated": {
+      "queryId": "e91e512c-a529-4f91-a52a-c736ac561403",
+      "queryName": "TenantDFLastUpdated"
+    },
+    "Tenant_DF_DBName": {
+      "queryId": "cdd85829-bbee-48a2-b5aa-fe31ead11ca5",
+      "queryName": "Tenant_DF_DBName"
+    },
+    "Tenant_DF_Version": {
+      "queryId": "62093e73-8d58-4239-9989-eef7d10809be",
+      "queryName": "Tenant_DF_Version"
+    },
+    "Version": {
+      "queryId": "57cbf3f4-c244-423f-af49-805de1b6e2af",
+      "queryName": "Version",
+      "loadEnabled": false
+    },
+    "application": {
+      "queryId": "3dfc8e35-ea98-4b00-ac33-7585b095cb56",
+      "queryName": "application"
+    },
+    "tenant_application": {
+      "queryId": "205316b2-683b-4486-84dd-bd6c328b3b30",
+      "queryName": "tenant_application"
+    },
+    "tenant_user": {
+      "queryId": "b4f7e290-5c23-46e7-b200-75a80d8efeae",
+      "queryName": "tenant_user"
+    },
+    "tenant_user_application": {
+      "queryId": "797f960f-8b8a-471d-ac4a-e3eb1b50dfb1",
+      "queryName": "tenant_user_application"
+    },
+    "tenant_user_log": {
+      "queryId": "35db2c68-7277-4af4-bfac-1605ffdda617",
+      "queryName": "tenant_user_log"
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"c15722a0-5385-4163-9253-41d246b402c1\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"e2c28142-3f10-4999-a29b-68530dc78eeb\"}"
+    }
+  ]
+}

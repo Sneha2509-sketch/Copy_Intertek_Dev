@@ -1,0 +1,223 @@
+table certificate_review_audit
+	lineageTag: 74b8a0b4-9692-43ea-a22b-daa5cd7b5c9f
+
+	measure 'Total Approved or Rejected Events' =
+			CALCULATE(
+			    COUNTROWS(certificate_review_audit),
+			    USERELATIONSHIP(certificate_review_audit[date_created],'Calendar'[Date]),
+			    CertificateReviewEventNames[State] = "Certification Reviews Rejected" || CertificateReviewEventNames[State] = "Certification Review Approved"
+			)
+		formatString: #,0
+		lineageTag: 9dfdfa21-0d95-40fa-9ccc-3a2fcb5b607f
+
+	measure 'Total Certificate Events (Certification Review Approved)' =
+			
+			VAR _total =
+			    CALCULATE (
+			        COUNTROWS ( certificate_review_audit ),
+			        USERELATIONSHIP ( certificate_review_audit[date_created], 'Calendar'[Date] ),
+			        CertificateReviewEventNames[State] = "Approved"
+			    )
+			RETURN
+			    _total
+		formatString: #,0
+		lineageTag: 0a271c72-5f5f-4426-9db3-170314e68879
+
+	measure 'Total Certificate Events (Certification Reviews Rejected)' = ```
+			
+			VAR _total =
+			    CALCULATE (
+			        COUNTROWS ( certificate_review_audit ),
+			        USERELATIONSHIP ( certificate_review_audit[date_created], 'Calendar'[Date] ),
+			        CertificateReviewEventNames[State] = "Rejected"
+			    )
+			RETURN
+			    _total
+			
+			```
+		formatString: #,0
+		lineageTag: 1c08a24c-5ca0-452f-a7c7-d73c53986f7a
+
+	measure 'Total Certificate Events (InProcess)' =
+			
+			VAR _total =
+			    CALCULATE (
+			        COUNTROWS ( certificate_review_audit ),
+			 USERELATIONSHIP ( certificate_review_audit[date_created], 'Calendar'[Date] ),
+			        CertificateReviewEventNames[State]="In Process"
+			    )
+			RETURN
+			    _total
+		formatString: #,0
+		lineageTag: ceda401c-ab6d-4722-a3a0-d25ca00b5ad5
+
+		changedProperty = IsHidden
+
+	measure 'Total Certificate Events (Certification Review Created)' =
+			
+			VAR _total =
+			    CALCULATE (
+			        COUNTROWS ( certificate_review_audit ),
+			        USERELATIONSHIP ( certificate_review_audit[date_created], 'Calendar'[Date] ),
+			        CertificateReviewEventNames[State] = "Queued"
+			    )
+			RETURN
+			    _total
+		formatString: #,0
+		lineageTag: 1fbeb844-efd3-4c69-a2c8-fcf4aa80ef60
+
+		changedProperty = IsHidden
+
+	measure 'Total Certificate Events (Certification Review Resumed)' =
+			
+			VAR _total =
+			    CALCULATE (
+			        COUNTROWS ( certificate_review_audit ),
+			        USERELATIONSHIP ( certificate_review_audit[date_created], 'Calendar'[Date] ),
+			        CertificateReviewEventNames[State] = "Resumed"
+			    )
+			RETURN
+			    _total
+		formatString: #,0
+		lineageTag: a76c625e-da26-42d1-80d5-93aa8361606b
+
+		changedProperty = IsHidden
+
+	measure 'Total Review Audit' = COUNTROWS(certificate_review_audit)
+		formatString: 0
+		lineageTag: 0a933b6b-5aab-4421-88a6-d278d783780a
+
+	column certificate_review_id
+		dataType: string
+		lineageTag: 863621a6-15aa-4917-937c-299489010bff
+		summarizeBy: none
+		sourceColumn: certificate_review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 15051d62-baef-44f2-9b0b-968ab0078bdf
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8651bd3b-de98-4be7-85de-59f8ba8845fa
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column event_name
+		dataType: string
+		lineageTag: 8547534d-9ded-4084-97aa-a67f38edffbc
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_reason_id
+		dataType: string
+		lineageTag: 597bc1ff-3326-4062-8148-2ea936e4af61
+		summarizeBy: none
+		sourceColumn: deliverable_reason_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR(certificate_review_audit[date_created])
+		formatString: 0
+		lineageTag: 2a9ee240-f4b6-44a1-9f75-d41682fe0f20
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH(certificate_review_audit[date_created])
+		formatString: 0
+		lineageTag: 0a87ec5d-2c74-4146-8bfd-424c925f72ca
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Month = FORMAT(certificate_review_audit[date_created],"mmmm")
+		lineageTag: 976fbf44-f360-42e0-b424-6704ff8830a4
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week of Year' = WEEKNUM('certificate_review_audit'[date_created],1)
+		formatString: 0
+		lineageTag: b3ed2c6c-6eca-43ca-9bb9-abeebf5a6831
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = Day(certificate_review_audit[date_created])
+		formatString: 0
+		lineageTag: 55f0f402-b440-4a7c-9b97-23a8a8b90672
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 60033fe4-d76f-443c-a7da-4162a547465b
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		variation Variation
+			isDefault
+			relationship: b1bb4311-8f7a-4a94-9e6d-9bd7be6d6edf
+			defaultHierarchy: LocalDateTable_1e809c0a-366a-4716-9fd7-0b472980ac89.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date_Created Hierarchy'
+		lineageTag: a26f8ee6-ed03-423a-bd46-48d928c7d56e
+
+		level Year
+			lineageTag: 7752910d-76ff-4d41-8993-bcdad2697fa6
+			column: Year
+
+		level Month
+			lineageTag: 4023a56f-ca2d-47e2-8375-5a85480723b6
+			column: Month
+
+		level 'Week of Year'
+			lineageTag: 2bd0ec81-2926-4cf2-9558-e0771951fe5b
+			column: 'Week of Year'
+
+		level Day
+			lineageTag: d0a4a424-2303-49b6-9af5-e1885d83835a
+			column: Day
+
+	partition certificate_review_audit = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Certificate_Review_DF")]}[Data],
+				    Certificate_Review_Audit_ = Dataflow{[entity="certificate_review_audit"]}[Data]
+				in
+				    Certificate_Review_Audit_
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

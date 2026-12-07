@@ -1,0 +1,57 @@
+table 'Fields to Display'
+	lineageTag: e0f3e029-faec-4959-ba95-f45e50afb660
+
+	column 'Fields to Display'
+		lineageTag: 5f6c3845-4594-489d-b8e2-ef266e74b8d7
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Fields to Display Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Fields to Display Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields to Display Fields'
+		isHidden
+		lineageTag: be3e1f02-2881-4bf8-8d82-5a001ee5d985
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Fields to Display Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields to Display Order'
+		isHidden
+		formatString: 0
+		lineageTag: cdabc1a7-5012-4b1a-a7bd-179ba7ecba0e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fields to Display' = calculated
+		mode: import
+		source =
+				{
+				    ("User Name", NAMEOF('tenant_user'[User Name]), 0),
+				    ("Email Address", NAMEOF('tenant_user'[email_address]), 1),
+				    ("Job Title", NAMEOF('tenant_user'[job_title]), 4),
+				    ("Date Added",NAMEOF('tenant_user'[date_created]),5),
+				    ("Status", NAMEOF('tenant_user'[Status]), 6),
+				    ("Organization", NAMEOF('organization'[organization_name]), 7),
+				    ("Site", NAMEOF('site'[Site]), 8),
+				    ("LastLoginDate", NAMEOF('tenant_user_log'[LastLoginDate]), 9),
+				    ("Application",NAMEOF('tenant_user_log'[Applications _List]),3),
+				    ("Total Logins",NAMEOF('tenant_user_log'[Total Logins]),10),
+				    ("Days Since Last Log-In",NAMEOF('tenant_user'[Days Since Last Login]),11)
+				}
+
+	annotation PBI_Id = b5b7fbb677a8479d86674f8a619c189b
+

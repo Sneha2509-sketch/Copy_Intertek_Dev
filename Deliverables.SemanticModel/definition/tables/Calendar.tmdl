@@ -1,0 +1,89 @@
+table Calendar
+	lineageTag: 5ba713b7-e2cd-4ead-9b5a-18fdc6da491d
+
+	column Date
+		formatString: yyyy-mm-dd
+		lineageTag: 8ceed997-0c92-4bd3-a886-2e422278d0d1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Year = FORMAT('Calendar'[Date],"YYYY")
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cc3f317-6608-44e2-9408-b61b2bafaa3e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT('Calendar'[Date],"MMMM")
+		lineageTag: c610efd3-3e1e-4540-a39b-c00c5d804ace
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH('Calendar'[Date])
+		formatString: 0
+		lineageTag: 38e2fa9b-0759-4eff-a16f-55df8bec59e6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = DAY('Calendar'[Date])
+		formatString: 0
+		lineageTag: 60c61366-434e-424a-afee-84565273d870
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week of Year' = WEEKNUM('Calendar'[Date],1)
+		formatString: 0
+		lineageTag: df4219c9-7771-4278-ab15-24020f2dc91f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: e9b6e7b3-21bc-4a98-8050-8f3a55451ea1
+
+		level Year
+			lineageTag: 2a94c743-6a98-49c4-958f-6c4af59d4543
+			column: Year
+
+		level Month
+			lineageTag: 4e06dcbc-06e1-46a6-b4ff-1498aa0e4f48
+			column: Month
+
+		level 'Week of Year'
+			lineageTag: a25cd9df-155f-4731-9402-3593deff6048
+			column: 'Week of Year'
+
+		level Day
+			lineageTag: 83fbb56a-7a96-4e99-b622-15b135ee628e
+			column: Day
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				VAR startDate = CALCULATE(MIN(deliverable[date_created]))
+				VAR endDate_created = CALCULATE(MAX(deliverable[date_created]))
+				VAR endDate_issued=CALCULATE(MAX(deliverable[local_date_issued]))
+				VAR endDate_revised=CALCULATE(MAX(deliverable[local_date_revised]))
+				VAR endDate_expires=CALCULATE(MAX(deliverable[Date Expires]))
+				VAR endDate1=MAX(endDate_created,endDate_revised)
+				VAR endDate2=MAX(endDate_issued,endDate_expires)
+				VAR endDate=MAX(endDate1,endDate2)
+				VAR startingCal = CALENDAR(startDate, endDate)
+				RETURN
+				startingCal
+
+	annotation PBI_Id = 67684f63f1324b45bf9a9ade35d97a93
+

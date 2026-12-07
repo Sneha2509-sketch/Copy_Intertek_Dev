@@ -1,0 +1,164 @@
+table directory_type
+	lineageTag: 12017da5-547c-44a1-99e1-e9bc4e352c2f
+
+	column id
+		dataType: string
+		lineageTag: 38212633-79e5-4e9c-bdd8-9f555ce9ff39
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 0ba380a6-fe8a-44f5-9699-6b89bffa5b53
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Directory Type'
+		dataType: string
+		lineageTag: 34ff2f2c-c876-4538-904d-2e0b5d5afc4b
+		summarizeBy: none
+		sourceColumn: Directory Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: d40e9d9e-bdaa-4fd0-aa2f-c7a119f65ef7
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: ce4c0ebb-8aa9-412f-80f9-342191a71418
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 72f8fc94-43ae-43eb-8dee-759ddbec8fd0
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column template_text
+		dataType: string
+		lineageTag: c71a936f-5c2e-4ce7-afee-c6bcd1241ce3
+		summarizeBy: none
+		sourceColumn: template_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_published
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b5af9dc-3b2a-47e1-b8f9-a3b353deb4ae
+		summarizeBy: none
+		sourceColumn: is_published
+
+		annotation SummarizationSetBy = Automatic
+
+	column supports_photos
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f508b36-c252-4d44-b950-a0d712a0abaa
+		summarizeBy: none
+		sourceColumn: supports_photos
+
+		annotation SummarizationSetBy = Automatic
+
+	column supports_product_specifications
+		dataType: int64
+		formatString: 0
+		lineageTag: a8268112-0cfa-40ae-bab8-6521b9aee7a3
+		summarizeBy: none
+		sourceColumn: supports_product_specifications
+
+		annotation SummarizationSetBy = Automatic
+
+	column supports_premium_content
+		dataType: int64
+		formatString: 0
+		lineageTag: e730c718-e9c3-422a-ae83-a7a50477bdf6
+		summarizeBy: none
+		sourceColumn: supports_premium_content
+
+		annotation SummarizationSetBy = Automatic
+
+	column supports_certificate_download
+		dataType: int64
+		formatString: 0
+		lineageTag: edf5902d-77ad-4ff2-a1e1-1d05c46eb976
+		summarizeBy: none
+		sourceColumn: supports_certificate_download
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 92c15d45-7591-4349-aa0f-67e30a73eeea
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: a3bd7948-f583-48f3-8dd4-6d461d470ea8
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3a64ae5a-93a1-4d1c-bc6d-4e301583c94d
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 0adf3642-eec9-4f16-b3c0-9051821f2802
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column tag_scheme_id
+		dataType: string
+		lineageTag: 00dc7162-34e4-4477-b8cc-44e506be7ee3
+		summarizeBy: none
+		sourceColumn: tag_scheme_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition directory_type = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("DLP_DF")]}[Data],
+				    directory_type = Dataflow{[entity="directory_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(directory_type,{{"name_text", "Directory Type"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

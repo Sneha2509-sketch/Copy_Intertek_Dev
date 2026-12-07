@@ -1,0 +1,41 @@
+table 'DateInProcess Events'
+	lineageTag: 86346f64-f4fd-4a9b-9ddc-3ecc0e0fe489
+
+	column certificate_review_id
+		dataType: string
+		lineageTag: 0b945389-5aff-4745-983a-0ec5aa8a8edb
+		summarizeBy: none
+		sourceColumn: certificate_review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateInProcess
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2fc4bc1f-2694-49b0-9f39-4423049ae46b
+		summarizeBy: none
+		sourceColumn: DateInProcess
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition 'DateInProcess Events' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = certificate_review_audit,
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([event_name] = "certificate.review.state.inprocess")),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"category", "event_name", "deliverable_reason_id"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"date_created", type date}}),
+				    #"Grouped Rows" = Table.Group(#"Changed Type", {"certificate_review_id"}, {{"DateInProcess", each List.Max([date_created]), type nullable date}})
+				in
+				    #"Grouped Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

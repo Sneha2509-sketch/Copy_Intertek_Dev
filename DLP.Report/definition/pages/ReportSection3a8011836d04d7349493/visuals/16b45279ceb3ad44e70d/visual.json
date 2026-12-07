@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "16b45279ceb3ad44e70d",
+  "position": {
+    "x": 0,
+    "y": 3.8429035699159266,
+    "z": 1000,
+    "height": 36.449700174029616,
+    "width": 189.88839745834903,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "TruTesta Power BI Guides",
+                    "textStyle": {
+                      "fontSize": "13.3333px"
+                    },
+                    "url": "https://intertek.sharepoint.com/:f:/r/sites/Electrical/epf/TruTesta_Training/Shared%20Documents/TruTesta%20Power%20BI%20Guides?csf=1&web=1&e=UWwn3Y"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Intertek Link'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "06b45ed238018591818c"
+}

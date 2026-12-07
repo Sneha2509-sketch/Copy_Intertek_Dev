@@ -1,0 +1,47 @@
+relationship 7c99e3e6-80ae-4823-82ab-92e6b96efb49
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ResourceDFLastUpdated.'Updated Time in UTC'
+	toColumn: LocalDateTable_e147448a-f5de-4f20-ae53-e518cc15e61b.Date
+
+relationship a2b09fa9-2a60-4e25-944d-32e7d4befd9e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: deliverable_reason.date_created
+	toColumn: LocalDateTable_96861474-eb5d-4bf3-a725-a0abaad33a5c.Date
+
+relationship cb43f38b-2c58-4ba9-baaa-76dfb6ce4ffc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: deliverable_reason.date_last_updated
+	toColumn: LocalDateTable_97b2fc32-3ea6-441b-be63-73f17a1c9bee.Date
+
+relationship c88425eb-b43c-44d0-b9ab-122df248e2e0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ScheduleDFLastUpdate.'Updated Time in UTC'
+	toColumn: LocalDateTable_45ffd6f4-a2fd-4cdb-a75a-fb9facb694e1.Date
+
+relationship 1e8f551e-f507-4584-9f8c-047155f44b41
+	joinOnDateBehavior: datePartOnly
+	fromColumn: TPQ.date_approved_by_certification
+	toColumn: LocalDateTable_593dbea7-5199-4a5b-940d-b633dcd171ee.Date
+
+relationship 7ca73f4b-bb5d-4aac-ad2b-5cc83effaf30
+	fromColumn: organization.site_id
+	toColumn: site.id
+
+relationship 43b5786e-64fe-4d75-a634-b15f0d00010a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: TPQ.date_created
+	toColumn: LocalDateTable_afd51b01-1417-47a3-a38e-1300a5d9cc42.Date
+
+relationship 8c2ebb9a-0251-4231-87f5-fc33c904feeb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_cdf24f40-06b8-457a-92cd-7115338f75cd.Date
+
+relationship 47e140a9-0e6b-403c-b1e3-1afa0ae8fdef
+	fromColumn: TPQ.date_approved
+	toColumn: Calendar.Date
+
+relationship e621b5a2-dc22-4b76-a7b0-fdccd4e2014e
+	fromColumn: TPQ.engineer_organization_id
+	toColumn: organization.id
+

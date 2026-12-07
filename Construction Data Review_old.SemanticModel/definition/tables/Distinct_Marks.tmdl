@@ -1,0 +1,46 @@
+table Distinct_Marks
+	lineageTag: edec9596-3975-46b3-9d0d-f46432a54376
+
+	column 'Mark Of Conformity'
+		dataType: string
+		lineageTag: dcd566cd-81fc-42e6-ad48-d0200d371301
+		summarizeBy: none
+		sourceColumn: Mark Of Conformity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Distinct_Marks = m
+		mode: import
+		source =
+				let
+				    Source = cdr_section_4,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"marks_of_conformity", "id"}),
+				    ReplacedCrOr = Table.ReplaceValue(#"Removed Other Columns","#(cr)#(lf)or",",",Replacer.ReplaceText,{"marks_of_conformity"}),
+				    ReplacedCrLf = Table.ReplaceValue(ReplacedCrOr,"#(cr)#(lf)",",",Replacer.ReplaceText,{"marks_of_conformity"}),
+				    #"Split Column by Delimiter" = Table.ExpandListColumn(Table.TransformColumns(ReplacedCrLf, {{"marks_of_conformity", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv), let itemType = (type nullable text) meta [Serialized.Text = true] in type {itemType}}}), "marks_of_conformity"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"marks_of_conformity", type text}}),
+				    #"Split Column by Delimiter1" = Table.ExpandListColumn(Table.TransformColumns(#"Changed Type", {{"marks_of_conformity", Splitter.SplitTextByDelimiter("or", QuoteStyle.Csv), let itemType = (type nullable text) meta [Serialized.Text = true] in type {itemType}}}), "marks_of_conformity"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter1",{{"marks_of_conformity", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"marks_of_conformity", "Mark Of Conformity"}}),
+				    #"Split Column by Delimiter2" = Table.ExpandListColumn(Table.TransformColumns(#"Renamed Columns", {{"Mark Of Conformity", Splitter.SplitTextByDelimiter("and", QuoteStyle.Csv), let itemType = (type nullable text) meta [Serialized.Text = true] in type {itemType}}}), "Mark Of Conformity"),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Split Column by Delimiter2",{{"Mark Of Conformity", type text}}),
+				    RemoeRightPara = Table.ReplaceValue(#"Changed Type2",")","",Replacer.ReplaceText,{"Mark Of Conformity"}),
+				    RemoeLeftPara = Table.ReplaceValue(RemoeRightPara,"(","",Replacer.ReplaceText,{"Mark Of Conformity"}),
+				    RemoveSpaces = Table.ReplaceValue(RemoeLeftPara," ","",Replacer.ReplaceText,{"Mark Of Conformity"}),
+				    RemoveStrangeChar = Table.ReplaceValue(RemoveSpaces,"▲","",Replacer.ReplaceText,{"Mark Of Conformity"}),
+				    RemovePeriod = Table.ReplaceValue(RemoveStrangeChar,".","",Replacer.ReplaceText,{"Mark Of Conformity"}),
+				    RemoveSemiColon = Table.ReplaceValue(RemovePeriod,";","",Replacer.ReplaceText,{"Mark Of Conformity"}),
+				    #"Cleaned Text" = Table.TransformColumns(RemoveSemiColon,{{"Mark Of Conformity", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Mark Of Conformity", Text.Trim, type text}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Trimmed Text", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Added Index",{{"Index", "MOC_Index"}}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1",{"Mark Of Conformity"}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Removed Other Columns1",{{"Mark Of Conformity", Text.Trim, type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Trimmed Text1")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

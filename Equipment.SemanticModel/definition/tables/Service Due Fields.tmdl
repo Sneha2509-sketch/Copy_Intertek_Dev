@@ -1,0 +1,56 @@
+/// Fields to be displayed inside Equipment Service Queue page
+table 'Service Due Fields'
+	lineageTag: 93135dcd-71b8-4bcf-9695-eb5208fb757e
+
+	column 'Service Due Fields'
+		lineageTag: 4a5eb26f-fc12-43f1-90cf-971778f709fa
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Service Due Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Service Due Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Due Fields Fields'
+		lineageTag: 2e1e4bf1-864b-4820-af0e-70b0fd884c00
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Service Due Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Due Fields Order'
+		formatString: 0
+		lineageTag: d142e98a-df70-49fa-afec-4ed394dd25b7
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Service Due Fields' = calculated
+		mode: import
+		source = ```
+				{
+				    ("Equipment Type", NAMEOF('equipment_type'[Equipment Type]), 2),
+				    ("Calibration Type", NAMEOF('calibration_category'[Calibration Category]), 3),
+				    ("Status", NAMEOF('Equipment_States'[Status]), 4),
+				    ("Service Type", NAMEOF('service_type'[Service Type]), 5),
+				    ("Date Service Due", NAMEOF('maintenance_schedule'[date_calculated_service_due]), 6),
+				    ("Date Calculated Alert",NAMEOF('maintenance_schedule'[date_calculated_alert]),7),
+				    ("Days Until Due", NAMEOF('maintenance_schedule'[Service Due]), 8), 
+				    ("Frequency",NAMEOF('maintenance_schedule'[Freq]),9),
+				    ("Site", NAMEOF('site'[Site]), 10),
+				    ("Equipment URL",NAMEOF('equipment'[URL]),12)
+				}
+				```
+
+	annotation PBI_Id = e6c40cd7f01648d5a8f9ff8ff38ff62f
+

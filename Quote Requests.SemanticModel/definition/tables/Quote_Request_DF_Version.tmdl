@@ -1,0 +1,28 @@
+table Quote_Request_DF_Version
+	lineageTag: 4617f446-77bf-434f-89c3-b56e100506bd
+
+	column Version
+		dataType: string
+		lineageTag: 1264a1d0-8b89-4315-8c8b-f0bc3b03a04d
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Quote_Request_DF_Version = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Quote_Request_DF")]}[Data],
+				    QuoteRequest_DFVersion =Dataflow {[entity="Quote_Request_DF_Version"]}[Data]
+				in
+				    QuoteRequest_DFVersion
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

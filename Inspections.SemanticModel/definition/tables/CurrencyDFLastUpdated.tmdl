@@ -1,0 +1,29 @@
+table CurrencyDFLastUpdated
+	lineageTag: fba02d77-f631-49eb-82de-dc33351c7111
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 57dfff75-d205-4553-b29d-820ed244a6d1
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CurrencyDFLastUpdated = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Currency_DF")]}[Data],
+				    CurrencyDFLastUpdated =Dataflow {[entity="CurrencyDFLastUpdated"]}[Data]
+				in
+				    CurrencyDFLastUpdated
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

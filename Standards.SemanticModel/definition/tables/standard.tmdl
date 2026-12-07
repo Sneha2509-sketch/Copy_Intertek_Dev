@@ -1,0 +1,287 @@
+table standard
+	lineageTag: c4978b21-c883-4bb2-ad90-71fe09786389
+
+	measure 'Total Standards' = COUNTROWS(standard)
+		formatString: #,0
+		lineageTag: c614ea1c-71dc-4d23-b27b-c5d5feea5cc3
+
+	measure TooltipTrigger = "              "
+		lineageTag: 57de0228-9578-47ce-ac68-3295fa7bf089
+
+	column id
+		dataType: string
+		lineageTag: 9579e58a-86b0-403f-96cb-72fcb722fc76
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: a4d063ef-cde4-4716-9d00-ffac5d0c7120
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column publisher_id
+		dataType: string
+		lineageTag: d299406b-1867-4d6e-b6e2-9f00c5124429
+		summarizeBy: none
+		sourceColumn: publisher_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Standard
+		dataType: string
+		lineageTag: cc5db6d6-733e-48c0-86e6-f2243a871b58
+		summarizeBy: none
+		sourceColumn: Standard
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_description
+		dataType: string
+		lineageTag: 643e69e8-31c9-4b06-b152-5bb3ac699ed6
+		summarizeBy: none
+		sourceColumn: standard_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_edition
+		dataType: string
+		lineageTag: bbe3b782-8633-4a61-85dd-043bb5d2e707
+		summarizeBy: none
+		sourceColumn: standard_edition
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_section
+		dataType: string
+		lineageTag: 0afc7ccc-220b-4bd8-9b91-9db2fe77c892
+		summarizeBy: none
+		sourceColumn: standard_section
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_title
+		dataType: string
+		lineageTag: 227c47db-ca65-451c-b8b9-ec4d841b7cba
+		summarizeBy: none
+		sourceColumn: standard_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column revision_log_id
+		dataType: string
+		lineageTag: 96f6927d-a552-493a-aa97-998a13b6bae2
+		summarizeBy: none
+		sourceColumn: revision_log_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_category_id
+		dataType: string
+		lineageTag: 6d7bda35-8bc4-4522-8349-6d3ad6441ce1
+		summarizeBy: none
+		sourceColumn: standard_category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_issued
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9d9edebe-1fe1-44a2-bd9e-89a6b8f6cc6c
+		summarizeBy: none
+		sourceColumn: date_issued
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_revised
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: eaeb11b9-26e1-4e0e-818a-1c7e30236da8
+		summarizeBy: none
+		sourceColumn: date_revised
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9516531f-996a-4173-8b9d-90160bdab2f3
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column standard_number
+		dataType: string
+		lineageTag: 51b4f5f9-6220-4d0c-be7b-ef2b9b1db82f
+		summarizeBy: none
+		sourceColumn: standard_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_prefix
+		dataType: string
+		lineageTag: 44e46574-6066-4da2-b781-7ad7a16e6e45
+		summarizeBy: none
+		sourceColumn: standard_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column calculated_standard_name
+		dataType: string
+		lineageTag: 1aef0a68-cf20-4a32-ad25-1d24b75ba3b8
+		summarizeBy: none
+		sourceColumn: calculated_standard_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: daae28ca-5a34-47e4-9a2e-053c48385aa6
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_retired
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: cf8a3b8f-913a-46c7-a637-b7ed2a6c2acc
+		summarizeBy: none
+		sourceColumn: date_retired
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column requires_review
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 90df623c-9f7d-4b74-855c-32ef86af3170
+		summarizeBy: none
+		sourceColumn: requires_review
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_available
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3c171897-bf71-495b-aff3-8fceecc13a2e
+		summarizeBy: none
+		sourceColumn: date_available
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_expires
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7ff1457b-a127-45ea-9a7e-56042284cd47
+		summarizeBy: none
+		sourceColumn: date_expires
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column revised_by_standard_id
+		dataType: string
+		lineageTag: 3e38f926-c28e-43be-a3f6-1c5fe69e3748
+		summarizeBy: none
+		sourceColumn: revised_by_standard_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_from_standard_id
+		dataType: string
+		lineageTag: 208172e0-bd8a-44ec-8cbb-35bad99c4ae7
+		summarizeBy: none
+		sourceColumn: created_from_standard_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_code
+		dataType: string
+		lineageTag: a59c68a2-75fc-4abb-98d6-f63fd8197483
+		summarizeBy: none
+		sourceColumn: status_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column info_url
+		dataType: string
+		lineageTag: e2dcb726-f6cc-407a-940c-84b216ee599d
+		summarizeBy: none
+		sourceColumn: info_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_import_job_id
+		dataType: string
+		lineageTag: 63fc9289-a9a0-4a55-a317-e8a55185c011
+		summarizeBy: none
+		sourceColumn: standard_import_job_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column publication_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e8137a2-07a4-482d-99d1-c94ae4f2ce5a
+		summarizeBy: sum
+		sourceColumn: publication_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column directive_id
+		dataType: string
+		lineageTag: 71faa3f6-f2d7-460e-a2e4-c6229edfde61
+		summarizeBy: none
+		sourceColumn: directive_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition standard-1552e03e-d312-4e10-abc6-9061f0d1a3d5 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Standards_DF")]}[Data],
+				    Standard =Dataflow {[entity="standard"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Standard,{{"standard_name", "Standard"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"date_issued", type date}, {"date_revised", type date}, {"date_created", type date}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"created_by_name", "date_last_updated", "lastupdated_by_name"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Columns",{{"date_available", type date}, {"date_expires", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

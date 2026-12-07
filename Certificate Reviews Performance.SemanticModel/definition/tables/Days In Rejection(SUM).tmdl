@@ -1,0 +1,45 @@
+table 'Days In Rejection(SUM)'
+	lineageTag: a562fac8-243a-4547-ab9f-cff2fd0b6160
+
+	measure 'Average Days In Rejection' = AVERAGE('Days In Rejection(SUM)'[Days Rejected])
+		lineageTag: 1e388fcc-9ab8-4d71-be5c-5a8ab27e62d1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column certificate_review_id
+		dataType: string
+		lineageTag: 9d6624e4-7c95-47f4-882b-da51bf300df8
+		summarizeBy: none
+		sourceColumn: certificate_review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Rejected'
+		dataType: int64
+		lineageTag: 47cc6192-228d-4451-879a-f237e3ac2786
+		summarizeBy: sum
+		sourceColumn: Days Rejected
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Days In Rejection(SUM)' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				   Dataflow = Workspace{[dataflowId=getDataflowUUID("Certificate_Review_DF")]}[Data],
+				    #"Days In Rejection(SUM)" = Dataflow{[entity="Days In Rejection(SUM)"]}[Data]
+				in
+				    #"Days In Rejection(SUM)"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,112 @@
+table finance_system
+	lineageTag: ca58569d-37a2-4600-8817-a326dd7e04c8
+
+	measure Count_Finance_System = COUNTROWS(finance_system)
+		formatString: 0
+		lineageTag: 0e646a54-5eb7-4f01-b99b-f2d08105ba23
+
+	column id
+		dataType: string
+		lineageTag: e70f54c2-45c4-466a-9b90-f8f1678b8269
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 31fc5a04-1f2e-4c5c-be01-8e737602b56e
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Finance System'
+		dataType: string
+		lineageTag: 87d13b2f-b663-4add-8296-a7bbdc017440
+		summarizeBy: none
+		sourceColumn: Finance System
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 0999a93d-4baa-4e17-8136-800ba51e6eae
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: b12eb53c-4068-4dac-849c-5df555aefc9c
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 99ef287d-281b-470b-b802-a2974dc4cf57
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column created_by_name
+		dataType: string
+		lineageTag: cdeb743b-257c-497c-8df2-dda51237079e
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ea3dd206-da72-4bed-be18-4f6dac7255eb
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 5e772e0e-3308-4bcd-9b71-974eca612854
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: bbe07a6c-5937-40c1-94a4-2d9ceb62148e
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition finance_system = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Customer_DF")]}[Data],
+				    Finance_System =Dataflow {[entity="finance_system"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Finance_System,{{"name_text", "Finance System"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

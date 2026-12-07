@@ -1,0 +1,242 @@
+/// Equipment Source table is used to track the ownership, loan, vendor, and source information for equipment assets. It records where equipment came from, who owns it, loan agreements, and the period during which the ownership or loan is valid.
+table equipment_source
+	lineageTag: b5cf7229-e075-4554-b2b9-e92701d25a05
+
+	column id
+		dataType: string
+		isHidden
+		lineageTag: 0fdcd0fe-c8f5-4600-b0c9-81e15c8b87c4
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		isHidden
+		lineageTag: 7d024989-f104-4c16-92b1-f8fb19334350
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_id
+		dataType: string
+		isHidden
+		lineageTag: a396cfae-49bf-449d-b0ca-323a680077b1
+		summarizeBy: none
+		sourceColumn: equipment_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownership_type
+		dataType: string
+		lineageTag: d8e719d1-daf6-4286-9011-3318949f1de5
+		summarizeBy: none
+		sourceColumn: ownership_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		isHidden
+		lineageTag: 7560806d-8ab5-4e51-9e5d-20dedd87cf40
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column agreement_number
+		dataType: string
+		isHidden
+		lineageTag: 4665c62b-2e6a-47e1-b265-ace7067691ac
+		summarizeBy: none
+		sourceColumn: agreement_number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column loaned_by_site_id
+		dataType: string
+		isHidden
+		lineageTag: ab7ef6f2-83e1-42d0-8ac0-bce1498c4b98
+		summarizeBy: none
+		sourceColumn: loaned_by_site_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_ownership_start
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 4e92c00e-7daf-47fd-8fee-e7e8381c786c
+		summarizeBy: none
+		sourceColumn: date_ownership_start
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_ownership_end
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 76c21b28-5515-4057-8dda-7793255a21d4
+		summarizeBy: none
+		sourceColumn: date_ownership_end
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column service_vendor_id
+		dataType: string
+		isHidden
+		lineageTag: 4f601bee-27a1-4c72-ae4e-04db12bab964
+		summarizeBy: none
+		sourceColumn: service_vendor_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column address_id
+		dataType: string
+		isHidden
+		lineageTag: ead6a389-9ef7-46d7-b618-67b8dccb42b8
+		summarizeBy: none
+		sourceColumn: address_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column formatted_address
+		dataType: string
+		isHidden
+		lineageTag: fadfc345-a159-4be3-b69d-45924961319c
+		summarizeBy: none
+		sourceColumn: formatted_address
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownership_status
+		dataType: string
+		isHidden
+		lineageTag: 547c4258-1a26-47e9-bb7f-4045e299264a
+		summarizeBy: none
+		sourceColumn: ownership_status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		isHidden
+		lineageTag: 61cdf2f0-df06-4b5f-afdc-f4eb5b8768fe
+		summarizeBy: none
+		sourceColumn: about_path
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 5dc8d431-32f2-4118-b79c-2b3bca2020f9
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		isHidden
+		lineageTag: 043dd8b0-a638-49ab-94f1-d75868d1886b
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 5a243991-91cf-42a0-9d77-cfebdd49d638
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		isHidden
+		lineageTag: 3a87c7f7-b9c4-42c7-8618-c32cfc0701fb
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_transaction
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 5a109319-cfc5-465d-a388-ff3171b435c7
+		summarizeBy: none
+		sourceColumn: date_transaction
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition equipment_source = m
+		mode: import
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    equipment_source_ = Dataflow{[entity="equipment_source",version=""]}[Data],
+				    #"Extracted Text After Delimiter" = Table.TransformColumns(equipment_source_, {{"ownership_type", each Text.AfterDelimiter(_, ".", 1), type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Extracted Text After Delimiter","purchased","Owned",Replacer.ReplaceText,{"ownership_type"}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Replaced Value",{{"ownership_type", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

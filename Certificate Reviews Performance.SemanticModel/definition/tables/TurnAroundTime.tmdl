@@ -1,0 +1,91 @@
+table TurnAroundTime
+	lineageTag: 7460b455-5334-4b1e-819c-78386881cd03
+
+	measure 'Avg Cert_Review_TAT' =
+			
+			CALCULATE(AVERAGE('TurnAroundTime'[TAT]),
+			USERELATIONSHIP('TurnAroundTime'[date_created],'Calendar'[Date])
+			)
+		lineageTag: e47bff58-5739-43fe-a08e-0805a970e09b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column certificate_review_id
+		dataType: string
+		lineageTag: 3bd160e9-4a93-4851-b394-a4e0392b7537
+		summarizeBy: none
+		sourceColumn: certificate_review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_end
+		dataType: string
+		lineageTag: 979b07ec-ff84-47a8-808c-f59d7015131f
+		summarizeBy: none
+		sourceColumn: start_end
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0726f531-8056-491d-a797-d5702bb616f0
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column previous_date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2b890acb-febb-4f60-9910-cdb99e4eb7b1
+		summarizeBy: none
+		sourceColumn: previous_date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column previous_certificate_review_id
+		dataType: string
+		lineageTag: 6b978abd-b1cd-45b0-8c32-10b42866037b
+		summarizeBy: none
+		sourceColumn: previous_certificate_review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column TAT = NETWORKDAYS(TurnAroundTime[previous_date_created],TurnAroundTime[date_created])
+		formatString: 0
+		lineageTag: 33f7205d-db13-46ef-b68f-b54980e2847b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TurnAroundTime = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Certificate_Review_DF")]}[Data],
+				    TurnAroundTime = Dataflow{[entity="TurnAroundTime"]}[Data],
+				    #"Duplicated Column" = Table.DuplicateColumn(TurnAroundTime, "date_created", "date_created - Copy"),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Duplicated Column", "previous_date_created", "previous_date_created - Copy"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Duplicated Column1",{{"date_created", type date}, {"previous_date_created", type date}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [date_created] > #date(2021, 12, 31)),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"date_created - Copy", "previous_date_created - Copy"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

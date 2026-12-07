@@ -1,0 +1,53 @@
+/// Stores the department name,References the site associated with the department
+table Department
+	lineageTag: bfc7a1fa-e4ac-44fc-a21f-e72b32d12785
+
+	column id
+		dataType: string
+		isHidden
+		lineageTag: b6489ae2-177d-4dc1-948c-1be090e96f9e
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 1a4c6b8f-ce80-4ba0-9091-b14426a2a72b
+		summarizeBy: none
+		sourceColumn: Department
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		isHidden
+		lineageTag: 7fdde07e-9c32-473e-b9bf-53c5098c80be
+		summarizeBy: none
+		sourceColumn: site_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Department = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    Department_ = Dataflow{[entity="Department",version=""]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Department_,{{"name_text", "Department"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

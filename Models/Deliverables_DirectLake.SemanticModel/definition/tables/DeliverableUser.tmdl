@@ -1,0 +1,53 @@
+table DeliverableUser
+	lineageTag: 29948e9d-c630-4cc9-b94b-426b484d5e22
+	sourceLineageTag: [dbo].[DeliverableUser]
+
+	measure '%Managed By User' = DIVIDE([Total Reports by User],[Total Reports],0)
+		lineageTag: ceab80e1-f8a1-467e-8a38-0830560b3e26
+
+		changedProperty = Name
+
+	measure 'My Total Reports by User' =
+			
+			CALCULATE([Total Reports by User], tenant_user[email_address] = USERPRINCIPALNAME())
+		lineageTag: 48e9df83-582a-4078-be33-870833a79eda
+
+		changedProperty = Name
+
+	measure 'Total Reports by User' = ```
+			CountRows(DeliverableUser) 
+			```
+		formatString: 0
+		lineageTag: 535ddc35-b6fe-4f7f-bce0-812af7b9e3d1
+
+		changedProperty = Name
+
+	column deliverable_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2b343ab6-a8eb-4a62-a144-0b373f8744df
+		sourceLineageTag: deliverable_id
+		summarizeBy: none
+		sourceColumn: deliverable_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_user_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 32470542-30fa-49f5-a93c-00665b111982
+		sourceLineageTag: tenant_user_id
+		summarizeBy: none
+		sourceColumn: tenant_user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DeliverableUser = entity
+		mode: directLake
+		source
+			entityName: DeliverableUser
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

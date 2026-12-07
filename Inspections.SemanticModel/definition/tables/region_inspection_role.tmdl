@@ -1,0 +1,94 @@
+table region_inspection_role
+	lineageTag: 50e923b3-bacd-4889-8af8-d4ab51550130
+
+	column id
+		dataType: string
+		lineageTag: 631a712e-d213-4aad-b279-a2d43177030d
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 0988ffa9-4d3f-4cfd-bddd-e2482ceafa94
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column inspection_order_id
+		dataType: string
+		lineageTag: 617360ca-bbdb-4824-9981-b593342c7fba
+		summarizeBy: none
+		sourceColumn: inspection_order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_inspection_role_type_id
+		dataType: string
+		lineageTag: bd9d74da-547c-46a5-b3d9-c4b7a3ba66ba
+		summarizeBy: none
+		sourceColumn: region_inspection_role_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_id
+		dataType: string
+		lineageTag: c161e878-59ff-41c6-b13f-0b67a3af40e7
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2afbd95c-c9cb-48de-912f-59feaa11733d
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 2eb7e668-56bd-44a0-966d-4a74378504f1
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5d5b307a-7f62-4a66-bb6c-919c4995af81
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 223df75c-f7a1-45e7-b228-d8db253dddcf
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition region_inspection_role-f231b697-4c80-4b2d-a350-60910b3dbe59 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Inspections_DF")]}[Data],
+				    Region_Inspection_Role =Dataflow {[entity="region_inspection_role"]}[Data]
+				in
+				    Region_Inspection_Role
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

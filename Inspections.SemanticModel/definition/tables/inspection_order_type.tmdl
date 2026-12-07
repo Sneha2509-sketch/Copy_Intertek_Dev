@@ -1,0 +1,154 @@
+table inspection_order_type
+	lineageTag: 778948a7-b934-43a1-82c7-c67d0617fc7e
+
+	column id
+		dataType: string
+		lineageTag: 40eccdda-3608-4603-bfc9-ffc168693eea
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 28d5382c-a138-446d-a9fb-5328b7a13f80
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Type'
+		dataType: string
+		lineageTag: fa127ab5-dc3b-4f80-8a31-d58f9af6208c
+		summarizeBy: none
+		sourceColumn: Order Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 4fa46433-facc-4155-813f-70d7b666c0ac
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 0c6c8989-200b-4de9-a9ec-69236d4116f1
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: d68900c6-f757-47a4-9e9c-32d0c9664165
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6709feca-922d-4264-ba3b-7a26d089249a
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 1386d93a-3979-4216-89f6-391af1ee02da
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b230c618-b25a-4628-9f7b-5552cd9e4296
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 837193dd-1f5f-4174-9af1-857e0964bb6d
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_library_id
+		dataType: string
+		lineageTag: 346d347b-ef54-4089-91c9-19d6153460b9
+		summarizeBy: none
+		sourceColumn: resource_library_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_name_format
+		dataType: string
+		lineageTag: 28ddb6d8-c2e8-4f2a-8169-89bd8f90ed13
+		summarizeBy: none
+		sourceColumn: order_name_format
+
+		annotation SummarizationSetBy = Automatic
+
+	column auto_renew_inspections
+		dataType: int64
+		formatString: 0
+		lineageTag: a8685a27-7f61-46df-8d93-7a0d87d16de8
+		summarizeBy: none
+		sourceColumn: auto_renew_inspections
+
+		annotation SummarizationSetBy = Automatic
+
+	column span_current_year
+		dataType: int64
+		formatString: 0
+		lineageTag: cdcb9f88-f1a7-45dc-86f9-ca2aa7e6a291
+		summarizeBy: none
+		sourceColumn: span_current_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_tag_scheme_id
+		dataType: string
+		lineageTag: ef347003-cdc8-464f-9fa0-2debd44f3fa4
+		summarizeBy: none
+		sourceColumn: document_tag_scheme_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_role_scheme_id
+		dataType: string
+		lineageTag: 4748c730-61ba-40b0-9788-417597f49152
+		summarizeBy: none
+		sourceColumn: customer_role_scheme_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition inspection_order_type-f309f632-708e-4d3f-8039-1b9d3faedc2b = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Inspections_DF")]}[Data],
+				    Inspection_Order_Type =Dataflow {[entity="inspection_order_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Inspection_Order_Type,{{"name_text", "Order Type"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

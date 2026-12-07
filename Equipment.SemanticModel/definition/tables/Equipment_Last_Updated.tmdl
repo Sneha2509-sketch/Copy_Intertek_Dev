@@ -1,0 +1,35 @@
+/// The date /time when dataflow was last updated
+/// 
+table Equipment_Last_Updated
+	isHidden
+	lineageTag: c59abff8-a18d-423f-8ef8-b653bd906a8e
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: f65a98a4-2796-48b8-a628-ac5834ac1fb8
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Equipment_Last_Updated = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				    Source = DateTimeZone.UtcNow(),
+				    #"Convert to table" = Table.FromValue(Source),
+				    #"Renamed columns" = Table.RenameColumns(#"Convert to table", {{"Value", "Updated Time in UTC"}})
+				in
+				    #"Renamed columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

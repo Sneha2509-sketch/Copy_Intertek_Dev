@@ -1,0 +1,118 @@
+table resource
+	lineageTag: 91f4abc2-a27f-4ba8-9988-c81f6e7d9b09
+
+	column id
+		dataType: string
+		lineageTag: b0470ee7-a495-41d9-af98-8d6d7428f485
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 8e7808e6-4b69-4a8b-9869-a5bebd2a330a
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_name
+		dataType: string
+		lineageTag: 0967cc87-c3cc-485e-a4e2-2d3a7001a27f
+		summarizeBy: none
+		sourceColumn: resource_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_type_id
+		dataType: string
+		lineageTag: 03f7b704-547b-4732-bf5a-8647cf74ec36
+		summarizeBy: none
+		sourceColumn: resource_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: e16f9f65-014c-4f83-8488-9432accbb3e3
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column working_time_zone
+		dataType: string
+		lineageTag: e7df6c3e-6e57-4160-9205-bb7c4f5f70b4
+		summarizeBy: none
+		sourceColumn: working_time_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_display_name
+		dataType: string
+		lineageTag: 1fa9b521-898e-4f62-85a3-3476a8796d2e
+		summarizeBy: none
+		sourceColumn: resource_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		lineageTag: ad8be68f-6930-452b-8402-215acfd4f712
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column billable_percent
+		dataType: double
+		lineageTag: 990df640-69c4-4ba7-8732-37713e549e04
+		summarizeBy: sum
+		sourceColumn: billable_percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 19a7c76a-a907-44a4-b049-5eb8cacdc114
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 17339d33-e36d-4804-a115-7e995dbd83d8
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_user_id
+		dataType: string
+		lineageTag: 289b7103-b4a8-467e-b30d-bde29a3d98d9
+		summarizeBy: none
+		sourceColumn: tenant_user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition resource = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    resource= Dataflow{[entity="resource"]}[Data]
+				in
+				    resource
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,28 @@
+table Resource_DF_Version
+	lineageTag: 64b899a2-6d89-4361-a078-6f86641e7e3c
+
+	column Version
+		dataType: string
+		lineageTag: 0fe6de18-9e8b-4e50-8f1f-5b3a019cbd6c
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Resource_DF_Version = m
+		mode: import
+		queryGroup: 'Metadata table'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    Resource_DF_Version =Dataflow {[entity="Resource_DF_Version"]}[Data]
+				in
+				    Resource_DF_Version
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,53 @@
+/// Equipment Check Out Type typically refers to the method, process, or category used when equipment is issued or checked out to a user, department, project, or location.
+table equipment_checkout_type
+	lineageTag: d99f92b5-da10-4af5-90fb-fc9d227f93d1
+
+	column id
+		dataType: string
+		isHidden
+		lineageTag: 6485d76c-4366-47d9-a40c-b4085a889d71
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Check_out_type_name
+		dataType: string
+		lineageTag: 4f0e70c3-bdc1-4401-8490-3e110332f2da
+		summarizeBy: none
+		sourceColumn: Check_out_type_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		isHidden
+		lineageTag: 82226050-03b4-45eb-84a1-15ce9ccbcfea
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition equipment_checkout_type = m
+		mode: import
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    equipment_checkout_type= Dataflow{[entity="equipment_checkout_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(equipment_checkout_type,{{"name_text", "Check_out_type_name"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

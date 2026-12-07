@@ -1,0 +1,53 @@
+/// Fields to be displayed inside Equipment Service History Page.
+table 'Calibration Fields'
+	lineageTag: 73b07985-438e-41c2-b99b-b18fbc0a68d3
+
+	column 'Calibration Fields'
+		lineageTag: aff2060d-6ff0-44ec-9df4-158e0659cf17
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Calibration Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Calibration Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calibration Fields Fields'
+		lineageTag: c1be04b4-94a1-4c8a-9ee3-a69c89dd37eb
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Calibration Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calibration Fields Order'
+		formatString: 0
+		lineageTag: 747888bc-0a78-48c8-aa77-a8c349e886cb
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Calibration Fields' = calculated
+		mode: import
+		source = ```
+				{
+				    
+				    ("Calibration Category", NAMEOF('calibration_category'[Calibration Category]), 1),
+				    ("Compliance Status",NAMEOF('Service Event'[compliance_status]),2),
+				   ("Date Service Completed", NAMEOF('Service Event'[date_service_completed]), 3),
+				    ("Service Fee", NAMEOF('Service Event'[service_fee]), 5),
+				    ("Service Type",NAMEOF('Service Event'[Service Type]),6),
+				    ("Service Result", NAMEOF('service_result'[Service Result]), 7)
+				}
+				```
+
+	annotation PBI_Id = cd19589b7f0e4e39850c56066345b29a
+

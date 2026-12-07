@@ -20,7 +20,7 @@ expression 'Deliverable Reviews Version' = "3.0.7" meta [IsParameterQuery=true, 
 
 expression 'DirectQuery to AS - TruTesta' =
 		let
-		   Source = AnalysisServices.Database("powerbi://://powerbi.com", "TruTesta"),
+		    Source = AnalysisServices.Database("powerbi://api.powerbi.com/v1.0/myorg/Intertek_DEV", "TruTesta"),
 		    Cubes = Table.Combine(Source[Data]),
 		    Cube = Cubes{[Id="Model", Kind="Cube"]}[Data]
 		in

@@ -1,0 +1,28 @@
+table Deliverables_DF_DBName
+	lineageTag: f292dcf6-17ba-4d18-a4c8-077ded43e553
+
+	column DBName
+		dataType: string
+		lineageTag: 7437737d-992a-4c6c-be7a-2a94d37c95a5
+		summarizeBy: none
+		sourceColumn: DBName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Deliverables_DF_DBName = m
+		mode: import
+		queryGroup: 'Metadata Table'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Deliverables_DF")]}[Data],
+				    Deliverables_DF_DBName =Dataflow {[entity="Deliverables_DF_DBName"]}[Data]
+				in
+				    Deliverables_DF_DBName
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

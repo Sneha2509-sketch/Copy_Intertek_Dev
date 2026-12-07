@@ -1,0 +1,190 @@
+table billing_activities
+	lineageTag: 8f41c1c7-5dfe-4714-a5f1-2d5e73351f28
+
+	measure Activities = COUNTROWS(billing_activities)
+		formatString: #,0
+		lineageTag: 39e87fe7-4192-4e6c-a764-56945e968199
+
+	measure 'Total Hours' = SUM(billing_activities[task_duration])
+		formatString: #,0.00
+		lineageTag: e8700379-5e18-4a6b-88ca-53a99db0b914
+
+	column quote_request_id
+		dataType: string
+		lineageTag: 162aff97-fbf7-4b1c-beaf-a88fd80e22be
+		summarizeBy: none
+		sourceColumn: quote_request_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfq_code
+		dataType: string
+		lineageTag: 1335e193-ad1b-430c-b2b8-39e09357fab4
+		summarizeBy: none
+		sourceColumn: rfq_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_type
+		dataType: string
+		lineageTag: be902e3f-ffac-4b73-9bcb-46ad92f16802
+		summarizeBy: none
+		sourceColumn: request_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_type
+		dataType: string
+		lineageTag: f9419cbb-94dc-446d-a07b-7e3b71c85c74
+		summarizeBy: none
+		sourceColumn: service_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Organization
+		dataType: string
+		lineageTag: e70a3565-93fa-4f86-ad98-64ab24d48da2
+		summarizeBy: none
+		sourceColumn: Organization
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_name
+		dataType: string
+		lineageTag: a55b1200-9461-4442-b71e-464c865c1146
+		summarizeBy: none
+		sourceColumn: request_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_reference_number
+		dataType: string
+		lineageTag: 868eb881-af88-4977-9669-ddf9f8b17048
+		summarizeBy: none
+		sourceColumn: client_reference_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_center
+		dataType: string
+		lineageTag: ca281ca4-e856-41c7-b40c-944d1bc25ec4
+		summarizeBy: none
+		sourceColumn: cost_center
+
+		annotation SummarizationSetBy = Automatic
+
+	column owner_username
+		dataType: string
+		lineageTag: c78033ab-8cf0-4baa-b628-e2349523ff03
+		summarizeBy: none
+		sourceColumn: owner_username
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		lineageTag: e859bf46-02b7-42c9-aa53-695bf44ec1d0
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_task_starts
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2973980f-2dc5-4143-846c-462d5ffe5519
+		summarizeBy: none
+		sourceColumn: date_task_starts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_task_ends
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a668700c-6e88-47d1-b69f-eaca55740dfa
+		summarizeBy: none
+		sourceColumn: date_task_ends
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column task_type_name
+		dataType: string
+		lineageTag: bd7db509-f417-4c1a-9e6e-b2f17aa52d7f
+		summarizeBy: none
+		sourceColumn: task_type_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_name
+		dataType: string
+		lineageTag: 1419db14-9fa9-4070-b88e-a9f9c34778af
+		summarizeBy: none
+		sourceColumn: task_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_name
+		dataType: string
+		lineageTag: ef2cd8a9-eb61-479f-ad58-fbaed574ac9f
+		summarizeBy: none
+		sourceColumn: resource_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_schedule_shift_rate
+		dataType: double
+		lineageTag: 76b68f6a-fc50-48a3-904b-cc022cfbe4a2
+		summarizeBy: sum
+		sourceColumn: amount_schedule_shift_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_sg_shift_rate
+		dataType: double
+		lineageTag: a14bc2ed-4164-4e79-ad19-e7c3e404d4ed
+		summarizeBy: sum
+		sourceColumn: amount_sg_shift_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column task_duration
+		dataType: double
+		lineageTag: f992bef3-17a1-4079-b739-f617a9367a5e
+		summarizeBy: sum
+		sourceColumn: task_duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition billing_activities = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Quote_Request_DF")]}[Data],
+				    Billing_Activities =Dataflow {[entity="billing_activities"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Billing_Activities,{{"date_task_starts", type date}, {"date_task_ends", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"organization_name", "Organization"}, {"customer_display_name", "Customer"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

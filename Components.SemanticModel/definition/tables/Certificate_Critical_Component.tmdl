@@ -1,0 +1,314 @@
+table Certificate_Critical_Component
+	lineageTag: ed4c2c55-e144-4166-a2a5-7224860acf89
+
+	column id
+		dataType: string
+		lineageTag: 9c38dc8e-4e58-4498-8dec-8a2db95e9607
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_code
+		dataType: string
+		lineageTag: 005d411b-9642-490c-b921-4c59543153fd
+		summarizeBy: none
+		sourceColumn: component_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_model_tested
+		dataType: string
+		lineageTag: ce4dc816-e511-4ed4-8c00-f54d08a7a34a
+		summarizeBy: none
+		sourceColumn: actual_model_tested
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_fee
+		dataType: double
+		formatString: 0
+		lineageTag: aa41cdc2-5271-4c63-92cd-f88ea257de40
+		summarizeBy: sum
+		sourceColumn: amount_fee
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_test_location_id
+		dataType: string
+		lineageTag: 76da104a-2257-43e0-bee4-b03f749900c0
+		summarizeBy: none
+		sourceColumn: component_test_location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_testing_exempt_reason_id
+		dataType: string
+		lineageTag: 1496a11c-0e8a-4449-9f70-64ac81bc565f
+		summarizeBy: none
+		sourceColumn: component_testing_exempt_reason_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_type
+		dataType: string
+		lineageTag: 7a52e886-ffa2-42e8-a195-fd4a691a9f49
+		summarizeBy: none
+		sourceColumn: component_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: 4d808323-a12e-4778-8bd4-5533bd404074
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_canceled
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8750c9fe-386f-4a6c-8e5d-0624877fe3a9
+		summarizeBy: none
+		sourceColumn: date_canceled
+
+		variation Variation
+			isDefault
+			relationship: e48fb81e-8465-4fd3-961f-a22da79936cf
+			defaultHierarchy: LocalDateTable_0e34c87a-1dd1-424c-b761-9414e4973757.'Date Hierarchy'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_marked_exempt
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e7b9bcd6-735c-4320-8fb5-623ad4e8ae13
+		summarizeBy: none
+		sourceColumn: date_marked_exempt
+
+		variation Variation
+			isDefault
+			relationship: 16470056-c4b2-4b32-a97a-adc072069114
+			defaultHierarchy: LocalDateTable_724dc1e5-841c-456f-b4d7-64d90203d7ba.'Date Hierarchy'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column frequency_text
+		dataType: string
+		lineageTag: 860a2932-58fc-4ce1-aea0-1d5bfeb23a47
+		summarizeBy: none
+		sourceColumn: frequency_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_item_code
+		dataType: string
+		lineageTag: 061b21e6-7d40-46de-924d-dc9ca708d5d1
+		summarizeBy: none
+		sourceColumn: line_item_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: 4cff757d-48c8-4523-9302-88a6b188b991
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Component Name'
+		dataType: string
+		lineageTag: 2b94c5cf-321a-4d33-b8a5-0bb0367115a9
+		summarizeBy: none
+		sourceColumn: Component Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column photo_number
+		dataType: string
+		lineageTag: 8f98b902-e09a-4e1a-a995-8c0b108d3da9
+		summarizeBy: none
+		sourceColumn: photo_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 70cab0d0-f953-47c0-8088-70bef07b3158
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_text
+		dataType: string
+		lineageTag: f7c8d227-d4bd-41c0-86a6-ba59efb4af95
+		summarizeBy: none
+		sourceColumn: quantity_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column certificate_id
+		dataType: string
+		lineageTag: 3e531cd1-e2ac-4c20-ac27-5fd75cc129bc
+		summarizeBy: none
+		sourceColumn: certificate_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: f7b36303-ac50-4958-bd53-97055766a25b
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column manufacturer
+		dataType: string
+		lineageTag: a7a962c0-bf7e-4dfe-8944-85ec387eb749
+		summarizeBy: none
+		sourceColumn: manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_id
+		dataType: string
+		lineageTag: d7a6f3b5-2a49-4743-87e4-fd8f0427717f
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: f6da28dd-a630-4315-b5ce-8803c1a8e3a4
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 770d0752-58b3-402f-b8f1-10f6ed154b84
+		summarizeBy: none
+		sourceColumn: date_created
+
+		variation Variation
+			isDefault
+			relationship: fce2494f-4029-489a-999d-5b544298dd0a
+			defaultHierarchy: LocalDateTable_a421f729-e4c9-4906-94bd-82a470b3772f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column duplicate_id
+		dataType: string
+		lineageTag: dc7f4034-09a3-48c7-ac11-1c12cc13254b
+		summarizeBy: none
+		sourceColumn: duplicate_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancel_reason_id
+		dataType: string
+		lineageTag: eaff3ec4-ea2f-4e05-bd03-fff1202142d3
+		summarizeBy: none
+		sourceColumn: cancel_reason_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_added_to_report
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 37d5c1f1-f7b6-454a-a375-5ca4d49fe42d
+		summarizeBy: none
+		sourceColumn: date_added_to_report
+
+		variation Variation
+			isDefault
+			relationship: 77049a8b-69f7-492b-bd24-c6dceb0b3816
+			defaultHierarchy: LocalDateTable_596d13b7-e432-463a-be54-69412523fcd4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_removed_from_report
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 44002f87-e9b3-4e5d-9939-5801357a65c2
+		summarizeBy: none
+		sourceColumn: date_removed_from_report
+
+		variation Variation
+			isDefault
+			relationship: fe8a3d18-1824-4bf1-9200-fc3b3694e2fa
+			defaultHierarchy: LocalDateTable_80bbd016-0856-480d-ad0e-a71adfd49640.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column component_sequence_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b63e93d-10ae-4ac5-980d-6ff066483983
+		summarizeBy: sum
+		sourceColumn: component_sequence_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column revision_id
+		dataType: string
+		lineageTag: 16e898f9-d149-4e7f-b861-1bb732be6d15
+		summarizeBy: none
+		sourceColumn: revision_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Certificate_Critical_Component-2f1c87a9-dc45-4347-a5c1-fa7f41e3c2bd = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Component-DF")]}[Data],
+				    Certificate_critical_component =Dataflow {[entity="certificate_critical_component"]}[Data],
+				    #"Changed Type1" = Table.TransformColumnTypes(Certificate_critical_component,{{"date_marked_exempt", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"name_text", "Component Name"}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns",{{"frequency_text", type text}, {"date_canceled", type date}, {"date_created", type date}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type2",{"created_by_name", "date_last_updated", "lastupdated_by_name"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"date_added_to_report", type date}, {"date_removed_from_report", type date}})
+				in
+				#"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

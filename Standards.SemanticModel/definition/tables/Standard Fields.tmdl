@@ -1,0 +1,66 @@
+table 'Standard Fields'
+	lineageTag: 924f7d5b-ccac-4b70-a71d-31291e624a85
+
+	column 'Standard Fields'
+		lineageTag: 1d461de9-6cf6-48d4-8a14-1a205c1dce93
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Standard Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Standard Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Standard Fields Fields'
+		isHidden
+		lineageTag: ed081783-2d02-450a-8357-19cb3584e7f1
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Standard Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Standard Fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: 3a88a0d9-20d9-4d49-9106-59981eb36ccc
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Standard Fields-49e619c5-dc01-4b48-a191-9c9e11838740' = calculated
+		mode: import
+		source =
+				{
+				    ("Standard", NAMEOF('standard'[calculated_standard_name]), 0),
+				    ("Date Available", NAMEOF('standard'[date_available]), 1),
+				    ("Date Created", NAMEOF('standard'[date_created]), 2),
+				    ("Date Expires", NAMEOF('standard'[date_expires]), 3),
+				    ("Date Issued", NAMEOF('standard'[date_issued]), 4),
+				    ("Date Retired", NAMEOF('standard'[date_retired]), 5),
+				    ("Date Revised", NAMEOF('standard'[date_revised]), 6),
+				    ("Info Url", NAMEOF('standard'[info_url]), 7),
+				    ("Requires Review", NAMEOF('standard'[requires_review]), 8),
+				    ("Standard Description", NAMEOF('standard'[standard_description]), 9),
+				    ("Standard Edition", NAMEOF('standard'[standard_edition]), 10),
+				    ("Standard Number", NAMEOF('standard'[standard_number]), 11),
+				    ("Standard Prefix", NAMEOF('standard'[standard_prefix]), 12),
+				    ("Standard Section", NAMEOF('standard'[standard_section]), 13),
+				    ("Standard Title", NAMEOF('standard'[standard_title]), 14),
+				    ("Status Code", NAMEOF('standard'[status_code]), 15),
+				    ("Category", NAMEOF('standard_category'[Category]), 16),
+				    ("Organization", NAMEOF('organization'[Organization]), 17),
+				    ("Publisher", NAMEOF('publisher'[Publisher]), 18),
+				    ("Site", NAMEOF('site'[Site]), 19)
+				}
+
+	annotation PBI_Id = d2b9c3cb32864a3bab8dc689ce9bf26c
+

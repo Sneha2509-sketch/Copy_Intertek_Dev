@@ -1,0 +1,209 @@
+table cdr_section_2
+	lineageTag: 634fcc60-4412-43b5-adf3-d3d86c360bb9
+
+	measure 'Total Reports' = ```
+			COUNTROWS(cdr_section_2)
+			
+			```
+		formatString: #,0
+		lineageTag: 53974a58-d9d2-453b-86cc-729bbf13abc4
+
+	measure 'Avg Components per Report' = ```
+			DIVIDE([Total Components], [Total Reports])
+			
+			```
+		formatString: 0.00
+		lineageTag: c9b54fee-2b5a-4843-b6e9-fa8b93868948
+
+	column id
+		dataType: string
+		lineageTag: 5f298d75-0da3-4144-8e30-e11af8011833
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 5fc474a0-4aad-426a-9a37-e8919ab700de
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column revision_id
+		dataType: string
+		lineageTag: 1edd5454-ba6d-4561-be1a-0ed19cdecde5
+		summarizeBy: none
+		sourceColumn: revision_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column revision_name
+		dataType: string
+		lineageTag: 6f6bf9c9-451a-4dbc-a168-895ce25470db
+		summarizeBy: none
+		sourceColumn: revision_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product
+		dataType: string
+		lineageTag: 99c04746-0278-434e-8eed-5bc03af82fa4
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column brands
+		dataType: string
+		lineageTag: dec8bece-fd2f-4afd-8492-b60dbfcb642d
+		summarizeBy: none
+		sourceColumn: brands
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 283a2d0b-aaea-467f-9860-da3e7191e6b3
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column models
+		dataType: string
+		lineageTag: b996dee6-eb25-4823-abb2-c3807c2b3c6d
+		summarizeBy: none
+		sourceColumn: models
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_similarity
+		dataType: string
+		lineageTag: 7307f75f-7de8-4e9e-88eb-e22c17b60540
+		summarizeBy: none
+		sourceColumn: model_similarity
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3c3ed9e3-51cb-49ca-9e7e-2ca7d0d390db
+		summarizeBy: none
+		sourceColumn: date_created
+
+		variation Variation
+			isDefault
+			relationship: 199df060-a12f-4b7e-a069-a3a1cff4c193
+			defaultHierarchy: LocalDateTable_3f6a961f-b8a6-4e44-893a-66696a9ebcef.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: cb2e8d9c-b4f7-4b51-b24a-6cae1efd9f21
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4aaf5c64-75cf-454c-b6a7-1261d3985880
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		variation Variation
+			isDefault
+			relationship: 6a311e2c-251f-4508-a479-c2dc4cb4dc45
+			defaultHierarchy: LocalDateTable_d027a661-5beb-41a8-9ec0-9df41a5c5059.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 7d022b1a-e22a-4909-a9b1-aeb2e799792d
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column applicant_name
+		dataType: string
+		lineageTag: 6ae91d24-5e44-4ba6-a9c2-e37aadf92f5a
+		summarizeBy: none
+		sourceColumn: applicant_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column applicant_address
+		dataType: string
+		lineageTag: d26b5633-9a43-4d48-b88a-2607629ff953
+		summarizeBy: none
+		sourceColumn: applicant_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column applicant_country
+		dataType: string
+		lineageTag: 739f7c70-0609-4871-876d-335930cf4d6a
+		summarizeBy: none
+		sourceColumn: applicant_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column engineering_office_id
+		dataType: string
+		lineageTag: 2b06c128-daa0-4130-930b-abf04ee721c6
+		summarizeBy: none
+		sourceColumn: engineering_office_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column engineering_office_name
+		dataType: string
+		lineageTag: 99a86cd7-e766-49af-842e-2b1eeee9a92f
+		summarizeBy: none
+		sourceColumn: engineering_office_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_id
+		dataType: string
+		lineageTag: 3938b3b7-f3b4-48c9-b318-0adb7bf60951
+		summarizeBy: none
+		sourceColumn: deliverable_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cdr_section_2_Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 007117f1-138d-47e8-ab1c-e434c48af382
+		summarizeBy: sum
+		sourceColumn: cdr_section_2_Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cdr_section_2 = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("CDR_DF")]}[Data],
+				    cdr_section_2_ = Dataflow{[entity="cdr_section_2",version=""]}[Data],
+				    #"Added Index" = Table.AddIndexColumn(cdr_section_2_, "Index", 1, 1, Int64.Type),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "id", "tenant_id", "revision_id", "revision_name", "product", "brands", "description", "models", "model_similarity", "date_created", "created_by_name", "date_last_updated", "lastupdated_by_name", "applicant_name", "applicant_address", "applicant_country", "engineering_office_id", "engineering_office_name", "deliverable_id"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Index", "cdr_section_2_Index"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

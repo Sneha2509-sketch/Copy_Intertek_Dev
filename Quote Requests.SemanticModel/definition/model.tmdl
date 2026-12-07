@@ -1,0 +1,75 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Functions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Main Queries'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Metadata Queries'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'UUID Tables'
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Workspace_UUID","Dataflow_UUID","Currency","billing_activities","organization","quote_request","quote_request_type","quote_request_states","resource","resource_type","request_priority","request_service_type_instance","schedule","site","trutesta_rfqs service_type","Quote_Request_DF_DBName","QuoteRequestsDFLastUpdate","Quote_Request_DF_Version","environment","version","Report_Version","Resource_DF_DBName","ResourceDFLastUpdated","Resource_DF_Version","Schedule DF DBName","ScheduleDFLastUpdate","Schedule DF Version","workspace","getWorkspaceUUID","getDataflowUUID","estimate","estimate_standard","estimate_deliverable","estimate_task","estimate_type","resource_tag","schedule_kpi","schedule_task","getGen2Source","getSource","DataflowGen"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table quote_request
+ref table quote_request_type
+ref table request_priority
+ref table quote_request_states
+ref table 'trutesta_rfqs service_type'
+ref table QuoteRequestsDFLastUpdate
+ref table organization
+ref table resource
+ref table site
+ref table resource_type
+ref table schedule
+ref table request_service_type_instance
+ref table 'Request by'
+ref table Report_Version
+ref table Quote_Request_DF_DBName
+ref table Quote_Request_DF_Version
+ref table ResourceDFLastUpdated
+ref table Resource_DF_DBName
+ref table Resource_DF_Version
+ref table 'Schedule DF DBName'
+ref table 'Schedule DF Version'
+ref table ScheduleDFLastUpdate
+ref table Workspace_UUID
+ref table Dataflow_UUID
+ref table Calendar
+ref table Currency
+ref table 'Destination Currency'
+ref table billing_activities
+ref table 'Billing Activities By'
+ref table 'Billing Activities Fields'
+ref table estimate
+ref table estimate_standard
+ref table estimate_deliverable
+ref table estimate_task
+ref table estimate_type
+ref table resource_tag
+ref table schedule_kpi
+ref table schedule_task
+
+ref cultureInfo en-US
+

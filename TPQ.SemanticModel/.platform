@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "TPQ"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7d02643d-eec9-a933-4b97-a4ec3de6d0e1"
+  }
+}

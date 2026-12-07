@@ -1,0 +1,310 @@
+table tenant_user
+	lineageTag: a49bd436-cc4a-4f01-aa04-e14d9efe08f5
+	sourceLineageTag: [dbo].[tenant_user]
+
+	column id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d673b0a8-940e-414d-9539-ede4f1ab7797
+		sourceLineageTag: id
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 987a6a17-961a-4076-9f28-5e519fef3e9b
+		sourceLineageTag: tenant_id
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c6e2169e-1b2d-488a-aba0-903a1b6976b8
+		sourceLineageTag: user_name
+		summarizeBy: none
+		sourceColumn: user_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email_address
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 538389be-5976-4392-a19d-f144526ca44e
+		sourceLineageTag: email_address
+		summarizeBy: none
+		sourceColumn: email_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: eb6095c2-6c5a-460d-b109-7b2c8f082dce
+		sourceLineageTag: first_name
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 73e87470-ff63-49c6-b50a-4c463a5679a9
+		sourceLineageTag: last_name
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_administrator
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c3ebdf2d-4c90-418e-9aa2-22249b6e0570
+		sourceLineageTag: is_administrator
+		summarizeBy: sum
+		sourceColumn: is_administrator
+
+		annotation SummarizationSetBy = Automatic
+
+	column office_phone_number
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c5ff14f9-03ff-477c-aa9d-b5af72796365
+		sourceLineageTag: office_phone_number
+		summarizeBy: none
+		sourceColumn: office_phone_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column mobile_phone_number
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 19b16707-99e8-4893-a634-2e30c7f5721a
+		sourceLineageTag: mobile_phone_number
+		summarizeBy: none
+		sourceColumn: mobile_phone_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_title
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8aade2bd-eb8e-482b-b110-4c35f07da659
+		sourceLineageTag: job_title
+		summarizeBy: none
+		sourceColumn: job_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column extra_contact_information
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: dc32f924-7180-4484-9545-cdd139b1cd7d
+		sourceLineageTag: extra_contact_information
+		summarizeBy: none
+		sourceColumn: extra_contact_information
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_image
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 21054632-7667-4d0d-ab8b-45fca12ab735
+		sourceLineageTag: user_image
+		summarizeBy: sum
+		sourceColumn: user_image
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_image_file_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 56be644f-1369-4ab2-9f3b-d8f4f9790164
+		sourceLineageTag: user_image_file_name
+		summarizeBy: none
+		sourceColumn: user_image_file_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: fb6002d1-6e0a-4be4-8245-17bb0e376cf0
+		sourceLineageTag: is_active
+		summarizeBy: sum
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column sso_user_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a0ca5ce4-b5b0-4a48-a1c1-dce043617468
+		sourceLineageTag: sso_user_id
+		summarizeBy: none
+		sourceColumn: sso_user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 023ae0ef-67e0-4992-bea2-94ea3ba09e4a
+		sourceLineageTag: date_created
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ae07e4d2-6c1c-41ff-a4c8-c3008018cdeb
+		sourceLineageTag: created_by_name
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 0adf10e4-5652-45b9-8ab4-e52ad210addb
+		sourceLineageTag: date_last_updated
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6468e26c-ab95-4353-8289-dd8bae6e657b
+		sourceLineageTag: lastupdated_by_name
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 18e6f550-c81c-4660-a475-cec6188508de
+		sourceLineageTag: about_path
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ab9e1281-cfe8-4506-aa2c-1604a1968ea2
+		sourceLineageTag: organization_id
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_zone
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: efcc1ecf-824d-416c-aeb2-52ecd9d79a01
+		sourceLineageTag: time_zone
+		summarizeBy: none
+		sourceColumn: time_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_invitation_sent
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 6e72bfc0-21f3-4941-98a6-5dc09e8e9837
+		sourceLineageTag: date_invitation_sent
+		summarizeBy: none
+		sourceColumn: date_invitation_sent
+
+		annotation SummarizationSetBy = Automatic
+
+	column preferred_language_code
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 589dac8d-52a0-41d9-a0d5-7cbd58195a46
+		sourceLineageTag: preferred_language_code
+		summarizeBy: none
+		sourceColumn: preferred_language_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0281d9e1-aa92-4f60-bbe5-412deec630f9
+		sourceLineageTag: employee_id
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column provisioning_status
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ace4e150-a0e0-4454-8c7e-246ef83598be
+		sourceLineageTag: provisioning_status
+		summarizeBy: none
+		sourceColumn: provisioning_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_test_account
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b42b9f8b-86a4-4caa-8fc8-e7eddc4421d6
+		sourceLineageTag: is_test_account
+		summarizeBy: sum
+		sourceColumn: is_test_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_display_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4d908fa8-2d10-4ef9-8777-0f2bd9079392
+		sourceLineageTag: organization_display_name
+		summarizeBy: none
+		sourceColumn: organization_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column signature_block
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 29eafd0d-0ec5-4e24-bcd3-9c484cea1f43
+		sourceLineageTag: signature_block
+		summarizeBy: none
+		sourceColumn: signature_block
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tenant_user = entity
+		mode: directLake
+		source
+			entityName: tenant_user
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

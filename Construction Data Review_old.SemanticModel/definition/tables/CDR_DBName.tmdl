@@ -1,0 +1,27 @@
+table CDR_DBName
+	lineageTag: 9b5f2260-8c3b-4eb4-83aa-386bbd591e8c
+
+	column DBName
+		dataType: string
+		lineageTag: e6605049-df2c-4721-a6bf-ecd41a1deb8d
+		summarizeBy: none
+		sourceColumn: DBName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CDR_DBName = m
+		mode: import
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("CDR_DF")]}[Data],
+				    CDR_DBName_ = Dataflow{[entity="CDR_DBName",version=""]}[Data]
+				in
+				    CDR_DBName_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

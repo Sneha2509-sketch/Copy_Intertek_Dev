@@ -1,0 +1,23 @@
+table QuoteRequests_URL
+	lineageTag: a3f857da-67f5-4b8b-a18e-cf0a75cfd02e
+
+	column QuoteRequests_URL
+		dataType: string
+		lineageTag: d27eaa05-552f-40bc-9918-1768461a80e4
+		summarizeBy: none
+		sourceColumn: QuoteRequests_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition QuoteRequests_URL = m
+		mode: import
+		source =
+				let
+				    Source = getReportURL("Quote Requests")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

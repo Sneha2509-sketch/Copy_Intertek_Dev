@@ -1,0 +1,28 @@
+table Currency_DF_Version
+	lineageTag: b6bf60d9-e9d0-4053-a399-9530107ab9ca
+
+	column Version
+		dataType: string
+		lineageTag: 5ed0ccfb-1a59-44ad-8b65-5602b6739dd9
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Currency_DF_Version = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Currency_DF")]}[Data],
+				    Currency_DF_Version =Dataflow {[entity="Currency_DF_Version"]}[Data]
+				in
+				    Currency_DF_Version
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

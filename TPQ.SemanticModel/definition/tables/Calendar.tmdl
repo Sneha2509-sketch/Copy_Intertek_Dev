@@ -1,0 +1,70 @@
+table Calendar
+	lineageTag: bbdb6c4d-1a15-401e-9b61-404864151029
+
+	column Date
+		formatString: Long Date
+		lineageTag: a9820ec5-e098-4891-8dd7-8e9ecf6129c3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 8c2ebb9a-0251-4231-87f5-fc33c904feeb
+			defaultHierarchy: LocalDateTable_cdf24f40-06b8-457a-92cd-7115338f75cd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Day = DAY(Calendar[Date])
+		formatString: 0
+		lineageTag: 53c8417c-f91f-489d-9fce-a4c5b8fd8857
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT('Calendar'[Date],"mmmm")
+		lineageTag: dfc0669d-f354-415d-99b2-6d609614b9cf
+		summarizeBy: none
+		sortByColumn: 'Month number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = FORMAT('Calendar'[Date],"yyyy")
+		lineageTag: c80a8a7b-e0b9-4e32-87b3-eaa5bf992beb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month number' = MONTH(Calendar[Date])
+		formatString: 0
+		lineageTag: e07873c0-bc39-4dc2-86fb-65efdc6c266c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Week Day' =
+			
+			IF(
+			    WEEKDAY('Calendar'[Date],2) < 6,
+			    TRUE(),
+			    FALSE()
+			)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4e906d5a-522f-4907-beac-19ed4f4d7457
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				VAR startDate=CALCULATE(MIN(TPQ[date_approved]))
+				VAR endDate=CALCULATE(MAX(TPQ[date_approved]))
+				VAR Cal=CALENDAR(startDate,endDate)
+				RETURN Cal
+
+	annotation PBI_Id = e081e1d329424689997166396edf22a6
+

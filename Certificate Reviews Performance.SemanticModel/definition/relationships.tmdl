@@ -1,0 +1,226 @@
+relationship 7c99e3e6-80ae-4823-82ab-92e6b96efb49
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ResourceDFLastUpdated.'Updated Time in UTC'
+	toColumn: LocalDateTable_e147448a-f5de-4f20-ae53-e518cc15e61b.Date
+
+relationship 2d998cb4-efdc-4498-af99-2df1c0b24ed5
+	fromColumn: Reviewer_organization.site_id
+	toColumn: Reviewer_site.id
+
+relationship c217061d-edb1-4854-b991-b1bab83a56e4
+	fromColumn: Reviewer.organization_id
+	toColumn: Reviewer_organization.id
+
+relationship 9a94ae4b-d2f3-469a-9d77-91b9a16282f8
+	fromColumn: Reviewer.resource_type_id
+	toColumn: Reviewer_ResourceType.id
+
+relationship 83ad247f-d906-4402-8e7d-5240d43b9580
+	joinOnDateBehavior: datePartOnly
+	fromColumn: deliverable_reason.date_created
+	toColumn: LocalDateTable_cb516725-b815-416d-ab65-82d8dc1b2dd7.Date
+
+relationship 5ec72505-9548-43cf-ae62-a35664b7d434
+	joinOnDateBehavior: datePartOnly
+	fromColumn: deliverable_reason.date_last_updated
+	toColumn: LocalDateTable_6ed64174-b9d8-4710-a152-dd0816fede8b.Date
+
+relationship 0238b114-5d20-4e44-a8a1-bdcae0e8d6b7
+	fromColumn: certificate_review_audit.deliverable_reason_id
+	toColumn: deliverable_reason.id
+
+relationship 0051a0e3-0307-4f33-b391-8481891489a0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ScheduleDFLastUpdate.'Updated Time in UTC'
+	toColumn: LocalDateTable_72009af9-8521-4fef-9862-d1203f3632ec.Date
+
+relationship ac791c70-5ac3-47c7-8606-746e672a9f1c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: StaticStatesDFLastUpdated.'Updated Time in UTC'
+	toColumn: LocalDateTable_0195078c-80aa-4cd6-80a9-96010bb77b72.Date
+
+relationship 3e89c54b-1fca-4504-97ae-fb887be661d2
+	fromColumn: certificate_review_audit.event_name
+	toColumn: CertificateReviewEventNames.event_name
+
+relationship 7caeacd0-5cc5-446d-b253-380679dfa15d
+	fromColumn: certificate_review_audit.certificate_review_id
+	toColumn: certificate_review.id
+
+relationship f188e0c8-581c-48d1-8895-776abf3e61c3
+	isActive: false
+	fromColumn: certificate_review_audit.date_created
+	toColumn: Calendar.Date
+
+relationship 2d826f0e-f156-4a29-8753-ac275d779cec
+	fromColumn: certificate_review.'Date Approved'
+	toColumn: Calendar.Date
+
+relationship e20529c3-88e1-4f98-a366-72e08c69f430
+	isActive: false
+	fromColumn: certificate_review.'Date Created'
+	toColumn: Calendar.Date
+
+relationship 073eca71-2e5b-4ea3-847c-08b8ec0106ed
+	fromColumn: certificate_review.cert_reviewer_id
+	toColumn: Reviewer.id
+
+relationship ca035dea-b70a-46dd-8c4f-229520c53494
+	fromColumn: Engineer_Organization.site_id
+	toColumn: Engineer_site.id
+
+relationship 0c2469cf-c6ce-4bc9-a74a-557a69521590
+	fromColumn: Engineer.resource_type_id
+	toColumn: 'Engineer_Resource Type'.id
+
+relationship 4511c9bf-0dd1-4115-a7f6-35d43ab485c0
+	fromColumn: Engineer.organization_id
+	toColumn: Engineer_Organization.id
+
+relationship 91dd21dc-51e0-4863-a21b-ee01fe69ff03
+	fromColumn: certificate_review.engineer_id
+	toColumn: Engineer.id
+
+relationship 37e258cb-2e8c-4e38-9d84-943a60d4c7f3
+	isActive: false
+	fromColumn: certificate_review.'Date In Process'
+	toColumn: Calendar.Date
+
+relationship 645d3ad5-f1a3-4544-8c55-e466cc0a6e56
+	joinOnDateBehavior: datePartOnly
+	fromColumn: work_queue.date_created
+	toColumn: LocalDateTable_c83cb11b-134f-4f45-8eaf-fee78fe81533.Date
+
+relationship cdb4242a-9f6d-4928-8f9f-619b728dd1db
+	joinOnDateBehavior: datePartOnly
+	fromColumn: work_queue.date_last_updated
+	toColumn: LocalDateTable_c1cf0704-9040-4688-9633-74b8c2c25bb4.Date
+
+relationship b8762afe-e060-4afa-8f25-473af3848641
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Rejected Certificate Reviews'.'Date Created'
+	toColumn: LocalDateTable_3eb4507a-0c93-4457-a663-415143d017fa.Date
+
+relationship 824a1e5c-65ab-4ba7-96b5-d36ddef1098d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Rejected Certificate Reviews'.'Date Approved'
+	toColumn: LocalDateTable_b5188fde-8866-4948-9216-107e68a7a0a2.Date
+
+relationship edb23c2e-be02-4e7c-a5ce-74b82193e628
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Rejected Certificate Reviews'.'Date In Process'
+	toColumn: LocalDateTable_de964482-9535-496a-b87c-c1463c6957f0.Date
+
+relationship 88665109-4de1-4a09-bf7b-ae0fb601f559
+	joinOnDateBehavior: datePartOnly
+	fromColumn: certificate_review.'Date Rejected'
+	toColumn: LocalDateTable_f6ffe0b9-53bf-4a21-b015-1fff26f13545.Date
+
+relationship d1d4ee71-6993-b351-f87b-5cf04cc5d7d9
+	fromColumn: 'Rejected Certificate Reviews'.'Date Rejected'
+	toColumn: Calendar.Date
+
+relationship eefa368e-208b-9f48-4587-619232a869d2
+	fromColumn: 'Rejected Certificate Reviews'.cert_reviewer_id
+	toColumn: Reviewer.id
+
+relationship c1039bb6-5b73-d8c6-7d8e-ee8720961783
+	fromColumn: 'Rejected Certificate Reviews'.engineer_id
+	toColumn: Engineer.id
+
+relationship 5db6069c-8810-45e4-866a-c57dfc960bca
+	joinOnDateBehavior: datePartOnly
+	fromColumn: work_queue_resource.date_created
+	toColumn: LocalDateTable_753d1a6b-f8e8-44c8-9855-35d72103a9b4.Date
+
+relationship 0bdacfe9-bb18-4833-8c10-d7f85f65af1b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: work_queue_resource.date_last_updated
+	toColumn: LocalDateTable_9c8f12c3-caf4-4d39-9c00-33e1fd24c051.Date
+
+relationship ac284c48-4939-49a1-b61c-fde5e1cf0ab2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: certificate_review.date_task_last_updated
+	toColumn: LocalDateTable_d0064e6b-61d4-4be4-9bf8-6e27f7d8a6c5.Date
+
+relationship 74b9ce8a-57fa-4e35-a9db-e839d1e55858
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Rejected Certificate Reviews'.date_task_last_updated
+	toColumn: LocalDateTable_ae175fef-9594-4386-b671-5a3c240170ee.Date
+
+relationship 577f3d37-d312-d00d-bb18-cf16246e465d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'DateInProcess Events'.certificate_review_id
+	toColumn: certificate_review.id
+
+relationship 49f044bd-d8f2-389c-5a04-e4105a090d83
+	isActive: false
+	fromColumn: TurnAroundTime.date_created
+	toColumn: Calendar.Date
+
+relationship 68b7d0fa-7e1a-0c25-b02d-842a81a66d00
+	fromColumn: TurnAroundTime.certificate_review_id
+	toColumn: certificate_review.id
+
+relationship 93d3ae94-c483-78d8-64f8-5e7d5ffcf036
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: TurnAroundTime.previous_date_created
+	toColumn: Calendar.Date
+
+relationship 6e39ce40-26a0-3087-351d-336112673d1f
+	isActive: false
+	fromColumn: 'DateInProcess Events'.DateInProcess
+	toColumn: Calendar.Date
+
+relationship ec67ed2d-7d8d-fe37-884b-87ca507419d7
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: certificate_review.id
+	toColumn: 'Days In Rejection(SUM)'.certificate_review_id
+
+relationship 070ccf6d-e1f8-4dcb-892c-75b5efcac257
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'InProcess TAT'.previous_date_created
+	toColumn: LocalDateTable_1f7730b9-f1de-4728-ad0b-ed105d34480c.Date
+
+relationship 8f68b06f-6a1a-ec23-7104-f046ae2e9fab
+	fromColumn: 'InProcess TAT'.certificate_review_id
+	toColumn: certificate_review.id
+
+relationship d1be7384-f75c-6ac1-1b16-255349f1cb89
+	isActive: false
+	fromColumn: 'InProcess TAT'.date_created
+	toColumn: Calendar.Date
+
+relationship 52964597-ce31-f723-8291-66c3cec457d3
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Days In Rejection(Avg)'.certificate_review_id
+	toColumn: certificate_review.id
+
+relationship 8a8d2859-91f6-758d-92e9-2d16d872669a
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Average of'.'Average of'
+	toColumn: Measurement_Definition.Measurement
+
+relationship 02775f2f-18ea-f4d0-03cb-d673c1186852
+	fromColumn: certificate_review.queue_id
+	toColumn: work_queue.id
+
+relationship 327b6908-7217-2026-65fd-1404a0dc252a
+	fromColumn: 'Rejected Certificate Reviews'.queue_id
+	toColumn: work_queue.id
+
+relationship 05f5320c-ac0c-116d-3a45-eeaf8bd1741c
+	fromColumn: Reviewer.id
+	toColumn: work_queue_resource.resource_id
+
+relationship b1bb4311-8f7a-4a94-9e6d-9bd7be6d6edf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: certificate_review_audit.date_last_updated
+	toColumn: LocalDateTable_1e809c0a-366a-4716-9fd7-0b472980ac89.Date
+

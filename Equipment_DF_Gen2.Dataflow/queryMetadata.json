@@ -1,0 +1,107 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "Equipment_DF",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "891e1d14-f031-4100-8979-91e6e003c5f3",
+  "queriesMetadata": {
+    "DBName": {
+      "queryId": "1727b770-122f-417e-9781-ebf4a01fed48",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "Department": {
+      "queryId": "26183928-ea2a-4265-a1ee-d57ac55150a5",
+      "queryName": "Department"
+    },
+    "Equipment_DF_DBName": {
+      "queryId": "ba55dd35-79d0-4795-917b-9c34645fd386",
+      "queryName": "Equipment_DF_DBName"
+    },
+    "Equipment_DF_Version": {
+      "queryId": "24ff0516-4d5a-497c-9188-51a05ce5abef",
+      "queryName": "Equipment_DF_Version"
+    },
+    "Version": {
+      "queryId": "4074a693-d3fc-47b7-8187-c062a9980c9f",
+      "queryName": "Version",
+      "loadEnabled": false
+    },
+    "calibration_category": {
+      "queryId": "69a77823-c718-4b88-9c05-002c52ec420a",
+      "queryName": "calibration_category"
+    },
+    "equipment": {
+      "queryId": "73615300-bc0a-4dd7-8f16-d96ccfe9ecec",
+      "queryName": "equipment"
+    },
+    "equipment_calibration": {
+      "queryId": "393b97f2-0697-47d0-82ef-a04e8a6d6fa5",
+      "queryName": "equipment_calibration"
+    },
+    "equipment_calibration(old)": {
+      "queryId": "2fcee1ac-6308-4bc2-8990-7554860ede0b",
+      "queryName": "equipment_calibration(old)",
+      "loadEnabled": false
+    },
+    "equipment_checkout_log": {
+      "queryId": "21db2ed9-f970-4f88-a255-d143dc856162",
+      "queryName": "equipment_checkout_log"
+    },
+    "equipment_checkout_type": {
+      "queryId": "f8783975-02a0-4939-91fb-9d404b242ea4",
+      "queryName": "equipment_checkout_type"
+    },
+    "equipment_condition": {
+      "queryId": "34557c4e-894e-43bc-8aa5-e5e1b2921a3c",
+      "queryName": "equipment_condition"
+    },
+    "equipment_last_update": {
+      "queryId": "f426e910-f8fa-4b49-a0db-7aaf0a41c855",
+      "queryName": "equipment_last_update"
+    },
+    "equipment_location": {
+      "queryId": "b611c464-b08f-4c3c-8f2c-7d66143ed120",
+      "queryName": "equipment_location"
+    },
+    "equipment_log": {
+      "queryId": "ef97ba5d-982f-424a-829c-7f94c1141f89",
+      "queryName": "equipment_log"
+    },
+    "equipment_source": {
+      "queryId": "104ba4cf-02ae-48f9-bfd3-ce4415c0ae8d",
+      "queryName": "equipment_source"
+    },
+    "equipment_type": {
+      "queryId": "7965e5d7-4c50-4d22-9723-fc18b52902c1",
+      "queryName": "equipment_type"
+    },
+    "maintenance_schedule": {
+      "queryId": "429cb845-afb4-4992-8ac1-63abb88485ce",
+      "queryName": "maintenance_schedule"
+    },
+    "service_result": {
+      "queryId": "c01a4319-ee6a-45e1-9162-2f0b71b5dbfa",
+      "queryName": "service_result"
+    },
+    "service_type": {
+      "queryId": "9f5b97f7-088e-467f-bf27-9470e3141f45",
+      "queryName": "service_type"
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"c15722a0-5385-4163-9253-41d246b402c1\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"e2c28142-3f10-4999-a29b-68530dc78eeb\"}"
+    }
+  ]
+}

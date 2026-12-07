@@ -1,0 +1,128 @@
+table publisher
+	lineageTag: 3e21779d-e70f-4816-934b-db843a2137ba
+
+	column id
+		dataType: string
+		lineageTag: 8eca5017-355c-4eec-8b65-c4e91b23e804
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 80d5b019-ef72-410f-9216-a21d4981fba0
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column publisher_category_id
+		dataType: string
+		lineageTag: 8a4faabe-a52b-42ba-a3b5-86830d25811e
+		summarizeBy: none
+		sourceColumn: publisher_category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Publisher
+		dataType: string
+		lineageTag: 06e7b021-a671-4e1a-9747-8635503201fb
+		summarizeBy: none
+		sourceColumn: Publisher
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: f26df765-2fb4-48e9-bbe8-9a18e19a3d33
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: c999f219-4bf1-4c82-88a9-99c1823a5b17
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c220428b-c035-430d-857c-6d5880e87c32
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: f6a4fd73-af09-4d5b-bebf-b004fae39711
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bd5c5230-7802-499d-98dc-c2e7e0d42d43
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: b57efcda-1f02-454c-bb53-982da94cd5a2
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_format
+		dataType: string
+		lineageTag: 12cc8217-92ce-4db2-bb68-e74aae30b923
+		summarizeBy: none
+		sourceColumn: standard_format
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_prefix_name
+		dataType: string
+		lineageTag: 522701ca-00f7-4a0a-869e-cc7531617809
+		summarizeBy: none
+		sourceColumn: standard_prefix_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 96c7e7cc-3ccb-4e1a-ba19-86ac2cd3941c
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition publisher-6275c607-b2c5-4c8f-b9e2-a413a75fa2ea = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Standards_DF")]}[Data],
+				    Publisher =Dataflow {[entity="publisher"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Publisher,{{"name_text", "Publisher"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

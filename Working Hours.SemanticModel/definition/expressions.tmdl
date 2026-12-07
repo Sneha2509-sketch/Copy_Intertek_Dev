@@ -1,0 +1,91 @@
+expression Version = "3.0.5" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e48847b8-30e2-4b77-97c9-013062de64f4
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression environment = "Intertek" meta [IsParameterQuery=true, List={"SemaTree", "Intertek"}, DefaultValue="SemaTree", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: ef15ee07-3d21-49ab-a8b5-e7c628b28e8d
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression workspace = "TEAM Electrical Applications Reporting (DEV)" meta [IsParameterQuery=true, List={"Trutesta QA", "Trutesta Sandbox", "Trutesta Production", "TEAM Electrical Applications Reporting (DEV)", "TEAM Electrical Applications Reporting (STAGE)", "TEAM Electrical Applications Reporting", "Experimental", "Trutesta Devops"}, DefaultValue="Trutesta QA", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bf06825c-16c4-4495-a49c-0d3431940ded
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression getWorkspaceUUID = ```
+		() as text => 
+		let
+		    Source = Workspace_UUID,
+		    _workspace = Text.Trim(workspace),
+		    _environment = Text.Trim(environment),
+		    Filtered_Rows = Table.SelectRows(Source, each ( ([Environment]=environment) and ([Workspace] = workspace))),
+		    SingleRow = if Table.RowCount(Filtered_Rows) = 1 then Filtered_Rows else null
+		in
+		    SingleRow{0}[UUID]
+		```
+	lineageTag: e04c456c-88e8-4e80-9b51-9da1d7939177
+	queryGroup: Functions
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression getDataflowUUID =
+		(dataflow as text) as text =>
+		let
+		    Source = Dataflow_UUID,
+		    Filtered_Rows = Table.SelectRows(Source, each ( ([Environment] = environment) and ([Workspace] = workspace) and ([Dataflow] = dataflow))),
+		    SingleRow = if Table.RowCount(Filtered_Rows) = 1 then Filtered_Rows else null
+		in
+		    if DataflowGen = 1 then Text.From(SingleRow{0}[UUID]) else Text.From(SingleRow{0}[Gen2UUID])
+	lineageTag: 64de18b0-73ce-4f27-b220-825ea7c5df55
+	queryGroup: Functions
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression DataflowGen = 1 meta [IsParameterQuery=true, List={1, 2}, DefaultValue=1, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 398677a2-8f24-4136-976a-162a487e7972
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Number
+
+expression getSource =
+		() as table =>
+		let
+		    Source = if DataflowGen=1 then PowerBI.Dataflows(null) else getGen2Source()
+		in
+		    Source
+	lineageTag: 751dffba-6887-4a67-8000-02b5e636a75a
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression getGen2Source =
+		() as table=>
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		   Workspaces = Source{[Id="Workspaces"]}[Data]
+		in
+		    Workspaces
+	lineageTag: 69ccffa9-eaa1-4ad1-bf20-59140e185fb6
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+

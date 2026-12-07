@@ -1,0 +1,28 @@
+table Working_Hours_DF_Version
+	lineageTag: 0508a5c5-3c17-4c3c-830b-5d6b9bc0ade0
+
+	column Version
+		dataType: string
+		lineageTag: 4bbcbdaa-0690-49f2-8cd7-c2fe6e126292
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Working_Hours_DF_Version = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("WorkingHours_DF")]}[Data],
+				    Working_Hours_DF_Version =Dataflow {[entity="Working_Hours_DF_Version"]}[Data]
+				in
+				    Working_Hours_DF_Version
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

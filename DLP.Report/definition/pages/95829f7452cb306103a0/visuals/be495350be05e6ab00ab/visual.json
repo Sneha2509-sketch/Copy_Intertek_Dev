@@ -1,0 +1,245 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "be495350be05e6ab00ab",
+  "position": {
+    "x": 261.13983797111661,
+    "y": 77.909122930609371,
+    "z": 8000,
+    "height": 626.158506516379,
+    "width": 650.68545262416342,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "Date Only"
+                }
+              },
+              "queryRef": "directory_entry.Date Only",
+              "nativeQueryRef": "Date",
+              "active": true,
+              "displayName": "Date"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "Ready_Entries"
+                }
+              },
+              "queryRef": "directory_entry.Ready_Entries",
+              "nativeQueryRef": "Ready",
+              "displayName": "Ready"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "Published_Entries"
+                }
+              },
+              "queryRef": "directory_entry.Published_Entries",
+              "nativeQueryRef": "Published",
+              "displayName": "Published"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "UnPublished_Entries"
+                }
+              },
+              "queryRef": "directory_entry.UnPublished_Entries",
+              "nativeQueryRef": "UnPublished",
+              "displayName": "UnPublished"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "Revised_Entries"
+                }
+              },
+              "queryRef": "directory_entry.Revised_Entries",
+              "nativeQueryRef": "Revised",
+              "displayName": "Revised"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "Withdrawn_Entries"
+                }
+              },
+              "queryRef": "directory_entry.Withdrawn_Entries",
+              "nativeQueryRef": "Withdrawn",
+              "displayName": "Withdrawn"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "Trash_Entries"
+                }
+              },
+              "queryRef": "directory_entry.Trash_Entries",
+              "nativeQueryRef": "Trash",
+              "displayName": "Trash"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "Canceled_Entries"
+                }
+              },
+              "queryRef": "directory_entry.Canceled_Entries",
+              "nativeQueryRef": "Canceled",
+              "displayName": "Canceled"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "directory_entry"
+                  }
+                },
+                "Property": "Revised_Entries"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "118.07637492138176D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "directory_entry.UnPublished_Entries"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Daily Directory Entry Status'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

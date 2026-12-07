@@ -1,0 +1,504 @@
+table deliverables
+	lineageTag: 3ebb4053-d0af-4c7e-b99f-127e93d60f82
+	sourceLineageTag: [dbo].[deliverables]
+
+	measure 'Total Reports' = COUNTROWS('deliverables')
+		formatString: 0
+		lineageTag: 283f394c-fe88-4255-b89d-1cec6e3c9990
+
+		changedProperty = Name
+
+	measure 'Total Active Deliverables' =
+			COUNTROWS
+			(
+			    FILTER
+			    (
+			    'deliverables','deliverables'[deliverable_state]<>"deliverable.state.withdrawn"
+			    )
+			    )
+		formatString: 0
+		lineageTag: a081a340-23b0-49b4-88a3-89d62873e109
+
+		changedProperty = Name
+
+	measure 'Total Issued' =
+			
+			CALCULATE(
+			    [Total Reports],
+			    NOT ISBLANK('deliverables'[Date Issued]),
+			    USERELATIONSHIP('deliverables' [Date Issued],'Calendar'[Date])
+			)
+		formatString: 0
+		lineageTag: 3bd78871-2a9f-4be2-b73f-940d791c3491
+
+		changedProperty = Name
+
+	measure 'Total Not Revised' = ```
+			
+			VAR numRevised = CALCULATE([Total Reports], 'deliverables'[Has Revision] == "false")
+			RETURN
+			    IF(
+			        ISBLANK(numRevised), 
+			        0, 
+			        numRevised
+			    )
+			```
+		formatString: 0
+		lineageTag: 37019bf5-005a-4a5a-838c-8d124d682984
+
+		changedProperty = Name
+
+	measure 'Total Revised' =
+			
+			CALCULATE(
+			    [Total Reports],
+			    NOT ISBLANK('deliverables'[Date Revised]),
+			    USERELATIONSHIP('deliverables' [Date Revised],'Calendar'[Date])
+			)
+		formatString: 0
+		lineageTag: ea3a470a-1956-431f-bddd-f51d3aa196fc
+
+		changedProperty = Name
+
+	measure Total_Issues = ```
+			COUNTROWS(
+			    FILTER(
+			        'deliverables','deliverables'[Date Issued]>=Date(1980,1,1) && 'deliverables'[Date Issued]<=Date(2025,1,1)
+			        )
+			    
+			)
+			```
+		formatString: 0
+		lineageTag: d05f11a6-a97d-46fe-8c30-426d1724a010
+
+		changedProperty = Name
+
+	measure 'User Name' = USERNAME()
+		lineageTag: f1dda418-ef0b-41bc-aca3-8510f0330c69
+
+		changedProperty = Name
+
+	measure 'User Name Principal' = USERPRINCIPALNAME()
+		lineageTag: 04726918-b8ea-45bc-9f66-15ab46f52216
+
+		changedProperty = Name
+
+	column id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 26d018d9-194d-4c1b-bec5-8c1e71ce476f
+		sourceLineageTag: id
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_text
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 942d3f79-603b-4e81-9757-3878e1e86dfb
+		sourceLineageTag: name_text
+		summarizeBy: none
+		sourceColumn: name_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 92f12289-bb75-4f90-adef-dc8b58e9e0e5
+		sourceLineageTag: description
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_type_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1ffaa6a8-dffd-4bc8-94dd-c34e33278895
+		sourceLineageTag: deliverable_type_id
+		summarizeBy: none
+		sourceColumn: deliverable_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transacting_customer_display_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7cd36f73-17a2-42f4-8a5d-83ee4d361630
+		sourceLineageTag: transacting_customer_display_name
+		summarizeBy: none
+		sourceColumn: transacting_customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column receive_customer_display_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 06721e22-85ac-46c2-9257-885c1fcd7af6
+		sourceLineageTag: receive_customer_display_name
+		summarizeBy: none
+		sourceColumn: receive_customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_state
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8fee7b24-0a04-4674-97c5-6bb0e1804a51
+		sourceLineageTag: deliverable_state
+		summarizeBy: none
+		sourceColumn: deliverable_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Issued'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 84089b3d-9774-4239-bded-a15177c8968f
+		sourceLineageTag: date_issued
+		summarizeBy: none
+		sourceColumn: date_issued
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Issued Month'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c9ee8ed6-21cd-4a2a-b760-31f7e070b198
+		sourceLineageTag: date_issued_month
+		summarizeBy: none
+		sourceColumn: date_issued_month
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 961406a6-413b-4790-8e83-7c6e97ec313a
+		sourceLineageTag: date_created
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Revised'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 0e02c2be-2a9b-4a61-873d-98bcccd74caa
+		sourceLineageTag: date_revised
+		summarizeBy: none
+		sourceColumn: date_revised
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Revised Month'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5fcda5ba-f8f1-44ae-8af1-356581a42492
+		sourceLineageTag: date_revised_month
+		summarizeBy: none
+		sourceColumn: date_revised_month
+		sortByColumn: date_revised_month_number
+
+		changedProperty = Name
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 8d9ecda5-f1c6-44e0-acf1-4d9209a84846
+		sourceLineageTag: date_last_updated
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column products_covered
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8c5560e6-8a57-4f68-98b5-62d02aa64f8e
+		sourceLineageTag: products_covered
+		summarizeBy: none
+		sourceColumn: products_covered
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_legacy
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 86715c73-7fc2-4748-b9a6-8519471f6927
+		sourceLineageTag: is_legacy
+		summarizeBy: sum
+		sourceColumn: is_legacy
+
+		annotation SummarizationSetBy = Automatic
+
+	column formatted_standards
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 61a42b2b-fb6a-4de6-8fab-e7b6594e9261
+		sourceLineageTag: formatted_standards
+		summarizeBy: none
+		sourceColumn: formatted_standards
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_number
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 278bfc3b-43fb-4a34-948f-04627ac3e824
+		sourceLineageTag: project_number
+		summarizeBy: none
+		sourceColumn: project_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_withdrawn
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: d4737253-3b8a-4091-a8d4-83b167f13fa9
+		sourceLineageTag: date_withdrawn
+		summarizeBy: none
+		sourceColumn: date_withdrawn
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_under_revision
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 971c91be-9824-477c-a197-aad108c6fdf5
+		sourceLineageTag: date_under_revision
+		summarizeBy: none
+		sourceColumn: date_under_revision
+
+		annotation SummarizationSetBy = Automatic
+
+	column revision_project_number
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5ed7e037-a6a0-400e-8b90-a03f7d577466
+		sourceLineageTag: revision_project_number
+		summarizeBy: none
+		sourceColumn: revision_project_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column models
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 731524b7-4f2e-4036-a7b2-1cfa8fb139dd
+		sourceLineageTag: models
+		summarizeBy: none
+		sourceColumn: models
+
+		annotation SummarizationSetBy = Automatic
+
+	column engineering_resource_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ea621f9b-cee8-471f-a85c-7a46418d5bf1
+		sourceLineageTag: engineering_resource_name
+		summarizeBy: none
+		sourceColumn: engineering_resource_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column reviewer_resource_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f771a1f7-4045-406f-9e5a-2084887eb10f
+		sourceLineageTag: reviewer_resource_name
+		summarizeBy: none
+		sourceColumn: reviewer_resource_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column search_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2b44c796-9189-4fea-95fa-57d6860192d5
+		sourceLineageTag: search_name
+		summarizeBy: none
+		sourceColumn: search_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuing_organization_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a1bcac42-5b34-4cfc-9251-a9ee0d9be7a6
+		sourceLineageTag: issuing_organization_name
+		summarizeBy: none
+		sourceColumn: issuing_organization_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column responsible_organization_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e4cc31cb-3a0f-46e4-81dc-99f5bbc3a9d7
+		sourceLineageTag: responsible_organization_name
+		summarizeBy: none
+		sourceColumn: responsible_organization_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column reviewer_organization_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: eea605c1-d8e2-43da-92ad-4a498f62fef4
+		sourceLineageTag: reviewer_organization_name
+		summarizeBy: none
+		sourceColumn: reviewer_organization_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_made_official
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 742c0f09-db19-446a-8b34-e6ed1906fdec
+		sourceLineageTag: date_made_official
+		summarizeBy: none
+		sourceColumn: date_made_official
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_expires
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: b315056c-9178-4cd7-8cf5-19ca21a5835f
+		sourceLineageTag: date_expires
+		summarizeBy: none
+		sourceColumn: date_expires
+
+		annotation SummarizationSetBy = Automatic
+
+	column hold_state
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6978740c-9187-4355-84ca-8c381a8bce4c
+		sourceLineageTag: hold_state
+		summarizeBy: none
+		sourceColumn: hold_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_hold
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: a563c255-e8e9-4817-a9e4-833bb538578e
+		sourceLineageTag: date_hold
+		summarizeBy: none
+		sourceColumn: date_hold
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Has Revision'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f13c357c-627d-4c15-affe-5ee30368baa4
+		sourceLineageTag: Has Revision
+		summarizeBy: none
+		sourceColumn: Has Revision
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_issued_month_number
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: f2fc859b-1b3d-4d63-8110-e175cb7a4a6b
+		sourceLineageTag: date_issued_month_number
+		summarizeBy: sum
+		sourceColumn: date_issued_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_revised_month_number
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: ce617975-4f08-4372-9287-beb2255717b5
+		sourceLineageTag: date_revised_month_number
+		summarizeBy: sum
+		sourceColumn: date_revised_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column tags
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 98109608-7cbb-481a-b689-ada105d01713
+		sourceLineageTag: tags
+		summarizeBy: none
+		sourceColumn: tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Issued Year'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 97cb013c-e533-4704-baf3-6ddee2f56f77
+		sourceLineageTag: date_issued_year
+		summarizeBy: sum
+		sourceColumn: date_issued_year
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Revised Year'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 902bdf27-6dee-49be-aebd-c22a80c66f59
+		sourceLineageTag: date_revised_year
+		summarizeBy: sum
+		sourceColumn: date_revised_year
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column due_date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 1c78debf-c104-4cb0-b30a-f338447d1c13
+		sourceLineageTag: due_date
+		summarizeBy: none
+		sourceColumn: due_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition deliverables = entity
+		mode: directLake
+		source
+			entityName: deliverables
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

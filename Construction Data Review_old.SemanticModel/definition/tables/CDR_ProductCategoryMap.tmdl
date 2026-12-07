@@ -1,0 +1,115 @@
+table CDR_ProductCategoryMap
+	lineageTag: 33d71fa4-7070-438e-853b-7e2bcec2d7a1
+
+	measure 'Products Classified' = COUNTROWS(CDR_ProductCategoryMap)
+		formatString: 0
+		lineageTag: 0bce3896-7529-444d-bb15-9c14b083af9d
+
+	measure 'Total Categories' = ```
+			DISTINCTCOUNT(CDR_ProductCategoryMap[Category])
+			
+			```
+		formatString: 0
+		lineageTag: 3dc2198c-2ce3-4445-bb1c-87a536d2a910
+
+	measure 'Total Sub-Categories' = ```
+			DISTINCTCOUNT(CDR_ProductCategoryMap[SubCategory])
+			
+			```
+		formatString: 0
+		lineageTag: 1eda2570-adca-4db9-acb0-0238d03ba61f
+
+	column product
+		dataType: string
+		lineageTag: 39732078-e158-4c0d-9a8f-246b2526890b
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 4d871e1b-aef2-46aa-a577-ba0f87c7fa82
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubCategory
+		dataType: string
+		lineageTag: 78b2be9c-ad44-4894-914b-0e12ed401cb1
+		summarizeBy: none
+		sourceColumn: SubCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column NormalizedProduct
+		dataType: string
+		lineageTag: 4076c4ad-8701-42c6-96e8-a6fdf99ea691
+		summarizeBy: none
+		sourceColumn: NormalizedProduct
+
+		annotation SummarizationSetBy = Automatic
+
+	column RuleProbability
+		dataType: double
+		lineageTag: e2ac4da6-8f9d-439d-8179-77f3201d1454
+		summarizeBy: sum
+		sourceColumn: RuleProbability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RuleMappingNotes
+		dataType: string
+		lineageTag: da25e6f5-4c33-4fe8-915c-735024b8935b
+		summarizeBy: none
+		sourceColumn: RuleMappingNotes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProbabilityGroup = ```
+			
+			SWITCH(
+			    TRUE(),
+			    CDR_ProductCategoryMap[RuleProbability] >= 0.95, "High",
+			    CDR_ProductCategoryMap[RuleProbability] >= 0.80, "Medium",
+			    CDR_ProductCategoryMap[RuleProbability] >= 0.50, "Low",
+			    "Very Low"
+			)
+			
+			```
+		lineageTag: e7bfd61b-5bf2-40c3-a81d-57ec8c0b7c6e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Category_Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 881ebb64-74a0-48bc-be78-ecc04c293014
+		summarizeBy: sum
+		sourceColumn: Product_Category_Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CDR_ProductCategoryMap = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("CDR_DF")]}[Data],
+				    CDR_ProductCategoryMap_ = Dataflow{[entity="CDR_ProductCategoryMap",version=""]}[Data],
+				    #"Added Index" = Table.AddIndexColumn(CDR_ProductCategoryMap_, "Index", 1, 1, Int64.Type),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "product", "Category", "SubCategory", "NormalizedProduct", "RuleProbability", "RuleMappingNotes"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Index", "Product_Category_Index"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

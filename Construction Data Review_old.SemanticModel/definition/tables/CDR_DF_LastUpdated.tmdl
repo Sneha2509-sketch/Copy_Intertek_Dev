@@ -1,0 +1,33 @@
+table CDR_DF_LastUpdated
+	lineageTag: 124d78fe-23e9-48ea-898e-9a3f48b50dea
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 252d0c3d-410d-4bf8-a123-954ca486ab4b
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		variation Variation
+			isDefault
+			relationship: 9c49bf33-071d-48b1-829c-7fad6624abb9
+			defaultHierarchy: LocalDateTable_485758e2-2bd3-495e-bea3-aecceb9efe2d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CDR_DF_LastUpdated = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("CDR_DF")]}[Data],
+				    CDR_DF_LastUpdated_ = Dataflow{[entity="CDR_DF_LastUpdated",version=""]}[Data]
+				in
+				    CDR_DF_LastUpdated_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

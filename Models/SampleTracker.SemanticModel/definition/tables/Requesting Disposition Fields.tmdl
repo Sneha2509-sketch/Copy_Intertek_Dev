@@ -1,0 +1,53 @@
+table 'Requesting Disposition Fields'
+	lineageTag: 3a4d27b4-b1c3-4f83-a184-f7172f25699e
+
+	column 'Requesting Disposition Fields'
+		lineageTag: 5a32a212-9ac9-4b7d-9bda-9403007ebf20
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Requesting Disposition Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Requesting Disposition Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Requesting Disposition Fields Fields'
+		isHidden
+		lineageTag: 976fa169-1b1d-43b0-a178-06c273b4810f
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Requesting Disposition Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Requesting Disposition Fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: 91378063-9f37-487c-9b73-35ee4a53c603
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Requesting Disposition Fields' = calculated
+		mode: import
+		source = ```
+				{
+				    ("Date Disposition Requested", NAMEOF('Samples'[date_disposition_requested]), 1),
+				    ("Description", NAMEOF('Samples'[Description]), 2),
+				    ("Model No", NAMEOF('Samples'[model_no]), 3),
+				    ("Sample Location", NAMEOF('sample_location'[Sample_Location]), 4),
+				    ("Serial No", NAMEOF('Samples'[serial_no]), 5)
+				    
+				}
+				```
+
+	annotation PBI_Id = 6c20875d3cb84b9bbb7437f8c77a64fe
+

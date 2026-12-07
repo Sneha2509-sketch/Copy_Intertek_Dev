@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Warehouse",
+    "displayName": "Trutesta_QA_WH",
+    "description": ""
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7f06b9b8-28dd-acaf-48ab-8181d696156f"
+  }
+}

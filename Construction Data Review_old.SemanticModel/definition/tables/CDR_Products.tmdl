@@ -1,0 +1,27 @@
+table CDR_Products
+	lineageTag: 0d5c02b6-8e56-4888-b87f-17c08150648a
+
+	column product
+		dataType: string
+		lineageTag: 0a682834-b175-478d-ac6e-dd38bce583e9
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CDR_Products = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("CDR_DF")]}[Data],
+				    CDR_Products_ = Dataflow{[entity="CDR_Products",version=""]}[Data]
+				in
+				    CDR_Products_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

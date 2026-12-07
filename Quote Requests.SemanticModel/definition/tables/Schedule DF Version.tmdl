@@ -1,0 +1,28 @@
+table 'Schedule DF Version'
+	lineageTag: 7965e629-8a5f-431c-880a-c9dc0f39e1a1
+
+	column Version
+		dataType: string
+		lineageTag: 96b641e6-c1dd-4450-8a14-b8b6ff56d00d
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Schedule DF Version' = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    Schedule_DF_Version =Dataflow {[entity="Schedule DF Version"]}[Data]
+				in
+				    Schedule_DF_Version
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

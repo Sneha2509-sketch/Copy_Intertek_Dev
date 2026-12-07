@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "fc7746517a919d632593",
+  "position": {
+    "x": 1020,
+    "y": 2,
+    "z": 7000,
+    "height": 41.018981542086657,
+    "width": 242.49456735174761,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Left Panel",
+    "groupMode": "ScaleMode"
+  }
+}

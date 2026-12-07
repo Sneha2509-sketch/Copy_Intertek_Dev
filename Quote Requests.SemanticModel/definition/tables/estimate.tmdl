@@ -1,0 +1,315 @@
+table estimate
+	lineageTag: a945a63e-d180-496d-a260-aff2b8a0a64c
+
+	measure 'Average Days Late' = AVERAGE(estimate[Days Late])
+		lineageTag: b33baeb8-45eb-4278-97e8-da8c59e5f44d
+
+	measure 'Total Days Late' = SUM(estimate[Days Late])
+		formatString: 0
+		lineageTag: 4e515fce-4fd4-40d8-be7c-a42270b42ecf
+
+	measure 'Total Estimates' = COUNTROWS(estimate)
+		formatString: 0
+		lineageTag: bd1f432b-259b-46e0-b499-669465541364
+
+	measure TooltipTrigger = "              "
+		lineageTag: fe4f433e-c0ae-44f0-8988-5846fe4e663d
+
+	column id
+		dataType: string
+		lineageTag: 74f0b1fe-db7f-4e34-9942-79f6912f7d00
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 1e807e41-5445-4404-bf3c-94f8065963e5
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quote_request_id
+		dataType: string
+		lineageTag: f1292010-0ae6-4bbd-86a0-5f3e18c72c85
+		summarizeBy: none
+		sourceColumn: quote_request_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimate_type_id
+		dataType: string
+		lineageTag: 3d30d7af-2490-4b9a-a5eb-b53b27f4eb76
+		summarizeBy: none
+		sourceColumn: estimate_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_text
+		dataType: string
+		lineageTag: 2b38eee1-57e4-44c3-898c-96089cf4df99
+		summarizeBy: none
+		sourceColumn: name_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 4b13b118-98a6-4b4a-bc15-77e4de7bf8cc
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_estimate_total
+		dataType: double
+		lineageTag: 4620f91a-8e59-4cd1-b498-6cfed12e8ac4
+		summarizeBy: sum
+		sourceColumn: amount_estimate_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_resources
+		dataType: double
+		lineageTag: a85be570-3a79-4557-b7d5-a5d663830b5d
+		summarizeBy: sum
+		sourceColumn: amount_resources
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_products
+		dataType: double
+		lineageTag: 5ae4867a-38fa-4974-b8c9-c16c08afb0b8
+		summarizeBy: sum
+		sourceColumn: amount_products
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column date_due
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8be86e9b-6c20-4d6c-a1d8-f75336ce2984
+		summarizeBy: none
+		sourceColumn: date_due
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_completed
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f1402356-8767-4923-ab8a-4e6500439097
+		summarizeBy: none
+		sourceColumn: date_completed
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_id
+		dataType: string
+		lineageTag: 845f6d66-d00a-479a-bda7-208771aac65d
+		summarizeBy: none
+		sourceColumn: resource_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 887d9d6b-15fe-4126-9752-a78c20240860
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column created_by_name
+		dataType: string
+		lineageTag: 6028df68-e608-43a5-8fbb-54e560aee76c
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7d54a460-2002-41db-95b6-c3713b4381c2
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 0215c0a8-1c06-4087-8437-fe176e502d33
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_id
+		dataType: string
+		lineageTag: d60920a6-bac5-492b-a1f9-3340fd5f7df6
+		summarizeBy: none
+		sourceColumn: schedule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_sent_for_scheduling
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ae489cb3-64dd-4e82-b320-9ff867eb54a9
+		summarizeBy: none
+		sourceColumn: date_sent_for_scheduling
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column assumptions
+		dataType: string
+		lineageTag: b941bc33-b1c2-4de0-bd1f-73c1ee60335d
+		summarizeBy: none
+		sourceColumn: assumptions
+
+		annotation SummarizationSetBy = Automatic
+
+	column engineering_action_notes
+		dataType: string
+		lineageTag: b0cf145d-e49b-4cb2-b196-36e77e2270c7
+		summarizeBy: none
+		sourceColumn: engineering_action_notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduling_notes
+		dataType: string
+		lineageTag: c7c73917-82a9-463e-b1c2-38908a579191
+		summarizeBy: none
+		sourceColumn: scheduling_notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_declined
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d86a53df-b1e0-464f-8cdd-8623338fa261
+		summarizeBy: none
+		sourceColumn: date_declined
+
+		annotation SummarizationSetBy = Automatic
+
+	column declined_by_username
+		dataType: string
+		lineageTag: 37e14cab-1217-4aa7-a359-ebe6e2bb1631
+		summarizeBy: none
+		sourceColumn: declined_by_username
+
+		annotation SummarizationSetBy = Automatic
+
+	column declined_description
+		dataType: string
+		lineageTag: 3afacf77-4fd8-442f-b563-1c658c764b06
+		summarizeBy: none
+		sourceColumn: declined_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_canceled
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ef192c82-9756-4ab2-9c2e-d773334ee7d3
+		summarizeBy: none
+		sourceColumn: date_canceled
+
+		annotation SummarizationSetBy = Automatic
+
+	column queue_id
+		dataType: string
+		lineageTag: 27347837-4978-415c-9116-bf510c9c28f5
+		summarizeBy: none
+		sourceColumn: queue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_code
+		dataType: string
+		lineageTag: acff3931-14a2-482d-8bc3-1403afc09145
+		summarizeBy: none
+		sourceColumn: status_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority_id
+		dataType: string
+		lineageTag: 578737f9-40a3-498c-84e3-7a71d8aaa80f
+		summarizeBy: none
+		sourceColumn: priority_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column responsible_resource_id
+		dataType: string
+		lineageTag: 1d3a0d48-fe27-4fcf-826f-6126bc08f687
+		summarizeBy: none
+		sourceColumn: responsible_resource_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_in_process
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c15e68f2-ad06-4c30-b2e9-000aa6b69759
+		summarizeBy: none
+		sourceColumn: date_in_process
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: bea143f7-0c02-4a85-b5aa-39730916dc7d
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Late' =
+			
+			VAR _days = DATEDIFF(estimate[date_due], estimate[date_sent_for_scheduling], DAY)
+			VAR _pastDays = IF(_days > 0, _days,0)
+			RETURN
+			    IF(ISBLANK(estimate[date_due]), BLANK(), _pastDays)
+		formatString: 0
+		lineageTag: b645c136-4477-46a6-913d-e57c6131cf4c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition estimate = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Quote_Request_DF")]}[Data],
+				    Estimate =Dataflow {[entity="estimate"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Estimate,{{"date_due", type date}, {"date_created", type date}, {"date_sent_for_scheduling", type date}}),
+				    #"Inserted Text After Delimiter" = Table.AddColumn(#"Changed Type", "Status", each Text.Replace(Text.AfterDelimiter(Text.Proper([status_code]), ".", 1), ".", " "), type text)
+				in
+				    #"Inserted Text After Delimiter"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

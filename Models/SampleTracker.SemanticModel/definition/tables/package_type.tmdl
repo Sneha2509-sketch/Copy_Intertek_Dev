@@ -1,0 +1,104 @@
+table package_type
+	lineageTag: 18d63ef8-89fd-45c1-9f4b-4979f38ef866
+
+	column id
+		dataType: string
+		lineageTag: 186f61f0-5e26-474a-a24b-4bed06603e4c
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 50b4b012-313b-449e-8de1-398a3256a88d
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Package Type'
+		dataType: string
+		lineageTag: 1f15d94d-de6f-4d47-9b0e-2da12243cfe4
+		summarizeBy: none
+		sourceColumn: Package Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: ddd4c5dd-8a2e-4603-9b96-fc2e30aef08d
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: b79219d2-9f33-4919-b8db-d571144bddd7
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: cdbb27b2-0033-4672-b126-40211022f8c0
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 251283d6-70da-4ed1-9a13-c1f9e2fbad5e
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 85d86dca-5c58-41e6-87f8-91293238fa75
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b10c3f8c-639f-4f41-8606-924dd8eecdcc
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 41dd2286-ad59-44f1-949d-5079ff0fc8d4
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition package_type = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Sample_Tracker_DF")]}[Data],
+				    package_type= Dataflow{[entity="package_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(package_type,{{"name_text", "Package Type"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

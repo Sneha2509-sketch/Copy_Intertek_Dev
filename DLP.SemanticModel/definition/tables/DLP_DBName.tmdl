@@ -1,0 +1,27 @@
+table DLP_DBName
+	lineageTag: c0b5191a-d2fd-4dfa-a567-c2b9a44f7eb3
+
+	column DBName
+		dataType: string
+		lineageTag: b7f57b3f-5a57-4843-9442-6751f27fd863
+		summarizeBy: none
+		sourceColumn: DBName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DLP_DBName = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("DLP_DF")]}[Data],
+				    DLP_DBName = Dataflow{[entity="DLP_DBName"]}[Data]
+				in
+				    DLP_DBName
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,23 @@
+table Inspections_URL
+	lineageTag: a33ad31c-765f-495c-ac2c-3228def3d2af
+
+	column Inspections_URL
+		dataType: string
+		lineageTag: 6d15ff11-ee2b-4326-8794-66da9cbf8942
+		summarizeBy: none
+		sourceColumn: Inspections_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Inspections_URL = m
+		mode: import
+		source =
+				let
+				    Source = getReportURL("Inspections")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

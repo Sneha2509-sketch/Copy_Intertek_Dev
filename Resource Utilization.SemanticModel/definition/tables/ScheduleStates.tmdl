@@ -1,0 +1,36 @@
+table ScheduleStates
+	lineageTag: 3b8f261c-9b60-4811-8f7d-3db22d836cfa
+
+	column State_Code
+		dataType: string
+		lineageTag: 0dd74b9a-938e-470a-96a2-9ebfad894a60
+		summarizeBy: none
+		sourceColumn: State_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 5fc95789-12f2-4af1-a01d-3e93cbcc2cdb
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ScheduleStates-70dfdac9-a5d9-4870-8727-0f669fac1024 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Static_States_DF")]}[Data],
+				    ScheduleStates =Dataflow {[entity="ScheduleStates"]}[Data]
+				in
+				    ScheduleStates
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

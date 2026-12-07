@@ -1,0 +1,51 @@
+table 'Billing Activities By'
+	lineageTag: 7ba0339b-1fe5-43be-aebe-f8d08303dd95
+
+	column 'Billing Activities By'
+		lineageTag: 61663a26-856c-409d-a098-249e45e245ec
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Billing Requests by Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Billing Requests by Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Billing Requests by Fields'
+		isHidden
+		lineageTag: e2176cd4-9819-494c-b67f-7a62190d4244
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Billing Requests by Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Billing Requests by Order'
+		isHidden
+		formatString: 0
+		lineageTag: 189a95d2-90c2-4224-8b8d-5e02a9174bae
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Billing Activities By' = calculated
+		mode: import
+		source = ```
+				{
+				    ("Service Type", NAMEOF('billing_activities'[service_type]), 0),
+				    ("Request Type", NAMEOF('billing_activities'[request_type]), 1),
+				    ("Task Type", NAMEOF('billing_activities'[task_type_name]), 2),
+				   ("Organization", NAMEOF('billing_activities'[Organization]), 3) 
+				}
+				```
+
+	annotation PBI_Id = d04790bd305f4f2694b50d5ec5b04699
+

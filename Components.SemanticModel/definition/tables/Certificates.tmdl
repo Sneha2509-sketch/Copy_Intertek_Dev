@@ -1,0 +1,286 @@
+table Certificates
+	lineageTag: 731400f7-ab30-4543-b00c-e7b21cb0398f
+
+	measure 'Total Certificates' = COUNTROWS(Certificates)
+		formatString: 0
+		lineageTag: db9b54e8-c638-4b4e-86b5-5c2e66eaeabd
+
+	measure 'Slicer Size' = 1
+		formatString: 0
+		lineageTag: 891ea075-9eba-4ecb-9f8c-aadc7e671ffa
+
+	measure TooltipTrigger = "              "
+		lineageTag: 4b1f122b-f539-4b36-a950-4a547f864fef
+
+	column id
+		dataType: string
+		lineageTag: 3a02353c-6b27-49c8-8a7a-c9dfbfaf66ea
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 991466d3-e2bb-4996-82f8-4c9fb5c3dda2
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cert_name
+		dataType: string
+		lineageTag: 72b2367f-d3c0-4190-b8e1-b66261065310
+		summarizeBy: none
+		sourceColumn: cert_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column cert_description
+		dataType: string
+		lineageTag: 347ed414-4ee2-42f5-a3cd-81029c9beb28
+		summarizeBy: none
+		sourceColumn: cert_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 70bd4829-4efe-4cbc-8c0a-715738222003
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_display_name
+		dataType: string
+		lineageTag: 245334e0-83dd-4a4b-a753-4be268c5f193
+		summarizeBy: none
+		sourceColumn: customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_code
+		dataType: string
+		lineageTag: 0f8b249d-6ea5-43f2-9079-50b35b93a625
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column certificate_number
+		dataType: string
+		lineageTag: cfabf7d9-52f4-4a69-b101-07ddfb33e213
+		summarizeBy: none
+		sourceColumn: certificate_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_terminated
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 68be2a7c-7561-4bdd-8405-793e2e8bf8d7
+		summarizeBy: none
+		sourceColumn: date_terminated
+
+		variation Variation
+			isDefault
+			relationship: 7f737427-b56c-40b9-85b7-b2987494c05f
+			defaultHierarchy: LocalDateTable_7ecf91fc-ef56-4718-a12b-944a3acfe523.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_canceled
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7a078c85-0218-4103-8301-4cc95ab7be6d
+		summarizeBy: none
+		sourceColumn: date_canceled
+
+		variation Variation
+			isDefault
+			relationship: 72f5a464-db27-4684-99a3-35f5c2518c17
+			defaultHierarchy: LocalDateTable_cd7c08c5-6e64-477a-903d-66cacd34d106.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_suspended
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9195811f-9897-4420-8c71-b2487c73ce6e
+		summarizeBy: none
+		sourceColumn: date_suspended
+
+		variation Variation
+			isDefault
+			relationship: f2117a62-c8d8-453f-8224-40f0195738c7
+			defaultHierarchy: LocalDateTable_dfe03174-2867-4f4a-a34b-9b64ef970bb9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: 5aa9b505-7917-442e-8c56-f49a13fed831
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b2424071-dd03-49a2-b457-69ba135f4678
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_issued
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b3064fd2-5dd5-4217-9b76-586ce7116700
+		summarizeBy: none
+		sourceColumn: date_issued
+
+		variation Variation
+			isDefault
+			relationship: 8da8c0fa-3741-458e-bb9f-20222eb6433d
+			defaultHierarchy: LocalDateTable_6d6a6733-a822-4163-b1b5-e89630d80f46.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column current_revision_id
+		dataType: string
+		isHidden
+		lineageTag: e6c310d3-de5a-465c-bc97-9da64f033686
+		summarizeBy: none
+		sourceColumn: current_revision_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_id
+		dataType: string
+		lineageTag: f5ecc5e9-4134-430e-ac59-a56f5fa950bb
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column body_id
+		dataType: string
+		lineageTag: a2913a09-94f3-4268-beb0-905e30444176
+		summarizeBy: none
+		sourceColumn: body_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 401c3e82-89d5-4989-bc10-2fddb6ac37b1
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_test_location_id
+		dataType: string
+		lineageTag: 33f03630-5885-4748-86a8-eb8737b12dcd
+		summarizeBy: none
+		sourceColumn: component_test_location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column testing_organization_id
+		dataType: string
+		lineageTag: e9aa89bb-20d1-4caa-95e5-0d3f9fb3c12e
+		summarizeBy: none
+		sourceColumn: testing_organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_testing_frequency
+		dataType: string
+		lineageTag: eaa00edd-38e0-49f8-ad51-e35154426b18
+		summarizeBy: none
+		sourceColumn: component_testing_frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column applicant_name
+		dataType: string
+		lineageTag: b34c6162-57d7-4043-82ee-dc519fe48728
+		summarizeBy: none
+		sourceColumn: applicant_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_name
+		dataType: string
+		lineageTag: e1aa84b5-1cae-401b-9208-a62c2a8c24dc
+		summarizeBy: none
+		sourceColumn: deliverable_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_status
+		dataType: string
+		lineageTag: 797c1ca9-e71f-442f-849f-057987cb724f
+		summarizeBy: none
+		sourceColumn: deliverable_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownership_group_id
+		dataType: string
+		lineageTag: 5404d5de-8e4d-4f8f-b76b-37f51b9796ac
+		summarizeBy: none
+		sourceColumn: ownership_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Certificates-98fd4519-498b-420c-a72d-eba29659d356 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				       Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Component-DF")]}[Data],
+				    #"Certificate_" =Dataflow{[entity="Certificate",version=""]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(#"Certificate_",{{"status", "Status"}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns", {"id"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Duplicates",{{"date_expires", type date}, {"date_terminated", type date}, {"date_canceled", type date}, {"date_suspended", type date}, {"date_created", type date}, {"date_issued", type date}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"date_expires"}),
+				    #"Extracted Text After Delimiter" = Table.TransformColumns(#"Removed Columns", {{"deliverable_status", each Text.AfterDelimiter(_, ".", 1), type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Extracted Text After Delimiter",{{"deliverable_status", Text.Proper, type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Capitalized Each Word", each true)
+				in
+				#"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

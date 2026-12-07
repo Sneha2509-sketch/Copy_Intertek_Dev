@@ -1,0 +1,79 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "Inspections_DF",
+  "queryGroups": [],
+  "documentLocale": "en-GB",
+  "gatewayObjectId": "7c2d9ebd-9713-405c-95e3-a619e4c02358",
+  "queriesMetadata": {
+    "DBName": {
+      "queryId": "cc23e7c0-83f8-461c-b6b9-66e565afdf3e",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "Inspections_DF_DBName": {
+      "queryId": "b5cf66b1-1df1-4cd4-a47b-16edce618160",
+      "queryName": "Inspections_DF_DBName"
+    },
+    "Inspections_DF_Version": {
+      "queryId": "5c59d855-9342-4932-85c0-e16ba24e368f",
+      "queryName": "Inspections_DF_Version"
+    },
+    "Version": {
+      "queryId": "43ca039a-645c-4d29-9cd7-40de10e51050",
+      "queryName": "Version",
+      "loadEnabled": false
+    },
+    "inspection": {
+      "queryId": "e370c86b-763a-48c2-9a00-4cc5d2c028b7",
+      "queryName": "inspection"
+    },
+    "inspection_order": {
+      "queryId": "174d4e03-b6a0-45ea-a4c4-340bc56182b9",
+      "queryName": "inspection_order"
+    },
+    "inspection_order_region": {
+      "queryId": "2a0630d8-5eb0-451b-a1a8-97323ca0dc8a",
+      "queryName": "inspection_order_region"
+    },
+    "inspection_order_type": {
+      "queryId": "3b2a8a9c-e050-4270-a073-c0bf9e771788",
+      "queryName": "inspection_order_type"
+    },
+    "inspection_template": {
+      "queryId": "7f514214-fa9f-4cef-be8f-0965c4b9c3c8",
+      "queryName": "inspection_template"
+    },
+    "inspection_type": {
+      "queryId": "1f5c78a6-30a4-46d7-83a2-498d3062ac9d",
+      "queryName": "inspection_type"
+    },
+    "inspections_DF_Lastupdate": {
+      "queryId": "924b3eaf-4520-4de9-a2df-22b5c146170b",
+      "queryName": "inspections_DF_Lastupdate"
+    },
+    "region_inspection_role": {
+      "queryId": "d32eba79-81f0-4f1d-81f0-e06ac30e18df",
+      "queryName": "region_inspection_role"
+    },
+    "region_inspection_role_type": {
+      "queryId": "f8e68413-93d5-44f7-b04a-6a7c9d462038",
+      "queryName": "region_inspection_role_type"
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-qa",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"02529b6e-88bb-47f1-995f-0e795195c644\",\"DatasourceId\":\"0e5b83ab-49fb-4b06-b947-0978aac6485e\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"7c2d9ebd-9713-405c-95e3-a619e4c02358\",\"DatasourceId\":\"ecaa5d8e-8d7d-4a24-a14b-36bebdd0a573\"}"
+    }
+  ],
+  "allowNativeQueries": false
+}

@@ -1,0 +1,44 @@
+relationship 82c5320b-1c57-4774-bf6c-bf174efd3e54
+	fromColumn: Organization_Loopkup.site_id
+	toColumn: Site_Lookup.id
+
+relationship db1f1cd7-ca4a-4b70-8c01-b82b8d01a52a
+	fromColumn: Resource_Lookup.resource_type_id
+	toColumn: ResourceType_Lookup.id
+
+relationship 49b06004-20ef-4a13-a9e1-3cf1e5ab326e
+	fromColumn: Resource_Lookup.organization_id
+	toColumn: Organization_Loopkup.id
+
+relationship 45dcfc00-dd1e-47c8-84a0-ab89f1d23651
+	fromColumn: Resource_Tasks.state
+	toColumn: ScheduleStates.State_Code
+
+relationship 4ddc067a-3887-434d-9e18-e76efa33e21d
+	fromColumn: Resource_Tasks.currency_code
+	toColumn: Currency.currency_iso_code
+
+relationship 927ce897-6385-4289-9664-108d0ab49871
+	fromColumn: Resource_Tasks.resource_id
+	toColumn: Resource_Lookup.id
+
+relationship 7810c07e-4c6a-4007-b550-4e4f7b170c1b
+	fromColumn: 'Time Sheet'.resource_id
+	toColumn: Resource_Lookup.id
+
+relationship fb7e83ff-4573-052b-8257-29af409196df
+	fromColumn: Resource_Tasks.task_date
+	toColumn: Calendar.Date
+
+relationship b969bd9f-e6e8-088c-adfe-71d13a0dc187
+	fromColumn: 'Time Sheet'.date_created
+	toColumn: Calendar.Date
+
+relationship 7d80090a-cd58-c5d4-1220-d38dd7d1d7ee
+	fromColumn: OrganizationGoals.currency_iso_code
+	toColumn: Currency.currency_iso_code
+
+relationship 3e57f75b-8a7f-08b3-2801-bfe05915c94d
+	fromColumn: OrganizationGoals.date_period_ends
+	toColumn: Calendar.Date
+

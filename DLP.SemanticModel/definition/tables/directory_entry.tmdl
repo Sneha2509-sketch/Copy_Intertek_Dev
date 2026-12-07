@@ -1,0 +1,508 @@
+table directory_entry
+	lineageTag: 5d31bc38-8e12-4188-83e6-97a2727f5bf9
+
+	measure 'Total Entries' = COUNTROWS('directory_entry')
+		formatString: #,0
+		lineageTag: 046bdffa-c309-496f-bcad-7be056f139cc
+
+	measure 'Total Entries Log' =
+			
+			LOG([Total Entries] + 1, 10)
+		lineageTag: 49c0dc49-4abc-43bf-90b3-bfa7636f15b3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Published_Entries = ```
+			CALCULATE(
+			    COUNTROWS('directory_entry'),
+			    directory_entry[Status]="Published"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 8fe89629-2613-4070-88a2-89b51fac0626
+
+	measure UnPublished_Entries =
+			CALCULATE(
+			    COUNTROWS('directory_entry'),
+			    directory_entry[Status]="Unpublished"
+			)
+		formatString: 0
+		lineageTag: d7e4ec23-266b-4f50-8598-9c76d7bcf07c
+
+	measure Canceled_Entries =
+			CALCULATE(
+			    COUNTROWS('directory_entry'),
+			    directory_entry[Status]="Canceled"
+			)
+		formatString: 0
+		lineageTag: 87efb26f-98b3-4f8e-b847-b8993001b7b5
+
+	measure Revised_Entries =
+			CALCULATE(
+			    COUNTROWS('directory_entry'),
+			    directory_entry[Status]="Revised"
+			)
+		formatString: 0
+		lineageTag: 5f170386-46fc-4cf9-96a8-d5edc086d1cb
+
+	measure Trash_Entries =
+			CALCULATE(
+			    COUNTROWS('directory_entry'),
+			    directory_entry[Status]="Trash"
+			)
+		formatString: 0
+		lineageTag: f34f05ee-78c3-4cc3-9f3d-b0df1a67053e
+
+	measure Withdrawn_Entries =
+			CALCULATE(
+			    COUNTROWS('directory_entry'),
+			    directory_entry[Status]="Withdrawn"
+			)
+		formatString: 0
+		lineageTag: 136308b0-120b-4fad-abef-011880fa8e08
+
+	measure Ready_Entries =
+			CALCULATE(
+			    COUNTROWS('directory_entry'),
+			    directory_entry[Status]="Ready"
+			)
+		formatString: 0
+		lineageTag: 245b080e-35ba-4ab6-8ae2-5bf319d30157
+
+	column id
+		dataType: string
+		lineageTag: ffb30c12-8639-49a4-bf5c-e060dd4526ef
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 1f7451ca-be52-4827-99f7-299448e738ec
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column directory_id
+		dataType: string
+		lineageTag: 64a87d8a-cfd7-4f1c-a196-7f69eddae1a8
+		summarizeBy: none
+		sourceColumn: directory_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: f31a05d3-a775-44f3-982a-0dec99048524
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: cbfa9c43-93dc-4769-8732-1fe39d67a8ad
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column created_by_name
+		dataType: string
+		lineageTag: 6a01f879-166f-4b78-b9f1-c43dd9c26441
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 01607cd2-0ac1-42e0-aca0-5918e81285cd
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: d3dc9b47-2a99-469c-89cf-7d30d0b4c184
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_code
+		dataType: string
+		lineageTag: 53dce71f-9ed2-4e91-80f9-4eb813c7380a
+		summarizeBy: none
+		sourceColumn: status_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column listing_number
+		dataType: string
+		lineageTag: ae237bd3-493b-4654-bba6-b6b28a750bad
+		summarizeBy: none
+		sourceColumn: listing_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column applicant_name
+		dataType: string
+		lineageTag: 1bf43fef-de8a-45c7-97da-21061f7b63cf
+		summarizeBy: none
+		sourceColumn: applicant_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_name
+		dataType: string
+		lineageTag: 9e87ae29-934c-478a-880c-96ceae07f098
+		summarizeBy: none
+		sourceColumn: country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 8e100487-640a-4628-914c-e2aed01c5e06
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column listing_title_name
+		dataType: string
+		lineageTag: 6b04566a-ffb6-4f1d-b0c9-d564c13e521d
+		summarizeBy: none
+		sourceColumn: listing_title_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column etl_metadata_id
+		dataType: string
+		lineageTag: 9d8a8eb1-6774-4720-9706-93d49ba6c8d8
+		summarizeBy: none
+		sourceColumn: etl_metadata_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownership_group_id
+		dataType: string
+		lineageTag: 7667737a-bc0d-4f40-b906-bbcbb7e5dde5
+		summarizeBy: none
+		sourceColumn: ownership_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column directory_entry_type
+		dataType: string
+		lineageTag: 77d27d1e-15ab-49ed-bfa8-19a49e7aa9a7
+		summarizeBy: none
+		sourceColumn: directory_entry_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column directory_entry_group_id
+		dataType: string
+		lineageTag: 85fe9e44-bc88-473a-9a41-ddd86810ba15
+		summarizeBy: none
+		sourceColumn: directory_entry_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_specification_id
+		dataType: string
+		lineageTag: 8efd8476-a1dc-4a54-b1a4-e52abf672996
+		summarizeBy: none
+		sourceColumn: product_specification_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column formatted_models
+		dataType: string
+		lineageTag: 8a48aaca-581b-4634-8b92-734a26483735
+		summarizeBy: none
+		sourceColumn: formatted_models
+
+		annotation SummarizationSetBy = Automatic
+
+	column formatted_standards
+		dataType: string
+		lineageTag: 11a3922b-85af-48cc-a0ab-93cdcacc293f
+		summarizeBy: none
+		sourceColumn: formatted_standards
+
+		annotation SummarizationSetBy = Automatic
+
+	column upc
+		dataType: string
+		lineageTag: 8f2334a8-d8e8-48bc-a4c3-6d176927fc92
+		summarizeBy: none
+		sourceColumn: upc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 3dcce2fd-1be6-4f00-b58a-58f57fbd66c6
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_of_state
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: acdd1f0b-2973-402f-9bfa-ccf86991aad0
+		summarizeBy: none
+		sourceColumn: Date_of_state
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_type_id
+		dataType: string
+		lineageTag: 95363202-b528-4537-a85a-9dc8675a2a8e
+		summarizeBy: none
+		sourceColumn: product_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_type_name
+		dataType: string
+		lineageTag: 893fc109-f701-46ce-a33f-e23f1a80ce45
+		summarizeBy: none
+		sourceColumn: product_type_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: a2606381-cf51-461e-acc9-db8b1211e659
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_multiple_listee
+		dataType: int64
+		formatString: 0
+		lineageTag: c79ebd68-de32-4258-babe-8d70600151dd
+		summarizeBy: sum
+		sourceColumn: is_multiple_listee
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_type_id
+		dataType: string
+		lineageTag: dcfc2cfa-eec9-4c46-8018-2f2b15e5ebf7
+		summarizeBy: none
+		sourceColumn: deliverable_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_type_name
+		dataType: string
+		lineageTag: 14db9e58-9df9-4490-84ec-3ed86c4ff9a8
+		summarizeBy: none
+		sourceColumn: deliverable_type_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column applicant_address
+		dataType: string
+		lineageTag: 3091d155-8131-4847-a0fa-7608660a02ae
+		summarizeBy: none
+		sourceColumn: applicant_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column revision_id
+		dataType: string
+		lineageTag: e4797be1-940d-4020-9272-657dd83a3405
+		summarizeBy: none
+		sourceColumn: revision_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_set_id
+		dataType: string
+		lineageTag: 61238bf5-a458-40e6-bb3a-129e65c53ba5
+		summarizeBy: none
+		sourceColumn: rating_set_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_listees
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d901c03-6599-4067-b944-b5acde241f3f
+		summarizeBy: sum
+		sourceColumn: total_listees
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_directory_entry_id
+		dataType: string
+		lineageTag: cf4f033c-6717-440c-99ea-ec00ca100470
+		summarizeBy: none
+		sourceColumn: parent_directory_entry_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column listee_number
+		dataType: string
+		lineageTag: cf5041a7-cb3d-478e-a28e-b63e24d8266b
+		summarizeBy: none
+		sourceColumn: listee_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column lookup_code
+		dataType: string
+		lineageTag: f2e50261-8004-469e-813b-b47f6aaf9bbc
+		summarizeBy: none
+		sourceColumn: lookup_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_id
+		dataType: string
+		lineageTag: 0bd029eb-6b99-4895-92f8-0280f8a499db
+		summarizeBy: none
+		sourceColumn: deliverable_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column formatted_brands
+		dataType: string
+		lineageTag: 3e947aee-3500-4360-a9df-a0d2cd879964
+		summarizeBy: none
+		sourceColumn: formatted_brands
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_nomenclature
+		dataType: int64
+		formatString: 0
+		lineageTag: 42c47d68-7108-49ea-836d-31a1431cd875
+		summarizeBy: sum
+		sourceColumn: model_nomenclature
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_display_name
+		dataType: string
+		lineageTag: 19144cc9-83d6-4a85-82f0-c462aabae629
+		summarizeBy: none
+		sourceColumn: customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column formatted_marks
+		dataType: string
+		lineageTag: 608b0d78-0012-4fb5-8f54-4def70f4a816
+		summarizeBy: none
+		sourceColumn: formatted_marks
+
+		annotation SummarizationSetBy = Automatic
+
+	column formatted_coa
+		dataType: string
+		lineageTag: 867bfefe-a57b-4ab5-839b-f763e1b5f7a2
+		summarizeBy: none
+		sourceColumn: formatted_coa
+
+		annotation SummarizationSetBy = Automatic
+
+	column search_vector
+		dataType: string
+		lineageTag: 7399932e-d15b-4fa1-9315-332baa8bb438
+		summarizeBy: none
+		sourceColumn: search_vector
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_event
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c13758d8-4ecb-433f-9827-0c473171de16
+		summarizeBy: none
+		sourceColumn: date_last_event
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Days Since Created' =
+			
+			DATEDIFF(
+			    'directory_entry'[date_created],
+			    TODAY(),
+			    DAY
+			)
+		formatString: 0
+		lineageTag: b64d9913-4503-4f42-a6a0-d13c25d5ba38
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Only' = INT('directory_entry'[date_last_event])
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a46afc4f-8a80-4bfe-8f4e-dec017261748
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column URL
+		dataType: string
+		lineageTag: ed10748e-0052-419b-9e40-b8c8a6298f43
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition directory_entry = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("DLP_DF")]}[Data],
+				    directory_entry= Dataflow{[entity="directory_entry"]}[Data],
+				    #"Inserted Text After Delimiter" = Table.AddColumn(directory_entry, "Status", each Text.AfterDelimiter(Text.Proper([status_code]), ".", 2), type text),
+				    #"Added Conditional Column" = Table.AddColumn(#"Inserted Text After Delimiter", "Date_of_state", each if [date_last_updated] <> null then [date_last_updated] else [date_created]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Date_of_state", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "URL", each Text.Format(URL, {[id]}))
+				in
+				    #"Added Custom"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

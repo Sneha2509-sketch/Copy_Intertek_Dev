@@ -1,0 +1,33 @@
+table 'Project States'
+	lineageTag: 03a12162-db6e-4f2c-9b53-6a3f7a109b9e
+
+	column Code
+		dataType: string
+		lineageTag: a519aa89-a071-4efe-8c46-2438307753d5
+		summarizeBy: none
+		sourceColumn: Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 18baf789-582f-416f-a09b-b4d79cf379d5
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Project States-6f053273-80d6-4824-9c7e-5c8b15286623' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WKijKz0pNLtErLkksSdVLTC7JLEtV0lFyhDBiddBVJCfmJafmpKYA1TjDmJiqClLzUjLz0oGKAqAsTDUlqbkF+UWJRZVAVSFwNhazEkuLwfYFQBhY3JSfW5CTWgJxFJwdGwsA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Code = _t, State = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Code", type text}, {"State", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

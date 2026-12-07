@@ -1,0 +1,268 @@
+/// Service Event is a table that records maintenance, calibration activities performed on equipment assets, including due dates, completion dates, service outcomes, compliance status, and service costs. It provides the official service history for each equipment asset.
+table 'Service Event'
+	lineageTag: 57a6322d-f6bf-4520-8955-65d21a71bb87
+
+	column id
+		dataType: string
+		isHidden
+		lineageTag: b92b618d-066a-44b2-8309-c92cecb2637c
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_id
+		dataType: string
+		isHidden
+		lineageTag: 55ad853f-1cfa-4a84-a5e8-ec5eb8f7487f
+		summarizeBy: none
+		sourceColumn: equipment_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d0834f71-3601-4694-b93b-8b7b0e4dc9c5
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_sent_for_calibration
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c971d7ba-5ccb-441f-93bd-894b6bf9cf9e
+		summarizeBy: none
+		sourceColumn: date_sent_for_calibration
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_service_due
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6bd071ca-5bca-43f6-81fd-a58c9f860211
+		summarizeBy: none
+		sourceColumn: date_service_due
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_service_completed
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8824c016-fbbc-4084-8bb5-049f6c316a27
+		summarizeBy: none
+		sourceColumn: date_service_completed
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_service_canceled
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 099a9076-a544-49f0-8470-a76e50c08191
+		summarizeBy: none
+		sourceColumn: date_service_canceled
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column service_type_id
+		dataType: string
+		isHidden
+		lineageTag: a93cebcb-80e1-4396-979a-7c22a9fb3c77
+		summarizeBy: none
+		sourceColumn: service_type_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_result_id
+		dataType: string
+		isHidden
+		lineageTag: 88b0f7a9-5082-4bbf-84f1-34aadc4e7eb0
+		summarizeBy: none
+		sourceColumn: service_result_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_iso_code
+		dataType: string
+		isHidden
+		lineageTag: d7d20162-4bce-4efb-9a38-07f1b6d34df8
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_fee
+		dataType: double
+		lineageTag: bfc75a44-76de-4059-894a-61b12c359b83
+		summarizeBy: sum
+		sourceColumn: service_fee
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Time
+		dataType: dateTime
+		isHidden
+		formatString: Long Time
+		lineageTag: 6b770bdd-2968-4a57-9c88-a025bf76693b
+		summarizeBy: none
+		sourceColumn: Time
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column status_code
+		dataType: string
+		isHidden
+		lineageTag: c3f946e4-f9d6-41e9-86b9-21f4b8cda831
+		summarizeBy: none
+		sourceColumn: status_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: c24d06f0-0b2d-4cc2-9e86-2d3770ba5316
+		summarizeBy: none
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service _Due_Calibration' = ```
+			
+			SWITCH(
+			  TRUE(),
+			  ISBLANK([date_service_due]), "No Due Date",
+			  [date_service_due] < TODAY() && ISBLANK([date_service_completed]), "Past Due",
+			  [date_service_due] >= TODAY() && ISBLANK([date_service_completed]), "Upcoming",
+			  NOT(ISBLANK([date_service_completed])) && [date_service_completed] <= [date_service_due], "Completed On Time",
+			  NOT(ISBLANK([date_service_completed])) && [date_service_completed] > [date_service_due], "Completed Late",
+			  "Check Data"
+			)
+			
+			```
+		lineageTag: d946853f-7061-4590-a31c-211e41a7ca01
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column compliance_status
+		dataType: string
+		lineageTag: 43f0d88b-79d8-4fc5-9475-b5beaee568b3
+		summarizeBy: none
+		sourceColumn: compliance_status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column maintenance_schedule_id
+		dataType: string
+		isHidden
+		lineageTag: 7a385485-9f28-46b4-8431-f0c6fb98987f
+		summarizeBy: none
+		sourceColumn: maintenance_schedule_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Type' =
+			
+			LOOKUPVALUE(
+			    'service_type'[Service Type],
+			    service_type[id],
+			    'Service Event'[service_type_id]
+			)
+		lineageTag: 8b5014d2-398e-4cba-a66b-8a1dea296e46
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Service Event' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    Equipment_Calibration =Dataflow {[entity="equipment_calibration"]}[Data],
+				    #"Inserted Time" = Table.AddColumn(Equipment_Calibration, "Time", each DateTime.Time([date_created]), type time),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Inserted Time",{{"date_created", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"date_created", "Date"}}),
+				    #"Inserted Text After Delimiter" = Table.AddColumn(#"Renamed Columns", "Text After Delimiter", each Text.AfterDelimiter([status_code], ".", 1), type text),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Inserted Text After Delimiter",{{"Text After Delimiter", "Status"}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Renamed Columns1",{{"Status", Text.Proper, type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Capitalized Each Word",{"tenant_id", "calibration_date", "calibration_result"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

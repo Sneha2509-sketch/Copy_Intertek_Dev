@@ -1,0 +1,242 @@
+table TPQ
+	excludeFromModelRefresh
+	lineageTag: e7e4e998-a798-4d6f-af12-10d33705baeb
+
+	measure 'Total TPQ Reviews' = COUNTROWS(TPQ)
+		formatString: #,0
+		lineageTag: c4829853-ae76-4e11-bd2d-e1c09f69b6c7
+
+	measure TPQ =
+			
+			CALCULATE (
+			    COUNTROWS ( schedule_task ),
+			    OR (
+			        schedule_task[status_code] = "task.review.status.approved",
+			        schedule_task[status_code] = "task.review.status.approved.pending.certification"
+			    )
+			)
+		formatString: 0
+		isHidden
+		lineageTag: 36110049-0600-4e94-99fa-a5f1f1bea11b
+
+		changedProperty = IsHidden
+
+	measure 'Average TurnAroundTime' = AVERAGEX('TPQ',TPQ[Lab Turn around days])
+		lineageTag: 8061f963-a2a6-4fbe-87c5-fc285356cfad
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Iterations' =
+			
+			AVERAGE(TPQ[total_review_iterations])
+		lineageTag: 23035343-844a-491b-8ce6-9d805b8c7e6b
+
+	measure TooltipTrigger = "              "
+		lineageTag: 5706ca46-3974-4c23-906f-7dc455c0d73c
+
+	column Engineer
+		dataType: string
+		lineageTag: f84dfaeb-0bed-4927-b9b4-6aa1fce7d49e
+		summarizeBy: none
+		sourceColumn: Engineer
+
+		annotation SummarizationSetBy = Automatic
+
+	column reviewer
+		dataType: string
+		lineageTag: 5b3971fc-7e7f-4e97-84b2-d9386feefbcd
+		summarizeBy: none
+		sourceColumn: reviewer
+
+		annotation SummarizationSetBy = Automatic
+
+	column report
+		dataType: string
+		lineageTag: cde49f4e-169b-475f-abcc-e1608239dd18
+		summarizeBy: none
+		sourceColumn: report
+
+		annotation SummarizationSetBy = Automatic
+
+	column project
+		dataType: string
+		lineageTag: 79cbad6c-e9a9-4171-a1ae-1ddf82907ea7
+		summarizeBy: none
+		sourceColumn: project
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_approved_by_certification
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: accbbd46-f35c-4ac6-ad98-7b8c0b57632d
+		summarizeBy: none
+		sourceColumn: date_approved_by_certification
+
+		variation Variation
+			isDefault
+			relationship: 1e8f551e-f507-4584-9f8c-047155f44b41
+			defaultHierarchy: LocalDateTable_593dbea7-5199-4a5b-940d-b633dcd171ee.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column standard_name
+		dataType: string
+		lineageTag: 3d867a6c-ef11-4202-91a7-717e746a9023
+		summarizeBy: none
+		sourceColumn: standard_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_description
+		dataType: string
+		lineageTag: ffc55200-25bf-4d01-9367-7d2b378b6bd0
+		summarizeBy: none
+		sourceColumn: standard_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_approved
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 699e896b-2e8f-4d00-a834-e25e87b6dd34
+		summarizeBy: none
+		sourceColumn: date_approved
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Recommendation
+		dataType: string
+		lineageTag: 4f5d6482-0b93-40a3-be72-ec0c955d910b
+		summarizeBy: none
+		sourceColumn: Recommendation
+
+		annotation SummarizationSetBy = Automatic
+
+	column engineer_organization_id
+		dataType: string
+		lineageTag: 2a8ecf4f-b565-4457-b8d7-f90fc6b19237
+		summarizeBy: none
+		sourceColumn: engineer_organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 357b2554-687d-45d4-a74d-3c504e167022
+		summarizeBy: none
+		sourceColumn: date_created
+
+		variation Variation
+			isDefault
+			relationship: 43b5786e-64fe-4d75-a634-b15f0d00010a
+			defaultHierarchy: LocalDateTable_afd51b01-1417-47a3-a38e-1300a5d9cc42.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column total_hold_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ff62ab3-8330-4b97-ae18-89973531ea1e
+		summarizeBy: sum
+		sourceColumn: total_hold_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_hold_days_reviewer
+		dataType: int64
+		formatString: 0
+		lineageTag: 9adc18c8-fefa-489c-afcf-8ffc0cc35b01
+		summarizeBy: sum
+		sourceColumn: total_hold_days_reviewer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lab Turn around days' =
+			
+			VAR _datesExist =
+			    IF (
+			        ISBLANK ( TPQ[date_approved] ) || ISBLANK ( TPQ[date_created] ),
+			        FALSE (),
+			        TRUE ()
+			    )
+			VAR _tad =
+			    IF (
+			        _datesExist,
+			        CALCULATE (
+			            COUNTROWS ( 'Calendar' ),
+			            DATESBETWEEN ( 'Calendar'[Date], TPQ[date_created], TPQ[date_approved] ),
+			            'Calendar'[Is Week Day] = TRUE,
+			            ALL ( TPQ )
+			        ) - ( TPQ[total_hold_days] + TPQ[total_hold_days_reviewer] )
+			    )
+			RETURN
+			    _tad
+		formatString: 0
+		lineageTag: 7f377e2d-e32d-4218-8c69-968dbdb6e5a7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_review_iterations
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f466141-5716-4dfa-9deb-7974f756d62b
+		summarizeBy: sum
+		sourceColumn: total_review_iterations
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Report Type'
+		dataType: string
+		lineageTag: 934761e7-7c03-4b04-8f64-6963a3e5fea1
+		summarizeBy: none
+		sourceColumn: Report Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_comments
+		dataType: string
+		lineageTag: e463c4a6-956a-4f80-b85e-7873b69d92af
+		summarizeBy: none
+		sourceColumn: review_comments
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TPQ = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    TPQ =Dataflow {[entity="TPQ"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(TPQ,{{"date_approved_by_certification", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"recomendation", "Recommendation"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns","Needs Training (see comments)","Needs Training",Replacer.ReplaceText,{"Recommendation"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Upgrade Skill Level (see comments)","Upgrade Skill Level",Replacer.ReplaceText,{"Recommendation"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value1",{{"date_approved", type date}, {"date_created", type date}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type1",{{"report_type", "Report Type"}, {"engineer", "Engineer"}}),
+				    #"Extracted Text Before Delimiter" = Table.TransformColumns(#"Renamed Columns1", {{"Engineer", each Text.BeforeDelimiter(_, "@"), type text}})
+				in
+				    #"Extracted Text Before Delimiter"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

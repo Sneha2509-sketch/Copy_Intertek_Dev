@@ -1,0 +1,143 @@
+table directory_certification_mark
+	lineageTag: 1b22196c-d812-4036-890a-efcb5b6efd01
+
+	column id
+		dataType: string
+		lineageTag: db13204c-9365-4f84-9276-deb7131096b1
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 8346123e-c0b7-4994-a4d6-82b87126f90f
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column directory_id
+		dataType: string
+		lineageTag: 556190b8-a8ea-4a46-b441-6346c1e62f14
+		summarizeBy: none
+		sourceColumn: directory_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column certification_mark_id
+		dataType: string
+		lineageTag: 0838a1ec-0fa0-4719-9464-4eb6a25fa6b3
+		summarizeBy: none
+		sourceColumn: certification_mark_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column certification_mark_code
+		dataType: string
+		lineageTag: de4ced66-0df1-494a-b306-0333b9c1eaf2
+		summarizeBy: none
+		sourceColumn: certification_mark_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column url_path
+		dataType: string
+		lineageTag: 2e5c52e7-1721-4aaa-833b-05c4f6d0a4a0
+		summarizeBy: none
+		sourceColumn: url_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: a060cbb7-d984-40e5-b31f-ad0afd76cdad
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e336cbc7-3e49-46f1-86d8-4bfa55d731e5
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 4a7d78d5-5b82-4bda-a635-d649413892df
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9e53ab8c-498b-4ef0-b11b-1f530a710db0
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 93efc433-b48c-44f1-9df1-beb34e0fc7b1
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column mark_type
+		dataType: string
+		lineageTag: 4c095146-a1be-4c22-93e7-80ddd8ee495c
+		summarizeBy: none
+		sourceColumn: mark_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column logo_name
+		dataType: string
+		lineageTag: c39f777d-8475-4271-b731-c81af3947a89
+		summarizeBy: none
+		sourceColumn: logo_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column web_display_text
+		dataType: string
+		lineageTag: 61ef21c8-c83e-499d-86eb-a132db3bff5f
+		summarizeBy: none
+		sourceColumn: web_display_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column web_display_checksum
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b87cc99-4977-42b0-9cef-6563d38f5309
+		summarizeBy: none
+		sourceColumn: web_display_checksum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition directory_certification_mark = m
+		mode: import
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("DLP_DF")]}[Data],
+				    directory_certification_mark_ = Dataflow{[entity="directory_certification_mark",version=""]}[Data]
+				in
+				    directory_certification_mark_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

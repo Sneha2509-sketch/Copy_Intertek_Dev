@@ -1,0 +1,48 @@
+table Report_URL
+	lineageTag: 7c46a8d5-4b4a-4efe-9662-7b401740ecc3
+
+	column Environment
+		dataType: string
+		lineageTag: dc3fa99d-153e-4565-bf5b-a0dfec7f9e6e
+		summarizeBy: none
+		sourceColumn: Environment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Workspace
+		dataType: string
+		lineageTag: 5f718fd1-6662-4c09-811f-33cdb48d4340
+		summarizeBy: none
+		sourceColumn: Workspace
+
+		annotation SummarizationSetBy = Automatic
+
+	column Report_Name
+		dataType: string
+		lineageTag: 4f00cf44-0d07-42f0-84d4-b46ba0f221f4
+		summarizeBy: none
+		sourceColumn: Report_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL
+		dataType: string
+		lineageTag: d7b9adc5-e3ad-4425-b1d3-94f61db4f9e0
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Report_URL = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Environment = _t, Workspace = _t, Report_Name = _t, URL = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Environment", type text}, {"Workspace", type text}, {"Report_Name", type text}, {"URL", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,36 @@
+table InspectionStates
+	lineageTag: c35e553c-74a0-4b27-9b8c-6309e1f15e73
+
+	column Code
+		dataType: string
+		lineageTag: cff544b1-f383-4234-9674-cf9be95a0502
+		summarizeBy: none
+		sourceColumn: Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: ec5a5fb1-1ccc-4de2-8e2c-7318926ee9aa
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	partition InspectionStates-f7236e2c-d6fd-4958-917b-e6f8f5c047ae = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Static_States_DF")]}[Data],
+				    InspectionStates =Dataflow {[entity="InspectionStates"]}[Data]
+				in
+				    InspectionStates
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

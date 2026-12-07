@@ -1,0 +1,23 @@
+table SampleTracker_URL
+	lineageTag: bdceed5f-6213-42a3-a04f-94dddf0b8c8b
+
+	column SampleTracker_URL
+		dataType: string
+		lineageTag: 6774f6d1-7596-413f-9146-602c12bffe43
+		summarizeBy: none
+		sourceColumn: SampleTracker_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SampleTracker_URL = m
+		mode: import
+		source =
+				let
+				    Source = getReportURL("SampleTracker")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

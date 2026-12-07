@@ -1,0 +1,61 @@
+table 'Certificate Review Fields'
+	lineageTag: 0783c3af-685a-440d-a9f5-c6558b4fc9c1
+
+	column 'Certificate Review Fields'
+		lineageTag: 6b1b4476-86bd-4fe8-a28b-595512016b43
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Certificate Review Fields  Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Certificate Review Fields  Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certificate Review Fields  Fields'
+		isHidden
+		lineageTag: 162f881f-0624-4092-83ac-95c7f88ba5ae
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Certificate Review Fields  Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certificate Review Fields  Order'
+		isHidden
+		formatString: 0
+		lineageTag: 1dacf947-c7f8-44ea-a25b-efd4a7fc857a
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Certificate Review Fields' = calculated
+		mode: import
+		source =
+				{
+				    ("Average Days Rejected",NAMEOF('Days In Rejection(Avg)'[Days Rejected]),0),
+				    ("Date Created", NAMEOF('certificate_review'[Date Created]), 1),
+				    ("Date Approved", NAMEOF('certificate_review'[Date Approved]), 2),
+				    ("Days Rejected",NAMEOF('Days In Rejection(SUM)'[Days Rejected]),3),
+				    ("Days Waiting in Queue",NAMEOF('certificate_review'[Days Waiting in Queue]),4),
+				    ("Is Revision",NAMEOF('certificate_review'[is_revision]),5),
+				    ("Reviewer", NAMEOF('Reviewer'[Reviewer]), 6),
+				    ("Engineer", NAMEOF('Engineer'[Engineer]), 7),
+				    ("Report Type", NAMEOF('certificate_review'[Report Type]), 8),
+				    ("Engineer Organization", NAMEOF('Engineer_Organization'[Organization]), 9),
+				    ("Reviewer Organization",NAMEOF('Reviewer_organization'[Organization]),10),
+				    ("Queue",NAMEOF('work_queue'[Queue]),11),
+				    ("Receiving Customer",NAMEOF('certificate_review'[receive_customer_display_name]),12),
+				    ("Turn Around Time", NAMEOF('certificate_review'[Turn Around Time]), 13),
+				    ("Total Times Rejected", NAMEOF('certificate_review'[total_rejections]), 14)
+				}
+
+	annotation PBI_Id = 285dd1182cf14f878a072790c736d7c3
+

@@ -1,0 +1,28 @@
+table Project_DF_DBName
+	lineageTag: e0f28713-f60e-4d58-85e6-c5051490bdfa
+
+	column DBName
+		dataType: string
+		lineageTag: 874f3241-2e07-46a9-9756-577e0c118d3a
+		summarizeBy: none
+		sourceColumn: DBName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Project_DF_DBName = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Project_DF")]}[Data],
+				    Project_DF_DBName =Dataflow {[entity="Project_DF_DBName"]}[Data]
+				in
+				    Project_DF_DBName
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

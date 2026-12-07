@@ -1,0 +1,198 @@
+table quote_request_type
+	lineageTag: 9b2a5b14-c820-4cbe-889d-61abe84f8b88
+
+	column id
+		dataType: string
+		lineageTag: e43f946e-69d7-4a99-bc5c-5770559294c7
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: a4217263-1d87-495b-a8b1-360f2566aad6
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Request Type'
+		dataType: string
+		lineageTag: 77c53308-8854-4f2b-a916-818cba7a4caf
+		summarizeBy: none
+		sourceColumn: Request Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: a80f1fb9-857a-48ce-ac41-f98a6a701f0a
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: e341c6cf-25e8-47b4-9096-3d7ff28499ea
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 75184cbd-315e-403f-a84c-b221640db9fe
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 523e655a-3d29-4144-8eef-2c3b5900771b
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8177f3ef-3739-40d8-b855-b6b1b4962ac3
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: addc5214-bf85-4457-8b01-9ec7fcf8e304
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_duration_only
+		dataType: int64
+		formatString: 0
+		lineageTag: 7defcf08-e440-4f3c-a6fe-4b743cb07cae
+		summarizeBy: none
+		sourceColumn: is_duration_only
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_report_revision
+		dataType: int64
+		formatString: 0
+		lineageTag: e67a65fc-7269-48f2-b9d5-f5c8e576670b
+		summarizeBy: none
+		sourceColumn: is_report_revision
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 1413e259-0c1d-48d5-96cd-4ce39ab08814
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_estimate
+		dataType: int64
+		formatString: 0
+		lineageTag: 633689d3-9e7c-433e-b13e-e00de95235c5
+		summarizeBy: none
+		sourceColumn: requires_estimate
+
+		annotation SummarizationSetBy = Automatic
+
+	column form_group_id
+		dataType: string
+		lineageTag: 2cc45abe-3f8b-4478-9f89-e0d848e4f45d
+		summarizeBy: none
+		sourceColumn: form_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_type_id
+		dataType: string
+		lineageTag: c68eb6b4-14f5-41e4-b0b1-5b210d0bad84
+		summarizeBy: none
+		sourceColumn: task_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_service_scoping
+		dataType: int64
+		formatString: 0
+		lineageTag: b2b888f2-e2f8-437f-bcb6-e2a906f7ef0c
+		summarizeBy: none
+		sourceColumn: requires_service_scoping
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_group_id
+		dataType: string
+		lineageTag: d8d27335-b6fc-4de0-9fe8-15d285999a07
+		summarizeBy: none
+		sourceColumn: schedule_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column color
+		dataType: string
+		lineageTag: f670f7b1-2c87-4d4a-b6ef-12b2250f21be
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_icon
+		dataType: string
+		lineageTag: 1ff202ea-a774-4e13-92be-103cfadff7fa
+		summarizeBy: none
+		sourceColumn: request_icon
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: b5bb88de-8375-4f8d-8f32-b68a0e22be11
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_system_type
+		dataType: int64
+		formatString: 0
+		lineageTag: b7d64e92-0295-4467-8af4-0c5b3ca048f9
+		summarizeBy: none
+		sourceColumn: is_system_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition quote_request_type-774f1eae-d700-47b5-aa45-5111b4c954ab = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Quote_Request_DF")]}[Data],
+				    Quote_Request_Type =Dataflow {[entity="quote_request_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Quote_Request_Type,{{"name_text", "Request Type"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

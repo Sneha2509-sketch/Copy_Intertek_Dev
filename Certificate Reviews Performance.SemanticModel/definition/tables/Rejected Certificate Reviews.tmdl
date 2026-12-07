@@ -1,0 +1,358 @@
+table 'Rejected Certificate Reviews'
+	lineageTag: 0c18c0a7-792f-4e59-87a0-3ca5fbcbec2f
+
+	measure 'Total Reviews Rejected' = COUNTROWS('Rejected Certificate Reviews')
+		formatString: #,0
+		lineageTag: d10c6284-63ea-4ddd-a8d3-8f7b301f33bd
+
+	measure '% Reviews Rejected Multiple Times' = ```
+			
+			VAR _totalReviewsRejectedMultipleTimes = CALCULATE(
+			    COUNTROWS('certificate_review'),
+			    'certificate_review'[Certificate Review Rejections] > 1,
+			    CertificateReviewEventNames[State] = "Approved",
+			    USERELATIONSHIP ( 'certificate_review'[Date Approved], 'Calendar'[Date] )
+			)
+			VAR _totalReviews =  CALCULATE(
+			    COUNTROWS('certificate_review'),
+			    CertificateReviewEventNames[State] = "Approved",
+			    USERELATIONSHIP ( 'certificate_review'[Date Approved], 'Calendar'[Date] )
+			)
+			VAR _percentage = _totalReviewsRejectedMultipleTimes / _totalReviews
+			RETURN 
+			IF(ISBLANK(_percentage), 0, _percentage)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e60f476a-5b7e-4571-a3a2-834300f7de35
+
+	measure '% Reviews Rejected Once' = ```
+			
+			VAR _totalReviewsRejectedOnce = CALCULATE(
+			    COUNTROWS('certificate_review'),
+			    'certificate_review'[Certificate Review Rejections] = 1,
+			    CertificateReviewEventNames[State] = "Approved",
+			    USERELATIONSHIP ( 'certificate_review'[Date Approved], 'Calendar'[Date] )
+			)
+			VAR _totalApprovedReviews =  CALCULATE(
+			    COUNTROWS('certificate_review'),
+			    CertificateReviewEventNames[State] = "Approved",
+			    USERELATIONSHIP ( 'certificate_review'[Date Approved], 'Calendar'[Date] )
+			)
+			VAR _percentRejectedJustOnce = _totalReviewsRejectedOnce / _totalApprovedReviews
+			
+			RETURN 
+			IF(ISBLANK(_percentRejectedJustOnce), 0, _percentRejectedJustOnce)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b51ebd6d-4b8e-4479-be16-1dee96429d18
+
+	column id
+		dataType: string
+		lineageTag: 37db2f40-7ae6-4a75-baac-98aed5c0b1e9
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column queue_id
+		dataType: string
+		lineageTag: 31e70339-94f7-4fa8-b061-77c71f41e988
+		summarizeBy: none
+		sourceColumn: queue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_review_id
+		dataType: string
+		lineageTag: 08510c53-7d7d-4f7b-81a2-12923c7e15b2
+		summarizeBy: none
+		sourceColumn: task_review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cert_reviewer_id
+		dataType: string
+		lineageTag: d7938115-f4af-4764-b97c-ea259cd8bc98
+		summarizeBy: none
+		sourceColumn: cert_reviewer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Created'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 88d826ca-f787-4986-996c-2fa8f206269d
+		summarizeBy: none
+		sourceColumn: Date Created
+
+		variation Variation
+			isDefault
+			relationship: b8762afe-e060-4afa-8f25-473af3848641
+			defaultHierarchy: LocalDateTable_3eb4507a-0c93-4457-a663-415143d017fa.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Report Number'
+		dataType: string
+		lineageTag: 729f2ff0-bed6-4aef-af87-4e354f5b926c
+		summarizeBy: none
+		sourceColumn: Report Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column receive_customer_display_name
+		dataType: string
+		lineageTag: 26ca0199-f76f-4592-8eaf-f4c8923b6877
+		summarizeBy: none
+		sourceColumn: receive_customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column receive_customer_code
+		dataType: string
+		lineageTag: b794567b-e7f6-475a-8083-5750cb2583b7
+		summarizeBy: none
+		sourceColumn: receive_customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_type_display_name
+		dataType: string
+		lineageTag: 26ffd067-5e4a-4e93-8b74-b0c204808297
+		summarizeBy: none
+		sourceColumn: deliverable_type_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_revision
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 87b3da3b-15b0-4036-a1b4-20cff07e4a5c
+		summarizeBy: none
+		sourceColumn: is_revision
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Approved'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: daabecaa-029d-45de-b09d-f8021777c47a
+		summarizeBy: none
+		sourceColumn: Date Approved
+
+		variation Variation
+			isDefault
+			relationship: 824a1e5c-65ab-4ba7-96b5-d36ddef1098d
+			defaultHierarchy: LocalDateTable_b5188fde-8866-4948-9216-107e68a7a0a2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Date Rejected'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: dd8d0ed9-910b-4e24-ba2d-8f1a0bb6bd6e
+		summarizeBy: none
+		sourceColumn: Date Rejected
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Date In Process'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: fe5ea59c-afd6-437f-a896-db83f68458a2
+		summarizeBy: none
+		sourceColumn: Date In Process
+
+		variation Variation
+			isDefault
+			relationship: edb23c2e-be02-4e7c-a5ce-74b82193e628
+			defaultHierarchy: LocalDateTable_de964482-9535-496a-b87c-c1463c6957f0.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column schedule_id
+		dataType: string
+		lineageTag: 943e18e3-ab70-4e65-b8ba-c5d0d2a3e7dd
+		summarizeBy: none
+		sourceColumn: schedule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column engineer_id
+		dataType: string
+		lineageTag: 1487c154-31b6-4690-a768-e81d2acbf334
+		summarizeBy: none
+		sourceColumn: engineer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column lab_reviewer_id
+		dataType: string
+		lineageTag: f26b2899-1d67-43db-9540-abe2e5200185
+		summarizeBy: none
+		sourceColumn: lab_reviewer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column report_comment
+		dataType: string
+		lineageTag: f7fad715-61c1-4be1-8d59-cb25d79ced7a
+		summarizeBy: none
+		sourceColumn: report_comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: e7979374-4457-4239-8043-2a852bd44c5a
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Times Reviews Rejected'
+		dataType: int64
+		formatString: 0
+		lineageTag: 439640cf-5637-4498-a105-7938cd3a6563
+		summarizeBy: sum
+		sourceColumn: Times Reviews Rejected
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH('Rejected Certificate Reviews'[Date Rejected])
+		formatString: 0
+		lineageTag: 258f3df1-89fe-4c80-a651-5d7504cad312
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT('Rejected Certificate Reviews'[Date Rejected], "mmmm")
+		lineageTag: 2abb72a3-8303-45b4-841d-eaa80b3adf50
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR('Rejected Certificate Reviews'[Date Rejected])
+		formatString: 0
+		lineageTag: 34af489d-5259-49b2-bd9e-9b3255b521f5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = Day('Rejected Certificate Reviews'[Date Rejected])
+		formatString: 0
+		lineageTag: f1924b6a-5a26-452f-9b0b-e635323e8cc9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_rejections
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b6dcd3e-671f-49a6-94b5-ababe49e4123
+		summarizeBy: sum
+		sourceColumn: total_rejections
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Report Type'
+		dataType: string
+		lineageTag: b0786abf-04ab-40d9-8785-f291e935f0e0
+		summarizeBy: none
+		sourceColumn: Report Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_type_certification
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 370be1c3-fc22-4c55-bef0-3dc4a3e7373e
+		summarizeBy: none
+		sourceColumn: is_type_certification
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_task_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d7044396-9e5e-4836-a9f0-439936d162d1
+		summarizeBy: none
+		sourceColumn: date_task_last_updated
+
+		variation Variation
+			isDefault
+			relationship: 74b9ce8a-57fa-4e35-a9db-e839d1e55858
+			defaultHierarchy: LocalDateTable_ae175fef-9594-4386-b671-5a3c240170ee.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a4d6c23-dc2c-4dd7-9fb1-9f8b1caf74be
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column sdi_id
+		dataType: string
+		lineageTag: a83a76bf-e041-4089-aebd-3f74e0e57912
+		summarizeBy: none
+		sourceColumn: sdi_id
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Rejected Hierarchy'
+		lineageTag: ac6b5d00-6b2f-4393-9384-d5e02c5e0067
+
+		level Year
+			lineageTag: 4c98274d-3343-494d-a4d9-106d290e7806
+			column: Year
+
+		level Month
+			lineageTag: a8bf1f52-f6bd-4427-9be0-0642c4f04c67
+			column: Month
+
+		level Day
+			lineageTag: 36ddd304-07af-4a38-9757-f0ec1e990e6e
+			column: Day
+
+	partition 'Rejected Certificate Reviews' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = certificate_review,
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Status] = "Rejected")),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"review_state"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"Date Rejected", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Certificate Review Rejections", "Times Reviews Rejected"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

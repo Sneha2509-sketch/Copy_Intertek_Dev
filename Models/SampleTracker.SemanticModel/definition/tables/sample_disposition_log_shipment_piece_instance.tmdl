@@ -1,0 +1,37 @@
+table sample_disposition_log_shipment_piece_instance
+	lineageTag: 31d86f3e-afd8-48b1-8905-f562ff83f599
+
+	column sample_disposition_log_id
+		dataType: string
+		lineageTag: ed10066a-f902-4300-b7f0-56963ef2bdac
+		summarizeBy: none
+		sourceColumn: sample_disposition_log_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_piece_id
+		dataType: string
+		lineageTag: b29ba46c-3b8b-4d72-94ce-4c664b823ba2
+		summarizeBy: none
+		sourceColumn: shipment_piece_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sample_disposition_log_shipment_piece_instance = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Sample_Tracker_DF")]}[Data],
+				    Sample_Disposition_Log_Shipment_Piece_Instance= Dataflow{[entity="sample_disposition_log_shipment_piece_instance"]}[Data],
+				    #"Removed Duplicates" = Table.Distinct(Sample_Disposition_Log_Shipment_Piece_Instance, {"shipment_piece_id"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

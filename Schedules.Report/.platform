@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Schedules"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2d6e11ad-9d70-a1c9-417c-7d70b35c02d8"
+  }
+}

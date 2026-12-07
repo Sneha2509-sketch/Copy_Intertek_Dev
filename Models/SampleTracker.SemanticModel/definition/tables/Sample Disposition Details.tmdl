@@ -1,0 +1,59 @@
+table 'Sample Disposition Details'
+	lineageTag: e4b1e9d7-2cc5-48b3-991e-76b033439a40
+
+	column 'Sample Disposition Details'
+		lineageTag: d36dae04-8cde-4ac1-8952-0e270c14c332
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Sample Disposition Details Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Sample Disposition Details Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sample Disposition Details Fields'
+		isHidden
+		lineageTag: b454b8b8-950e-48bb-8afd-22ef501679c9
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Sample Disposition Details Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sample Disposition Details Order'
+		isHidden
+		formatString: 0
+		lineageTag: 9fbae4a9-f220-420f-b370-37435029c6d4
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sample Disposition Details' = calculated
+		mode: import
+		source =
+				{
+				    ("Customer",NAMEOF('Shipments'[customer_display_name]),0),
+				     ("Customer#",NAMEOF('Shipments'[customer_code]),1),
+				     ("Customer ID",NAMEOF('Shipments'[customer_id]),2),
+				     ("Date Disposed", NAMEOF('sample_disposition_log'[date_disposed]), 3),
+				     ("Date Queued", NAMEOF('sample_disposition_log'[date_created]), 4),
+				     ("Disposed By", NAMEOF('sample_disposition_log'[disposed_by_username]), 5),
+				     ("Disposition Type",NAMEOF('sample_disposition_log'[shipment_disposition_type_id]),6),
+				     ("Reference Number",NAMEOF('Shipments'[Reference Number]),7),
+				     ("Status", NAMEOF('sample_disposition_log'[Status]), 8),
+				     ("Tracking Number",NAMEOF('Shipments'[tracking_number]),9),
+				     ("TAT (Days to Dispose)",NAMEOF('Samples'[TAT (Days to Dispose)]),10),
+				     ("Days in Disposition Queue",NAMEOF('Samples'[Days in Disposition Queue]),11)
+				
+				}
+
+	annotation PBI_Id = 14a0a0413a404bb6a4fd96f7745421e4
+

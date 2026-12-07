@@ -1,0 +1,491 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "fae87adb1506a0b3a14b",
+  "position": {
+    "x": 255.70519425419721,
+    "y": 151.43705679132069,
+    "z": 4000,
+    "height": 542.44257227710773,
+    "width": 1024.0620643675375,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "Shipment ID"
+                }
+              },
+              "queryRef": "Shipments.Shipment ID",
+              "nativeQueryRef": "Shipment ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "customer_display_name"
+                }
+              },
+              "queryRef": "Shipments.customer_display_name",
+              "nativeQueryRef": "Customer",
+              "displayName": "Customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "date_cancelled"
+                }
+              },
+              "queryRef": "Shipments.date_cancelled",
+              "nativeQueryRef": "Date Cancelled",
+              "displayName": "Date Cancelled"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "date_created"
+                }
+              },
+              "queryRef": "Shipments.date_created",
+              "nativeQueryRef": "Date Created",
+              "displayName": "Date Created"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "date_received"
+                }
+              },
+              "queryRef": "Shipments.date_received",
+              "nativeQueryRef": "Date Received",
+              "displayName": "Date Received"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "date_shipped"
+                }
+              },
+              "queryRef": "Shipments.date_shipped",
+              "nativeQueryRef": "Date Shipped",
+              "displayName": "Date Shipped"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "description"
+                }
+              },
+              "queryRef": "Shipments.description",
+              "nativeQueryRef": "Description",
+              "displayName": "Description"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "disposal_comments"
+                }
+              },
+              "queryRef": "Shipments.disposal_comments",
+              "nativeQueryRef": "Disposal Comments",
+              "displayName": "Disposal Comments"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "disposition_instructions"
+                }
+              },
+              "queryRef": "Shipments.disposition_instructions",
+              "nativeQueryRef": "Disposition Instructions",
+              "displayName": "Disposition Instructions"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "facility"
+                    }
+                  },
+                  "Property": "Facility"
+                }
+              },
+              "queryRef": "facility.Facility",
+              "nativeQueryRef": "Facility",
+              "displayName": "Facility"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sample_condition_type"
+                    }
+                  },
+                  "Property": "Sample Condition"
+                }
+              },
+              "queryRef": "sample_condition_type.Sample Condition",
+              "nativeQueryRef": "Observed Condition",
+              "displayName": "Observed Condition"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "organization"
+                    }
+                  },
+                  "Property": "Organization"
+                }
+              },
+              "queryRef": "organization.Organization",
+              "nativeQueryRef": "Organization",
+              "displayName": "Organization"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "Reference Number"
+                }
+              },
+              "queryRef": "Shipments.Reference Number",
+              "nativeQueryRef": "Reference Number",
+              "displayName": "Reference Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "shipment_type"
+                    }
+                  },
+                  "Property": "Shipment Type"
+                }
+              },
+              "queryRef": "shipment_type.Shipment Type",
+              "nativeQueryRef": "Shipment Type1",
+              "displayName": "Shipment Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "Shipment"
+                }
+              },
+              "queryRef": "Shipments.Shipment",
+              "nativeQueryRef": "Shipment",
+              "displayName": "Shipment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "Shipments.Status",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "shipment_type"
+                    }
+                  },
+                  "Property": "supports_samples"
+                }
+              },
+              "queryRef": "shipment_type.supports_samples",
+              "nativeQueryRef": "Supports Samples",
+              "displayName": "Supports Samples"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "total_pieces"
+                }
+              },
+              "queryRef": "Shipments.total_pieces",
+              "nativeQueryRef": "Total Pieces",
+              "displayName": "Total Pieces"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "total_requested"
+                }
+              },
+              "queryRef": "Shipments.total_requested",
+              "nativeQueryRef": "Total Requested",
+              "displayName": "Total Requested"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "tracking_number"
+                }
+              },
+              "queryRef": "Shipments.tracking_number",
+              "nativeQueryRef": "Tracking Number",
+              "displayName": "Tracking Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "width"
+                }
+              },
+              "queryRef": "Shipments.width",
+              "nativeQueryRef": "Width",
+              "displayName": "Width"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipment Details Fields"
+                    }
+                  },
+                  "Property": "Shipment Details Fields"
+                }
+              },
+              "index": 1,
+              "length": 20
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.3
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "146.8480725623583D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Shipments.disposition_instructions"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "152.7913873206702D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Shipments.customer_display_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "178.91383472977523D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Shipments.name_text"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Export Table'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

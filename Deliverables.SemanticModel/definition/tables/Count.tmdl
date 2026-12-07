@@ -1,0 +1,55 @@
+table Count
+	lineageTag: 05535910-354e-436c-8551-9cdee072c8f9
+
+	column Count
+		lineageTag: 9331c647-033e-42ba-8f85-463ab3ee6501
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Count Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Count Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count Fields'
+		isHidden
+		lineageTag: 0d3d8a5e-f406-4a98-a03e-e32977c03d52
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Count Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count Order'
+		isHidden
+		formatString: 0
+		lineageTag: 44133a8b-0292-4601-bc2f-59e2f0f067ba
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Count = calculated
+		mode: import
+		source =
+				{
+				    ("Total Expired", NAMEOF('deliverable'[Total Expired]), 0),
+				    ("Total Issued", NAMEOF('deliverable'[Total Issued]), 1),
+				    ("Total Revised", NAMEOF('deliverable'[Total Revised]), 2),
+				    ("Total Active Deliverables",NAMEOF('deliverable'[Total Active Deliverables]),3),
+				    ("Total Reports",NAMEOF('deliverable'[Total Reports]),4),
+				    ("Deliverables Expiring in 120 Days",NAMEOF('deliverable'[Total deliverables to expire in 120 days]),5),
+				    ("Deliverables Expiring in 90 Days",NAMEOF('deliverable'[Total deliverables to expire in 90 days]),6),
+				    ("Deliverables Expiring in 60 Days",NAMEOF('deliverable'[Total deliverables to expire in 60 days]),7),
+				    ("Deliverables Expiring in 30 Days",NAMEOF('deliverable'[Total deliverables to expire in 30 days]),8)
+				}
+
+	annotation PBI_Id = 9c882835ab8a46b6a01b7b779f49abf4
+

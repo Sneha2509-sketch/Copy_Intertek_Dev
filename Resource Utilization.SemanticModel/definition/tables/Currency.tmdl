@@ -1,0 +1,63 @@
+table Currency
+	lineageTag: 21ea6bc4-e76c-43c1-ad57-7b69959519fc
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: 26866969-a522-469c-b409-70e8d18d0bb2
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 0363c8cd-76d5-4f0d-83bd-eb281d5b3a7d
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 39ff0ba2-3194-44df-87b0-429552a42940
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column format_expr
+		dataType: string
+		lineageTag: b05bef05-cb25-4570-9da7-431aedfd3a99
+		summarizeBy: none
+		sourceColumn: format_expr
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_rate
+		dataType: double
+		lineageTag: c9bcec1f-db79-46f1-b86d-c11af0590a8e
+		summarizeBy: sum
+		sourceColumn: exchange_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Currency-2a1a377a-60ba-448c-b1f7-2aefe0efc030 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Currency_DF")]}[Data],
+				    Currency =Dataflow {[entity="Currency"]}[Data]
+				in
+				    Currency
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

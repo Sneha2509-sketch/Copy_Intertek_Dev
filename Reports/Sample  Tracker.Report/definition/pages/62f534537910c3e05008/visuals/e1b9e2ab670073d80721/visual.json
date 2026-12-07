@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "e1b9e2ab670073d80721",
+  "position": {
+    "x": 657.53424657534254,
+    "y": 359.45205479452056,
+    "z": 2000,
+    "height": 178.26484018264841,
+    "width": 600.54794520547944,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "chain_of_custody_log"
+                    }
+                  },
+                  "Property": "sample_piece_id"
+                }
+              },
+              "queryRef": "chain_of_custody_log.sample_piece_id",
+              "nativeQueryRef": "sample_piece_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "chain_of_custody_log"
+                    }
+                  },
+                  "Property": "location_name"
+                }
+              },
+              "queryRef": "chain_of_custody_log.location_name",
+              "nativeQueryRef": "location_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "chain_of_custody_log"
+                    }
+                  },
+                  "Property": "date_created"
+                }
+              },
+              "queryRef": "chain_of_custody_log.date_created",
+              "nativeQueryRef": "date_created"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "chain_of_custody_log"
+                  }
+                },
+                "Property": "date_created"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CCL '"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

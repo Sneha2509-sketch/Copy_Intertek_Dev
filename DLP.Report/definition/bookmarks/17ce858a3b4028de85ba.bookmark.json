@@ -1,0 +1,178 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Popup_show",
+  "name": "17ce858a3b4028de85ba",
+  "options": {
+    "targetVisualNames": [
+      "8d4144b56379531b9453"
+    ]
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "f490d45bbc0e0edea0d5",
+    "filters": {
+      "byExpr": [
+        {
+          "name": "c37b37006d3b2347c375",
+          "type": "Categorical",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "d",
+                "Entity": "Destination Currency",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "In": {
+                    "Expressions": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "d"
+                            }
+                          },
+                          "Property": "currency"
+                        }
+                      }
+                    ],
+                    "Values": [
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'Canadian dollar'"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'Euro'"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'Indian rupee'"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'Swedish krona/kronor'"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'United States dollar'"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Destination Currency"
+                }
+              },
+              "Property": "currency"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "f490d45bbc0e0edea0d5": {
+        "filters": {
+          "byExpr": [
+            {
+              "name": "0cbe0441c3c108734002",
+              "type": "Categorical",
+              "expression": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "project"
+                    }
+                  },
+                  "Property": "Total Unallocated Revenue"
+                }
+              },
+              "howCreated": 5
+            },
+            {
+              "name": "65207e8add36489ce41e",
+              "type": "Categorical",
+              "expression": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "project"
+                    }
+                  },
+                  "Property": "Total Non-Invoiced Revenue"
+                }
+              },
+              "howCreated": 5
+            },
+            {
+              "name": "46855687c99b3aae0d94",
+              "type": "Categorical",
+              "expression": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "project"
+                    }
+                  },
+                  "Property": "Total Invoiced Revenue"
+                }
+              },
+              "howCreated": 5
+            }
+          ]
+        },
+        "visualContainers": {}
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "visible": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

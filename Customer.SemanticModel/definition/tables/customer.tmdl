@@ -1,0 +1,262 @@
+table customer
+	lineageTag: 2a9fbcf6-83b0-499e-a363-69abc601867c
+
+	measure 'Total customers' = COUNTROWS(customer)
+		formatString: #,0
+		lineageTag: 947acbfa-5c3e-4e2b-8106-12430f80de38
+
+	column id
+		dataType: string
+		lineageTag: 74bcdb9d-9619-4713-9b4d-d5cdae4f8721
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 89253526-ac43-44ed-a6e2-7c6e93961135
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_id
+		dataType: string
+		lineageTag: e8cb99b3-d303-4610-89db-417b1603e012
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column finance_system_id
+		dataType: string
+		lineageTag: 165777bb-3e97-47d2-9fa8-9bc376de97ba
+		summarizeBy: none
+		sourceColumn: finance_system_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_code
+		dataType: string
+		lineageTag: 784bd6a6-be0c-471b-8e3d-07136ec2d0c9
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: b7ba9ee6-4127-405c-8d2e-46793cf853ee
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: f8df01cb-6fd4-481a-8009-6ea3772d64cc
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b4e90801-27b7-4efd-ab1f-c43d81454724
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column created_by_name
+		dataType: string
+		lineageTag: 0d439af6-3ddc-4989-a2f4-f80f8b3b1dcc
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2dcd469f-80a8-4381-a7aa-378f9a4d797d
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 89b4d7c0-3613-45ef-b3b0-f33b70eb24ea
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 25f85eda-b62b-406c-b97e-c444397ade4e
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column legal_name
+		dataType: string
+		lineageTag: c41945e9-5c5a-4203-b26d-7e168baf6d22
+		summarizeBy: none
+		sourceColumn: legal_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column dba_name
+		dataType: string
+		lineageTag: 46a182de-6c50-46f4-85c2-30ea283be9e3
+		summarizeBy: none
+		sourceColumn: dba_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: bdb40a4e-23e6-40e4-b948-e600be65914b
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_id
+		dataType: string
+		lineageTag: 05d71679-14b8-4f18-a4a0-a65a6d632ab7
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_origin_code
+		dataType: string
+		lineageTag: 561c2c75-139b-49f6-907e-77042a08b219
+		summarizeBy: none
+		sourceColumn: data_origin_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column duns_number
+		dataType: string
+		lineageTag: c79491fd-e5a3-49b7-bdb7-15671f00c586
+		summarizeBy: none
+		sourceColumn: duns_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: 9e2693ac-7eef-469c-82e9-d773d26c6b89
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_terms
+		dataType: string
+		lineageTag: 66ee0440-1b69-4f7b-a1b2-71911af74e21
+		summarizeBy: none
+		sourceColumn: payment_terms
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_limit
+		dataType: double
+		lineageTag: 19ba6b25-ad1c-4eb3-b1d3-f1321754ed75
+		summarizeBy: sum
+		sourceColumn: credit_limit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column credit_limit_currency_iso_code
+		dataType: string
+		lineageTag: aadbf5b6-3d47-46c4-b858-a5846292c844
+		summarizeBy: none
+		sourceColumn: credit_limit_currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column formerly_known_as
+		dataType: string
+		lineageTag: 8f4a0700-d85a-4391-99d3-33b096fadf1f
+		summarizeBy: none
+		sourceColumn: formerly_known_as
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_status
+		dataType: string
+		lineageTag: e821f852-22a3-4c6d-b19e-0d58b32c5a2a
+		summarizeBy: none
+		sourceColumn: customer_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column language_id
+		dataType: string
+		lineageTag: e8b8d89b-d0b6-4bd6-9010-31affe6feffc
+		summarizeBy: none
+		sourceColumn: language_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_credit_hold
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d96c0c22-21e2-4240-8096-64bdb3b92ccf
+		summarizeBy: none
+		sourceColumn: date_credit_hold
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_account_number
+		dataType: string
+		lineageTag: 377e0204-f14c-4b0c-bf00-4c9ecd1490ba
+		summarizeBy: none
+		sourceColumn: shipping_account_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_iso_code
+		dataType: string
+		lineageTag: 38998408-8c22-4030-80f6-c8e77cf5c8e3
+		summarizeBy: none
+		sourceColumn: country_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customer = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Customer_DF")]}[Data],
+				    Customer =Dataflow {[entity="customer"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Customer,{{"date_created", type date}})
+				
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,112 @@
+table deliverable_hold_reason
+	lineageTag: db35205e-c093-436a-aba3-d156fa2f7557
+
+	measure 'Total Hold' = COUNTROWS('deliverable_hold_reason')
+		formatString: 0
+		lineageTag: 90c23d7f-fcd2-46c3-9191-05ff9129a910
+
+	column id
+		dataType: string
+		lineageTag: 41325ee3-edea-441f-a3e8-346af65075e4
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: e1e3ec4e-71f1-4d9a-8a77-8ec23fadc63c
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deliverable Hold Reason'
+		dataType: string
+		lineageTag: d5ec939a-7830-4889-af04-b7f055aea2e8
+		summarizeBy: none
+		sourceColumn: Deliverable Hold Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: c94649cd-e14b-4fa6-bfc6-eaa395c9cc33
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 972547f4-b464-4560-a129-28f2588d6605
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: f961e163-a144-4e87-b7ec-b410bfda7a5a
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a4965670-5a90-4e41-bacd-208d30075333
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column created_by_name
+		dataType: string
+		lineageTag: 1c07b8df-ecd4-45a6-8258-0bcb6c6d6a5c
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 7b9c8294-95c6-404f-a6e1-a7de0b63c500
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: f87c2fb1-e3e7-495c-8858-e55bd9d4491f
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition deliverable_hold_reason = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Deliverables_DF")]}[Data],
+				    Deliverable_Hold_Reason =Dataflow {[entity="deliverable_hold_reason"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Deliverable_Hold_Reason,{{"name_text", "Deliverable Hold Reason"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,89 @@
+table organization
+	lineageTag: f2f099c3-9da8-48cd-ae49-d779fd4242cb
+
+	measure UserName = USERPRINCIPALNAME()
+		lineageTag: cfbd1618-7080-40fc-aa2b-3d7613759caf
+
+	measure UserOrg =
+			
+			var result=
+			CALCULATE(
+			    MAX(organization[id]),
+			    RELATEDTABLE(tenant_user),
+			    tenant_user[email_address]=USERNAME()
+			    )
+			    RETURN
+			    result
+		lineageTag: ccff2a8a-e022-4338-8f9b-0a3c942af254
+
+	measure UserSite =
+			
+			var result=
+			CALCULATE(
+			    MAX(site[id]),
+			    RELATEDTABLE(tenant_user),
+			    tenant_user[email_address]=USERNAME()
+			    )
+			    RETURN
+			    result
+		lineageTag: 922e9e3c-12aa-4568-8a25-59ef004e7761
+
+	column id
+		dataType: string
+		lineageTag: dbc02e3a-76bf-4a97-bd1c-8961a0bf0639
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_name
+		dataType: string
+		lineageTag: 88130aa8-0e2d-4d43-92b1-104e4085a607
+		summarizeBy: none
+		sourceColumn: organization_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		lineageTag: 1afbab83-156e-44a7-bfde-07383c9a3f24
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ea32e65-caba-4b59-8a7c-18a37e2072d2
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Organization
+		dataType: string
+		lineageTag: a73014b5-ed41-4ad5-82c1-8b91e9b2ffd2
+		summarizeBy: none
+		sourceColumn: Organization
+
+		annotation SummarizationSetBy = Automatic
+
+	partition organization = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    Organization =Dataflow {[entity="organization"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Organization,{{"nice_name", "Organization"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

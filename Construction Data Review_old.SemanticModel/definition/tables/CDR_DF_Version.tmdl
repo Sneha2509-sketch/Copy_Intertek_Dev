@@ -1,0 +1,27 @@
+table CDR_DF_Version
+	lineageTag: e3b25b5f-c588-4f03-9b8f-cb937186eb23
+
+	column 'DF Version'
+		dataType: string
+		lineageTag: 3e8fc8ba-5a55-49f5-a7cb-ad59e1a611af
+		summarizeBy: none
+		sourceColumn: DF Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CDR_DF_Version = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("CDR_DF")]}[Data],
+				    CDR_DF_Version_ = Dataflow{[entity="CDR_DF_Version",version=""]}[Data]
+				in
+				    CDR_DF_Version_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

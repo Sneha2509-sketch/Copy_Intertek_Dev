@@ -1,0 +1,23 @@
+table Schedules_URL
+	lineageTag: 2b2232fa-2f42-4521-86a2-24b4362e0318
+
+	column Schedules_URL
+		dataType: string
+		lineageTag: fe2ed05d-e060-4152-bd51-1f68341c1f59
+		summarizeBy: none
+		sourceColumn: Schedules_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Schedules_URL = m
+		mode: import
+		source =
+				let
+				    Source = getReportURL("Schedules")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

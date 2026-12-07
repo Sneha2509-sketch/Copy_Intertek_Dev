@@ -1,0 +1,202 @@
+table LatestLog
+	lineageTag: 6dbdddde-5129-4992-8c88-38529a70d932
+
+	column sample_piece_id
+		dataType: string
+		lineageTag: 94a244fa-772e-4bdf-8c62-c39532951307
+		summarizeBy: none
+		sourceColumn: sample_piece_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxSequence
+		dataType: int64
+		lineageTag: 7a4d9613-4593-45d9-a1ee-2568dbf090e3
+		summarizeBy: none
+		sourceColumn: MaxSequence
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column site_name
+		dataType: string
+		lineageTag: 5684af5a-9ebd-4f2a-950e-87a6fcdb2660
+		summarizeBy: none
+		sourceColumn: site_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_name
+		dataType: string
+		lineageTag: c202a0f4-e1ce-4d4b-834d-8573503562b9
+		summarizeBy: none
+		sourceColumn: location_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_confirmed_receipt
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 56348f91-d810-4722-8027-07ed517823f6
+		summarizeBy: none
+		sourceColumn: date_confirmed_receipt
+
+		annotation SummarizationSetBy = Automatic
+
+	column comment
+		dataType: string
+		lineageTag: ed4c7379-2c09-42ca-9f7e-706cdbcb6cec
+		summarizeBy: none
+		sourceColumn: comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_code
+		dataType: string
+		lineageTag: dcf0c84a-9ba5-455e-9c18-101c520cf59d
+		summarizeBy: none
+		sourceColumn: status_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 260caa1f-e288-4217-96eb-a46d4d8b8328
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column message
+		dataType: string
+		lineageTag: 1e85a750-09d7-467c-8990-a969b9e4f4f0
+		summarizeBy: none
+		sourceColumn: message
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfer_type
+		dataType: string
+		lineageTag: cfa75c75-5801-43c1-8b05-7b78fd8609f7
+		summarizeBy: none
+		sourceColumn: transfer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column confirmed_receipt_condition_name
+		dataType: string
+		lineageTag: 3e519c83-2b66-4ccd-ae60-00db2046e6da
+		summarizeBy: none
+		sourceColumn: confirmed_receipt_condition_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sequence_number
+		dataType: int64
+		formatString: 0
+		lineageTag: eaae09fd-996b-4452-8490-9572b3cefb34
+		summarizeBy: none
+		sourceColumn: sequence_number
+
+		annotation SummarizationSetBy = User
+
+	column 'Days In Location' = ```
+			
+			
+			    DATEDIFF(LatestLog[date_created], TODAY(), DAY)
+			```
+		formatString: 0
+		lineageTag: 9438dfe9-f169-42ff-aa65-a680608c68cb
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Match Status' =
+			
+			IF (
+			    SELECTEDVALUE(sample_location[Sample_Location]) =
+			    SELECTEDVALUE(LatestLog[location_name]),
+			    "Match",
+			    "No Match"
+			)
+		lineageTag: 4f36094e-915f-41e5-b937-3e886c6ee349
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column confirmed_receipt_tenant_user_id
+		dataType: string
+		lineageTag: d6c1373d-2dbd-429d-bb40-9d3266c01924
+		summarizeBy: none
+		sourceColumn: confirmed_receipt_tenant_user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column confirmed_receipt_user_name
+		dataType: string
+		lineageTag: 6273e1f6-8c5e-4b15-a36e-8f5bef02fb43
+		summarizeBy: none
+		sourceColumn: confirmed_receipt_user_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days in Location New' =
+			
+			IF (
+			    NOT ISBLANK ( LatestLog[confirmed_receipt_tenant_user_id] )
+			        && LatestLog[transfer_type] = "transfer.type.custody",
+			    DATEDIFF (
+			        LatestLog[date_confirmed_receipt],
+			        IF (
+			            ISBLANK ( LatestLog[date_created] ),
+			            TODAY(),
+			            LatestLog[date_created]
+			        ),
+			        DAY
+			    ),
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: cdbbfe17-ab34-4295-b98b-5594584f7c8b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column UserName
+		dataType: string
+		lineageTag: 576e2f67-6cf8-43c7-8ac0-7080cc9414b4
+		summarizeBy: none
+		sourceColumn: UserName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LatestLog = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = chain_of_custody_log,
+				    #"Grouped Rows" = Table.Group(Source, {"sample_piece_id"}, {{"MaxSequence", each List.Max([sequence_number]), type nullable number}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Grouped Rows",{{"MaxSequence", Int64.Type}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"MaxSequence"}, chain_of_custody_log, {"sequence_number"}, "chain_of_custody_log", JoinKind.LeftOuter),
+				    #"Expanded chain_of_custody_log" = Table.ExpandTableColumn(#"Merged Queries", "chain_of_custody_log", {"site_name", "location_name", "confirmed_receipt_tenant_user_id", "confirmed_receipt_user_name", "date_confirmed_receipt", "comment", "status_code", "date_created", "message", "transfer_type", "confirmed_receipt_condition_name", "sequence_number"}, {"site_name", "location_name", "confirmed_receipt_tenant_user_id", "confirmed_receipt_user_name", "date_confirmed_receipt", "comment", "status_code", "date_created", "message", "transfer_type", "confirmed_receipt_condition_name", "sequence_number"}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Expanded chain_of_custody_log", "confirmed_receipt_user_name", "confirmed_receipt_user_name - Copy"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Duplicated Column",{{"confirmed_receipt_user_name - Copy", "UserName"}}),
+				    #"Extracted Text Before Delimiter" = Table.TransformColumns(#"Renamed Columns", {{"UserName", each Text.BeforeDelimiter(_, "@"), type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Extracted Text Before Delimiter","."," ",Replacer.ReplaceText,{"UserName"}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Replaced Value",{{"UserName", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

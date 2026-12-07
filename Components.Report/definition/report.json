@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY21SU04",
+      "reportVersionAtImport": {
+        "visual": "1.8.56",
+        "report": "2.0.56",
+        "page": "1.3.56"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY21SU04",
+          "path": "BaseThemes/CY21SU04.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "BackgroundPage1854057362540643.PNG",
+          "path": "BackgroundPage1854057362540643.PNG",
+          "type": "Image"
+        },
+        {
+          "name": "Excel2389400757675757.png",
+          "path": "Excel2389400757675757.png",
+          "type": "Image"
+        },
+        {
+          "name": "Giffy4969094220727316.gif",
+          "path": "Giffy4969094220727316.gif",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient01351713399518073.png",
+          "path": "LightGreyGradient01351713399518073.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient3030117070005307.png",
+          "path": "LightGreyGradient3030117070005307.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient4553644963399781.png",
+          "path": "LightGreyGradient4553644963399781.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient5730986748458862.png",
+          "path": "LightGreyGradient5730986748458862.png",
+          "type": "Image"
+        },
+        {
+          "name": "trutesta_icon7602119250571024.png",
+          "path": "trutesta_icon7602119250571024.png",
+          "type": "Image"
+        },
+        {
+          "name": "TruTesta_logo43737862062888044.png",
+          "path": "TruTesta_logo43737862062888044.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "pagesPosition": "Bottom"
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  }
+}

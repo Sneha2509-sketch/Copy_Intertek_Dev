@@ -1,0 +1,34 @@
+table StaticStatesDFLastUpdated
+	lineageTag: c0677694-5427-4a56-8484-f79c86027fc1
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 686bcb75-5c68-463e-b36c-e2ff984dca33
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		variation Variation
+			isDefault
+			relationship: ac791c70-5ac3-47c7-8606-746e672a9f1c
+			defaultHierarchy: LocalDateTable_0195078c-80aa-4cd6-80a9-96010bb77b72.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition StaticStatesDFLastUpdated = m
+		mode: import
+		queryGroup: 'Metadata Table'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Static_States_DF")]}[Data],
+				    StaticStatesDFLastUpdated =Dataflow {[entity="StaticStatesDFLastUpdated"]}[Data]
+				in
+				    StaticStatesDFLastUpdated
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,203 @@
+table 'Resource Capacity'
+	lineageTag: e207592b-7e4c-44de-88e8-5dd1d88b0537
+
+	measure 'Resource Capacity' =
+			
+			SUM('Resource Capacity'[Hours])
+		formatString: #,0
+		lineageTag: 2e8b561c-4080-42c4-bc99-939ee5b03ccc
+
+	measure 'MOY Resource Capacity' = CALCULATE([Resource Capacity], DATEADD('Calendar'[Date],-12,MONTH))
+		formatString: #,0
+		lineageTag: 9a1a8a25-adbe-4ad9-883a-93ee2cea8d2b
+
+	measure 'Prev Month Resource Capacity' = CALCULATE([Resource Capacity], DATEADD('Calendar'[Date],-1,MONTH))
+		formatString: #,0
+		lineageTag: 3d1f0bf0-ee0c-4029-97fd-53c5cbf35551
+
+	measure 'Current Month Capacity' = CALCULATE([Resource Capacity], 'Calendar'[Month_Number] = MONTH(TODAY()))
+		formatString: #,0
+		lineageTag: b6dd08ad-4cd4-44ce-8c7a-70c5083e3500
+
+	measure 'Open Hours (Not Blank)' =
+			
+			IF(
+			    ISBLANK([Open Hours]), 0, [Open Hours]
+			)
+		formatString: #,0
+		lineageTag: 33ebdb58-86b6-4659-8203-e46c8f16cb7c
+
+	measure '% Change Lost Hours' = ```
+			
+			VAR _currentValue = [Lost Hours]
+			
+			VAR _previousValue =
+			SWITCH(
+			    TRUE(),
+			    ISINSCOPE('Calendar'[Day]), CALCULATE([Lost Hours], DATEADD('Calendar'[Date], -1 , DAY)),
+			    ISINSCOPE('Calendar'[Month]), CALCULATE([Lost Hours], DATEADD('Calendar'[Date], -1 , MONTH)),
+			    ISINSCOPE('Calendar'[Quarter]), CALCULATE([Lost Hours], DATEADD('Calendar'[Date], -1 ,QUARTER)),
+			    ISINSCOPE('Calendar'[Year]), CALCULATE([Lost Hours], DATEADD('Calendar'[Date], -1 ,YEAR))
+			)
+			VAR _result = 
+			DIVIDE(_currentValue - _previousValue,
+			_previousValue
+			)
+			
+			RETURN
+			    IF(
+			        ISBLANK(_currentValue) || ISBLANK(_previousValue), 
+			        BLANK(), 
+			        _result
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b0ba0f92-475c-4b4d-957c-72dea786a0ff
+
+		changedProperty = FormatString
+
+	measure '% Lost Hours' =
+			
+			IFERROR([Lost Hours]/[Resource Capacity],0)
+		formatString: 0%;-0%;0%
+		lineageTag: 5a576bfb-ff8a-4343-a877-4226a7aaf838
+
+		changedProperty = FormatString
+
+	measure '% Lost Hours (Previous)' = ```
+			
+			VAR _previousValue =
+			SWITCH(
+			    TRUE(),
+			    ISINSCOPE('Calendar'[Day]), CALCULATE([% Lost Hours], DATEADD('Calendar'[Date], -1 , DAY)),
+			    ISINSCOPE('Calendar'[Month]), CALCULATE([% Lost Hours], DATEADD('Calendar'[Date], -1 , MONTH)),
+			    ISINSCOPE('Calendar'[Quarter]), CALCULATE([% Lost Hours], DATEADD('Calendar'[Date], -1 ,QUARTER)),
+			    ISINSCOPE('Calendar'[Year]), CALCULATE([% Lost Hours], DATEADD('Calendar'[Date], -1 ,YEAR))
+			)
+			
+			RETURN
+			    IF(
+			        ISBLANK(_previousValue), 
+			        BLANK(), 
+			        _previousValue
+			    )
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 3e80f864-53b5-48b1-bb54-956a881079d8
+
+		changedProperty = FormatString
+
+	measure '% Lost Hours SPLY' = ```
+			
+			VAR _previousValue =
+			SWITCH(
+			    TRUE(),
+			    ISINSCOPE('Calendar'[Day]), CALCULATE([% Lost Hours], DATEADD('Calendar'[Date], -1 , YEAR)),
+			    ISINSCOPE('Calendar'[Month]), CALCULATE([% Lost Hours], DATEADD('Calendar'[Date], -1 , YEAR)),
+			    ISINSCOPE('Calendar'[Quarter]), CALCULATE([% Lost Hours], DATEADD('Calendar'[Date], -1 ,YEAR)),
+			    ISINSCOPE('Calendar'[Year]), CALCULATE([% Lost Hours], DATEADD('Calendar'[Date], -1 ,YEAR))
+			)
+			
+			RETURN
+			    IF(
+			        ISBLANK(_previousValue), 
+			        BLANK(), 
+			        _previousValue
+			    )
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 5f58e044-d55f-42af-854f-5eac3d90f887
+
+		changedProperty = FormatString
+
+	measure '% Open Hours' =
+			
+			IFERROR([Open Hours]/[Resource Capacity],0)
+		formatString: 0%;-0%;0%
+		lineageTag: 82ddb030-ebd0-4c9a-bb0d-1970e8b6b9c7
+
+		changedProperty = FormatString
+
+	measure 'Lost Hours' =
+			
+			CALCULATE(
+			    [Resource Capacity] - [Task Duration] + [Lost Shift],
+			    KEEPFILTERS( 'Calendar'[Date] < TODAY())
+			)
+		formatString: #,0
+		lineageTag: ed180aaf-828c-4d00-968d-3671d705db66
+
+	measure 'Lost Hours 2' =
+			
+			[Resource Capacity] - [Task Duration] + [Lost Shift]
+		formatString: 0
+		lineageTag: 15699d1b-611b-48c0-9380-c93dba9c749e
+
+	measure 'Lost Hours String' = "Lost Hours (Resource Capacity): " & CONVERT([Resource Capacity],STRING) & "Duration: " & CONVERT([Task Duration],STRING) & "Lost Shift: " & CONVERT([Lost Shift], STRING)
+		lineageTag: 0efe5bff-9519-404d-b985-a166360ad1b0
+
+	measure 'Open Hours' = ```
+			
+			VAR _openHours = 
+			CALCULATE(
+			   IFERROR([Resource Capacity] - [Task Duration],0),
+			    KEEPFILTERS('Calendar'[Date] >= TODAY())
+			)
+			RETURN
+			_openHours
+			```
+		formatString: #,0
+		lineageTag: eb88e2aa-e2fa-470b-95ca-831ad19f3ad6
+
+	measure 'Prev Month Lost Hours' = CALCULATE([Lost Hours], DATEADD('Calendar'[Date],-1,MONTH))
+		formatString: #,0
+		lineageTag: a468cb64-bedc-47ad-9679-d0812f23e678
+
+	measure TooltipTrigger = "              "
+		lineageTag: d4760715-8877-47a9-a108-bb2cef2946d4
+
+	column resourceid
+		dataType: string
+		lineageTag: bf57de61-3788-4372-9bfc-c8f074aea314
+		summarizeBy: none
+		sourceColumn: resourceid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hours
+		dataType: int64
+		formatString: 0
+		lineageTag: d779c018-2ff8-4e0d-a560-6ebb3130f592
+		summarizeBy: sum
+		sourceColumn: Hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5e38607c-dae3-4cc0-b9d6-4431ca6e7abc
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Resource Capacity' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Resource_Utilization_DF")]}[Data],
+				    #"Resource Capacity" = Dataflow{[entity="Resource Capacity"]}[Data]
+				in
+				    #"Resource Capacity"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,58 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Errors in queries that were loaded on 01-07-2026 20:08:55.
+queryGroup 'Query Errors - 01-07-2026 20:08:55'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBI_QueryOrder = ["workspace","environment","Dataflow_UUID","Workspace_UUID","getWorkspaceUUID","getDataflowUUID","StartDate","EndDate","Calendar","cdr_section_2","cdr_section_4","Report_Version","Version","CDR_DBName","CDR_DF_LastUpdated","CDR_DF_Version","CDR_Products","CDR_ProductCategoryMap","Marks_of_conformity","UL_Mark_of_conformity","Distinct_Marks","ChatGPT_mark_of_conformity","Cleaned_MOC","CDR_MOC to UL_MOC Map","DIM_UL_MOC","component_categorization","manufacturer_address","manufacturer","component_category_rules"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dataflow_UUID
+ref table DateTableTemplate_9c0a93d5-9b99-4824-9a83-952be9930544
+ref table Workspace_UUID
+ref table Calendar
+ref table LocalDateTable_93f29d85-86f4-4d02-adee-50308f7ef95a
+ref table cdr_section_2
+ref table LocalDateTable_3f6a961f-b8a6-4e44-893a-66696a9ebcef
+ref table LocalDateTable_d027a661-5beb-41a8-9ec0-9df41a5c5059
+ref table cdr_section_4
+ref table LocalDateTable_984dc9f2-83bb-40ed-b131-88c9054582d5
+ref table LocalDateTable_f03d3995-23bf-4a47-94c9-ffb7b6a38404
+ref table 'Fields to display'
+ref table Report_Version
+ref table CDR_DBName
+ref table CDR_DF_LastUpdated
+ref table LocalDateTable_485758e2-2bd3-495e-bea3-aecceb9efe2d
+ref table CDR_DF_Version
+ref table CDR_Products
+ref table CDR_ProductCategoryMap
+ref table Marks_of_conformity
+ref table UL_Mark_of_conformity
+ref table Distinct_Marks
+ref table ChatGPT_mark_of_conformity
+ref table Cleaned_MOC
+ref table 'CDR_MOC to UL_MOC Map'
+ref table DIM_UL_MOC
+ref table MOC_DrillThrough
+ref table Product_Details
+ref table Component_Details
+ref table component_categorization
+ref table manufacturer_address
+ref table manufacturer
+ref table component_category_rules
+ref table 'Fields to Export'
+ref table 'Fields Required'
+ref table Grouping
+
+ref cultureInfo en-US
+

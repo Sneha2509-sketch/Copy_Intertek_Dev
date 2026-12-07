@@ -1,0 +1,252 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "7bd2632dc577e218ed55",
+  "position": {
+    "x": 260.28383816987929,
+    "y": 436.69843959613075,
+    "z": 7000,
+    "height": 260.28383816987929,
+    "width": 1004.9848196003671,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Samples"
+                    }
+                  },
+                  "Property": "Sample ID"
+                }
+              },
+              "queryRef": "Samples.Sample ID",
+              "nativeQueryRef": "Sample ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "customer_display_name"
+                }
+              },
+              "queryRef": "Shipments.customer_display_name",
+              "nativeQueryRef": "Customer",
+              "displayName": "Customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "customer_code"
+                }
+              },
+              "queryRef": "Shipments.customer_code",
+              "nativeQueryRef": "Customer#",
+              "displayName": "Customer#"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sample_disposition_log"
+                    }
+                  },
+                  "Property": "date_disposed"
+                }
+              },
+              "queryRef": "sample_disposition_log.date_disposed",
+              "nativeQueryRef": "Date Disposed",
+              "displayName": "Date Disposed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sample_disposition_log"
+                    }
+                  },
+                  "Property": "date_created"
+                }
+              },
+              "queryRef": "sample_disposition_log.date_created",
+              "nativeQueryRef": "Date Queued",
+              "displayName": "Date Queued"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sample_disposition_log"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "sample_disposition_log.Status",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Samples"
+                    }
+                  },
+                  "Property": "TAT (Days to Dispose)"
+                }
+              },
+              "queryRef": "Samples.TAT(samples  queued for final disposition)",
+              "nativeQueryRef": "TAT (Days to Dispose)",
+              "displayName": "TAT (Days to Dispose)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Samples"
+                    }
+                  },
+                  "Property": "Days in Disposition Queue"
+                }
+              },
+              "queryRef": "Samples.TAT(Samples queued for processing )",
+              "nativeQueryRef": "Days in Disposition Queue",
+              "displayName": "Days in Disposition Queue"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sample Disposition Details"
+                    }
+                  },
+                  "Property": "Sample Disposition Details"
+                }
+              },
+              "index": 1,
+              "length": 7
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.3
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Disposition Export Table'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,29 @@
+table ResourceDFLastUpdated
+	lineageTag: 11d4901f-05a7-48f1-8e62-9f63a391cab9
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: da3e6001-0cb4-4b51-b0fe-8417eec4b310
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ResourceDFLastUpdated-c7431e7f-4736-48ba-8b58-7248a6d2d26e = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    ResourceDFLastUpdated =Dataflow {[entity="ResourceDFLastUpdated"]}[Data]
+				in
+				    ResourceDFLastUpdated
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

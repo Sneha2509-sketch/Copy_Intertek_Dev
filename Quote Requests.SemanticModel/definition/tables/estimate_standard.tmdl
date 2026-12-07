@@ -1,0 +1,162 @@
+table estimate_standard
+	lineageTag: d77dd767-28c0-413c-95f6-efa21c4fb5b6
+
+	column id
+		dataType: string
+		lineageTag: 01c05853-a8f4-474d-b57a-4c043bbcf000
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 11d10c16-803b-481d-b975-c7273089aae1
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimate_id
+		dataType: string
+		lineageTag: 3e54a383-6899-4548-98a8-fdfe6b97c545
+		summarizeBy: none
+		sourceColumn: estimate_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_id
+		dataType: string
+		lineageTag: ac0bd466-b9cc-441c-8744-b724bf254a28
+		summarizeBy: none
+		sourceColumn: standard_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_name
+		dataType: string
+		lineageTag: bd072d57-4208-4c8f-b4d4-06cfa29474e7
+		summarizeBy: none
+		sourceColumn: standard_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_description
+		dataType: string
+		lineageTag: 0ff95e33-fffa-4971-8ad2-794b90276b17
+		summarizeBy: none
+		sourceColumn: standard_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_edition
+		dataType: string
+		lineageTag: 370c25eb-fd3a-4e62-8f2c-369a8967f7f6
+		summarizeBy: none
+		sourceColumn: standard_edition
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_number
+		dataType: string
+		lineageTag: 025ebbc3-55f1-408f-990b-26460f35d90d
+		summarizeBy: none
+		sourceColumn: standard_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_prefix
+		dataType: string
+		lineageTag: 52d37e82-db7f-4bde-afc0-f365c3ff77cd
+		summarizeBy: none
+		sourceColumn: standard_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1c46dbd4-cd3b-4d90-ac04-a9e3d67d4e15
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: ba09835c-2e2c-431f-aaaf-c50bdf244745
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e596d549-92bc-44ad-827b-37629ffc16bc
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: ebcbda34-2afa-427c-93e5-9599b13f0bff
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimate_deliverable_id
+		dataType: string
+		lineageTag: b1f9135a-232b-4aae-a6cd-f67d0a250248
+		summarizeBy: none
+		sourceColumn: estimate_deliverable_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration
+		dataType: string
+		lineageTag: e37ac64c-088e-486c-8f9e-10b3ea7c532d
+		summarizeBy: none
+		sourceColumn: duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_hours
+		dataType: double
+		lineageTag: 5898b7d7-8240-4d4c-b35d-17de8c936c3a
+		summarizeBy: none
+		sourceColumn: duration_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shift_rate
+		dataType: double
+		lineageTag: a76e9e9b-2a75-4bd6-9cc4-ae3f255965f4
+		summarizeBy: none
+		sourceColumn: shift_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition estimate_standard = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Quote_Request_DF")]}[Data],
+				    Estimate_Standard =Dataflow {[entity="estimate_standard"]}[Data],
+				    #"Removed Duplicates" = Table.Distinct(Estimate_Standard, {"estimate_id"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

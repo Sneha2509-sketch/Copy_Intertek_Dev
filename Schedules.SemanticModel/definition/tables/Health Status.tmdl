@@ -1,0 +1,33 @@
+table 'Health Status'
+	lineageTag: d7efbee8-930d-4a81-bb7a-31bd1cd48f68
+
+	column Code
+		dataType: string
+		lineageTag: 1e209161-5bb9-4b4c-8ef1-31094f7b98b4
+		summarizeBy: none
+		sourceColumn: Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 557a18dc-a97b-4134-aa53-39398f83d834
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Health Status-606cbd69-7c8a-4d74-9fb6-2b8e0f8445f5' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("ZYwxDsIwDEWvYnluewlWJCQixBBlSFsXIiJbCg69PmlThojtP/v9by2mzBz4MciHEnZ4rQiXgmCmJ805ErrO4uqDbmL0Y/HulUAYzn4EFTDqkzbmFAOxtvJpv7X+e0s0D389Ux/Qw29hkXRM7M3ML5aVi3o7knNf", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Code = _t, Status = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Code", type text}, {"Status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

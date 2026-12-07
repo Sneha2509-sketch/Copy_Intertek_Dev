@@ -1,0 +1,89 @@
+table Reviewer
+	lineageTag: b233989c-a887-4545-b5f9-f71530561df9
+
+	column id
+		dataType: string
+		lineageTag: 6428f6ba-13bf-487f-bae3-6bc3e704addd
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_type_id
+		dataType: string
+		lineageTag: 8c5b46d2-cab5-4027-b029-8465d6af4400
+		summarizeBy: none
+		sourceColumn: resource_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reviewer
+		dataType: string
+		lineageTag: 06229943-8177-4dad-a09f-04cc40adef3f
+		summarizeBy: none
+		sourceColumn: Reviewer
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		lineageTag: d9a8f77f-57c7-422c-97ed-a4400fabc7cf
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d123c51-74c4-4e11-88ae-dc0ff378cf44
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviewer -Cert Review Approved Drill Through' = 'Reviewer'[Reviewer]
+		lineageTag: 6a284e58-7000-4e92-850e-78541cde512d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviewer-Cert Review Rejected Drill Through' = 'Reviewer'[Reviewer]
+		lineageTag: 09ab58ce-3053-43f7-9f8e-430a4bf7d18a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviewer-Cert Review Audit Rejected Drill Through' = 'Reviewer'[Reviewer]
+		lineageTag: fa17252a-5ec1-4285-9252-3f9afcf5305c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviewer -Certificate Events Drill Through' = 'Reviewer'[Reviewer]
+		lineageTag: 4572174f-6a21-4ecd-bddc-288a1b31f2e5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Reviewer = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    Resource =Dataflow {[entity="resource"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Resource,{{"resource_name", "e-mail"}, {"resource_display_name", "Reviewer"}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Renamed Columns",{"id", "resource_type_id", "Reviewer", "organization_id", "status"}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Removed Other Columns",{{"Reviewer", Text.Proper, type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Capitalized Each Word",","," ",Replacer.ReplaceText,{"Reviewer"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

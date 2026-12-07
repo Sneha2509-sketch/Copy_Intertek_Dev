@@ -1,0 +1,57 @@
+table Attributes
+	lineageTag: 65cb90fc-3e8c-48d6-ae34-bd5af425883c
+
+	measure Value =
+			
+			SWITCH(
+			    SELECTEDVALUE(Attributes[Attribute]),
+			    "Product", SELECTEDVALUE(directory_entry[product_name]),
+			    "Brand",SELECTEDVALUE('directory_entry'[formatted_brands]),
+			    "Model", SELECTEDVALUE(directory_entry[formatted_models]),
+			    "Standards", SELECTEDVALUE(directory_entry[formatted_standards]),
+			    "Deliverable State",SELECTEDVALUE('deliverable'[deliverable_state]),
+			    "ATM State",SELECTEDVALUE('documents_on_hold'[document_state]),
+			    "DLP State",SELECTEDVALUE('directory_entry'[Status]),
+			    "RFC",SELECTEDVALUE(ownership_group[Owner])
+			)
+		lineageTag: 5ef3c1ec-8386-429b-9ec0-fc9f09c8a5cd
+
+	column Attribute
+		lineageTag: f49d71b0-b899-416c-8030-4df893c8f3dc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Attribute]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		lineageTag: 1f5cf268-4c2a-47e3-b63c-d7250ec91c48
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Attributes = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "Attribute", STRING,
+				    "SortOrder", INTEGER,
+				    {
+				    
+				        {"Product", 1},
+				         {"Brand", 2},
+				        {"Model", 3},
+				        {"Standards", 4},
+				        {"Deliverable State",5},
+				        {"ATM State",6},
+				        {"DLP State",7}
+				    }
+				)
+				```
+
+	annotation PBI_Id = 4cd800b3cd044779a1d80af0ed40e9f2
+

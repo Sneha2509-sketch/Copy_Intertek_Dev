@@ -1,0 +1,18 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "1.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "sample.subcategory": {
+			      "Binding": {
+			        "ConceptualEntity": "Sample",
+			        "ConceptualProperty": "Sub-Category"
+			      },
+			      "State": "Generated"
+			    }
+			  }
+			}
+		contentType: json
+

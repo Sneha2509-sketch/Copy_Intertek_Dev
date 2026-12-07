@@ -1,0 +1,129 @@
+table request_priority
+	lineageTag: 9aafbf60-5fc7-4a4f-b37a-4b396eebcf8c
+
+	column id
+		dataType: string
+		lineageTag: 7312af0e-aabd-44d3-8bb6-fc44d66445e6
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 0c74dd44-4bac-4234-9eaf-0c92215da594
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: string
+		lineageTag: f5e7ca9d-2d01-412b-abc4-0674914b1dfb
+		summarizeBy: none
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 5a0c9e42-5c8b-4e9a-af02-0aa8f9ad2b8c
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 2a6ac59e-221d-475f-9870-9832cea36f73
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column color
+		dataType: string
+		lineageTag: 0e2b7b84-566a-483d-9a07-3546ba697b7e
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+	column icon
+		dataType: string
+		lineageTag: 0fa8ab78-143e-4fb6-98c3-47557271c782
+		summarizeBy: none
+		sourceColumn: icon
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: e0e0a117-5a42-4f66-8686-23b4ada279ae
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 7097639a-66bc-4a5c-bf00-d8e4dff8a6b4
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 239067e7-ba9c-431c-8b5f-c9495d0520e9
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: c42e2b52-c193-4a22-a32b-79d32113f283
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: db34887f-8587-4fe7-8d14-d8ae61cd505d
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 8d5d7588-dc8e-4bf2-b533-c43e988346d5
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition request_priority-f2b471b1-f7e1-472a-8e6b-e9859423246f = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Quote_Request_DF")]}[Data],
+				    RequestPriority =Dataflow {[entity="request_priority"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(RequestPriority,{{"name_text", "Priority"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

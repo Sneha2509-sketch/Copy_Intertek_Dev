@@ -1,0 +1,52 @@
+table 'Aging By'
+	lineageTag: ef9947b7-9b21-44f0-beb3-19339bd01949
+
+	column 'Aging By'
+		lineageTag: a1abd9bd-a3d0-4736-8ebc-e8906de78a79
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Aging By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Aging By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Aging By Fields'
+		isHidden
+		lineageTag: 80ed7cad-a5cf-4e31-a475-1d768eb5fc65
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Aging By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Aging By Order'
+		isHidden
+		formatString: 0
+		lineageTag: 02fbeced-bd6d-493b-aea4-ec9e233b3e1c
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Aging By' = calculated
+		mode: import
+		source =
+				{
+				    ("Directory", NAMEOF('directory'[directory]), 2),
+				    ("Applicant", NAMEOF('directory_entry'[applicant_name]), 1),
+				    ("Status", NAMEOF('directory_entry'[Status]), 3),
+				    ("Days Since Created", NAMEOF('directory_entry'[Days Since Created]), 5),
+				    ("Date Created", NAMEOF('directory_entry'[date_created]), 4),
+				    ("Owner",NAMEOF('ownership_group'[Owner]),6)
+				}
+
+	annotation PBI_Id = 0f35b057328448e3a2f4c79839c485e4
+

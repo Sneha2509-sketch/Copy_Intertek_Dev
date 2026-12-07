@@ -1,0 +1,45 @@
+table 'Certification Tags'
+	lineageTag: ba0d85ae-63bf-4b99-b628-6faef25cfb2e
+
+	column certificate_id
+		dataType: string
+		lineageTag: 4564bcfd-9321-436c-9651-f2cd85c7b7d4
+		summarizeBy: none
+		sourceColumn: certificate_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tag_id
+		dataType: string
+		lineageTag: c928200c-fcab-4a31-8529-d0894b551ffa
+		summarizeBy: none
+		sourceColumn: tag_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tag
+		dataType: string
+		lineageTag: a7ecff2a-7905-40f2-8bf1-848427bd32df
+		summarizeBy: none
+		sourceColumn: Tag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Certification Tags-ea3d889c-af69-4ee3-a929-5f82bb0dd92e' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Component-DF")]}[Data],
+				    CertificateTags =Dataflow {[entity="certificateTags"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(CertificateTags,{{"tag_name", "Tag"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

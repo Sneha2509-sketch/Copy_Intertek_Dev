@@ -1,0 +1,91 @@
+table 'Time Sheet'
+	lineageTag: 94ecfda5-9f55-49ea-8034-352f3c50772c
+
+	measure 'Time Sheet Hours Submitted' = SUM('Time Sheet'[hours_submitted])
+		formatString: #,0
+		lineageTag: e63ee675-2720-436d-ab96-028af3d2b87a
+
+	measure 'Time Sheet Open Hours' = [Resource Capacity] - [Time Sheet Hours Submitted]
+		formatString: #,0
+		lineageTag: 0e1cf168-8421-4205-ae0f-838f2703892a
+
+	measure 'Time Sheet Lost Hours' =
+			
+			CALCULATE(
+			    [Time Sheet Open Hours],
+			    KEEPFILTERS( 'Calendar'[Date] < TODAY())
+			)
+		formatString: #,0
+		lineageTag: 7d2e0b2c-e7ec-48a1-a9bc-7ebbf2256f14
+
+	column id
+		dataType: string
+		lineageTag: 548fb79d-bec6-485b-b9fa-c1bd42b00810
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 2e559904-226e-4399-b2b1-9b70eb3bc1c3
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hours_submitted
+		dataType: double
+		lineageTag: 6d6159a9-8f97-412c-afde-7aca9bea474c
+		summarizeBy: sum
+		sourceColumn: hours_submitted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7ef1d18a-6cb1-42f0-bc11-d8b2d93518fd
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 77005fcf-fe8f-4e96-bf2d-8cc4e4d60ceb
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_id
+		dataType: string
+		lineageTag: d04faef3-4bdc-4e9c-9555-d203018397bb
+		summarizeBy: none
+		sourceColumn: resource_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Time Sheet-962f1c14-41d7-4e3d-8daf-2eebec24dbd5' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_Utilization_DF")]}[Data],
+				    Time_Report =Dataflow {[entity="time_report"]}[Data]
+				in
+				    Time_Report
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

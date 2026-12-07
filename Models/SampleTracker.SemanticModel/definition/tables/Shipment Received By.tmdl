@@ -1,0 +1,49 @@
+table 'Shipment Received By'
+	lineageTag: 46b48f65-edbd-4bef-a7f0-a8eab246488a
+
+	column 'Shipment By'
+		lineageTag: c08fd380-3930-4432-9e9e-62b2f627d0fa
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Shipment By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Shipment By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipment By Fields'
+		isHidden
+		lineageTag: 0d6aca1b-9839-4c3d-a95b-a70616f72f00
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Shipment By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipment By Order'
+		isHidden
+		formatString: 0
+		lineageTag: 434ec413-60c5-418f-a71b-e60df8b684a3
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Shipment Received By' = calculated
+		mode: import
+		source =
+				{
+				    ("Receiving Area",NAMEOF('facility'[Facility]),0),
+				    ("Site", NAMEOF('site'[Site]), 1),
+				    ("Shipment Type", NAMEOF('shipment_type'[Shipment Type]), 2)
+				}
+
+	annotation PBI_Id = a05f063862d34345a2ca2471790d16fa
+

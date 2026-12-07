@@ -1,0 +1,23 @@
+table Standards_URL
+	lineageTag: cc87f3ba-db7d-481a-9763-e07caff5acf1
+
+	column Standards_URL
+		dataType: string
+		lineageTag: 49d96a89-5635-441a-b27d-299e3e3182a0
+		summarizeBy: none
+		sourceColumn: Standards_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Standards_URL = m
+		mode: import
+		source =
+				let
+				    Source = getReportURL("Standards")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

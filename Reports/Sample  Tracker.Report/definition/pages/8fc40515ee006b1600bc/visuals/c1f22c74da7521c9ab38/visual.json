@@ -1,0 +1,184 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "c1f22c74da7521c9ab38",
+  "position": {
+    "x": 260.28383816987929,
+    "y": 82.423215420461773,
+    "z": 4000,
+    "height": 616.00508366871429,
+    "width": 989.07858504554122,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Samples"
+                    }
+                  },
+                  "Property": "Sample ID"
+                }
+              },
+              "queryRef": "Samples.Sample ID",
+              "nativeQueryRef": "Sample ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Samples"
+                    }
+                  },
+                  "Property": "date_disposition_requested"
+                }
+              },
+              "queryRef": "Samples.date_disposition_requested",
+              "nativeQueryRef": "Date Disposition Requested",
+              "displayName": "Date Disposition Requested"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Samples"
+                    }
+                  },
+                  "Property": "Description"
+                }
+              },
+              "queryRef": "Samples.Description",
+              "nativeQueryRef": "Description",
+              "displayName": "Description"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Samples"
+                    }
+                  },
+                  "Property": "model_no"
+                }
+              },
+              "queryRef": "Samples.model_no",
+              "nativeQueryRef": "Model No",
+              "displayName": "Model No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sample_location"
+                    }
+                  },
+                  "Property": "Sample_Location"
+                }
+              },
+              "queryRef": "sample_location.Sample_Location",
+              "nativeQueryRef": "Sample Location",
+              "displayName": "Sample Location"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Samples"
+                    }
+                  },
+                  "Property": "serial_no"
+                }
+              },
+              "queryRef": "Samples.serial_no",
+              "nativeQueryRef": "Serial No",
+              "displayName": "Serial No"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Requesting Disposition Fields"
+                    }
+                  },
+                  "Property": "Requesting Disposition Fields"
+                }
+              },
+              "index": 1,
+              "length": 5
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.6
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Export Table'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

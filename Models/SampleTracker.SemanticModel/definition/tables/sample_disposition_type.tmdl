@@ -1,0 +1,157 @@
+table sample_disposition_type
+	lineageTag: 95cb7aed-82fe-43ba-9385-ac97a7b9880d
+
+	column id
+		dataType: string
+		lineageTag: 1de366e5-04be-40d0-be95-b83332827f00
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: d3d96eca-c5f8-4c04-97c8-6e8efd733dde
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_text
+		dataType: string
+		lineageTag: 87725529-525a-4d57-ac5b-97c66ea75332
+		summarizeBy: none
+		sourceColumn: name_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 39726920-ea84-439e-989e-37b9390f27a7
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 39988d58-b271-4af9-abb6-a74177aa26e6
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 91d442af-2ab4-473d-88d1-034beea41aaa
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 1d2733ea-a19b-4a82-93ff-d06ad3af0ac0
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column created_by_name
+		dataType: string
+		lineageTag: a4d3a90d-1c25-4017-a23d-a586a26db52c
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d7437dce-f5a4-40eb-8488-41c021a8ff45
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 2dbc54a7-9d92-496f-856f-4c64ca7d7a78
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_address
+		dataType: int64
+		formatString: 0
+		lineageTag: 638b0495-9650-414d-8e85-1cd5b6173314
+		summarizeBy: none
+		sourceColumn: requires_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column placeholder_template_group_id
+		dataType: string
+		lineageTag: 549b6312-20fe-43da-8c71-96852850c99f
+		summarizeBy: none
+		sourceColumn: placeholder_template_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_code
+		dataType: string
+		lineageTag: 1f65a710-3da0-44ea-b848-602153040779
+		summarizeBy: none
+		sourceColumn: status_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_unknown_type
+		dataType: int64
+		formatString: 0
+		lineageTag: bda31562-676e-4d4f-bf16-7ff7fb2338fd
+		summarizeBy: none
+		sourceColumn: is_unknown_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_document_domain_tag_id
+		dataType: string
+		lineageTag: b0ba8211-06d3-45c7-9b80-18fdb5ea1f98
+		summarizeBy: none
+		sourceColumn: client_document_domain_tag_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfer_request_type
+		dataType: string
+		lineageTag: 1fb9ac0b-7449-4606-8da6-3f27b1eb9477
+		summarizeBy: none
+		sourceColumn: transfer_request_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sample_disposition_type-57d6a138-8fae-4785-84d2-f86f7581423b = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Sample_Tracker_DF")]}[Data],
+				    SampleDispositionType=Dataflow {[entity="sample_disposition_type"]}[Data]
+				in
+				    SampleDispositionType
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

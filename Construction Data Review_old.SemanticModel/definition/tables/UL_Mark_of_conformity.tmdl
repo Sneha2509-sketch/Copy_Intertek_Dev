@@ -1,0 +1,135 @@
+table UL_Mark_of_conformity
+	lineageTag: d58fee8d-adbc-484b-9eda-1d41a2cde2c9
+
+	column Description
+		dataType: string
+		lineageTag: 6e105c2c-8e1e-4246-b0cd-67cb7e361f01
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 96eec94d-52e8-4203-994c-16228d1f5f87
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 64498263-a63b-4f2a-944b-7271e47835c7
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column RawValue
+		dataType: string
+		lineageTag: 7503aaef-6dfc-4c91-a038-5465b152e2fa
+		summarizeBy: none
+		sourceColumn: RawValue
+
+		annotation SummarizationSetBy = Automatic
+
+	column CleanMark
+		dataType: string
+		lineageTag: b6db3c8d-7743-4e07-ba90-f7740981a55d
+		summarizeBy: none
+		sourceColumn: CleanMark
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UL_Mark_of_conformity = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        {"RawValue", "CleanMark", "Description", "Region", "Type"},
+				        {
+				            // UL Recognized Component
+				            {"UR", "UL Recognized Component", "UL Recognized Component Mark", "United States", "Recognized Component"},
+				            {"U.R.", "UL Recognized Component", "UL Recognized Component Mark", "United States", "Recognized Component"},
+				            {"UL Recognized", "UL Recognized Component", "UL Recognized Component Mark", "United States", "Recognized Component"},
+				            {"cURus", "UL Recognized Component (US & Canada)", "UL Recognized Component Mark", "U.S. & Canada", "Recognized Component"},
+				            {"cUR", "UL Recognized Component (Canada)", "UL Recognized Component Mark", "Canada", "Recognized Component"},
+				            {"URus", "UL Recognized Component (US & Canada)", "UL Recognized Component Mark", "U.S. & Canada", "Recognized Component"},
+				
+				            // UL Listed / CSA / ETL
+				            {"UL", "UL Listed", "UL Listed Mark – complies with UL standards", "United States", "Listed Product"},
+				            {"cULus", "UL Listed (US & Canada)", "UL Listed Mark valid in U.S. & Canada", "U.S. & Canada", "Listed Product"},
+				            {"CSA", "CSA Listed", "Canadian Standards Association certification", "Canada", "Listed Product"},
+				            {"cCSA", "CSA Listed", "CSA certification (variant)", "Canada", "Listed Product"},
+				            {"cCSAus", "CSA Listed (US & Canada)", "CSA certification valid in U.S. & Canada", "U.S. & Canada", "Listed Product"},
+				            {"cCSAcULus", "CSA + UL Listed", "CSA + UL Listed Mark", "U.S. & Canada", "Listed Product"},
+				            {"cCSAUcULus", "CSA + UL Listed", "CSA + UL Listed Mark", "U.S. & Canada", "Listed Product"},
+				            {"cCSAus/UL", "CSA + UL Listed", "CSA + UL Listed Mark", "U.S. & Canada", "Listed Product"},
+				            {"cCSAusASME", "CSA + ASME Certified", "CSA + ASME certification", "U.S. & Canada", "Mechanical Standard"},
+				            {"cCSAuscETLus", "CSA + ETL Listed", "CSA + ETL Listed Mark", "U.S. & Canada", "Listed Product"},
+				            {"cCSAuscETLuscFMuscCRus", "CSA + ETL + FM + UL Recognized", "Combined CSA, ETL, FM, UL Recognized", "U.S. & Canada", "Mixed"},
+				            {"cCSAuscETLuscCRus", "CSA + ETL + UL Recognized", "Combined CSA, ETL, UL Recognized", "U.S. & Canada", "Mixed"},
+				            {"cCSAuscULus", "CSA + UL Listed", "CSA + UL Listed Mark", "U.S. & Canada", "Listed Product"},
+				            {"cCSAuscULuscETLus", "CSA + UL + ETL Listed", "Combined CSA, UL, ETL Listed", "U.S. & Canada", "Listed Product"},
+				            {"cCSAuscURus", "CSA + UL Recognized", "CSA + UL Recognized Component", "U.S. & Canada", "Recognized Component"},
+				            {"cCSAuscURuscETLus", "CSA + UL Recognized + ETL Listed", "Combined CSA, UL Recognized, ETL Listed", "U.S. & Canada", "Mixed"},
+				            {"cCSAusRecognized", "CSA Recognized Component", "CSA Recognized Component Mark", "U.S. & Canada", "Recognized Component"},
+				            {"cCSAusUL", "CSA + UL Listed", "CSA + UL Listed Mark", "U.S. & Canada", "Listed Product"},
+				            {"cCSAusUR", "CSA + UL Recognized", "CSA + UL Recognized Component", "U.S. & Canada", "Recognized Component"},
+				            {"cETLus", "ETL Listed (US & Canada)", "ETL Listed Mark (Intertek)", "U.S. & Canada", "Listed Product"},
+				            {"cETLus Recognized", "ETL Recognized Component", "ETL Recognized Component Mark", "U.S. & Canada", "Recognized Component"},
+				            {"cETLus Classified", "ETL Classified", "ETL Classified Mark", "U.S. & Canada", "Classified Product"},
+				            {"CETLUS Sanitation Listed", "ETL Sanitation Listed", "ETL Sanitation Listed Mark", "U.S. & Canada", "Sanitation Standard"},
+				            {"cDEKRAus", "DEKRA Listed", "DEKRA certification valid in U.S.", "United States", "Listed Product"},
+				
+				            // CE / RoHS
+				            {"CE", "CE Mark", "European Conformity mark", "European Union", "Listed Product"},
+				            {"RoHS", "RoHS Compliance", "Restriction of Hazardous Substances compliance", "European Union", "Environmental Standard"},
+				            {"CE, RoHS", "CE + RoHS", "Combined CE and RoHS compliance", "European Union", "Environmental Standard"},
+				            {"CE/cuRus", "CE + UL Recognized", "CE with UL Recognized Component", "European Union & U.S.", "Mixed"},
+				
+				            // TUV Variants
+				            {"cTUVus", "TÜV Listed (US)", "TÜV certification valid in U.S.", "United States", "Listed Product"},
+				            {"cTUV Rhus", "TÜV Rheinland Listed (US)", "TÜV Rheinland certification (U.S.)", "United States", "Listed Product"},
+				            {"cTUV SUDus", "TÜV SÜD Listed (US)", "TÜV SÜD certification valid in U.S.", "United States", "Listed Product"},
+				            {"cTUVSUDNRTlus", "TÜV SÜD + NRTL Listed", "TÜV SÜD + NRTL Listed certification", "United States", "Listed Product"},
+				
+				            // ASME / ANSI / ASTM
+				            {"ASME", "ASME Certified", "American Society of Mechanical Engineers certification", "United States", "Mechanical Standard"},
+				            {"AMSE", "ASME Certified", "American Society of Mechanical Engineers certification", "United States", "Mechanical Standard"},
+				            {"ASMECertified", "ASME Certified", "ASME Certified Product", "United States", "Mechanical Standard"},
+				            {"ASMEListed", "ASME Certified", "ASME Listed Product", "United States", "Mechanical Standard"},
+				            {"ASMESecVIII", "ASME BPVC Sec VIII Div 1", "ASME Boiler & Pressure Vessel Code Section VIII, Division 1", "United States", "Mechanical Standard"},
+				            {"ASME Sec. VIII, Div 1", "ASME BPVC Sec VIII Div 1", "ASME Boiler & Pressure Vessel Code Section VIII, Division 1", "United States", "Mechanical Standard"},
+				            {"ANSI", "ANSI Certified", "American National Standards Institute certification", "United States", "Standard"},
+				            {"ANSI/UL", "ANSI + UL Certified", "Joint ANSI and UL certification", "United States", "Standard"},
+				            {"ASTM", "ASTM Certified", "American Society for Testing and Materials certification", "United States", "Standard"},
+				            {"ASTMC", "ASTM Certified", "ASTM C specification", "United States", "Standard"},
+				            {"ASTME84", "ASTM Certified", "ASTM E84 specification (surface burning characteristics)", "United States", "Standard"},
+				
+				            // AGA / CGA
+				            {"AGA", "AGA Certified", "American Gas Association certification", "United States", "Gas Standard"},
+				            {"CGA", "CGA Certified", "Canadian Gas Association certification", "Canada", "Gas Standard"},
+				            {"AGA, CGA", "AGA + CGA Certified", "Combined American & Canadian Gas Association certification", "U.S. & Canada", "Gas Standard"},
+				            {"AGA, CSA", "AGA + CSA Certified", "AGA certification with CSA", "U.S. & Canada", "Gas Standard"},
+				
+				            // Energy Efficiency
+				            {"80PLUS", "80 PLUS Certified", "Energy efficiency certification (computers, PSUs)", "Global", "Energy Standard"},
+				            //{"80plus", "80 PLUS Certified", "Energy efficiency certification (variant spelling)", "Global", "Energy Standard"},
+				
+				            // ATEX / CCC
+				            {"ATEX", "ATEX Certified", "European directive for equipment in explosive atmospheres", "European Union", "Safety Standard"},
+				            {"CCC", "CCC Certified", "China Compulsory Certification", "China", "Safety Standard"},
+				
+				            // Non-recognized
+				            {"NR", "Not Recognized", "Non-Recognized / Not Registered mark", "Global", "Other"},
+				            {"Unknown", "Not Recognized", "Non-Recognized / Not Registered mark", "Global", "Other"}
+				        }
+				    )
+				        in
+				        Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

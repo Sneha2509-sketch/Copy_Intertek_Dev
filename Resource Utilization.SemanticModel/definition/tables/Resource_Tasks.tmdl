@@ -1,0 +1,522 @@
+table Resource_Tasks
+	lineageTag: dd482fa1-0149-49f7-836a-84a5fff28e53
+
+	measure 'Total Non-Revenue Hours' =
+			
+			VAR _hours = CALCULATE(SUM(Resource_Tasks[task_duration]), Resource_Tasks[Task Type] = "Non-Revenue")
+			RETURN
+			_hours
+		formatString: #,0
+		lineageTag: 344b1d65-a3d6-42f0-9b13-fed46f40156d
+
+	measure 'Task Duration' = SUM(Resource_Tasks[task_duration])
+		formatString: #,0
+		lineageTag: da6cd65c-2329-4569-adff-8cc3217720b7
+
+	measure 'Total PTO Hours' = CALCULATE(SUM(Resource_Tasks[task_duration]), Resource_Tasks[Task Type] = "PTO")
+		formatString: 0
+		lineageTag: cf398fcc-1c2b-4c1f-a64c-6cae5c9ec19f
+
+	measure 'Total Revenue Hours' =
+			
+			VAR _hours =
+			CALCULATE(SUM(Resource_Tasks[task_duration]), Resource_Tasks[Task Type] = "Revenue")
+			RETURN
+			_hours
+		formatString: #,0
+		lineageTag: 581256df-84c1-4548-9087-a0914829c3ab
+
+	measure '% Revenue Hours' = IFERROR([Total Revenue Hours] /[Resource Capacity],0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b73c1368-e577-45a4-86b4-d33cd68aaafe
+
+		changedProperty = FormatString
+
+	measure '% Non-Revenue Hours' = IFERROR([Total Non-Revenue Hours] / [Resource Capacity], 0)
+		formatString: 0%;-0%;0%
+		lineageTag: 29aa8709-cf42-4cf9-a808-892160cf5bc4
+
+		changedProperty = FormatString
+
+	measure 'Prev Month Revenue Hours' = CALCULATE([Total Revenue Hours], DATEADD('Calendar'[Date],-1,MONTH))
+		formatString: 0
+		lineageTag: 930daf09-7420-4240-bfea-be571e70edeb
+
+	measure 'Prev Month % Revenue Hours' = [Prev Month Revenue Hours] / [Prev Month Resource Capacity]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 19a38eeb-fbce-4fc6-ba3e-48a64d354274
+
+	measure 'MOY Revenue Hours' = CALCULATE([Total Revenue Hours], DATEADD('Calendar'[Date],-12,MONTH))
+		formatString: 0
+		lineageTag: 679e2061-bbbe-4116-8d43-709e476eda36
+
+	measure 'MOY % Revenue Hours' = [MOY Revenue Hours] / [MOY Resource Capacity]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6f1f395d-a600-4994-ba11-77ce13858fb5
+
+	measure 'Current Month Revenue Hours' = CALCULATE([Total Revenue Hours], 'Calendar'[Month_Number] = MONTH(TODAY()))
+		formatString: 0
+		lineageTag: 07465cf8-f742-4a19-98e7-2017185e639a
+
+	measure 'Current % Revenue Hours' = [Current Month Revenue Hours] / [Current Month Capacity]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b9c082a3-b902-4d53-a4b0-bd33cdaae9ad
+
+	measure Amount = SUM(Resource_Tasks[Forecast Amount])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: af27d7c2-824e-4c8c-adfb-191a2093914f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Confirmed Revenue' = ```
+			
+			CALCULATE(
+			    SUMX(
+			        'Resource_Tasks',
+			        [Forecast]
+			    ),
+			    FILTER(
+			        'Resource_Tasks', 
+			        RELATED(ScheduleStates[Name]) = "Confirmed"
+			    )
+			)
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 0a71275b-31f1-4dcf-9c49-50530649d0f4
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Tentative Revenue' = ```
+			
+			CALCULATE(
+			    SUMX(
+			        'Resource_Tasks',
+			        Resource_Tasks[Forecast Amount]
+			    ),
+			    FILTER(
+			        'Resource_Tasks', 
+			        RELATED(ScheduleStates[Name]) = "Tentative"
+			    )
+			)
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 601ee7c8-79c8-4762-b3f9-a09a6ad6df0e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Unscheduled Revenue' = ```
+			
+			CALCULATE(
+			    SUMX(
+			        'Resource_Tasks',
+			        Resource_Tasks[Forecast Amount]
+			    ),
+			    FILTER(
+			        'Resource_Tasks', 
+			        RELATED(ScheduleStates[Name]) = "Unscheduled"
+			    )
+			)
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: bd30b68a-595b-4b4c-9128-b46ab3b1f969
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Completed Revenue' = ```
+			
+			CALCULATE(
+			    SUMX(
+			        'Resource_Tasks',
+			        [Forecast]
+			    ),
+			    FILTER(
+			        'Resource_Tasks', 
+			        RELATED(ScheduleStates[Name]) = "Completed"
+			    )
+			)
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 44dd1f01-f88e-4aee-ad7e-54f7788de610
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Canceled Revenue' = ```
+			
+			CALCULATE(
+			    SUMX(
+			        'Resource_Tasks',
+			        [Forecast]
+			    ),
+			    FILTER(
+			        'Resource_Tasks', 
+			        RELATED(ScheduleStates[Name]) = "Canceled"
+			    )
+			)
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: eb2dfa31-d8c5-4da6-977f-71688d0e1aec
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Confirmed Revenue (Current Month)' =
+			
+			CALCULATE(
+			    [Forecast],
+			    'Calendar'[Month] = MONTH(TODAY()),
+			    'Calendar'[Year] = YEAR(TODAY())
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 37d07a85-57f5-4850-b301-b54dac468823
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'PTO Hours (Not Blank)' =
+			
+			IF(
+			    ISBLANK([Total PTO Hours]),
+			    0,
+			    [Total PTO Hours]
+			)
+		formatString: #,0
+		lineageTag: 38829e29-da45-4043-abc3-85862a7dcf1e
+
+	measure 'Amount YTD' = ```
+			
+			CALCULATE (
+			    SUM (Resource_Tasks[Forecast Amount]),
+			    DATESYTD ( 'Calendar'[Date] )
+			)
+			 
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 079176e2-2d40-48f3-8edc-cf40322bbf16
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Lost Shift' =
+			
+			CALCULATE(SUM(Resource_Tasks[task_duration]), Resource_Tasks[name_value] = "Lost Shift")
+		formatString: 0
+		lineageTag: 34f48e57-5b14-4c93-950c-b7637db824fa
+
+	measure 'Total Forecast Amount (Not Blank)' =
+			
+			VAR _amount = SUM(Resource_Tasks[Forecast Amount])
+			RETURN
+			IF(ISBLANK(_amount), 0, _amount)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: d124c797-9fc9-41ae-8c9c-2ef84fd2286b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Revenue Hours (Not Blank)' =
+			
+			IF(
+			    ISBLANK([Total Revenue Hours]), 0, [Total Revenue Hours]
+			)
+		formatString: #,0
+		lineageTag: 51e88d8d-81da-4757-9f8c-4f0fcc465225
+
+	measure 'Total Non-Revenue Hours (Not Blank)' =
+			
+			IF(
+			    ISBLANK([Total Non-Revenue Hours]), 0, [Total Non-Revenue Hours]
+			)
+		formatString: #,0
+		lineageTag: 0aaff61a-8043-494d-b252-66d28381f10f
+
+	measure '% Revenue Hours (Not Blank)' =
+			
+			IF(
+			    ISBLANK([% Revenue Hours]), 0, [% Revenue Hours]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 9a4c7993-3ef3-495b-9f8e-77202179a739
+
+		changedProperty = FormatString
+
+	measure '% Non-Revenue Hours (Not Blank0' =
+			
+			IF(
+			    ISBLANK([% Non-Revenue Hours]), 0, [% Non-Revenue Hours]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 625c7758-6380-4d4b-870f-ccd990363a5d
+
+		changedProperty = FormatString
+
+	measure '% Change Non-Revenue Hours' = ```
+			
+			VAR _currentValue = [Total Non-Revenue Hours]
+			
+			VAR _previousValue =
+			SWITCH(
+			    TRUE(),
+			    ISINSCOPE('Calendar'[Day]), CALCULATE([Total Non-Revenue Hours], DATEADD('Calendar'[Date], -1 , DAY)),
+			    ISINSCOPE('Calendar'[Month]), CALCULATE([Total Non-Revenue Hours], DATEADD('Calendar'[Date], -1 , MONTH)),
+			    ISINSCOPE('Calendar'[Quarter]), CALCULATE([Total Non-Revenue Hours], DATEADD('Calendar'[Date], -1 ,QUARTER)),
+			    ISINSCOPE('Calendar'[Year]), CALCULATE([Total Non-Revenue Hours], DATEADD('Calendar'[Date], -1 ,YEAR))
+			)
+			VAR _result = 
+			DIVIDE(_currentValue - _previousValue,
+			_previousValue
+			)
+			
+			RETURN
+			    IF(
+			        ISBLANK(_currentValue), 
+			        BLANK(), 
+			        _result
+			    )
+			```
+		lineageTag: 1558b213-f088-4bef-ab45-3e7181712a81
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Change Revenue Hours' = ```
+			
+			VAR _currentValue = [Total Revenue Hours]
+			
+			VAR _previousValue =
+			SWITCH(
+			    TRUE(),
+			    ISINSCOPE('Calendar'[Day]), CALCULATE([Total Revenue Hours], DATEADD('Calendar'[Date], -1 , DAY)),
+			    ISINSCOPE('Calendar'[Month]), CALCULATE([Total Revenue Hours], DATEADD('Calendar'[Date], -1 , MONTH)),
+			    ISINSCOPE('Calendar'[Quarter]), CALCULATE([Total Revenue Hours], DATEADD('Calendar'[Date], -1 ,QUARTER)),
+			    ISINSCOPE('Calendar'[Year]), CALCULATE([Total Revenue Hours], DATEADD('Calendar'[Date], -1 ,YEAR))
+			)
+			VAR _result = 
+			DIVIDE(_currentValue - _previousValue,
+			_previousValue
+			)
+			
+			RETURN
+			    IF(
+			        ISBLANK(_currentValue), 
+			        BLANK(), 
+			        _result
+			    )
+			```
+		lineageTag: c7c5b253-40d5-4f2d-9a0c-a7784447b4ca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Forecast Amount' =
+			
+			VAR _amount = SUM(Resource_Tasks[Forecast Amount])
+			RETURN
+			_amount
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 5850bd94-185f-446e-8b76-444528e29d41
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '% Task Duration' =
+			
+			VAR _allCustomersDuration = CALCULATE(
+			    [Task Duration],
+			    ALL(Resource_Tasks[Customer])
+			)
+			RETURN
+			    DIVIDE([Task Duration], _allCustomersDuration, 0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 24118e33-9dea-4572-b0e4-0b6d868078f4
+
+	measure Forecast = ```
+			
+			VAR revenue_USD =
+			    CALCULATE (
+			        SUMX (
+			            Resource_Tasks,
+			            DIVIDE ( Resource_Tasks[Forecast Amount], RELATED ( 'Currency'[exchange_rate] ), 0 )
+			        )
+			    )
+			VAR exchange_rate =
+			    SELECTEDVALUE ( 'Destination Currency'[exchange_rate] )
+			RETURN
+			    exchange_rate * revenue_USD
+			
+			```
+		lineageTag: 85d5adae-b912-4b7f-aec6-e82c8ebd9ce1
+
+		formatStringDefinition = [Destination Format]
+
+	column id
+		dataType: string
+		lineageTag: e6525bff-5d9b-439c-8f62-cea7fd5c1111
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_value
+		dataType: string
+		lineageTag: 18d85e2c-b94d-47ea-9e32-6232b3f856c1
+		summarizeBy: none
+		sourceColumn: name_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_revenue_type
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d1ad324e-501e-4410-ac03-6bd92ff7c901
+		summarizeBy: sum
+		sourceColumn: is_revenue_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_duration
+		dataType: int64
+		formatString: 0
+		lineageTag: 35a1aefb-8c20-4cf6-8e4d-c4d07c540fb4
+		summarizeBy: sum
+		sourceColumn: task_duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: cca30052-6035-48a5-9e15-f3923165b125
+		summarizeBy: none
+		sourceColumn: task_date
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_canceled
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7bf47ad2-131b-4523-993a-b908b16ba4ed
+		summarizeBy: none
+		sourceColumn: date_canceled
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column resource_id
+		dataType: string
+		lineageTag: 08184311-1846-4286-99fc-a2dfa501317b
+		summarizeBy: none
+		sourceColumn: resource_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Forecast Amount'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: f1d1d95f-f552-4a6b-ac60-716a0812c2f8
+		summarizeBy: sum
+		sourceColumn: Forecast Amount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column currency_code
+		dataType: string
+		lineageTag: c6a5e9a9-8105-4055-88f4-0804b87f9df3
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_non_revenue
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a4ca8434-f185-4c15-83e9-03b288671033
+		summarizeBy: sum
+		sourceColumn: is_non_revenue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Type' = ```
+			
+			IF (
+			    Resource_Tasks[name_value] = "PTO",
+			    "PTO",
+			    IF (
+			        Resource_Tasks[is_non_revenue],
+			        "Non-Revenue",
+			        IF ( Resource_Tasks[is_revenue_type] = 1, "Revenue", "Non-Revenue" )
+			    )
+			)
+			
+			```
+		lineageTag: 7694d4ea-24a4-4f4c-81ba-ff6ccd59168a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		lineageTag: 805154bf-5807-4835-a73a-56f39959fe9e
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 986dc287-53a8-4364-928d-f5a4943d4d9e
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		lineageTag: cdab0782-1541-491f-9c21-cc45b2b5d5bf
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_code
+		dataType: string
+		lineageTag: 6d771a0b-0a56-4088-b86d-5129bd4186a9
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Resource_Tasks-7fe70e82-1aa1-4d0d-8b03-7208db94416e = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_Utilization_DF")]}[Data],
+				    ResourceTasks =Dataflow {[entity="resourceTasks"]}[Data],
+				   #"Changed Type1" = Table.TransformColumnTypes(ResourceTasks,{{"task_date", type date}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Changed Type1",{{"task_duration", Int64.Type}, {"is_revenue_type", Int64.Type}, {"forecast_amount", Currency.Type}, {"is_non_revenue", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type2",{{"forecast_amount", "Forecast Amount"}}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Renamed Columns","","USD",Replacer.ReplaceValue,{"currency_code"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value1",{{"date_canceled", type date}}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Changed Type",{{"customer_display_name", "Customer"}}),
+				     ChangedTaskDateType = Table.TransformColumnTypes(#"Renamed Columns2",{{"task_date", type date}})
+				in
+				    ChangedTaskDateType
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

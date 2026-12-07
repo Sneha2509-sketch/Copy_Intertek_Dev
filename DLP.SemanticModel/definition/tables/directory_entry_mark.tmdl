@@ -1,0 +1,120 @@
+table directory_entry_mark
+	lineageTag: ec6cc67b-36c2-4457-b46a-fe2329379c0b
+
+	measure 'Match Status' =
+			
+			VAR FormattedMarks = SELECTEDVALUE('directory_entry'[formatted_marks])
+			VAR CertificateMarks = SELECTEDVALUE('deliverable'[certificate_mark])
+			VAR Marks = SELECTEDVALUE('directory_entry_mark'[Mark])
+			RETURN
+			IF(
+			    FormattedMarks = CertificateMarks &&
+			    FormattedMarks = Marks,
+			    "Match",
+			    "Mismatch"
+			)
+		lineageTag: 95a96506-703f-40dc-bc9c-55d901de6f59
+
+	measure MatchStatus =
+			
+			VAR FormattedMarks = SELECTEDVALUE('directory_entry'[formatted_marks])
+			VAR Marks = SELECTEDVALUE('directory_entry_mark'[Mark])
+			RETURN
+			IF(
+			    FormattedMarks = Marks,
+			    "Match",
+			    "Mismatch"
+			)
+		lineageTag: c8b60d2a-7a6d-4f26-a7fb-05882f1ea507
+
+	column id
+		dataType: string
+		lineageTag: 044a2d15-88db-4a62-819b-dac832c60286
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: ee31cdc1-3b2b-434e-8eac-6d4aec35367b
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column directory_entry_id
+		dataType: string
+		lineageTag: 25241c0a-e9c1-4517-890e-e1564a639553
+		summarizeBy: none
+		sourceColumn: directory_entry_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mark
+		dataType: string
+		lineageTag: 1b5fe32b-d12d-4647-9c2a-314b5a94a998
+		summarizeBy: none
+		sourceColumn: Mark
+
+		annotation SummarizationSetBy = Automatic
+
+	column artifact_reference_id
+		dataType: string
+		lineageTag: 1ffb49a1-1c05-4b6a-b8a3-d101a85d2602
+		summarizeBy: none
+		sourceColumn: artifact_reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0db4386e-277c-4a9d-9b24-eb2eb88e0c29
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 4d758d7f-4b70-4250-b1fe-8a430020ea78
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e212c0fb-5dce-4fa2-9482-28eab059d107
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 3d130783-0a09-4f4d-810a-70f09f45814a
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition directory_entry_mark = m
+		mode: import
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("DLP_DF")]}[Data],
+				    directory_entry_mark_ = Dataflow{[entity="directory_entry_mark",version=""]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(directory_entry_mark_,{{"name_text", "Mark"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

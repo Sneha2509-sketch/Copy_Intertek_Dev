@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Trutesta_Landing_Page"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5150333e-9573-a812-439d-03d8eb0fc0f9"
+  }
+}

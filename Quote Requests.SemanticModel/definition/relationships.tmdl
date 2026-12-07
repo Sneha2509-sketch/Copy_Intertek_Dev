@@ -1,0 +1,113 @@
+relationship fbbc56f4-407d-4600-9f8b-8ece2fd19b6b
+	fromColumn: quote_request.request_priority_id
+	toColumn: request_priority.id
+
+relationship 28796ebb-43e2-4848-99d6-c95d01ab1130
+	fromColumn: quote_request.quote_request_type_id
+	toColumn: quote_request_type.id
+
+relationship 1213db19-a26c-4b90-aec4-02b01cf1520b
+	fromColumn: quote_request.state
+	toColumn: quote_request_states.Code
+
+relationship 7ee7c2aa-8f0f-4d40-b5a8-032390048196
+	fromColumn: resource.resource_type_id
+	toColumn: resource_type.id
+
+relationship 7a740741-ad3a-414a-b8c4-6a7074b0105c
+	fromColumn: organization.site_id
+	toColumn: site.id
+
+relationship 8061f2b3-5ebe-4ae1-8914-890a1832488d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: request_service_type_instance.quote_request_id
+	toColumn: quote_request.id
+
+relationship de519ee7-28a5-4408-aa6e-82b24e94e6aa
+	fromColumn: request_service_type_instance.service_type_id
+	toColumn: 'trutesta_rfqs service_type'.id
+
+relationship 609791f1-9502-412d-840e-6f9837284315
+	fromColumn: resource.organization_id
+	toColumn: organization.id
+
+relationship c0b4f59e-c6d6-4c46-9bf8-b875a3812df3
+	isActive: false
+	fromColumn: billing_activities.quote_request_id
+	toColumn: quote_request.id
+
+relationship 304c6ebe-99cf-4d5a-9cae-5eaaf1183adb
+	fromColumn: billing_activities.date_task_starts
+	toColumn: Calendar.Date
+
+relationship be871407-6e75-452e-92b4-ddd695e3718c
+	isActive: false
+	fromColumn: billing_activities.date_task_ends
+	toColumn: Calendar.Date
+
+relationship 9a0a5249-fc82-4ae5-9b1b-3d7fe37a5eef
+	isActive: false
+	fromColumn: billing_activities.rfq_code
+	toColumn: quote_request.rfq_code
+
+relationship bd2a0f8c-0195-4fe5-85d9-a8435f496ddc
+	isActive: false
+	fromColumn: estimate_standard.estimate_deliverable_id
+	toColumn: estimate_deliverable.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 6f7e41aa-4130-4add-a601-13838e0aa753
+	fromColumn: estimate_task.estimate_deliverable_id
+	toColumn: estimate_deliverable.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0a1d8d65-7e1d-a042-6550-20b2024647fd
+	fromColumn: estimate.estimate_type_id
+	toColumn: estimate_type.id
+
+relationship 83d5daf3-3a8c-ee89-c4e6-e81d93390e40
+	fromColumn: estimate.quote_request_id
+	toColumn: quote_request.id
+
+relationship b37e3e4e-010d-8f1a-12d6-ce7c42025dbb
+	fromColumn: estimate.id
+	toColumn: estimate_standard.estimate_id
+
+relationship 868284f5-5d74-c917-8c8c-a66659f7058d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: estimate.id
+	toColumn: estimate_deliverable.estimate_id
+
+relationship 0c87a60e-8b9f-1453-764f-1a71b36881a3
+	fromColumn: estimate.resource_id
+	toColumn: resource.id
+
+relationship 1f9b457e-5c54-eba2-1c8e-a198237dc3b3
+	fromColumn: estimate_task.resource_tag_id
+	toColumn: resource_tag.id
+
+relationship 30042db3-679e-8fee-29b5-4e676597c467
+	isActive: false
+	fromColumn: quote_request.currency_iso_code
+	toColumn: Currency.currency_iso_code
+
+relationship ef6f2d51-ceb6-eabd-3a65-2cf6c4d10860
+	fromColumn: estimate.schedule_id
+	toColumn: schedule.id
+
+relationship 0935fd9d-fbf0-fe50-667d-16a660bcf740
+	fromColumn: schedule.currency_code
+	toColumn: Currency.currency_iso_code
+
+relationship ce5ade1f-2569-4efd-880e-086234a15a53
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: schedule_kpi.schedule_id
+	toColumn: schedule.id
+
+	annotation PBI_IsFromSource = FS
+

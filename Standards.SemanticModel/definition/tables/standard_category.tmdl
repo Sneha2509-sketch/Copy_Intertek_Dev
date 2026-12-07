@@ -1,0 +1,104 @@
+table standard_category
+	lineageTag: 9718f9ef-ef2e-44a4-b8df-e41cb87887bf
+
+	column id
+		dataType: string
+		lineageTag: f04d35fc-919b-441c-a440-836c6428b94c
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 919f1b61-71d4-45a7-b2e5-716a59046415
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 7a0d7a7d-c40a-4599-a92c-c1bc972fb7ee
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 34d82a1f-f795-462c-81a0-fae5c5b25f4e
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: b1455a6e-edc5-4b2a-b853-24c85de36fec
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a5257c1e-f647-4881-b326-283465ab7514
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 8d425ed8-40cf-44c8-a03b-3feeddb3f338
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1562b980-3db4-4850-90ab-6aa1343fcdd3
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 2da9a844-19cb-45a5-a880-b94c50fa9ea4
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 2c0512fa-fd82-4ba5-8766-073b8ca3e71b
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition standard_category-4421a1db-297c-4141-96a1-61047d635e93 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Standards_DF")]}[Data],
+				    Standard_Category =Dataflow {[entity="standard_category"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Standard_Category,{{"name_text", "Category"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

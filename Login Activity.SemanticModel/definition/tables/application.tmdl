@@ -1,0 +1,182 @@
+table application
+	lineageTag: 09e4d92e-ca66-48a5-827f-b62582e419a7
+
+	measure 'Applications List' =
+			
+			CONCATENATEX(
+			    VALUES('application'[Application]),
+			    'application'[Application],
+			    ", "
+			)
+		lineageTag: 25ac5402-d5e9-4cbc-8560-e3a637c59628
+
+	measure 'Applications Count' =
+			
+			COUNTROWS(
+			    VALUES('application'[Application])
+			)
+		formatString: 0
+		lineageTag: 6520aadb-115b-43e1-b387-772f06345cc8
+
+	measure 'Total Applications' =
+			
+			DISTINCTCOUNT('application'[Application])
+		formatString: 0
+		lineageTag: e1bd5bc2-4c0a-43f1-9a8c-a0dcb324ff52
+
+	column id
+		dataType: string
+		lineageTag: 17932bdb-fd24-4199-a86a-be3ed0578f32
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Application
+		dataType: string
+		lineageTag: 5b52ba4c-60ca-47f5-979c-3d4835021e09
+		summarizeBy: none
+		sourceColumn: Application
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: dfa7d1d1-074e-49c5-9cd5-6c9bb5d2ceae
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column application_id
+		dataType: string
+		lineageTag: 1de4999e-4077-430e-9389-6585610a44c0
+		summarizeBy: none
+		sourceColumn: application_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column author
+		dataType: string
+		lineageTag: 655000d5-a5d1-4e3d-9323-da05782b2043
+		summarizeBy: none
+		sourceColumn: author
+
+		annotation SummarizationSetBy = Automatic
+
+	column software_version
+		dataType: string
+		lineageTag: 5e3b1f8a-467b-4eaf-a530-695d10a36ec4
+		summarizeBy: none
+		sourceColumn: software_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column help_url
+		dataType: string
+		lineageTag: bd81bb7d-e661-4116-8549-16a9d83c72b9
+		summarizeBy: none
+		sourceColumn: help_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column redirect_urls
+		dataType: string
+		lineageTag: 2fb336a6-523b-4237-9065-edcca471e01d
+		summarizeBy: none
+		sourceColumn: redirect_urls
+
+		annotation SummarizationSetBy = Automatic
+
+	column application_url
+		dataType: string
+		lineageTag: bab33fa9-c6c6-4938-91eb-a893bdecc97a
+		summarizeBy: none
+		sourceColumn: application_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column application_admin_url
+		dataType: string
+		lineageTag: 931ef3f2-888a-4866-b4a3-42c31f23fb81
+		summarizeBy: none
+		sourceColumn: application_admin_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column web_origins
+		dataType: string
+		lineageTag: 85bd088d-23ea-4b1e-8f3b-6dee9784eab7
+		summarizeBy: none
+		sourceColumn: web_origins
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_logo_file_name
+		dataType: string
+		lineageTag: 4612ae1e-e29f-4945-9828-72bddc275758
+		summarizeBy: none
+		sourceColumn: product_logo_file_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: 23321726-b226-4c29-9d0e-6ae38eb9be9e
+		summarizeBy: sum
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2bf31568-6e1a-4c8a-a439-ea5a5a6fec4d
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 1c162d1e-6426-4557-9b88-618416e3e8fc
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 340c78a5-6896-445f-bec4-45706374aabd
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 877d5854-fa46-4b54-873c-fd3b16a226bd
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition application = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow= Workspace{[dataflowId=getDataflowUUID("Tenant_DF")]}[Data],
+				    application_ = Dataflow{[entity="application",version=""]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(application_,{{"name_text", "Application"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

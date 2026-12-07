@@ -1,0 +1,74 @@
+table documents_on_hold
+	lineageTag: d8986d52-0a1c-4636-a0f7-cf1382f7ebba
+
+	measure 'Total Documents On Hold' = COUNTROWS('documents_on_hold')
+		formatString: 0
+		lineageTag: 28049a67-1422-4bf5-ba01-30863a5be734
+
+	column id
+		dataType: string
+		lineageTag: a47d3d00-d508-4af8-b32c-51cd58e98abd
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_category
+		dataType: string
+		lineageTag: 3d3d35c1-4b80-4310-9662-fd081c1605d3
+		summarizeBy: none
+		sourceColumn: document_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_id
+		dataType: string
+		lineageTag: 3f61dd8a-0543-43d0-95f7-8435a6873559
+		summarizeBy: none
+		sourceColumn: deliverable_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_id
+		dataType: string
+		lineageTag: 8287e67d-8bd1-4f27-9f0a-747c6786fa03
+		summarizeBy: none
+		sourceColumn: document_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_state
+		dataType: string
+		lineageTag: 5775db74-0cfa-4e3f-8a3c-e1ae4b6facd4
+		summarizeBy: none
+		sourceColumn: document_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_hold_reason_id
+		dataType: string
+		lineageTag: 48cdcfd8-864c-482a-8fd4-834bed17f4ce
+		summarizeBy: none
+		sourceColumn: deliverable_hold_reason_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition documents_on_hold = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Deliverables_DF")]}[Data],
+				    documents_on_hold_ = Dataflow{[entity="documents_on_hold",version=""]}[Data],
+				    #"Extracted Text After Delimiter" = Table.TransformColumns(documents_on_hold_, {{"document_state", each Text.AfterDelimiter(_, ".", 2), type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Extracted Text After Delimiter",{{"document_state", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

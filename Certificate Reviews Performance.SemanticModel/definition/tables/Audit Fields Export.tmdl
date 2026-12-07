@@ -1,0 +1,60 @@
+table 'Audit Fields Export'
+	lineageTag: b6ca0c5e-f4f6-4a7b-af3b-b3488818c5e0
+
+	column 'Review Audit Fields Export'
+		lineageTag: 96885133-d7d5-4675-917d-2ddcc3ec5caa
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Review Audit By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Audit Fields Export'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Audit Fields Export'
+		isHidden
+		lineageTag: 451f6092-aaee-4cd1-8859-59cc0ea7ad58
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Review Audit By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review Audit By Order'
+		isHidden
+		formatString: 0
+		lineageTag: d00e312e-5234-4983-9b0b-886a84234e00
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Audit Fields Export' = calculated
+		mode: import
+		source = ```
+				{
+				    ("Date Approved", NAMEOF('certificate_review'[Date Approved]), 1),
+				    ("Date Created",NAMEOF('certificate_review'[Date Created]),2),
+				    ("Date In Process",NAMEOF('certificate_review'[Date In Process]),3),
+				    ("Date Rejected",NAMEOF('certificate_review'[Date Rejected]),4),
+				    ("Reason",NAMEOF(deliverable_reason[Reason]),5),
+				    ("Deliverable Type", NAMEOF('certificate_review'[deliverable_type_display_name]), 6),
+				    ("Receive Customer", NAMEOF('certificate_review'[receive_customer_display_name]), 8),
+				    ("Report Comment",NAMEOF('certificate_review'[report_comment]),9),
+				    ("Report Number", NAMEOF('certificate_review'[Report Number]), 10),
+				     ("Reviewer", NAMEOF('Reviewer'[Reviewer -Certificate Events Drill Through]), 11),
+				    ("State", NAMEOF('CertificateReviewEventNames'[State]), 12),
+				    ("Queue", NAMEOF('work_queue'[Queue]), 13)
+				    
+				}
+				```
+
+	annotation PBI_Id = 5ef06077135b412cb691403a3bcd35fa
+

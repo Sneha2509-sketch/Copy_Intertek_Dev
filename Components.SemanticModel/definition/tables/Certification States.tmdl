@@ -1,0 +1,32 @@
+table 'Certification States'
+	lineageTag: dc38c37c-6485-4f5a-ba83-25e2b18ef34c
+
+	column Id
+		dataType: string
+		lineageTag: aac9982a-de79-4cad-a753-3341ed8c79d1
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: f72b0442-1dd6-41fb-8bed-a0c6f98bc194
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Certification States-5076ed3f-49ae-473b-b23f-bfae5a06677c' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    States = Table.FromRecords({[Id="certification.state.issued.hold", State="Issued Hold"], [Id="Issued", State="Issued"], [Id="certification.state.pending", State="Pending"], [Id="Canceled", State="Canceled"], [Id="certification.state.canceled", State="Canceled"]})
+				in
+				    States
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

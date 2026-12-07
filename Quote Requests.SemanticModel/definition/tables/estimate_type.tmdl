@@ -1,0 +1,111 @@
+table estimate_type
+	lineageTag: a772cb21-fd08-4533-af4a-75662578b737
+
+	column id
+		dataType: string
+		lineageTag: e2bfe55d-30b6-4efc-8da6-6790b603dfe9
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 64bc9211-5164-4c5b-929f-6d4213218ace
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimate Type'
+		dataType: string
+		lineageTag: f378a167-c60d-448f-b7d5-ca45e84ceef9
+		summarizeBy: none
+		sourceColumn: Estimate Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 3fa576ad-d2dd-42fe-8a05-274d2c2d7a3f
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: fa151a31-ccaa-467e-ba32-11f0b69f7f67
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6b40c56e-c175-4514-9a78-fb70590225b8
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: ab4ec712-9097-47c2-9674-a34eb2a79b16
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2b258824-d0a4-4876-96ba-cf5c14303381
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 5b8fec22-6e57-4718-a74f-828721535faf
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_group_id
+		dataType: string
+		lineageTag: 9d58606c-959a-41b9-bc05-0b09aa8888b0
+		summarizeBy: none
+		sourceColumn: schedule_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 58f61ad4-d91c-48a5-aeaa-f605988674aa
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition estimate_type = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Quote_Request_DF")]}[Data],
+				    Estimate_Type =Dataflow {[entity="estimate_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Estimate_Type,{{"name_text", "Estimate Type"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

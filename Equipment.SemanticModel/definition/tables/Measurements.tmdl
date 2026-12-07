@@ -1,0 +1,252 @@
+/// Stores all the measurements used in the model
+/// 
+table Measurements
+	lineageTag: 42e6365e-54d7-4f61-a18c-2b437bf0225f
+
+	measure Calibration = ""
+		lineageTag: 4b2dc28c-9b49-4d4f-afe0-41f883afcc30
+
+	measure Maintenance = ""
+		lineageTag: 8601266b-a4b9-433e-9694-0b44af73d1bd
+
+	measure 'Calibration/Maintenance Late' = ""
+		lineageTag: 545da2f0-edfc-422c-85f2-7bddd1c22269
+
+	/// Counts the number of equipment records with a calibration service due in 30 days or less, based on the maintenance schedule and calibration service type.
+	measure 'CalibrationDue Within 30 Days' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(maintenance_schedule[id]),
+			    maintenance_schedule[Days Service Due] > 0,
+			    maintenance_schedule[Days Service Due] <= 30,
+			    service_type[is_type_calibration] = 1
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 8555b5c2-52e8-4c63-8381-a12e7637c8d6
+
+	/// Counts the number of equipment items with a non-blank service due date that are due for calibration within the next 60 days.
+	measure 'Calibration Due within 60 Days' = ```
+			
+			CALCULATE(
+			   COUNTROWS('equipment'),
+			       NOT ISBLANK( maintenance_schedule[Days Service Due]) &&
+			        maintenance_schedule[Days Service Due] <= 60,
+			        service_type[is_type_calibration]=1
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: dfbf046f-8af6-4a08-b6ce-35ce7f3a7cbd
+
+	/// Counts the number of equipment records with a non-blank maintenance due date that are scheduled for calibration within the next 90 days.
+	measure 'Calibration Due within 90 Days' = ```
+			
+			CALCULATE(
+			    COUNTROWS('equipment'),
+			       NOT ISBLANK( maintenance_schedule[Days Service Due]) &&
+			        maintenance_schedule[Days Service Due] <= 90,
+			        service_type[is_type_calibration]=1
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: ac61ec99-df6f-43b8-9e5f-20a2ebc4776e
+
+	/// Counts the number of non-calibration equipment items with a non-blank service due date that is within the next 30 days.
+	measure 'Maintenance_Due 30Days' = ```
+			
+			CALCULATE(
+			    COUNTROWS('equipment'),
+			        NOT ISBLANK(maintenance_schedule[Days Service Due])&&
+			        maintenance_schedule[Days Service Due] <=30,
+			        service_type[is_type_calibration]=0
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: 71d82730-5360-4e87-a0b5-c7b263541dbb
+
+	/// Counts the number of rows in 'maintenance_schedule' where the ServiceStatus equals the specified status value, representing overdue maintenance items.
+	measure Maintenance_OverDue = ```
+			
+			
+			CALCULATE(
+			    COUNTROWS('maintenance_schedule'),
+			    'maintenance_schedule'[ServiceStatus] = "Maintenance Overdue"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 00c5dbe6-f472-43f2-b308-73e66996d9a8
+
+	/// Counts the number of non-calibration maintenance schedule records where the Days Service Due value is not blank and is less than or equal to 60.
+	measure 'Maintenance_Due 60Days' = ```
+			
+			CALCULATE(
+			    COUNTROWS('maintenance_schedule'),
+			        NOT ISBLANK(maintenance_schedule[Days Service Due])&&
+			        maintenance_schedule[Days Service Due] <=60,
+			        service_type[is_type_calibration]=0
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: 28aba676-8f14-431c-926b-a9a87efc6197
+
+	/// Counts the number of non-calibration equipment items with a non-blank service due date that are due for maintenance within the next 90 days.
+	measure 'Maintenance_Due 90Days' = ```
+			
+			CALCULATE(
+			    COUNTROWS('equipment'),
+			        NOT ISBLANK(maintenance_schedule[Days Service Due])&&
+			        maintenance_schedule[Days Service Due] <=90,
+			        service_type[is_type_calibration]=0
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: 605937c7-0894-4af8-a2dd-b97545f04aa6
+
+	/// Counts the number of rows in the 'equipment' table to represent the total number of assets.
+	measure 'Total Assets' = COUNTROWS('equipment')
+		formatString: 0
+		lineageTag: 50ff2cfd-1e5e-43ba-a558-00afd5f17981
+
+	/// Counts the distinct number of equipments that are due, based on service events with the specified statuses.
+	measure 'Total Equipments Due' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(Equipment[id]),
+			    'Service Event'[Status] IN {
+			        "maintenance.state.pending",
+			        "maintenance.state.inprogress"
+			    }
+			)
+		formatString: 0
+		lineageTag: 60f746a8-afe0-42a9-b180-74885d79ca3c
+
+	/// Counts the number of equipment checkout records where the item has been checked out for between 30 and 60 days beyond the allowed duration.
+	measure 'Equipment Check-Out Due 30-60 Days' =
+			
+			CALCULATE (
+			    COUNTROWS ( equipment_checkout_log ),
+			    equipment_checkout_log[Days Checkedout too long] >= 30,
+			    equipment_checkout_log[Days Checkedout too long] <= 60
+			)
+		formatString: 0
+		lineageTag: cc301af9-78b5-44ac-9fa3-2749e3372c0a
+
+	/// Counts the number of equipment checkout records where 'Days Checkedout too long' is greater than 0 and less than 30, identifying items that have been checked out for less than 30 days beyond the allowed time.
+	measure 'Equipment Checked out < 30 days' =
+			
+			CALCULATE (
+			    COUNTROWS ( equipment_checkout_log ),
+			    equipment_checkout_log[Days Checkedout too long] > 0,
+			    equipment_checkout_log[Days Checkedout too long] < 30
+			)
+		formatString: 0
+		lineageTag: 29d39ea8-0c0b-472e-baaf-d1d42f62f095
+
+	/// Counts the number of equipment checkout log records where 'Days Checkedout too long' exceeds 60, indicating items checked out for more than 60 days.
+	measure 'Equipment Checked Out > 60 Days' =
+			
+			CALCULATE(
+			    COUNTROWS(equipment_checkout_log),
+			    equipment_checkout_log[Days Checkedout too long] > 60
+			)
+		formatString: 0
+		lineageTag: ef292e77-2c47-4db2-9d43-362100dbd220
+
+	/// Returns the count of equipment assets with overdue calibration services, where the due date has passed and the calibration has not yet been completed.
+	/// 
+	measure Equipment_Calibration_Overdue =
+			
+			CALCULATE(
+			    COUNTROWS('equipment'),
+			    'maintenance_schedule'[date_calculated_service_due] < TODAY(),
+			    ISBLANK('maintenance_schedule'[Date Service Completed]),
+			    'service_type'[is_type_calibration] = 1
+			)
+		formatString: 0
+		lineageTag: 48a7539c-9d54-49c8-8448-db5350e66d02
+
+		changedProperty = IsHidden
+
+	/// Counts the number of equipment checkout log records where the check-in date is blank, representing the total items currently checked out.
+	measure 'Equipment Checked_Out' = ```
+			
+			COUNTROWS(
+			    FILTER(
+			        'equipment_checkout_log', 
+			        'equipment_checkout_log'[date_of_check_in] = BLANK()  
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: 2c59bd1a-6fa6-4a8e-b36f-a1e68c5d3f45
+
+		changedProperty = IsHidden
+
+	/// Counts the number of service events where the Service Type is equal to the specified calibration service type string.
+	measure 'Count of Calibrations' = ```
+			
+			CALCULATE(
+			     COUNTROWS('Service Event'),
+			    'Service Event'[Service Type]="Calibration"
+			)
+			
+			
+			
+			```
+		formatString: 0
+		lineageTag: ba7104bf-2082-4dc4-b1cb-b5296f6db2b0
+
+		changedProperty = IsHidden
+
+	/// Counts the number of rows in 'Service Event' where the service type equals the specified string literal, returning the total count of maintenance events in the current filter context.
+	measure 'Count of Maintenance' =
+			
+			CALCULATE(
+			     COUNTROWS('Service Event'),
+			    'Service Event'[Service Type]="Maintenance"
+			)
+		formatString: 0
+		lineageTag: 39becaf9-d142-4b10-9627-6dc0810d345d
+
+		changedProperty = IsHidden
+
+	/// Returns the URL of the currently selected equipment from the 'equipment' table, or blank when no single equipment is selected.
+	measure SelectedEquipmentURL = SELECTEDVALUE('equipment'[URL])
+		lineageTag: 84cefe30-b99f-4b3a-8139-95f667af4101
+
+		changedProperty = IsHidden
+
+	measure TooltipTrigger = "              "
+		lineageTag: 7a62a57f-aa3f-4e89-950a-b202c920bc63
+
+		changedProperty = IsHidden
+
+	column Var1
+		formatString: 0
+		lineageTag: 75c19fd8-a871-4977-a83f-4ce9a8fdeab1
+		summarizeBy: sum
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measurements = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 4cb418b540244ebba20c0d938cafbd43
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":"{}"}
+
+	annotation 277cc1b9-af89-4597-8e15-cacc25c0886b = ```
+			An Evaluate statement cannot return a table without columns.
+			The current operation was cancelled because another operation in the transaction failed.
+			
+			```
+

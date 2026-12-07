@@ -1,0 +1,102 @@
+table DIM_UL_MOC
+	lineageTag: 523a2512-4d2b-47c0-8630-5051b0c44883
+
+	measure 'Total UL Marks' =
+			
+			COUNTROWS(DIM_UL_MOC)
+		formatString: 0
+		lineageTag: 13bbefcd-e953-4fbe-bc3f-ce8fe9e6b773
+
+	column 'UL MOC Code'
+		dataType: string
+		lineageTag: ea7669d7-0cbd-495e-b1b9-2926f976a8f5
+		summarizeBy: none
+		sourceColumn: UL MOC Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Official UL Mark Name'
+		dataType: string
+		lineageTag: 52afb9c5-ba43-40fb-b40c-c02cec84c806
+		summarizeBy: none
+		sourceColumn: Official UL Mark Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type of Mark of Conformity'
+		dataType: string
+		lineageTag: 2aa2bccd-b75d-4f76-9e1a-e995e94375a4
+		summarizeBy: none
+		sourceColumn: Type of Mark of Conformity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Geography
+		dataType: string
+		lineageTag: b820db71-bb84-417f-a808-e706a675ead5
+		summarizeBy: none
+		sourceColumn: Geography
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Short Description'
+		dataType: string
+		lineageTag: 8a7b6557-5bc3-48c7-86ff-3a75f9c20280
+		summarizeBy: none
+		sourceColumn: Short Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Official/Canonical
+		dataType: string
+		lineageTag: 5c63d714-efa8-4efc-b0d7-75fa8d8c3870
+		summarizeBy: none
+		sourceColumn: Official/Canonical
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: cd152dc2-3221-46e4-8a8f-6fb834cb8997
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Notes
+		dataType: string
+		lineageTag: 75d9ce68-e69a-4292-a97c-8e24cf63250e
+		summarizeBy: none
+		sourceColumn: Notes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_UL_MOC = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"UL MOC Code" = nullable text, #"Official UL Mark Name" = nullable text, #"Type of Mark of Conformity" = nullable text, #"Geography" = nullable text, #"Short Description" = nullable text, #"Official/Canonical" = nullable text, #"Status" = nullable text, #"Notes" = nullable text],
+				        {
+				        {"UL_LISTED_US", "UL Listed Mark", "Listed", "U.S.", "Complete product certified for the U.S. market.", "Yes", "Legacy/Current", "Legacy Listed mark family."},
+				        {"CUL_LISTED_CA", "cUL Listed Mark", "Listed", "Canada", "Complete product certified for the Canadian market.", "Yes", "Legacy/Current", "Canada Listed mark family."},
+				        {"CULUS_LISTED_NA", "cULus Listed Mark", "Listed", "U.S. and Canada", "Complete product certified for both the U.S. and Canadian markets.", "Yes", "Legacy/Current", "North America Listed mark family."},
+				        {"UL_CLASSIFIED_US", "UL Classified Mark", "Classified", "U.S.", "Product evaluated for specific hazards, properties or conditions for the U.S. market.", "Yes", "Legacy/Current", "Legacy Classified mark family."},
+				        {"CUL_CLASSIFIED_CA", "cUL Classified Mark", "Classified", "Canada", "Product evaluated for specific hazards, properties or conditions for the Canadian market.", "Yes", "Legacy/Current", "Canada Classified mark family."},
+				        {"CULUS_CLASSIFIED_NA", "cULus Classified Mark", "Classified", "U.S. and Canada", "Product evaluated for specific hazards, properties or conditions for both the U.S. and Canadian markets.", "Yes", "Legacy/Current", "North America Classified mark family."},
+				        {"UL_RECOGNIZED_US", "UL Recognized Component Mark", "Recognized Component", "U.S.", "Component certified for use within a larger end product in the U.S. market.", "Yes", "Current", "Recognized Component mark family."},
+				        {"CUR_RECOGNIZED_CA", "cUR Recognized Component Mark", "Recognized Component", "Canada", "Component certified for use within a larger end product in the Canadian market.", "Yes", "Current", "Canada Recognized Component mark family."},
+				        {"CURUS_RECOGNIZED_NA", "cURus Recognized Component Mark", "Recognized Component", "U.S. and Canada", "Component certified for use within a larger end product in both the U.S. and Canadian markets.", "Yes", "Current", "North America Recognized Component mark family."},
+				        {"ULC_LISTED_CA", "ULC Listed Mark", "Listed", "Canada", "ULC certification mark used in Canada, commonly seen in fire and life safety categories.", "Yes", "Current", "ULC mark family."},
+				        {"UL_ENHANCED_CERTIFICATION", "Enhanced UL Certification Mark", "Enhanced Certification", "Varies", "Enhanced modular UL mark that can represent certification scope and geography in a more flexible format.", "Yes", "Current", "Enhanced mark can replace certain legacy Listed/Classified marks."},
+				        {"UL_SMART_CERTIFICATION", "Smart UL Certification Mark", "Smart Certification", "Varies", "Enhanced UL mark format with an optional QR code linking to certification details.", "Yes", "Current", "Smart mark is part of the enhanced/smart system."},
+				        {"UNMAPPED", "Unmapped / Unknown", "Unknown", "Unknown", "No confident mapping to a canonical UL Mark of Conformity.", "Internal", "Current", "Internal fallback code for unmatched values."}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

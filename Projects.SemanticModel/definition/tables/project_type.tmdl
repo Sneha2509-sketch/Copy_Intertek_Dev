@@ -1,0 +1,129 @@
+table project_type
+	lineageTag: 15b34834-b963-4b35-9dea-013ee704612f
+
+	column id
+		dataType: string
+		lineageTag: 12e85ecf-14b1-4439-9b06-ce18393dee7f
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 32313ca2-78cd-4ca5-b433-3460806e3d1b
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Type'
+		dataType: string
+		lineageTag: 2540575f-89f7-4a8f-a2c1-c4b94d8312e8
+		summarizeBy: none
+		sourceColumn: Project Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: e7be7a32-c9f3-4b35-8791-2c662683b6e1
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 16dba087-0b4e-4be1-b37d-db160fd83b19
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 8901aabd-f26f-4930-8c14-01434eb10cb2
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column workflow_definition_id
+		dataType: string
+		lineageTag: 7cb96c36-0085-457a-a718-d282af5e8ea9
+		summarizeBy: none
+		sourceColumn: workflow_definition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_number_regex
+		dataType: string
+		lineageTag: fd294705-d628-4737-8105-84ecabfc9db4
+		summarizeBy: none
+		sourceColumn: project_number_regex
+
+		annotation SummarizationSetBy = Automatic
+
+	column auto_add_created_by
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e328144-267b-4b5e-84f8-2fbd9e927361
+		summarizeBy: none
+		sourceColumn: auto_add_created_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column default_user_role_id
+		dataType: string
+		lineageTag: 474e51b0-5a32-4704-9156-bf73e2974d71
+		summarizeBy: none
+		sourceColumn: default_user_role_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_cancel_number_format
+		dataType: string
+		lineageTag: 25adbd4a-b1eb-4414-9276-91810f5c5499
+		summarizeBy: none
+		sourceColumn: project_cancel_number_format
+
+		annotation SummarizationSetBy = Automatic
+
+	column compliance_category_group_id
+		dataType: string
+		lineageTag: abd7b3e8-fe59-4c37-880b-4cf47a0e1d88
+		summarizeBy: none
+		sourceColumn: compliance_category_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column audit_rule_id
+		dataType: string
+		lineageTag: aee1540f-e9d5-4139-8a57-b745661db937
+		summarizeBy: none
+		sourceColumn: audit_rule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition project_type-ce2f39f9-aa7c-402a-8b66-dd3af4cd37c1 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Project_DF")]}[Data],
+				    Project_Type =Dataflow {[entity="project_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Project_Type,{{"name_text", "Project Type Name"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"date_created", "created_by_name", "date_last_updated", "lastupdated_by_name", "tag_scheme_id", "document_placeholder_template_group_id", "request_type_id", "request_default_scheme_id", "project_rule_policy_id", "resource_library_id", "client_notification_template_tag_id", "schema_form_id"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"Project Type Name", "Project Type"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,23 @@
+table Projects_URL
+	lineageTag: 9b65cbef-6c97-405b-8c95-bc98f4662dd6
+
+	column Projects_URL
+		dataType: string
+		lineageTag: 0ba3ffa9-aa9c-463d-a6d7-b18730730377
+		summarizeBy: none
+		sourceColumn: Projects_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Projects_URL = m
+		mode: import
+		source =
+				let
+				    Source = getReportURL("Projects")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

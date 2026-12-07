@@ -1,0 +1,58 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Functions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Main Queries'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Metadata Table'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup UUID_Table
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation PBI_QueryOrder = ["environment","Report_Version","workspace","Dataflow_UUID","Workspace_UUID","getDataflowUUID","getWorkspaceUUID","Resource_DF_DBName","ResourceDFLastUpdated","Resource_DF_Version","Tenant_DF_DBName","TenantDFLastUpdated","Tenant_DF_Version","organization","site","tenant_user","tenant_user_log","Version","getGen2Source","getSource","DataflowGen","application","tenant_application","tenant_user_application"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation __TEdtr = 1
+
+ref table Dataflow_UUID
+ref table Workspace_UUID
+ref table ResourceDFLastUpdated
+ref table Tenant_DF_DBName
+ref table Tenant_DF_Version
+ref table tenant_user
+ref table tenant_user_log
+ref table TenantDFLastUpdated
+ref table organization
+ref table site
+ref table Resource_DF_Version
+ref table Resource_DF_DBName
+ref table Version
+ref table 'Fields Selected'
+ref table Calendar
+ref table application
+ref table tenant_application
+ref table tenant_user_application
+ref table 'Fields to Display'
+
+ref cultureInfo en-US
+

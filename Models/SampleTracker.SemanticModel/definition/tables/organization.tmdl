@@ -1,0 +1,62 @@
+table organization
+	lineageTag: eefce72e-a025-4602-a0f5-b9dddd5d5bc0
+
+	column id
+		dataType: string
+		lineageTag: f3a253ac-70df-4503-b2e3-8d5fac97490a
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_name
+		dataType: string
+		lineageTag: 0baab767-fdf9-42bd-b739-482a37887d5a
+		summarizeBy: none
+		sourceColumn: organization_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		lineageTag: 68ffd208-aaba-43d3-8db7-8f22226083f6
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Organization
+		dataType: string
+		lineageTag: 42bd2f80-3d78-4f8d-a0e1-232c77ad5409
+		summarizeBy: none
+		sourceColumn: Organization
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ff42570-59ba-409a-9591-8f3dd79dd406
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition organization-e489478b-f414-4209-8c9b-457914b4a28e = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    Organization =Dataflow {[entity="organization"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Organization,{{"nice_name", "Organization"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,151 @@
+table resource_test_clause_qualification
+	lineageTag: 115c9b9b-b2e2-44f4-8e24-ba56a77f8f35
+
+	measure 'Total Qualified Resources' = ```
+			
+			    COUNT(resource_test_clause_qualification[resource_id])
+			
+			
+			```
+		formatString: 0
+		lineageTag: 3bceaa21-8347-454d-ac21-81acc3a60b29
+
+	column id
+		dataType: string
+		lineageTag: aed7ff7a-7d89-4888-971f-7c230314c7ce
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: dc76e63c-a567-49bd-a16e-6740a7a59e23
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_id
+		dataType: string
+		lineageTag: 244d47f0-6f58-4e16-9474-ada3c976b348
+		summarizeBy: none
+		sourceColumn: resource_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_id
+		dataType: string
+		lineageTag: 00919793-400a-4f7f-80ef-709e7a65010c
+		summarizeBy: none
+		sourceColumn: standard_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_name
+		dataType: string
+		lineageTag: 50b44653-7ab3-421b-9435-84ef20ba5cd5
+		summarizeBy: none
+		sourceColumn: standard_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_clause_id
+		dataType: string
+		lineageTag: 1e497dbf-ef97-464d-81f2-ff272cd1156d
+		summarizeBy: none
+		sourceColumn: test_clause_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_clause
+		dataType: string
+		lineageTag: 6f9012f3-abcd-48e0-b891-b310f3b298fc
+		summarizeBy: none
+		sourceColumn: test_clause
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_code
+		dataType: string
+		lineageTag: a5f81c7e-6e75-4dda-a469-a1d635888c88
+		summarizeBy: none
+		sourceColumn: status_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: 925eb1ed-9835-49c1-a1e4-986af209fc24
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d108e6ce-5971-4fac-b819-4dba7bcfaac3
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 704172b8-bf1c-4bbd-8652-d3fbe268a5fd
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5ddea779-f8aa-48eb-9c38-6161ea552ca3
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: edce2141-407f-4bde-bc42-aa1a3653f148
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_trash
+		dataType: int64
+		formatString: 0
+		lineageTag: 76618134-293e-4b7d-91f0-8b956bb4e6f1
+		summarizeBy: sum
+		sourceColumn: in_trash
+
+		annotation SummarizationSetBy = Automatic
+
+	column skill_level_id
+		dataType: string
+		lineageTag: 4ba9a939-60ee-4f0c-9fd3-a8a47c83237a
+		summarizeBy: none
+		sourceColumn: skill_level_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition resource_test_clause_qualification = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    resource_test_clause_qualification = Dataflow{[entity="resource_test_clause_qualification"]}[Data]
+				in
+				    resource_test_clause_qualification
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

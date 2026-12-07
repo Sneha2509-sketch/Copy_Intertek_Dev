@@ -1,0 +1,103 @@
+table standard_delivery_organization
+	lineageTag: 7833cbe8-8241-44e7-a637-c47cef5b45dc
+
+	column id
+		dataType: string
+		lineageTag: 98bd545f-e114-4f7a-bd1f-d36132dcfbbb
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 1e6acb17-a104-42e9-90e5-49ff9f11aaa0
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_id
+		dataType: string
+		lineageTag: f2250698-88d5-4061-b320-ae7e43bcd0b5
+		summarizeBy: none
+		sourceColumn: standard_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		lineageTag: fb5bac86-c893-403d-921f-4e026813e969
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: df0375d1-189d-4c95-ba28-cda1ca73a848
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 6adde9df-84e7-4a69-9b97-a5bb2952caa0
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 91a53b0d-c080-43ac-aefa-4740856f423d
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 1999e5e8-500d-4bf6-a706-6db2df5a039c
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_trash
+		dataType: int64
+		formatString: 0
+		lineageTag: d07bdf11-99fc-4d28-abef-bfda48cf8964
+		summarizeBy: sum
+		sourceColumn: in_trash
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_code
+		dataType: string
+		lineageTag: 0b0a5186-8486-43fd-8b14-63f4062debcb
+		summarizeBy: none
+		sourceColumn: status_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition standard_delivery_organization-c0f89716-6cd2-451f-8826-0927a6f0cd9a = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Standards_DF")]}[Data],
+				    Standard_Delivery_Organization =Dataflow {[entity="standard_delivery_organization"]}[Data]
+				in
+				    Standard_Delivery_Organization
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

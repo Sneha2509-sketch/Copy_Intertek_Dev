@@ -1,0 +1,60 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Functions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Main Queries'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Metadata Queries'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'UUID Tables'
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation PBI_QueryOrder = ["environment","Version","workspace","Dataflow_UUID","Workspace_UUID","getDataflowUUID","getWorkspaceUUID","deliverable_reason","organization","site","Report_Version","Resource_DF_DBName","ResourceDFLastUpdated","Resource_DF_Version","Schedule DF DBName","ScheduleDFLastUpdate","Schedule DF Version","TPQ","DataflowGen","getSource","getGen2Source"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dataflow_UUID
+ref table DateTableTemplate_9c0a93d5-9b99-4824-9a83-952be9930544
+ref table Workspace_UUID
+ref table site
+ref table organization
+ref table ResourceDFLastUpdated
+ref table LocalDateTable_e147448a-f5de-4f20-ae53-e518cc15e61b
+ref table deliverable_reason
+ref table LocalDateTable_96861474-eb5d-4bf3-a725-a0abaad33a5c
+ref table LocalDateTable_97b2fc32-3ea6-441b-be63-73f17a1c9bee
+ref table 'Schedule DF DBName'
+ref table 'Schedule DF Version'
+ref table ScheduleDFLastUpdate
+ref table LocalDateTable_45ffd6f4-a2fd-4cdb-a75a-fb9facb694e1
+ref table TPQ
+ref table LocalDateTable_593dbea7-5199-4a5b-940d-b633dcd171ee
+ref table 'Export Fields'
+ref table Report_Version
+ref table Calendar
+ref table LocalDateTable_afd51b01-1417-47a3-a38e-1300a5d9cc42
+ref table LocalDateTable_cdf24f40-06b8-457a-92cd-7115338f75cd
+ref table Resource_DF_Version
+ref table Resource_DF_DBName
+
+ref cultureInfo en-US
+

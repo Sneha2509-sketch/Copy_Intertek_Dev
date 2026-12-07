@@ -1,0 +1,75 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Functions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Main Queries'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Metadata Queries'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'UUID Tables'
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Dataflow_UUID","equipment","Service Event","equipment_type","Equipment_States","organization","Check Out Resource","Equipment_DF_DBName","Equipment_DF_Version","Equipment_Last_Updated","Report_Version","Resource_DF_DBName","ResourceDFLastUpdated","environment","Version","Resource_DF_Version","StaticStatesDFLastUpdated","Static_States_DF_Version","getDataflowUUID","workspace","getWorkspaceUUID","Workspace_UUID","calibration_category","maintenance_schedule","service_type","URL","equipment_checkout_log","equipment_checkout_type","equipment_check_out_condition","Check In Resource","service_result","getGen2Source","getSource","DataflowGen","equipment_location","Department","Calibration_date","equipment_check_in_condition","equipment_source","site"]
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop","DaxCopilot_Change_Accepted_In_Desktop","CopilotTooling","Copilot","CopilotMeasureDescriptions"]
+
+ref table organization
+ref table ResourceDFLastUpdated
+ref table equipment
+ref table 'Service Event'
+ref table equipment_type
+ref table 'Check Out Resource'
+ref table Equipment_States
+ref table Equipment_Last_Updated
+ref table Report_Version
+ref table Equipment_DF_DBName
+ref table Equipment_DF_Version
+ref table Resource_DF_DBName
+ref table Resource_DF_Version
+ref table Static_States_DF_Version
+ref table StaticStatesDFLastUpdated
+ref table Dataflow_UUID
+ref table Workspace_UUID
+ref table calibration_category
+ref table 'Equipment Fields'
+ref table maintenance_schedule
+ref table service_type
+ref table 'Calibration Fields'
+ref table Calendar
+ref table 'Service Due Fields'
+ref table equipment_checkout_log
+ref table equipment_checkout_type
+ref table equipment_check_out_condition
+ref table 'Check In Resource'
+ref table service_result
+ref table equipment_location
+ref table Department
+ref table Calibration_date
+ref table Measurements
+ref table equipment_check_in_condition
+ref table Check_Out_Fields
+ref table 'Unused Measurements'
+ref table equipment_source
+ref table site
+
+ref cultureInfo en-US
+

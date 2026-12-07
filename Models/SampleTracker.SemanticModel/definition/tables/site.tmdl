@@ -1,0 +1,53 @@
+table site
+	lineageTag: 3fad9884-7609-47f4-9f9a-4adc009f220f
+
+	column id
+		dataType: string
+		lineageTag: 3e93f8cc-7b73-422e-bfff-7cf42e005b10
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: ad7be4b3-013f-40d4-bf5f-4234df39e546
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_name
+		dataType: string
+		lineageTag: d9332702-3cad-4c0d-9f06-a36199ba0466
+		summarizeBy: none
+		sourceColumn: site_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		lineageTag: f4468e43-9b90-4cc7-b31d-2352bb5d82fd
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	partition site-3c93c751-98ce-46e0-9327-ab8ab1fe0d74 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    Site =Dataflow {[entity="site"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Site,{{"nice_name", "Site"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

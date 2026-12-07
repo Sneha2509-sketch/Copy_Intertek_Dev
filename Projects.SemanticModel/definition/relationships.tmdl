@@ -1,0 +1,40 @@
+relationship b4aa1eaf-09e1-492b-8c34-7fbea406a797
+	fromColumn: project.project_type_id
+	toColumn: project_type.id
+
+relationship 8ca2df3b-2c97-476f-a8d0-7207da359104
+	fromColumn: organization.site_id
+	toColumn: site.id
+
+relationship e3c3556d-daeb-4b07-9f10-986e27338f58
+	fromColumn: project.organization_id
+	toColumn: organization.id
+
+relationship 4df37c03-de3d-4d4d-a973-20b0d9a98668
+	fromColumn: project.state
+	toColumn: 'Project States'.Code
+
+relationship 7f11b528-845d-4fef-b51d-afe7155b7d31
+	fromColumn: project.currency_iso_code
+	toColumn: Currency.currency_iso_code
+
+relationship 9a8bfcf9-6442-54ed-03ab-13bccde03dac
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: project_requested_deliverable.requested_deliverable_type_id
+	toColumn: deliverable_type.id
+
+relationship a8e678ed-5089-6f81-c954-e862f15a7c47
+	crossFilteringBehavior: bothDirections
+	fromColumn: project_requested_deliverable.project_id
+	toColumn: project.id
+
+relationship 1e2ead64-f1a4-f77e-86e2-4eca84bb7d9a
+	isActive: false
+	fromColumn: project.date_created
+	toColumn: Calendar.Date
+
+relationship 20d431f2-898e-b95e-c221-92d4ed42807d
+	fromColumn: project.date_promised_complete
+	toColumn: Calendar.Date
+

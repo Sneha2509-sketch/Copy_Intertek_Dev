@@ -1,0 +1,49 @@
+table 'Certificates By'
+	lineageTag: e0d39a6d-9a4f-4097-bd7a-e4429cf7e501
+
+	column 'Certificates By'
+		lineageTag: 265c7b3d-3c60-4f89-849d-c553cfd44f2f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Certificates By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Certificates By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certificates By Fields'
+		isHidden
+		lineageTag: 7b2cba56-5015-4f9b-8e5e-85ae1048d175
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Certificates By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certificates By Order'
+		isHidden
+		formatString: 0
+		lineageTag: d07bbe44-b64a-49ca-ba95-8a933bbdb01e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Certificates By-db77b4d7-1b7b-4346-a7fb-94b0115d5567' = calculated
+		mode: import
+		source =
+				{
+				    ("State", NAMEOF('Certification States'[State]), 0),
+				    ("Mark", NAMEOF('Certification Marks'[Mark]), 1),
+				    ("Tag", NAMEOF('Certification Tags'[Tag]), 2)
+				}
+
+	annotation PBI_Id = deafd992a0de48f59f482c4f7bb43c76
+

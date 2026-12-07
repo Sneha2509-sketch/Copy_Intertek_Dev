@@ -1,0 +1,75 @@
+table schedule_kpi
+	lineageTag: 2ed57079-a4b9-4783-81fc-36c358f8c1f8
+
+	column id
+		dataType: string
+		lineageTag: 52821eff-5cda-480c-b0ef-353781f2390d
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_id
+		dataType: string
+		lineageTag: 6ea93368-f63c-40b6-a593-b84e5caad569
+		summarizeBy: none
+		sourceColumn: schedule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_id
+		dataType: string
+		lineageTag: 7977736f-7911-48ea-ad25-695455f0c69b
+		summarizeBy: none
+		sourceColumn: task_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_actual_start
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 114af8a8-c460-498e-8e3e-2fb289ed2053
+		summarizeBy: none
+		sourceColumn: date_actual_start
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8c2d4c91-eb3e-48cb-8b88-9601cdfde643
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition schedule_kpi-d4e57412-d420-4ed7-9865-f54e54947f63 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    Schedule_KPI =Dataflow {[entity="schedule_kpi"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Schedule_KPI,{{"date_actual_start", type date}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type",
+				    each [date_actual_start],
+				    (r)=> if r[date_actual_start] > #date(2029, 1, 1) then null as date else r[date_actual_start] as date,
+				    Replacer.ReplaceValue,{"date_actual_start"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value",{{"date_actual_start", type date}, {"date_created", type date}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type1",{"date_last_updated"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,59 @@
+relationship 1a79a30b-7831-48cf-8460-ccdd30e96568
+	fromColumn: deliverable.deliverable_type_id
+	toColumn: deliverable_type.id
+
+relationship 92b4fca6-dd14-49a8-accd-da9f5c7b8ae3
+	fromColumn: deliverable.deliverable_state
+	toColumn: 'Deliverables State'.Code
+
+relationship 4a89afe2-9acc-4786-bc01-c6854bd347c4
+	fromColumn: DeliverableUser.tenant_user_id
+	toColumn: tenant_user.id
+
+relationship 98a3cf24-9c2d-4a08-adc4-e319842849f5
+	fromColumn: DeliverableOwnershipGroup.ownership_group_id
+	toColumn: ownership_group.id
+
+relationship fcec1889-49ab-481c-a201-f8b50c013d82
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: DeliverableOwnershipGroup.deliverable_id
+	toColumn: deliverable.id
+
+relationship 63aa6be1-c89a-495c-8366-7538ad36534d
+	fromColumn: DeliverableUser.deliverable_id
+	toColumn: deliverable.id
+
+relationship 605d73be-43f0-65ec-3393-885b3f9216f7
+	fromColumn: documents_on_hold.deliverable_hold_reason_id
+	toColumn: deliverable_hold_reason.id
+
+relationship 855b4858-fd3e-f1eb-a06d-aa91abcd19d1
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: documents_on_hold.deliverable_id
+	toColumn: deliverable.id
+
+relationship 8bf5563f-3d47-4c32-b529-cd69e6689633
+	isActive: false
+	fromColumn: deliverable.date_created
+	toColumn: Calendar.Date
+
+relationship c597c886-81e1-f4bc-8c82-fee50d0c5c10
+	isActive: false
+	fromColumn: deliverable.'Date Expires'
+	toColumn: Calendar.Date
+
+relationship f48938bb-99c6-b559-2c06-db5df6f93aed
+	fromColumn: deliverable.local_date_issued
+	toColumn: Calendar.Date
+
+relationship 1cfd3207-ffc5-c96d-95db-015362c039d7
+	isActive: false
+	fromColumn: deliverable.local_date_revised
+	toColumn: Calendar.Date
+
+relationship abba1aff-5a3a-54cc-4a6d-b885fb649d6c
+	fromColumn: deliverable.country_iso_code
+	toColumn: country.iso_alpha_3_code
+

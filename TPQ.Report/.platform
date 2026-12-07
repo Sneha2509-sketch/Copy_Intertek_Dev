@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "TPQ"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "91e018e0-60ad-be44-4b66-dc12cc30a499"
+  }
+}

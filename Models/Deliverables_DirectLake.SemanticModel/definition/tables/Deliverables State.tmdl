@@ -1,0 +1,33 @@
+table 'Deliverables State'
+	lineageTag: cdfc1a5a-ea52-47bb-a2c1-39eef890749e
+	sourceLineageTag: [dbo].[Deliverables State]
+
+	column Code
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 072e4b46-75a6-4952-a52e-890bb8b1e464
+		sourceLineageTag: Code
+		summarizeBy: none
+		sourceColumn: Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d54fe43a-cf4b-4ac3-ada5-8ffe1cabfc78
+		sourceLineageTag: State
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Deliverables State' = entity
+		mode: directLake
+		source
+			entityName: Deliverables State
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

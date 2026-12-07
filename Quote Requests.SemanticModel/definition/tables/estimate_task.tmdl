@@ -1,0 +1,218 @@
+table estimate_task
+	lineageTag: cd998b0b-6633-40fa-aad2-a07559d4b90a
+
+	measure 'Estimates Revenue' =
+			
+			VAR revenue_USD =
+			    CALCULATE (
+			        SUMX (
+			            estimate,
+			            DIVIDE ( estimate[amount_estimate_total], RELATED ( 'Currency'[exchange_rate] ), 0 )
+			        )
+			    )
+			VAR exchange_rate =
+			    SELECTEDVALUE ( 'Destination Currency'[exchange_rate] )
+			RETURN
+			    exchange_rate * revenue_USD
+		lineageTag: 484f8dfa-fcaf-4bd7-be66-96b3c8e69c53
+
+		formatStringDefinition = [Destination Format]
+
+	column id
+		dataType: string
+		lineageTag: 32ecbf77-f027-4a4b-84f1-3ae22328eef1
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: a2833504-78c3-45fd-a7df-c119adcbf472
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimate_id
+		dataType: string
+		lineageTag: 589c3cb6-20fb-4fd7-b8a5-6c5b5483fe5b
+		summarizeBy: none
+		sourceColumn: estimate_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimate_details
+		dataType: string
+		lineageTag: 7464c246-ec1e-4a39-8b05-9aa287fc79d2
+		summarizeBy: none
+		sourceColumn: estimate_details
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_details
+		dataType: string
+		lineageTag: 07206c40-ce52-4691-bcc0-fe8de2457ded
+		summarizeBy: none
+		sourceColumn: customer_details
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_estimated
+		dataType: double
+		lineageTag: d51199fb-dcfa-4ed6-be1e-6b1bf21154d4
+		summarizeBy: sum
+		sourceColumn: amount_estimated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_products
+		dataType: double
+		lineageTag: 87ee0a54-78fe-4611-b787-aee5d89c2b2d
+		summarizeBy: sum
+		sourceColumn: amount_products
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_resources
+		dataType: double
+		lineageTag: fdc825e6-e645-49c9-a15d-9eecf94e2db8
+		summarizeBy: sum
+		sourceColumn: amount_resources
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column duration_hours
+		dataType: double
+		lineageTag: aacb2bb9-ffcb-48a4-93bb-f01358a6b704
+		summarizeBy: sum
+		sourceColumn: duration_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column role_type_id
+		dataType: string
+		lineageTag: b8b4ff2e-468c-40aa-9316-e3c11781153c
+		summarizeBy: none
+		sourceColumn: role_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sequence_order
+		dataType: int64
+		formatString: 0
+		lineageTag: e78df0ef-dbe4-4e16-af49-e0141be734ee
+		summarizeBy: sum
+		sourceColumn: sequence_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7fdc2226-922f-4882-9a03-0c5b438eb9d9
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 72175b4c-2626-41ab-8d44-6778f22a11ab
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 20b4571c-4e20-40bb-82d6-f282b75f6e7a
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 17f65ffe-1974-4cc2-8dc6-da829e5ec77f
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_type_id
+		dataType: string
+		lineageTag: 45970eda-2a7d-45ac-ab0d-e02f7e5e0b9e
+		summarizeBy: none
+		sourceColumn: task_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration
+		dataType: string
+		lineageTag: 5fcdd036-13a8-4490-ae1d-6ed627cdc212
+		summarizeBy: none
+		sourceColumn: duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_tag_id
+		dataType: string
+		lineageTag: faeeffa8-0609-4175-b8f0-f6fe7156e2b7
+		summarizeBy: none
+		sourceColumn: resource_tag_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column dependency_type
+		dataType: int64
+		formatString: 0
+		lineageTag: 632af247-c6be-4e5f-8601-2517ae2b60ad
+		summarizeBy: sum
+		sourceColumn: dependency_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column percent_allocated
+		dataType: double
+		lineageTag: df4b7075-c3bb-4310-85d5-d499ef7c0cde
+		summarizeBy: sum
+		sourceColumn: percent_allocated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column estimate_deliverable_id
+		dataType: string
+		lineageTag: f7c585d6-a353-4227-b2fd-3de83292d210
+		summarizeBy: none
+		sourceColumn: estimate_deliverable_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition estimate_task = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Quote_Request_DF")]}[Data],
+				    Estimate_Task =Dataflow {[entity="estimate_task"]}[Data]
+				in
+				    Estimate_Task
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

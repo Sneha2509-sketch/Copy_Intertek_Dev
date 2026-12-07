@@ -1,0 +1,69 @@
+table documents_on_hold
+	lineageTag: d8837e53-9206-46c1-8f45-9ada5a2c26d5
+
+	column id
+		dataType: string
+		lineageTag: 8da9a190-4544-4bd1-96b0-edc53be342db
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_category
+		dataType: string
+		lineageTag: 8528c3ef-1117-4699-9e5b-22ef11afde68
+		summarizeBy: none
+		sourceColumn: document_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_id
+		dataType: string
+		lineageTag: 0be75c84-96ec-4528-a167-f2ded6a616ab
+		summarizeBy: none
+		sourceColumn: deliverable_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_id
+		dataType: string
+		lineageTag: 18d65fcd-e33b-4913-b423-f73d0c648404
+		summarizeBy: none
+		sourceColumn: document_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_state
+		dataType: string
+		lineageTag: 38754c4d-64c7-490c-afff-e5a0c1fae447
+		summarizeBy: none
+		sourceColumn: document_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_hold_reason_id
+		dataType: string
+		lineageTag: 5fd258a8-3e7f-4cec-859d-a5f5db6a637d
+		summarizeBy: none
+		sourceColumn: deliverable_hold_reason_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition documents_on_hold = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Deliverables_DF")]}[Data],
+				    documents_on_hold_ = Dataflow{[entity="documents_on_hold",version=""]}[Data],
+				    #"Extracted Text After Delimiter" = Table.TransformColumns(documents_on_hold_, {{"document_state", each Text.AfterDelimiter(_, ".", 2), type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Extracted Text After Delimiter",{{"document_state", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

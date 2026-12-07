@@ -1,0 +1,108 @@
+table ownership_group
+	lineageTag: bd60d24a-de7e-42c2-9fac-ed05834f5623
+
+	column id
+		dataType: string
+		lineageTag: 58b49715-79f6-426a-80c7-febce3c9b99d
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 2d85ebe7-f48b-45f9-819a-b709ccd6b5dd
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownership_group
+		dataType: string
+		lineageTag: d5019a91-1d4a-44df-88f1-c518da721258
+		summarizeBy: none
+		sourceColumn: ownership_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: f4fb4d3f-c6aa-4927-8afa-a94ca57f27e5
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 4a3eafe9-d9c6-48a0-906a-dd206e24955c
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e479f79-769a-4a9f-bda4-80e93c7cbd9c
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 5bfc8e78-d61a-4396-a7ab-1ae670620399
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column created_by_name
+		dataType: string
+		lineageTag: e2752f12-1332-4dc0-a838-9c934410d3b7
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 5667befc-cdaf-43e3-b124-ec9bf98af957
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: f97d40af-6197-4ba5-84a9-1fc7438c478a
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ownership_group = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Deliverables_DF")]}[Data],
+				    OwnershipGroup=Dataflow {[entity="ownership_group"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(OwnershipGroup,{{"name_text", "ownership_group"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

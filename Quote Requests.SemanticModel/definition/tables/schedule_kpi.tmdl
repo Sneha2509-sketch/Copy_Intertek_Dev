@@ -1,0 +1,70 @@
+table schedule_kpi
+	lineageTag: d583f07e-651f-41f0-bdc8-b97d563e587f
+
+	column id
+		dataType: string
+		lineageTag: ab592d1b-6938-4cbb-b7cd-85b6915f6853
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_id
+		dataType: string
+		lineageTag: 136e14f3-3257-4d17-9393-dab43057596d
+		summarizeBy: none
+		sourceColumn: schedule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_id
+		dataType: string
+		lineageTag: 73f69a75-b969-4dcf-9f1c-7e22ace9809c
+		summarizeBy: none
+		sourceColumn: task_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_actual_start
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c9df4c04-4fe1-4344-b9f4-d8cafc2ca467
+		summarizeBy: none
+		sourceColumn: date_actual_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6488cf2d-f3d4-4612-8c3a-fc0c159432ea
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 58fb0214-d42d-4327-82b1-a4e4a82d9c4c
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	partition schedule_kpi = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    Schedule_KPI =Dataflow {[entity="schedule_kpi"]}[Data]
+				in
+				Schedule_KPI
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

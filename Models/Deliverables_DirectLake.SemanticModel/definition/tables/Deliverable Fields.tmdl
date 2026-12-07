@@ -1,0 +1,61 @@
+table 'Deliverable Fields'
+	lineageTag: 581c6cb1-303c-43aa-81ec-30b797a2fdd8
+
+	column 'Deliverable Fields'
+		lineageTag: 8bc17723-4b72-4e72-94fe-f5a5aa0dedb7
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Deliverable Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Deliverable Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deliverable Fields Fields'
+		isHidden
+		lineageTag: 769b29f6-a638-4250-8f9e-a0128838b665
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Deliverable Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deliverable Fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: 70a0dae2-730f-4736-a6b7-857d22d9731c
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Deliverable Fields' = calculated
+		mode: import
+		source =
+				{
+				    ("Date Issued", NAMEOF('deliverables'[Date Issued]), 0),
+				    ("Date Revised", NAMEOF('deliverables'[Date Revised]), 1),
+				    ("Date Expires", NAMEOF('deliverables'[date_expires]), 2),
+				    ("Deliverable State", NAMEOF('deliverables'[deliverable_state]), 3),
+				    ("Standards", NAMEOF('deliverables'[formatted_standards]), 4),
+				    ("Has Revision", NAMEOF('deliverables'[Has Revision]), 5),
+				    ("Reviewer Organization", NAMEOF('deliverables'[reviewer_organization_name]), 6),
+				    ("Models", NAMEOF('deliverables'[models]), 7),
+				    ("Products", NAMEOF('deliverables'[products_covered]), 8),
+				    ("Customer", NAMEOF('deliverables'[receive_customer_display_name]), 9),
+				    ("Tags", NAMEOF('deliverables'[tags]), 10),
+				    ("Transacting Customer Display Name", NAMEOF('deliverables'[transacting_customer_display_name]), 11),
+				    ("Reviewer", NAMEOF('deliverables'[reviewer_resource_name]), 12),
+				    ("Deliverable Type", NAMEOF('deliverable_type'[Deliverable Type]), 13),
+				    ("Responsible Organization", NAMEOF('deliverables'[responsible_organization_name]), 14)
+				}
+
+	annotation PBI_Id = 976f1b5765a644238125063a8163c3a9
+

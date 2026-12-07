@@ -1,0 +1,104 @@
+table region_inspection_role_type
+	lineageTag: a5d79ae3-45ad-4357-bca4-5822d8418cb5
+
+	column id
+		dataType: string
+		lineageTag: f5f4685a-4f0b-40c2-b739-396985ce7b09
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 6f3ff673-2ced-4341-b23e-fef957af6c30
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_inspection_role_type
+		dataType: string
+		lineageTag: 8ed6c804-23a6-45f3-b589-efb8d69755f2
+		summarizeBy: none
+		sourceColumn: region_inspection_role_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: df8204e8-2534-4909-8dfd-754789e1b569
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 48def5ed-0a14-4b7d-b788-2338db642d33
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a37b427-fa6c-425b-a67c-b408288e5d4d
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9b2fd0ae-d603-4af7-b044-cab988cda518
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: a53a88d5-e992-43bb-9e52-1162f878a903
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e3e29af3-5e84-4474-bd71-83248c74f706
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 00c47513-ab22-45e5-9f82-4e83d2e77e81
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition region_inspection_role_type-44657376-97a2-4c3c-bfee-1ecfd20409fc = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Inspections_DF")]}[Data],
+				    Region_Inspection_RoleType =Dataflow {[entity="region_inspection_role_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Region_Inspection_RoleType,{{"name_text", "region_inspection_role_type"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

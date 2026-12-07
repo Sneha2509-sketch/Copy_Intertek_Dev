@@ -1,0 +1,111 @@
+table inspection_template
+	lineageTag: 4a5e13f0-2d68-437a-b253-0dcc4495673e
+
+	column id
+		dataType: string
+		lineageTag: 344d2e33-3748-41cb-9992-158566512c73
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: acb97c89-83c2-4087-869b-f88fd5faffa8
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_text
+		dataType: string
+		lineageTag: 1eaf0f0e-dc98-4ad6-be0e-3fc7568791cf
+		summarizeBy: none
+		sourceColumn: name_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 8e6cac01-ef4a-405d-9aae-45d01a87842d
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 3a2f99ba-971b-45cd-91b3-fb6f696aa17e
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 27e0fc1b-19df-4496-8868-32ff793483c5
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0dd29314-1bce-4aa2-b6b9-4721f3fc7aac
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 8efceb6e-98af-40cb-8ffe-71f3f7e3bfc5
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a7dd519e-18c5-40c5-9968-bdf3f0e48dd7
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: ae4d0ebf-36bd-4b06-bd1d-4f12920f4c72
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_type_id
+		dataType: string
+		lineageTag: f6b18ec7-8be6-4287-ab9c-47f7c9624262
+		summarizeBy: none
+		sourceColumn: deliverable_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition inspection_template-8fa56edb-2d4f-47c7-b223-0a5327d81a42 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Inspections_DF")]}[Data],
+				    InspectionTemplate =Dataflow {[entity="inspection_template"]}[Data]
+				in
+				    InspectionTemplate
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

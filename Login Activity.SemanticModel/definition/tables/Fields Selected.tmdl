@@ -1,0 +1,50 @@
+table 'Fields Selected'
+	lineageTag: 7da19226-d0fa-4750-a0e1-9ea6231bc73f
+
+	column 'Fields Selected'
+		lineageTag: 8875bfe3-b850-4e6f-88bd-407b735dc760
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Fields Selected Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Fields Selected Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields Selected Fields'
+		isHidden
+		lineageTag: 25f16a4a-ca7f-4e80-9fc3-e959148a6878
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Fields Selected Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields Selected Order'
+		isHidden
+		formatString: 0
+		lineageTag: 09090882-517c-47be-89a7-8f68f95e346c
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fields Selected' = calculated
+		mode: import
+		source =
+				{
+				    ("User", NAMEOF('tenant_user'[User Name]), 0),
+				    ("Site", NAMEOF('site'[Site]), 1),
+				    ("Organization", NAMEOF('organization'[Organization]), 2),
+				    ("Application", NAMEOF('tenant_user_log'[Application]), 3)
+				}
+
+	annotation PBI_Id = 5d1e3498e5ea48fa919f99c9edbbb453
+

@@ -1,0 +1,140 @@
+table Calendar
+	lineageTag: c7cc4afa-c5b5-44df-a79c-5dc74319a232
+
+	column Date
+		formatString: yyyy-mm-dd
+		lineageTag: 49a627dd-2099-489e-bc12-926c9aa10531
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Day = DAY('Calendar'[Date])
+		formatString: 0
+		lineageTag: 5242f7f6-29df-4fef-b457-5b010f6a5358
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Working Day' =
+			
+			IF(
+			    WEEKDAY('Calendar'[Date],2) < 6,
+			    TRUE(),
+			    FALSE()
+			)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 81575003-4ba4-47b6-83de-7dec32075d26
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_ISO = WEEKNUM([Date], 21)
+		formatString: 0
+		lineageTag: bfafad64-1695-48b7-973f-532e2bddd762
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year_ISO =
+			
+			IF (
+			    WEEKNUM ( [Date], 21 ) < 5
+			        && WEEKNUM ( [Date] ) > 50,
+			    YEAR ( [Date] ) + 1,
+			    IF (
+			        WEEKNUM ( [Date], 21 ) > 50
+			            && WEEKNUM ( [Date] ) < 5,
+			        YEAR ( [Date] ) - 1,
+			        YEAR ( [Date] )
+			    )
+			)
+		formatString: 0
+		lineageTag: c6e077aa-80f6-4773-acc0-8ac207311753
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week = WEEKNUM([Date], 1)
+		formatString: 0
+		lineageTag: bea9bfc4-7836-409f-9017-c6205738c812
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT('Calendar'[Date],"MMM")
+		lineageTag: 5eb8d462-60c5-4573-a249-ec369c0e2839
+		summarizeBy: none
+		sortByColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = FORMAT('Calendar'[Date],"YYYY")
+		lineageTag: 57cf7924-8091-4f5f-9edd-59ecb7546d0b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = QUARTER('Calendar'[Date])
+		formatString: 0
+		lineageTag: cb65b8d2-6dd6-4b0c-a6a4-37703585f53d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekOfMonth = ```
+			INT((DAY('Calendar'[Date]) - 1) / 7) + 1 
+			```
+		formatString: 0
+		lineageTag: f46d43e8-4bc5-41bd-8a9a-a593adb76345
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber = MONTH('Calendar'[Date])
+		formatString: 0
+		lineageTag: ae90fa1c-b187-42dd-b374-27be78213fd4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: f46d6aa2-b1da-4397-975a-5df81b1210ca
+
+		level Year
+			lineageTag: 5b1d9e81-aa69-4724-8a15-e740660e850e
+			column: Year
+
+		level Quarter
+			lineageTag: d0fc5341-1501-455d-b3af-271ac4f1687a
+			column: Quarter
+
+		level Month
+			lineageTag: 9cac9c69-51ad-42a8-8d7d-9c1405ee8cbe
+			column: Month
+
+		level WeekOfMonth
+			lineageTag: 7f3a3d7f-8498-4bf0-a989-09eab2a3b3d6
+			column: WeekOfMonth
+
+		level Day
+			lineageTag: fdd702f2-ea61-4790-8264-593227e5291d
+			column: Day
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				VAR startDate=CALCULATE(MIN(project[date_created]))
+				VAR endDate=CALCULATE(Max(project[date_promised_complete]))
+				VAR startingCal = CALENDAR(startDate, endDate)
+				RETURN
+				startingCal
+
+	annotation PBI_Id = 6c0f68b7e8fd4c7bb7bd8e9818e7774c
+

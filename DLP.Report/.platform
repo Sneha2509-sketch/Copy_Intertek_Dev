@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DLP"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2e31dfbb-3f8e-9f98-4d0f-1f03b5c50cd0"
+  }
+}

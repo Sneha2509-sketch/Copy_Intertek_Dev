@@ -1,0 +1,67 @@
+table 'Shipment Details Fields'
+	lineageTag: bc3e77a2-0f3d-4779-9f2c-794a9212d1b1
+
+	column 'Shipment Details Fields'
+		lineageTag: e9d669b0-6fc9-47f1-b11f-1efc16702ae7
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Shipment Details Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Shipment Details Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipment Details Fields Fields'
+		isHidden
+		lineageTag: 9c40760e-1f26-4166-98f9-8de296755801
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Shipment Details Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipment Details Fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: bd9212b3-02f5-4652-ab9c-508f3954fc41
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Shipment Details Fields' = calculated
+		mode: import
+		source = ```
+				{
+				    ("Customer", NAMEOF('Shipments'[customer_display_name]), 0),
+				    ("Date Cancelled", NAMEOF('Shipments'[date_cancelled]), 1),
+				    ("Date Created", NAMEOF('Shipments'[date_created]), 2),
+				    ("Date Received", NAMEOF('Shipments'[date_received]), 3),
+				    ("Date Shipped", NAMEOF('Shipments'[date_shipped]), 4),
+				    ("Description", NAMEOF('Shipments'[description]), 5),
+				    ("Disposal Comments", NAMEOF('Shipments'[disposal_comments]), 6),
+				    ("Disposition Instructions", NAMEOF('Shipments'[disposition_instructions]), 7),
+				    ("Facility", NAMEOF('facility'[Facility]), 8),
+				    ("Observed Condition",NAMEOF('sample_condition_type'[Sample Condition]),9),
+				    ("Organization", NAMEOF('organization'[Organization]), 10),
+				    ("Reference Number", NAMEOF('Shipments'[Reference Number]), 11),
+				    ("Shipment Type", NAMEOF('shipment_type'[Shipment Type]), 12),
+				    ("Shipment", NAMEOF('Shipments'[Shipment]), 13),
+				    ("Status", NAMEOF('Shipments'[Status]), 14),
+				    ("Supports Samples", NAMEOF('shipment_type'[supports_samples]), 15),
+				     ("Total Pieces", NAMEOF('Shipments'[total_pieces]), 16),
+				    ("Total Requested", NAMEOF('Shipments'[total_requested]), 17),
+				    ("Tracking Number", NAMEOF('Shipments'[tracking_number]), 18),
+				    ("Width", NAMEOF('Shipments'[width]), 19)  
+				}  
+				```
+
+	annotation PBI_Id = 58835f48581645a386dfb803105c4079
+

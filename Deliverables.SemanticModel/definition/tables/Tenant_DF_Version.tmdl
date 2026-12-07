@@ -1,0 +1,28 @@
+table Tenant_DF_Version
+	lineageTag: 43d9305a-096e-4878-a384-b93a41c8f2be
+
+	column Version
+		dataType: string
+		lineageTag: 7cb3b781-85a5-4349-b0b0-c7e7d721a593
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tenant_DF_Version = m
+		mode: import
+		queryGroup: 'Metadata Table'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Tenant_DF")]}[Data],
+				    Tenant_DF_Version =Dataflow {[entity="Tenant_DF_Version"]}[Data]
+				in
+				    Tenant_DF_Version
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

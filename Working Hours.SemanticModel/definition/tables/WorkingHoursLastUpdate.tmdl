@@ -1,0 +1,29 @@
+table WorkingHoursLastUpdate
+	lineageTag: 989ef793-acc2-479a-8678-a14be55e580b
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8a9fe959-9124-4188-8f24-ffabb3c4b211
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WorkingHoursLastUpdate-97ee301e-5c3e-46b3-a8e2-3c856bc41a75 = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("WorkingHours_DF")]}[Data],
+				   WorkingHoursLastUpdate =Dataflow {[entity="WorkingHoursLastUpdate"]}[Data]
+				in
+				    WorkingHoursLastUpdate
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

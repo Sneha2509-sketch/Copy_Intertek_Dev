@@ -1,0 +1,194 @@
+table Sample_Audit
+	lineageTag: 6af7254d-5901-4cf2-b71e-96c046d36aa2
+
+	column id
+		dataType: string
+		lineageTag: d2bcba1e-fead-4866-97e4-4b042f3618cd
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: c80f43ef-68c1-4613-a241-9857beb99667
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sample_id
+		dataType: string
+		lineageTag: 2d5d5078-d2b9-473e-94c7-fd8f53edf7bc
+		summarizeBy: none
+		sourceColumn: sample_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 716726dc-37f1-4097-a957-19a8b5197057
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column comment
+		dataType: string
+		lineageTag: cc53a4f5-b926-4122-bd03-f14219934260
+		summarizeBy: none
+		sourceColumn: comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column original_status
+		dataType: string
+		lineageTag: 99a1e335-a45d-434f-bb63-4f380792c71a
+		summarizeBy: none
+		sourceColumn: original_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column transition_to_status
+		dataType: string
+		lineageTag: 4b36c8f2-cd68-427d-b5c0-db7a187f2741
+		summarizeBy: none
+		sourceColumn: transition_to_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_locked
+		dataType: int64
+		formatString: 0
+		lineageTag: 2983e5ca-7270-4af0-982b-ae787c47ef63
+		summarizeBy: sum
+		sourceColumn: is_locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_name
+		dataType: string
+		lineageTag: 48013284-4407-470a-b78e-f0b6ef82efc2
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sample_piece_id
+		dataType: string
+		lineageTag: cfff7273-fe30-4368-87b8-aeb056580679
+		summarizeBy: none
+		sourceColumn: sample_piece_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fbe9c1b9-24e3-48ba-97fa-d6c5ab18d0ec
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 2665f228-90ad-43b8-ad77-0500e72450a0
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3f24a1b8-aaa6-4921-a51e-a0aade2c911e
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: f3ee61d8-4424-4b86-b798-ea211639853f
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sample_audit_reason_id
+		dataType: string
+		lineageTag: 406f2b9f-a1fa-4159-87a2-999fe1ec7009
+		summarizeBy: none
+		sourceColumn: sample_audit_reason_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column json_payload
+		dataType: string
+		lineageTag: 9cb61d4b-d875-440a-9453-3eac4eefba8d
+		summarizeBy: none
+		sourceColumn: json_payload
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_client_comment
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c316f10-536f-4468-b728-74853c595193
+		summarizeBy: sum
+		sourceColumn: is_client_comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_trash
+		dataType: int64
+		formatString: 0
+		lineageTag: 36da8c32-326e-4b56-aa8f-991f002bea6f
+		summarizeBy: sum
+		sourceColumn: in_trash
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: 4e067c43-30ce-48b1-b8c6-e248a1fe62b7
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column chain_of_custody_log_id
+		dataType: string
+		lineageTag: 6654b7fb-62c6-45b3-8ff6-e1ca66a7230f
+		summarizeBy: none
+		sourceColumn: chain_of_custody_log_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sequence_number
+		dataType: int64
+		formatString: 0
+		lineageTag: ffafc2ab-f13c-4219-8402-362dff46188a
+		summarizeBy: sum
+		sourceColumn: sequence_number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sample_Audit = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Sample_Tracker_DF")]}[Data],
+				    sample_audit_ = Dataflow{[entity="sample_audit",version=""]}[Data]
+				in
+				    sample_audit_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

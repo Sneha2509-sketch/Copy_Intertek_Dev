@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Deliverables_DirectLake"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "158794f4-bb86-8817-4a33-ab273198a1b2"
+  }
+}

@@ -1,0 +1,90 @@
+/// The Calendar table is created using the min and max of Service_Event(Date) column
+table Calendar
+	lineageTag: ddf18b72-bf5b-4665-a14e-fcb869283406
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 1e62596d-9b43-45b6-9b99-5c1ccd3eb3c4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column DayNum = ```
+			DAY('Calendar'[Date])
+			
+			
+			```
+		formatString: 0
+		lineageTag: b6bd28ed-572c-4b94-8f57-a335bf34afc5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = ```
+			YEAR('Calendar'[Date])
+			
+			```
+		formatString: 0
+		lineageTag: 2449ba61-d7c4-40d8-9587-be6ef66a5485
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = ```
+			FORMAT('Calendar'[Date], "MMMM")
+			
+			```
+		lineageTag: cbe42dc5-7faa-450e-9b94-333cb563f780
+		summarizeBy: none
+		sortByColumn: MonthNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNum = ```
+			MONTH('Calendar'[Date])
+			
+			```
+		formatString: 0
+		lineageTag: 9430d8b7-a232-4145-bae3-e7586ea9fdc9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 24cddb24-4c84-45a2-96e0-d5b678b6b59b
+
+		level Year
+			lineageTag: a909e431-2ce2-4798-b42a-688781d994a8
+			column: Year
+
+		level Month
+			lineageTag: fcae2cde-e4c5-417f-b1cf-5cc2b494e961
+			column: Month
+
+		level DayNum
+			lineageTag: 3df43d7e-e191-4eb8-a951-314e6f8b7554
+			column: DayNum
+
+	partition Calendar = calculated
+		mode: import
+		source = ```
+				
+				CALENDAR(
+				    MIN('Service Event'[Date]),
+				    MAX('Service Event'[Date])
+				)
+				
+				
+				
+				```
+
+	annotation PBI_Id = 0da57a39c73c460db68503da4afe4d70
+

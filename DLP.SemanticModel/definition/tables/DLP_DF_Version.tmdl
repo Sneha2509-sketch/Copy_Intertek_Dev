@@ -1,0 +1,27 @@
+table DLP_DF_Version
+	lineageTag: 1f948373-7339-463e-bdc0-ef4f15e52511
+
+	column 'DF Version'
+		dataType: string
+		lineageTag: 08ae6c7e-6de3-4948-851a-1fc7cfb48e20
+		summarizeBy: none
+		sourceColumn: DF Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DLP_DF_Version = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("DLP_DF")]}[Data],
+				    DLP_DF_Version = Dataflow{[entity="DLP_DF_Version"]}[Data]
+				in
+				    DLP_DF_Version
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

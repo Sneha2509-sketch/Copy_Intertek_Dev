@@ -1,0 +1,132 @@
+table component_category_rules
+	lineageTag: fb28fccc-1d0a-455a-b3d3-8ceeb02307c3
+
+	measure 'Selected Rule' =
+			
+			LOOKUPVALUE(
+			    'component_category_rules'[english_rule_explanation],
+			    'component_category_rules'[component_category],
+			    SELECTEDVALUE('component_categorization'[component_category])
+			)
+		lineageTag: ee4c9ba5-c22a-45c4-ba94-150a93f262c5
+
+	measure 'Selected Match Term' =
+			
+			LOOKUPVALUE(
+			    'component_category_rules'[matching_terms],
+			    'component_category_rules'[component_category],
+			    SELECTEDVALUE('component_categorization'[component_category])
+			)
+		lineageTag: 07c8aa12-0816-45ad-8d1d-acd75a72ec95
+
+	measure 'Selected Category' =
+			
+			CALCULATE(
+			    CONCATENATEX(
+			        VALUES('component_category_rules'[component_category]),
+			        'component_category_rules'[component_category],
+			        ", "
+			    ),
+			    TREATAS(
+			        VALUES('component_categorization'[component_category]),
+			        'component_category_rules'[component_category]
+			    )
+			)
+		lineageTag: 410469f9-b504-421e-9876-37997f428438
+
+	column rule_id
+		dataType: string
+		lineageTag: ca728ebb-16f0-4e50-81fc-3a08e2c671c3
+		summarizeBy: none
+		sourceColumn: rule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b25dd69-b69c-4fd8-8c83-ab7a785cdb07
+		summarizeBy: none
+		sourceColumn: priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_group
+		dataType: string
+		lineageTag: 722b76c6-b229-41d2-89ae-a4e3b1a421b7
+		summarizeBy: none
+		sourceColumn: category_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_category
+		dataType: string
+		lineageTag: 0701f0eb-aae7-48ff-a2cf-a45b6be90dfe
+		summarizeBy: none
+		sourceColumn: component_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column internal_detailed_category
+		dataType: string
+		lineageTag: 8cdb98d1-dbdc-4400-ab3a-6dc9c15d4657
+		summarizeBy: none
+		sourceColumn: internal_detailed_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_type
+		dataType: string
+		lineageTag: 789ae13b-8785-4a09-867d-887990ab09ac
+		summarizeBy: none
+		sourceColumn: rule_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column matching_terms
+		dataType: string
+		lineageTag: 16332f21-6e25-4c7c-8dda-bbbcc3cbec5b
+		summarizeBy: none
+		sourceColumn: matching_terms
+
+		annotation SummarizationSetBy = Automatic
+
+	column english_rule_explanation
+		dataType: string
+		lineageTag: 2b9bceb2-af75-45be-8296-340887ca91d9
+		summarizeBy: none
+		sourceColumn: english_rule_explanation
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_confidence
+		dataType: double
+		lineageTag: 3cbbba22-dbd5-4c96-9d7b-d9fa66bdf3fa
+		summarizeBy: none
+		sourceColumn: base_confidence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column notes
+		dataType: string
+		lineageTag: 89aaeb13-66ab-4d05-8c4d-c31acd4e7e21
+		summarizeBy: none
+		sourceColumn: notes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition component_category_rules = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("fkymhtum5lwubjtpvcichlbsqy-jyumdahiqslexjs6tn43tdp6oa.datawarehouse.fabric.microsoft.com", "CDR_LH"),
+				    dbo_component_category_rules = Source{[Schema="dbo",Item="component_category_rules"]}[Data]
+				in
+				    dbo_component_category_rules
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

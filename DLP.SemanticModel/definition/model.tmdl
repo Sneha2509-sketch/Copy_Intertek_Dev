@@ -1,0 +1,56 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Functions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Main Queries'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Metadata Queries'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'UUID Tables'
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Workspace_UUID","Dataflow_UUID","getDataflowUUID","environment","Version","workspace","getWorkspaceUUID","ToLocal","directory","directory_entry","DLP_DBName","DLP_DF_LastUpdated","DLP_DF_Version","directory_type","DataflowGen","getSource","getGen2Source","ownership_group","documents_on_hold","deliverable","URL","DeliverableDFLastUpdate","Deliverables_DF_DBName","Deliverables_DF_Version","directory_certification_mark","directory_entry_mark"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Workspace_UUID
+ref table Dataflow_UUID
+ref table directory
+ref table directory_entry
+ref table DLP_DBName
+ref table DLP_DF_LastUpdated
+ref table DLP_DF_Version
+ref table Calendar
+ref table directory_type
+ref table Attributes
+ref table ownership_group
+ref table 'Aging By'
+ref table documents_on_hold
+ref table deliverable
+ref table DeliverableDFLastUpdate
+ref table Deliverables_DF_DBName
+ref table Deliverables_DF_Version
+ref table directory_certification_mark
+ref table directory_entry_mark
+
+ref cultureInfo en-US
+

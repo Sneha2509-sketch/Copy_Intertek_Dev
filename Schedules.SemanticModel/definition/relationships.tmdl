@@ -1,0 +1,28 @@
+relationship 8ca2df3b-2c97-476f-a8d0-7207da359104
+	fromColumn: organization.site_id
+	toColumn: site.id
+
+relationship 293736c1-0bd3-4a59-966a-e05ffe671a12
+	fromColumn: schedule_group.organization_id
+	toColumn: organization.id
+
+relationship 94b39377-932b-4a0b-a581-5fd2fe2d3ca8
+	fromColumn: schedule.schedule_group_id
+	toColumn: schedule_group.id
+
+relationship dcddcb27-7b1a-4d38-89a8-01eaaed238ef
+	fromColumn: schedule.state
+	toColumn: ScheduleStates.State_Code
+
+relationship cbf84dee-7ed8-47ff-8676-14ecceed17c8
+	fromColumn: schedule.id
+	toColumn: schedule_kpi.schedule_id
+
+relationship 95259ca6-11e3-47e0-b150-82c7f40f3b01
+	fromColumn: schedule.health_status_code
+	toColumn: 'Health Status'.Code
+
+relationship 86035503-860a-6ebe-ba9d-369f3e40cdc5
+	fromColumn: schedule.date_created
+	toColumn: Calendar.Date
+

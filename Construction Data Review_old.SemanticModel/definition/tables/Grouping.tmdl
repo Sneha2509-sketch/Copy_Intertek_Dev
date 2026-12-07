@@ -1,0 +1,90 @@
+table Grouping
+	lineageTag: d2f46234-2848-4343-9c86-93d9ff1d29ba
+
+	column Grouping
+		lineageTag: fd79ae29-6b91-44aa-8972-217b0ccdbc63
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Grouping Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Grouping Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grouping Fields'
+		isHidden
+		lineageTag: 0e22d91c-9daa-483a-8080-9e451f1141de
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Grouping Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grouping Order'
+		isHidden
+		formatString: 0
+		lineageTag: f359b06d-6c90-4db2-9858-a28981070fc9
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		lineageTag: 1e7f73e4-fe5c-4869-9a4f-5bbc020398b0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Grouping = calculated
+		mode: import
+		source =
+				{
+				    ("Applicant Name", NAMEOF('cdr_section_2'[applicant_name]), 0,"CDR Section-2"),
+				    ("Applicant Country", NAMEOF('cdr_section_2'[applicant_country]), 1,"CDR Section-2"),
+				    ("Applicant Address", NAMEOF('cdr_section_2'[applicant_address]), 2,"CDR Section-2"),
+				    ("Engineering Office", NAMEOF('cdr_section_2'[engineering_office_name]), 3,"CDR Section-2"),
+				    ("Models", NAMEOF('cdr_section_2'[models]), 4,"CDR Section-2"),
+				    ("Product", NAMEOF('cdr_section_2'[product]), 5,"CDR Section-2"),
+				    ("Revision Name", NAMEOF('cdr_section_2'[revision_name]), 6,"CDR Section-2"),
+				    ("Component Name", NAMEOF('cdr_section_4'[component_name]), 7,"CDR Section-4"),
+				    ("Component Type", NAMEOF('cdr_section_4'[component_type]), 8,"CDR Section-4"),
+				    ("Manufacturer", NAMEOF('cdr_section_4'[manufacturer]), 9,"CDR Section-4"),
+				    ("Marks Of Conformity", NAMEOF('cdr_section_4'[marks_of_conformity]), 10,"CDR Section-4"),
+				    ("Technical Data", NAMEOF('cdr_section_4'[technical_data]), 11,"CDR Section-4"),
+				    ("Product", NAMEOF('CDR_ProductCategoryMap'[product]), 12,"Product Category Mapping"),
+				    ("Category", NAMEOF('CDR_ProductCategoryMap'[Category]), 13,"Product Category Mapping"),
+				    ("SubCategory", NAMEOF('CDR_ProductCategoryMap'[SubCategory]), 14,"Product Category Mapping"),
+				    ("ProbabilityGroup", NAMEOF('CDR_ProductCategoryMap'[ProbabilityGroup]), 15,"Product Category Mapping"),
+				    ("RuleMappingNotes", NAMEOF('CDR_ProductCategoryMap'[RuleMappingNotes]), 16,"Product Category Mapping"),
+				    ("Official UL Mark",NAMEOF('DIM_UL_MOC'[Official UL Mark Name]),17,"Mark Of Conformity"),
+				    ("Type",NAMEOF('DIM_UL_MOC'[Type of Mark of Conformity]),18,"Mark Of Conformity"),
+				    ("Description",NAMEOF('DIM_UL_MOC'[Short Description]),19,"Mark Of Conformity"),
+				    ("Geography",NAMEOF('DIM_UL_MOC'[Geography]),20,"Mark Of Conformity"),
+				    ("Mapping Notes",NAMEOF('CDR_MOC to UL_MOC Map'[Mapping Notes]),21,"Mark Of Conformity"),
+				    ("Probability Group",NAMEOF('CDR_MOC to UL_MOC Map'[Probability Group]),22,"Mark Of Conformity"),
+				    ("Cleaned Component Name",NAMEOF('component_categorization'[cleaned_component_name]),23,"Component Categorization"),
+				    ("Component Category",NAMEOF('component_categorization'[component_category]),24,"Component Categorization"),
+				    ("Category Group",NAMEOF('component_categorization'[category_group]),25,"Component Categorization"),
+				    ("Confidence Level",NAMEOF('component_categorization'[Confidence Band]),26,"Component Categorization"),
+				    ("Categorization Notes",NAMEOF('component_categorization'[categorization_note]),27,"Component Categorization"),
+				    ("Rule Explanation",NAMEOF('component_category_rules'[english_rule_explanation]),28,"Component Categorization"),
+				    ("Cleaned Manufacturer",NAMEOF('manufacturer_address'[cleaned_manufacturer]),29,"Manufacturer Address"),
+				    ("Address Type",NAMEOF('manufacturer_address'[address_type]),30,"Manufacturer Address"),
+				    ("Country",NAMEOF('manufacturer_address'[country]),31,"Manufacturer Address"),
+				    ("Probable Address",NAMEOF('manufacturer_address'[probable_address]),32,"Manufacturer Address"),
+				    ("Address Confidence Level",NAMEOF('manufacturer_address'[Company Address Confidence Score]),33,"Manufacturer Address")
+				
+				
+				}
+
+	annotation PBI_Id = db232abb010441349749d06dfcc4776a
+

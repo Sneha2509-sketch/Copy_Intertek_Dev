@@ -1,0 +1,189 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "174e83ea57b0a38727d4",
+  "position": {
+    "x": 11.689497716894978,
+    "y": 0,
+    "z": 0,
+    "height": 349.22374429223748,
+    "width": 1129.4977168949772,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Samples"
+                    }
+                  },
+                  "Property": "id"
+                }
+              },
+              "queryRef": "Samples.id",
+              "nativeQueryRef": "id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Samples"
+                    }
+                  },
+                  "Property": "date_received"
+                }
+              },
+              "queryRef": "Samples.date_received",
+              "nativeQueryRef": "date_received"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Samples"
+                    }
+                  },
+                  "Property": "Date Transferred"
+                }
+              },
+              "queryRef": "Samples.Date Transferred",
+              "nativeQueryRef": "Date Transferred"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LatestLog"
+                    }
+                  },
+                  "Property": "date_created"
+                }
+              },
+              "queryRef": "LatestLog.date_created",
+              "nativeQueryRef": "date_created"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sample_location"
+                    }
+                  },
+                  "Property": "Sample_Location"
+                }
+              },
+              "queryRef": "sample_location.Sample_Location",
+              "nativeQueryRef": "Sample_Location"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LatestLog"
+                    }
+                  },
+                  "Property": "location_name"
+                }
+              },
+              "queryRef": "LatestLog.location_name",
+              "nativeQueryRef": "location_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Samples"
+                    }
+                  },
+                  "Property": "status_code"
+                }
+              },
+              "queryRef": "Samples.status_code",
+              "nativeQueryRef": "status_code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Samples"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "Samples.Status",
+              "nativeQueryRef": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LatestLog"
+                    }
+                  },
+                  "Property": "sequence_number"
+                }
+              },
+              "queryRef": "LatestLog.sequence_number",
+              "nativeQueryRef": "sequence_number"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "LatestLog"
+                  }
+                },
+                "Property": "date_created"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sample with Location and Latest CCL'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,55 @@
+table 'Inspection Filter Fie;ds'
+	lineageTag: 12393fe9-8949-4833-bd9f-fcf45a97ef96
+
+	column 'Inspection Filter Fie;ds'
+		lineageTag: 7161c463-fc9c-4798-9dae-efceb0728aed
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Inspection Filter Fie;ds Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Inspection Filter Fie;ds Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inspection Filter Fie;ds Fields'
+		isHidden
+		lineageTag: 1dd0d3db-a50f-4659-ab19-5c5d1358a110
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Inspection Filter Fie;ds Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inspection Filter Fie;ds Order'
+		isHidden
+		formatString: 0
+		lineageTag: 2187e645-b4ab-4594-8644-b34b4fa484f6
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Inspection Filter Fie;ds-793660c8-f85a-4730-b7a4-0d241ccb903c' = calculated
+		mode: import
+		source =
+				{
+				    ("Order Type", NAMEOF('inspection_order_type'[Order Type]), 0),
+				    ("Inspection Type", NAMEOF('inspection_type'[Inspection Type]), 1),
+				    ("Region", NAMEOF('inspection_order_region'[Region]), 2),
+				    ("State", NAMEOF('InspectionStates'[State]), 3),
+				    ("Inspection Past Due", NAMEOF('inspection'[Inspection Past Due]), 4),
+				    ("Inspection Order", NAMEOF('inspection_order'[Inspection Order]), 5),
+				    ("Factory", NAMEOF('inspection_order'[manufacturer_display_name]), 6),
+				    ("Year", NAMEOF('Calendar'[Year]), 7),
+				    ("Month", NAMEOF('Calendar'[Month]), 8)
+				}
+
+	annotation PBI_Id = d04e493e8455406990328e2134e5d809
+

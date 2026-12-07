@@ -1,0 +1,64 @@
+/// Equipment Location table is a master/reference table that stores physical or logical locations where equipment can be placed, used, stored, quarantined, or tracked.
+table equipment_location
+	lineageTag: ae8d96fa-b950-4a0f-8ebc-fe331cefc869
+
+	column id
+		dataType: string
+		isHidden
+		lineageTag: f42640a4-0d9c-4676-8428-6519b52b17b6
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Equipment Location'
+		dataType: string
+		lineageTag: 162ecdae-164c-4334-a179-a969cad0e56c
+		summarizeBy: none
+		sourceColumn: Equipment Location
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_type
+		dataType: string
+		lineageTag: 7ed17f4a-eaae-4045-abee-cb198ef81afc
+		summarizeBy: none
+		sourceColumn: location_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_location_type_id
+		dataType: string
+		isHidden
+		lineageTag: f290d499-fd29-4ca7-93dc-15ad49732948
+		summarizeBy: none
+		sourceColumn: equipment_location_type_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition equipment_location = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    equipment_location_ = Dataflow{[entity="equipment_location",version=""]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(equipment_location_,{{"name_text", "Equipment Location"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

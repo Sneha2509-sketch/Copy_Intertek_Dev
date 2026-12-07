@@ -1,0 +1,176 @@
+table facility
+	lineageTag: c76825ee-2ac4-476f-a9d1-7af5b84f9329
+
+	column id
+		dataType: string
+		lineageTag: dc666d06-213f-454c-87a3-b0435966fee4
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 0e9ad583-ba6d-4f0c-b476-bfd43498b08e
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facility
+		dataType: string
+		lineageTag: dcfc2bd7-26fc-4f39-ad2a-665eeccca809
+		summarizeBy: none
+		sourceColumn: Facility
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: 6a971ea9-814b-42d1-9f59-69d0095c71d3
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 2d40b5ee-93ba-4732-a2d6-e13b6fc87a63
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 47915b59-d53a-4d4d-9187-b7058cac1765
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: b7eee71b-e27a-4b68-9003-a86e850bbccd
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1a57ead7-2ede-4986-8254-ce3b02d73095
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 0ecf4aad-e8a7-491c-8217-9f93ac5df58e
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5c80544e-5384-4447-b537-8e0170beb83d
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 996f6804-df68-4d36-8385-8756bf8defab
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column address_block
+		dataType: string
+		lineageTag: 62ed248f-82fe-43cb-b7a2-1ab708cd6328
+		summarizeBy: none
+		sourceColumn: address_block
+
+		annotation SummarizationSetBy = Automatic
+
+	column sample_piece_format_id
+		dataType: string
+		lineageTag: f931e368-5e5b-4e36-8ac4-84ed82ef8523
+		summarizeBy: none
+		sourceColumn: sample_piece_format_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column print_label_id
+		dataType: string
+		lineageTag: c0819101-331b-488f-a667-b23b64e13840
+		summarizeBy: none
+		sourceColumn: print_label_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		lineageTag: 1fe048f2-146e-4d12-95fc-d465685989f7
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: 34387a1b-a696-49d6-9eb4-5d38887aada7
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column sample_tracker_default_policy_id
+		dataType: string
+		lineageTag: 3bc33e52-71f3-4118-91a2-de6601610b18
+		summarizeBy: none
+		sourceColumn: sample_tracker_default_policy_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_label_definition_id
+		dataType: string
+		lineageTag: d871b689-fff7-460e-907d-dc1ff460fd78
+		summarizeBy: none
+		sourceColumn: shipment_label_definition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_prefix
+		dataType: string
+		lineageTag: ee1f8693-f09d-40a9-ae90-60474d77f9ce
+		summarizeBy: none
+		sourceColumn: location_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	partition facility = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				   Dataflow = Workspace{[dataflowId=getDataflowUUID("Sample_Tracker_DF")]}[Data],
+				   Facility = Dataflow{[entity="facility"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Facility,{{"name_text", "Facility"}})
+				in
+				   #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

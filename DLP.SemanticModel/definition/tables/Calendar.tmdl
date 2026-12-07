@@ -1,0 +1,70 @@
+table Calendar
+	lineageTag: 271893f4-b2f9-4517-a887-a11c3ce0eb67
+
+	column Date
+		formatString: yyyy-mm-dd
+		lineageTag: e0745ab8-a7c9-4966-97b9-890ea50785a0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Day = DAY('Calendar'[Date])
+		formatString: 0
+		lineageTag: dab51e10-6a9e-4fae-8216-cbe71eb65c6c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT('Calendar'[Date],"MM")
+		lineageTag: 5d6fa3c1-33e9-43cf-ae38-5bc29c9056e1
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH('Calendar'[Date])
+		formatString: 0
+		lineageTag: d5c94a13-1ef0-40a8-84ff-0babc7710d5c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = FORMAT('Calendar'[Date],"YYYY")
+		dataType: int64
+		formatString: 0
+		lineageTag: 7087eb93-75d7-47e6-95b6-e1b0ef4cc4fd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 97d702d1-7279-402a-8861-c2c77ff58f6b
+
+		level Year
+			lineageTag: 3ea11731-eb78-4c6b-b4d6-31bf0fd5d4c6
+			column: Year
+
+		level Month
+			lineageTag: 5ed0dd35-5305-4826-bc8e-c6e580e7913b
+			column: Month
+
+		level Day
+			lineageTag: 6caea1dd-8cb4-49d8-935b-829c6d24bac4
+			column: Day
+
+	partition Calendar = calculated
+		mode: import
+		source = ```
+				
+				CALENDAR(MIN('directory_entry'[Date_of_state]),MAX('directory_entry'[Date_of_state]))
+				
+				```
+
+	annotation PBI_Id = 551d0b3d444b40a9aa00d3e70f941ca8
+

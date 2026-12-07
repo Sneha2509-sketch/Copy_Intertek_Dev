@@ -1,0 +1,100 @@
+table Calendar
+	lineageTag: 28bcad08-3fc5-47b8-94fc-e53d786062b4
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Long Date
+		lineageTag: 05e5c1ab-a5c8-405e-b653-ce7a3db21f9e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month = Format(Calendar[Date],"MMMM")
+		lineageTag: d882a81d-da03-499b-9084-6a8c2bc1521b
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = FORMAT(Calendar[Date],"YYYY")
+		lineageTag: ea9e6767-5820-456c-8feb-a7ed36e1956a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH(Calendar[Date])
+		formatString: 0
+		lineageTag: 135d09de-2f49-40f3-8553-2e22fff704fd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is WeekDay' =
+			
+			IF(
+			    WEEKDAY('Calendar'[Date],2) < 6,
+			    TRUE(),
+			    FALSE()
+			)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6752c8b5-82b9-495e-9f12-5fc5fcd4540a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = Day(Calendar[Date])
+		formatString: 0
+		lineageTag: 891bc2a1-a98e-4777-b979-3e54f006ed39
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Week of Year' = WEEKNUM('Calendar'[Date],1)
+		formatString: 0
+		lineageTag: bbf2d526-8633-4360-a54f-39d4bafd241a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Week_ISO = WEEKNUM('Calendar'[Date],21)
+		formatString: 0
+		lineageTag: 9d780e5c-d4b1-446d-ab5c-9ba3f87308a5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 5eef7f1e-b90e-4245-bcad-df5bebca41f1
+
+		level Year
+			lineageTag: 948a2a4f-9e4d-4a06-927e-39c33c855bbd
+			column: Year
+
+		level Month
+			lineageTag: ac34ef02-cfef-493a-becd-3a0234c6d943
+			column: Month
+
+		level 'Week of Year'
+			lineageTag: 37ac3bd0-4d1d-4c65-84a1-183f28a54617
+			column: 'Week of Year'
+
+		level Day
+			lineageTag: eeb71925-bf5a-47dd-a7ef-ab06b92f4929
+			column: Day
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				VAR startDate=CALCULATE(MIN('certificate_review'[Date Created]))
+				VAR endDate=CALCULATE(MAX('certificate_review'[Date Approved]))
+				VAR Cal=CALENDAR(startDate,endDate)
+				RETURN Cal
+
+	annotation PBI_Id = ca07c7d07a8d4a1898b74f5cbaf703f9
+

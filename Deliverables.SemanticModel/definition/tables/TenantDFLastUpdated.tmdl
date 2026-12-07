@@ -1,0 +1,29 @@
+table TenantDFLastUpdated
+	lineageTag: c06a07a7-0858-44bd-a0ce-ff27e498645b
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c281d963-3309-4cae-8d20-7476f8e4ab78
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TenantDFLastUpdated = m
+		mode: import
+		queryGroup: 'Metadata Table'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Tenant_DF")]}[Data],
+				    TenantDFLastUpdated =Dataflow {[entity="TenantDFLastUpdated"]}[Data]
+				in
+				    TenantDFLastUpdated
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

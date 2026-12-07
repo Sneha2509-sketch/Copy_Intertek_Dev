@@ -1,0 +1,417 @@
+table schedule_task
+	lineageTag: 511b223c-1dfb-49bd-b170-4f32ce797053
+
+	column id
+		dataType: string
+		lineageTag: f46b419b-0aa7-4a57-8f05-9adbd5c8bc0e
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 7ca1ccc9-89ba-45a9-a4fc-e67e3e7fd49b
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_id
+		dataType: string
+		lineageTag: 371ef857-5252-4792-a84b-74bd0a2a99f0
+		summarizeBy: none
+		sourceColumn: schedule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_name
+		dataType: string
+		lineageTag: bb3711a2-ec45-465c-9c47-70b00e5ad23f
+		summarizeBy: none
+		sourceColumn: task_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_id
+		dataType: string
+		lineageTag: 3e24b73d-c78d-4f16-b5e8-1090612e5adb
+		summarizeBy: none
+		sourceColumn: task_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 5c743c45-2649-4205-8d80-9f6376e09628
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3ff439a2-1b42-4d45-9f23-52b84decf5cb
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d77283b0-088d-4762-8b18-04c3f8dd45d1
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_reference_id
+		dataType: string
+		lineageTag: c084d988-bd4c-4a28-8d8e-94b389da1448
+		summarizeBy: none
+		sourceColumn: task_reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_type_id
+		dataType: string
+		lineageTag: 5a2fa2ef-298b-457c-b5f7-f9bac291663d
+		summarizeBy: none
+		sourceColumn: task_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_forecast
+		dataType: double
+		lineageTag: 8b9f6cad-0901-4a45-8c29-d4a403bf791e
+		summarizeBy: sum
+		sourceColumn: amount_forecast
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column date_promised_complete
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 44a7f2ca-7ffb-4646-9659-f1ad3c7686b2
+		summarizeBy: none
+		sourceColumn: date_promised_complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_task_id
+		dataType: string
+		lineageTag: ceeb2a66-25e7-4448-b650-8c95bc40bd49
+		summarizeBy: none
+		sourceColumn: parent_task_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_actual_complete
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 84cb0850-dcc3-43ea-8e52-02eb3aece72b
+		summarizeBy: none
+		sourceColumn: date_actual_complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_approved
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 74a67f69-af52-4d3e-8f2b-48181288051d
+		summarizeBy: none
+		sourceColumn: date_approved
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_rejected
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6f0858be-72ca-43cf-a003-503d474fe867
+		summarizeBy: none
+		sourceColumn: date_rejected
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_scheduled
+		dataType: int64
+		formatString: 0
+		lineageTag: b6f20a3e-2370-4ae7-ba5d-5da8dfb541f8
+		summarizeBy: sum
+		sourceColumn: is_scheduled
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_task_starts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0e3abe65-70c4-4b13-a7a3-c8eb214baf81
+		summarizeBy: none
+		sourceColumn: date_task_starts
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_task_ends
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 916300ec-afb1-4604-b2d2-98b219ad6bdf
+		summarizeBy: none
+		sourceColumn: date_task_ends
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_actual_ready
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7bc0a7d6-9465-4997-8658-3e417e4f5473
+		summarizeBy: none
+		sourceColumn: date_actual_ready
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_client_ready
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3e308a2f-f2ed-49ac-9bc8-8a9508cc2e3e
+		summarizeBy: none
+		sourceColumn: date_client_ready
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_pcds
+		dataType: int64
+		formatString: 0
+		lineageTag: b20ef8bf-5021-4248-8daa-bc0be424ab4a
+		summarizeBy: sum
+		sourceColumn: total_pcds
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade
+		dataType: int64
+		formatString: 0
+		lineageTag: 668510ef-a106-4fbe-9123-0f5d89b17936
+		summarizeBy: sum
+		sourceColumn: grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_submitted
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 861aaa7d-e5ab-40b2-9b44-5ce9c11e7785
+		summarizeBy: none
+		sourceColumn: date_submitted
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_result_id
+		dataType: string
+		lineageTag: 523d4f73-5f98-45ef-ad0b-2ad2c5f876ce
+		summarizeBy: none
+		sourceColumn: review_result_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_queued_to_certification
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9d95fa6c-a334-4aa4-ba57-95636cb56495
+		summarizeBy: none
+		sourceColumn: date_queued_to_certification
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_approved_by_certification
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 13c08a4d-331e-4011-8768-c5cf4e334e72
+		summarizeBy: none
+		sourceColumn: date_approved_by_certification
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_declined_by_certification
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e87aebb6-8bd1-475f-b739-7d8b3ba86efc
+		summarizeBy: none
+		sourceColumn: date_declined_by_certification
+
+		annotation SummarizationSetBy = Automatic
+
+	column responsible_resource_id
+		dataType: string
+		lineageTag: 83e49eb8-2e44-42b4-ab21-c3a7c021d4ce
+		summarizeBy: none
+		sourceColumn: responsible_resource_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reviewer_resource_id
+		dataType: string
+		lineageTag: 9f23b427-ccf3-44aa-acf4-ae3d8b0ea10b
+		summarizeBy: none
+		sourceColumn: reviewer_resource_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_code
+		dataType: string
+		lineageTag: 7edf1bef-a4f3-4a53-9463-398c9852a493
+		summarizeBy: none
+		sourceColumn: status_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_review_iterations
+		dataType: int64
+		formatString: 0
+		lineageTag: 0250d4fb-2d7d-4971-ac0a-e3e9aab1685c
+		summarizeBy: sum
+		sourceColumn: total_review_iterations
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_hold_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 87b257aa-7c68-42e0-808a-47236368c7cb
+		summarizeBy: sum
+		sourceColumn: total_hold_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_paused
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c916d9ef-631d-47ab-b66e-e5d227deddb9
+		summarizeBy: none
+		sourceColumn: date_paused
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_hold_days_reviewer
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f8af16f-c441-4573-9a5a-ba8d149d7568
+		summarizeBy: sum
+		sourceColumn: total_hold_days_reviewer
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_original_submitted
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5403628d-4a9a-40b0-85b8-9d35aa2cf3a1
+		summarizeBy: none
+		sourceColumn: date_original_submitted
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_certification_rejections
+		dataType: int64
+		formatString: 0
+		lineageTag: 15d5fd60-c597-4cc7-bbb3-2733fe25bc1d
+		summarizeBy: sum
+		sourceColumn: total_certification_rejections
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_trash
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c6b60c5-176a-48cd-bd1a-24c314ba21cb
+		summarizeBy: sum
+		sourceColumn: in_trash
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_of_state
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 451c686f-3cad-4d58-985e-25b259ea2fb1
+		summarizeBy: none
+		sourceColumn: date_of_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column latest_comment
+		dataType: string
+		lineageTag: b5b5d52f-cafe-4f6e-b880-f283734281a1
+		summarizeBy: none
+		sourceColumn: latest_comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_type_certification
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bb59a9aa-6dc1-4272-ba43-56ea339053ad
+		summarizeBy: none
+		sourceColumn: is_type_certification
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_revision
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3463769b-2757-403f-978e-30294921a1c7
+		summarizeBy: none
+		sourceColumn: is_revision
+
+		annotation SummarizationSetBy = Automatic
+
+	column receiving_customer
+		dataType: string
+		lineageTag: 0dd1f824-ac2a-4d0e-be66-a4f3da360b91
+		summarizeBy: none
+		sourceColumn: receiving_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column report
+		dataType: string
+		lineageTag: ef66b546-5b2d-4b84-a9b9-99d75266d7bf
+		summarizeBy: none
+		sourceColumn: report
+
+		annotation SummarizationSetBy = Automatic
+
+	column reporttype
+		dataType: string
+		lineageTag: 7d235b42-e8a4-45b5-ba86-c7f7c3a90ed2
+		summarizeBy: none
+		sourceColumn: reporttype
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_task_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 75f0eecf-6c6c-430f-900c-3a510e5c2698
+		summarizeBy: none
+		sourceColumn: date_task_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	partition schedule_task = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    Schedule_Task =Dataflow {[entity="schedule_task"]}[Data]
+				in
+				    Schedule_Task
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

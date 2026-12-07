@@ -1,0 +1,52 @@
+table 'Average of'
+	lineageTag: 6fd88a8f-b50c-460a-8658-c3ff9e52e61f
+
+	column 'Average of'
+		lineageTag: 5df66a50-7024-4d87-b439-4cf7e37cdf45
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Average of Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Average of Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Average of Fields'
+		isHidden
+		lineageTag: 09e2c067-ebba-41cc-bd88-a8e84f4ee0f6
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Average of Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Average of Order'
+		isHidden
+		formatString: 0
+		lineageTag: e78bf104-8873-445a-a0a3-e07dfbf11eaa
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Average of' = calculated
+		mode: import
+		source =
+				{
+				    ("Complete TAT", NAMEOF('certificate_review'[Avg TAT]), 0),
+				    ("Days Waiting In Queue", NAMEOF('certificate_review'[Avg Days Wait In Queue]), 1),
+				    ("TAT from InProcess", NAMEOF('InProcess TAT'[Avg InProcess_TAT]), 2),
+				    ("Cert Review Processing Time", NAMEOF('TurnAroundTime'[Avg Cert_Review_TAT]), 4),
+				    ("Avg Days in Rejection",NAMEOF('Days In Rejection(Avg)'[Average Days In Rejection (AVG)]),5),
+				    ("Times Rejected",NAMEOF('certificate_review'[Avg Rejections]),6)
+				}
+
+	annotation PBI_Id = 74521e3082284bceb534e07d3d8f1dec
+

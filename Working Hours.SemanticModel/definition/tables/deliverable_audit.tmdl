@@ -1,0 +1,157 @@
+table deliverable_audit
+	lineageTag: 783257a8-4149-4589-b5a8-90add168120d
+
+	measure 'SD by Day' =
+			STDEVX.P(
+			    KEEPFILTERS(
+			        VALUES(
+			            'deliverable_audit'[Day]
+			        )
+			    ),
+			    CALCULATE([Total audit])
+			)
+		lineageTag: 16b1829f-8fbb-4121-8302-4d8ef1b58e8c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SD by Day of Week' =
+			STDEVX.P(
+			    KEEPFILTERS(
+			        VALUES(
+			            'deliverable_audit'[Day of Week]
+			        )
+			    ),
+			    CALCULATE([Total audit])
+			)
+		formatString: 0.000
+		lineageTag: c74e821e-46e1-4175-8be0-b47eb428a7be
+
+	measure 'Total audit' = COUNTROWS(deliverable_audit)
+		formatString: 0
+		lineageTag: 1cd4150d-dd19-416b-87ea-b0c211a31655
+
+	measure TooltipTrigger = "              "
+		lineageTag: 1ef63387-f704-4ef2-aebc-1f21aa2105b9
+
+	column id
+		dataType: string
+		lineageTag: a3f00b28-7827-4877-a204-2162c985a563
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Created'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: daaca4b0-365f-454f-8f28-577729b5389a
+		summarizeBy: none
+		sourceColumn: Date Created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Resource
+		dataType: string
+		lineageTag: 0f8c17c3-94ed-45b2-b90e-beb50a9de297
+		summarizeBy: none
+		sourceColumn: Resource
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_name
+		dataType: string
+		lineageTag: ab998219-4c16-4c96-bd23-85b11d44cb02
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH(deliverable_audit[Date Created])
+		formatString: 0
+		lineageTag: 05f57b62-811a-49b8-a5da-f6a08d2d08e2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column working_time_zone
+		dataType: string
+		lineageTag: f4cd6604-59d0-4dd3-8ff5-b402b44c023d
+		summarizeBy: none
+		sourceColumn: working_time_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = FORMAT(deliverable_audit[Date Created], "ddd")
+		lineageTag: 6cde46d8-5017-4724-bdd1-81eb2a298e50
+		summarizeBy: none
+		sortByColumn: 'Day of Week'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week' = WEEKDAY(deliverable_audit[Date Created], 2)
+		formatString: 0
+		lineageTag: 30116693-b067-4a37-82bb-31a3e38cef4b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hour = HOUR(deliverable_audit[Date Created])
+		formatString: 0
+		lineageTag: e14aeb73-b302-4045-9569-92b5f43eefa1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT(deliverable_audit[Date Created], "mmmm")
+		lineageTag: 7ae09072-a213-4cf4-92b8-e3adb15ef64f
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR(deliverable_audit[Date Created])
+		formatString: 0
+		lineageTag: 5a3013d1-1211-498e-82a8-f43ab71756bf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9d835ce9-2d67-4226-ad31-4d8f6f5e5184
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	partition deliverable_audit-f60bd54e-6c03-4df3-a48e-88855dc4e232 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("WorkingHours_DF")]}[Data],
+				    DeliverableAudit =Dataflow {[entity="deliverable_audit"]}[Data],
+				   #"Replaced Value" = Table.ReplaceValue(DeliverableAudit,"EDT","EST",Replacer.ReplaceValue,{"working_time_zone"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value",{{"date_created", "Date Created"}}),
+				    #"Extracted Text Before Delimiter" = Table.TransformColumns(#"Renamed Columns", {{"created_by_name", each Text.BeforeDelimiter(_, "@"), type text}}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Extracted Text Before Delimiter","."," ",Replacer.ReplaceText,{"created_by_name"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Replaced Value1", each true),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Filtered Rows",{{"created_by_name", Text.Proper, type text}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Capitalized Each Word",{{"created_by_name", "Resource"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,172 @@
+table 'trutesta_rfqs service_type'
+	lineageTag: df323ee9-2974-4628-8299-f2366e80fe99
+
+	column id
+		dataType: string
+		lineageTag: 1d2c2b25-330d-427f-8574-747ab4b96f2a
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 0a913b1a-5a0b-4b2e-b314-553acabade20
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stream
+		dataType: string
+		lineageTag: 5f769689-c106-4b96-b2ac-e6e24e4276fa
+		summarizeBy: none
+		sourceColumn: Stream
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 8ff912c9-5472-42a1-89d4-816c57f955e4
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 4cfd7f61-d385-4727-b62b-44aa9758a117
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b48f9cd-def5-426d-bb73-adeff3612edd
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_model
+		dataType: int64
+		formatString: 0
+		lineageTag: f7ddefc0-cda7-4d36-9677-0e447d65320a
+		summarizeBy: none
+		sourceColumn: requires_model
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_standard
+		dataType: int64
+		formatString: 0
+		lineageTag: 99afeb31-1109-4c10-9eed-0d5673e887a8
+		summarizeBy: none
+		sourceColumn: requires_standard
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_address
+		dataType: int64
+		formatString: 0
+		lineageTag: adefcf72-c421-49df-b8cf-eeeef121ab52
+		summarizeBy: none
+		sourceColumn: requires_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column address_scheme_id
+		dataType: string
+		lineageTag: 0dc6b096-514b-46d7-bdfb-24b194662ff3
+		summarizeBy: none
+		sourceColumn: address_scheme_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column form_id
+		dataType: string
+		lineageTag: d5af3948-d55b-4439-987c-2f1ca1233d3c
+		summarizeBy: none
+		sourceColumn: form_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9b185405-6755-4266-ad5f-31d44d5c0bfe
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 9cb73272-5bd5-41e4-8dbf-87d035bd9e14
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d579e388-927a-4b58-9bc0-a581b7e4b1a6
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 172a0aa5-224f-491b-85d3-e4ac0696c4b0
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_certification
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d511dc4-6b18-42c1-94b1-2342bd77a3d7
+		summarizeBy: none
+		sourceColumn: is_certification
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimate_type_id
+		dataType: string
+		lineageTag: 680e96f1-2fbb-48f7-8a16-86a73ddaec60
+		summarizeBy: none
+		sourceColumn: estimate_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_group_id
+		dataType: string
+		lineageTag: 163b82be-9a4f-4ed6-8db9-8af6ae3a821e
+		summarizeBy: none
+		sourceColumn: schedule_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'trutesta_rfqs service_type-52e25679-043d-4b19-8701-80ac263729fd' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Quote_Request_DF")]}[Data],
+				    Trutesta_RFQS_Service_Type =Dataflow {[entity="trutesta_rfqs service_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Trutesta_RFQS_Service_Type ,{{"name_text", "Stream"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

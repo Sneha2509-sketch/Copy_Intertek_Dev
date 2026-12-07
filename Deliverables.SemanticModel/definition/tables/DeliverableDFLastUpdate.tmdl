@@ -1,0 +1,29 @@
+table DeliverableDFLastUpdate
+	lineageTag: c279512e-5d2e-4bf3-9426-0dc3804df150
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 87d89f4d-d4c7-4e6a-a533-c551202c3dd5
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DeliverableDFLastUpdate-285ac2d9-4e80-41ae-b014-ed58c612a612 = m
+		mode: import
+		queryGroup: 'Metadata Table'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Deliverables_DF")]}[Data],
+				    DeliverablesDFLastUpdate =Dataflow {[entity="DeliverableDFLastUpdate"]}[Data]
+				in
+				    DeliverablesDFLastUpdate
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

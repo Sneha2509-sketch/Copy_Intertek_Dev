@@ -1,0 +1,28 @@
+table Inspections_DF_Version
+	lineageTag: 4302fa3a-a274-4bf2-9bcc-72b7f1f715ed
+
+	column Version
+		dataType: string
+		lineageTag: 4736c8f1-b360-4e23-8d27-8fddc4b6fcf2
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Inspections_DF_Version = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Inspections_DF")]}[Data],
+				    InspectionsDFVersion =Dataflow {[entity="Inspections_DF_Version"]}[Data]
+				in
+				    InspectionsDFVersion
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

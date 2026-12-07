@@ -1,0 +1,28 @@
+table Tenant_DF_DBName
+	lineageTag: 51a52ac9-584e-4a19-9ca3-76ffb7818002
+
+	column DBName
+		dataType: string
+		lineageTag: 979f4fcd-c414-4797-97d2-b12b08446f7c
+		summarizeBy: none
+		sourceColumn: DBName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tenant_DF_DBName = m
+		mode: import
+		queryGroup: 'Metadata Table'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Tenant_DF")]}[Data],
+				    Tenant_DF_DBname =Dataflow {[entity="Tenant_DF_DBName"]}[Data]
+				in
+				    Tenant_DF_DBname
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

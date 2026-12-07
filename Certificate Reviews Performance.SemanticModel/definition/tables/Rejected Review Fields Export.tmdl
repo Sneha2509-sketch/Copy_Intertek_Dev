@@ -1,0 +1,59 @@
+table 'Rejected Review Fields Export'
+	lineageTag: e14b4b8f-c379-4a10-a4b6-8ad2f833bdad
+
+	column 'Rejected Review Fields Export'
+		lineageTag: 9e200f73-fdef-499c-abc9-66ffeaf76033
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Rejected Reviews By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Rejected Reviews By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rejected Reviews By Fields'
+		isHidden
+		lineageTag: e531d754-6ff7-4aa7-bf2f-6aefecaba180
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Rejected Reviews By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rejected Reviews By Order'
+		isHidden
+		formatString: 0
+		lineageTag: 26ae1553-04b9-4de1-8444-7692e0af30b3
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rejected Review Fields Export' = calculated
+		mode: import
+		source = ```
+				{
+				    ("Date Created",NAMEOF('Rejected Certificate Reviews'[Date Created]),0),
+				    ("Date Rejected", NAMEOF('Rejected Certificate Reviews'[Date Rejected]), 1),
+				    ("Deliverable Type", NAMEOF('Rejected Certificate Reviews'[deliverable_type_display_name]), 2),
+				    ("Engineer",NAMEOF('Engineer'[Engineer]),3),
+				    ("Lab",NAMEOF('Engineer_Organization'[Organization]),5),
+				    ("Receive Customer", NAMEOF('Rejected Certificate Reviews'[receive_customer_display_name]),6),
+				    ("Report Comment",NAMEOF('Rejected Certificate Reviews'[report_comment]),7),
+				    ("Report Number", NAMEOF('Rejected Certificate Reviews'[Report Number]), 8),
+				    ("Reviewer", NAMEOF('Reviewer'[Reviewer-Cert Review Rejected Drill Through]), 9),
+				    ("Times Reviews Rejected",NAMEOF('Rejected Certificate Reviews'[Times Reviews Rejected]),10),
+				    ("Queue",NAMEOF('work_queue'[Queue]),11)
+				}
+				    
+				```
+
+	annotation PBI_Id = e7884ed23a1e4a18a999baf7027f6916
+

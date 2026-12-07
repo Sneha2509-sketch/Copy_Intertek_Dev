@@ -1,0 +1,50 @@
+table 'Request by'
+	lineageTag: 6d511a6a-4a14-4e6f-b207-4d347c8263ac
+
+	column Parameter
+		lineageTag: b6e10e59-bd35-4796-bebe-79c0d9674b97
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: b033dcdc-fcc9-453a-abff-49c5d0702c49
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 64f3df55-a0a5-4a17-80f3-cc25ac3b13c2
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Request by-826313b6-46d0-43ad-b4dc-25e397052e4c' = calculated
+		mode: import
+		source =
+				{
+				    ("State", NAMEOF('quote_request_states'[State]), 0),
+				    ("Request Type", NAMEOF('quote_request_type'[Request Type]), 1),
+				    ("Priority", NAMEOF('request_priority'[Priority]), 2),
+				    ("Stream", NAMEOF('trutesta_rfqs service_type'[Stream]), 3)
+				}
+
+	annotation PBI_Id = 7c0cddcc9fc84a82a1ef5f3be7f16d6a
+

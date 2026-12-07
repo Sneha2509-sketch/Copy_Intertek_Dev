@@ -1,0 +1,251 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "sample.subcategory": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Sample",
+			          "ConceptualProperty": "Sub-Category"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "schedule.customer_code": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "schedule",
+			          "ConceptualProperty": "customer_code"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Customer Code": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "schedule.customer_display_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "schedule",
+			          "ConceptualProperty": "customer_display_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Customer": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "schedule.date_client_ready": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "schedule",
+			          "ConceptualProperty": "date_client_ready"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Date Client Ready": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "schedule.date_scheduled_complete": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "schedule",
+			          "ConceptualProperty": "date_scheduled_complete"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Schedule Ends": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "schedule.date_scheduled_start": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "schedule",
+			          "ConceptualProperty": "date_scheduled_start"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Schedule Start": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "schedule.entity_reference_code": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "schedule",
+			          "ConceptualProperty": "entity_reference_code"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Project #": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "schedule.name_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "schedule",
+			          "ConceptualProperty": "name_text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Name": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "schedule.total_healthy_schedules": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "schedule",
+			          "ConceptualProperty": "Total Healthy Schedules"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Healthy": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "schedule.total_unhealthy_schedules": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "schedule",
+			          "ConceptualProperty": "Total Unhealthy Schedules"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Unhealthy": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "schedule_kpi.date_actual_start": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "schedule_kpi",
+			          "ConceptualProperty": "date_actual_start"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Date Actual Start": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "schedulestates.state": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ScheduleStates",
+			          "ConceptualProperty": "State"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Status": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

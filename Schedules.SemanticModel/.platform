@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Schedules"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6e1dfaa0-9cac-82a7-49ff-e6f93383f9f3"
+  }
+}

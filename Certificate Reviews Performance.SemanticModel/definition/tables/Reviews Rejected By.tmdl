@@ -1,0 +1,50 @@
+table 'Reviews Rejected By'
+	lineageTag: 598fe8ff-2208-4009-b58f-116cae764d63
+
+	column 'Reviews Rejected By'
+		lineageTag: 9774c5d4-673d-4e92-87c3-07d0e38dbd93
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Reviews Rejected By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Reviews Rejected By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviews Rejected By Fields'
+		isHidden
+		lineageTag: 77c4c486-a07b-405a-9e30-9867e3a8e51e
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Reviews Rejected By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviews Rejected By Order'
+		isHidden
+		formatString: 0
+		lineageTag: f0c3a655-3332-4246-bd14-d72b6453e9f9
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Reviews Rejected By' = calculated
+		mode: import
+		source =
+				{
+				    ("Reviewer", NAMEOF('Reviewer'[Reviewer]), 0),
+				    ("Engineer", NAMEOF('Engineer'[Engineer]), 1),
+				    ("Lab Organization", NAMEOF('Engineer_Organization'[Organization]), 2),
+				    ("Reason", NAMEOF('deliverable_reason'[Reason]), 3)
+				}
+
+	annotation PBI_Id = 4862d7b1cf284a9db72ba3c27bb78f79
+

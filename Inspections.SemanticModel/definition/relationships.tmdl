@@ -1,0 +1,56 @@
+relationship 8ca2df3b-2c97-476f-a8d0-7207da359104
+	fromColumn: organization.site_id
+	toColumn: site.id
+
+relationship 6d5ad7b5-71c9-403b-85e3-ea8780ddd9f8
+	fromColumn: inspection_order.inspection_order_type_id
+	toColumn: inspection_order_type.id
+
+relationship 42a90848-2016-4289-8105-aade45551c1e
+	fromColumn: inspection_order.inspection_template_id
+	toColumn: inspection_template.id
+
+relationship 3cbaae51-6cbd-438f-b9e4-a88a0d62e796
+	crossFilteringBehavior: bothDirections
+	fromColumn: inspection.inspection_order_id
+	toColumn: inspection_order.id
+
+relationship da9fcc20-d1f6-4ee3-b986-5177268df9af
+	fromColumn: inspection.inspection_type_id
+	toColumn: inspection_type.id
+
+relationship c36b0fe9-9a1d-437e-a321-48b135bd6c7f
+	fromColumn: region_inspection_role.region_inspection_role_type_id
+	toColumn: region_inspection_role_type.id
+
+relationship bb69b44a-34a0-4e4c-87f5-235c6704e9c0
+	fromColumn: region_inspection_role.region_id
+	toColumn: inspection_order_region.id
+
+relationship d7113529-e146-4e6a-81ff-7b188f95b02e
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: region_inspection_role.inspection_order_id
+	toColumn: inspection_order.id
+
+relationship 667e2b61-22ff-43df-87ab-4b3fef192fc0
+	fromColumn: inspection.state
+	toColumn: InspectionStates.Code
+
+relationship 7ae6e752-2182-4ee4-b917-2266ad070120
+	fromColumn: inspection.organization_id
+	toColumn: organization.id
+
+relationship 12030594-1bab-4fb7-a253-1e77d43deff0
+	fromColumn: inspection_order.currency_iso_code
+	toColumn: Currency.currency_iso_code
+
+relationship cc999acd-924c-475d-a3c9-58ed6fe72fe7
+	fromColumn: inspection.date_inspection_due
+	toColumn: Calendar.Date
+
+relationship 0c208a11-1d1c-444d-bc2d-365784202458
+	isActive: false
+	fromColumn: inspection.date_scheduled
+	toColumn: Calendar.Date
+

@@ -1,0 +1,65 @@
+table Project_By
+	lineageTag: 12b642f6-b1f6-490f-b12f-98cb97fed6cf
+
+	column Project_By
+		lineageTag: ea53fbe2-3917-4b31-b27a-c646de38888d
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Project_By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Project_By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project_By Fields'
+		isHidden
+		lineageTag: 30717496-efa9-4032-848e-d59c0a8af85a
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Project_By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project_By Order'
+		isHidden
+		formatString: 0
+		lineageTag: d104d8c7-d0e4-4f98-99f9-e5f25f8b8ae4
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Project_By = calculated
+		mode: import
+		source =
+				{
+				    ("Age",NAMEOF('project'[Age]),0),
+				    ("Date Project Starts",NAMEOF('project'[date_project_starts]),1),
+				    ("Date Project Ends",NAMEOF('project'[date_project_ends]),2),
+				    ("Project", NAMEOF('project'[project]), 3),
+				    ("Models", NAMEOF('project'[models]), 4),
+				    ("Model Number", NAMEOF('project'[model_number]), 5),
+				    ("Reference Source", NAMEOF('project'[Reference Source]), 6),
+				    ("Revenue",NAMEOF('project'[Project Revenue]),7),
+				    ("Customer Code", NAMEOF('project'[customer_code]), 8),
+				    ("Customer Name", NAMEOF('project'[customer_display_name]), 9),
+				    ("Organization", NAMEOF('organization'[Organization]), 10),
+				    ("Site", NAMEOF('site'[site_name]), 11),
+				    ("Deliverable Type",NAMEOF('deliverable_type'[Deliverable Type]),12),
+				    ("State",NAMEOF('Project States'[State]),13),
+				    ("Project Type",NAMEOF('project_type'[Project Type]),14),
+				    ("Invoiced Revenue",NAMEOF('project'[Total Invoiced Revenue]),15),
+				    ("Non-Invoiced Revenue",NAMEOF('project'[Total Non-Invoiced Revenue]),16),
+				    ("Unallocated Revenue",NAMEOF('project'[Total Unallocated Revenue]),17),
+				    ("Project URL",NAMEOF('project'[URL]),18)
+				}
+
+	annotation PBI_Id = fb499207bffa4a72b4d6b62d1eca8e9e
+

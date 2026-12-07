@@ -1,0 +1,174 @@
+table tenant_user_log
+	lineageTag: 512f7e52-a45b-430c-87a1-933576b6e637
+
+	measure LastLoginDate =
+			
+			CALCULATE(
+			    MAX(tenant_user_log[date_created]),
+			    REMOVEFILTERS(tenant_user_log[date_created])
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: d688f362-d438-4e10-8ab7-3e03f67aaf24
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure Age =
+			
+			DATEDIFF(
+			    [LastLoginDate],
+			    TODAY(),
+			    DAY
+			)
+		formatString: 0
+		lineageTag: 7a15957e-2f7c-402f-8985-b2473ec91bea
+
+	measure 'Total Logins' =
+			
+			If(ISBLANK(COUNTROWS(tenant_user_log)),0,
+			COUNTROWS(tenant_user_log))
+		formatString: 0
+		lineageTag: 8b3448b0-0374-4b04-b853-0a6f12594792
+
+	measure 'Daily Login Count' =
+			
+			COUNTROWS(tenant_user_log)
+		formatString: 0
+		lineageTag: 3ce61cc0-50ae-46dd-99f9-8787a593e017
+
+	measure 'Applications _List' =
+			
+			CONCATENATEX(
+			    VALUES('tenant_user_log'[Application]),
+			    'tenant_user_log'[Application],
+			    ", "
+			)
+		lineageTag: 2fdd5895-779c-41c1-9800-a01d1ff49b9d
+
+	column tenant_user_id
+		dataType: string
+		lineageTag: 25842f22-6a43-44f2-ad67-a92eec303f4d
+		summarizeBy: none
+		sourceColumn: tenant_user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 83d8fb42-ca05-4114-a609-f9dc09d810e8
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column application_name
+		dataType: string
+		lineageTag: fcb906c6-c224-4bff-af60-60b93808c96c
+		summarizeBy: none
+		sourceColumn: application_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Application
+		dataType: string
+		lineageTag: b66944cb-dc20-4010-86f6-dfc29bf13ed2
+		summarizeBy: none
+		sourceColumn: Application
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT('tenant_user_log'[date_created], "MMMM")
+		lineageTag: e4c2f5b3-efa1-4896-a9b6-617d5bbce60d
+		summarizeBy: none
+		sortByColumn: Month_Number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR('tenant_user_log'[date_created])
+		formatString: 0
+		lineageTag: ae610bc4-0fdf-47e5-ab86-fad7e5a14c7e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Number = Month('tenant_user_log'[date_created])
+		formatString: 0
+		lineageTag: 4bc677ab-b1a1-421f-b7f2-296f064f12b8
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = DAY('tenant_user_log'[date_created])
+		formatString: 0
+		lineageTag: a999706b-e71c-4fa6-bf24-af4a653ee6de
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Since Last Login' =
+			
+			DATEDIFF([LastLoginDate], TODAY(), DAY)
+		formatString: 0
+		lineageTag: 7fb849cd-06d9-463b-939a-7543f92f727d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 74a80661-af19-4833-9a8c-7f06dee1f3fc
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'date_created Hierarchy'
+		lineageTag: f3cb04a7-1cbc-4560-9245-7d0bbbc7af38
+
+		level Year
+			lineageTag: 8af4e988-f936-41b1-b855-cc8327b09762
+			column: Year
+
+		level Month
+			lineageTag: 213ab9ce-67be-4137-9185-82a67338f8f5
+			column: Month
+
+		level Day
+			lineageTag: 8fe3daaa-fb77-4d6e-8e75-bc5f47eaf586
+			column: Day
+
+	partition tenant_user_log = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Tenant_DF")]}[Data],
+				    TenantUserLog =Dataflow {[entity="tenant_user_log"]}[Data],
+				    #"Extracted Text Before Delimiter" = Table.TransformColumns(TenantUserLog, {{"application_name", each Text.BeforeDelimiter(_, "."), type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Extracted Text Before Delimiter","calendar-view?taskSegmentId=fde8043d-1f1d-4a91-965e-767e22f10633","calendar",Replacer.ReplaceText,{"application_name"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Replaced Value", each ([application_name] <> "" and [application_name] <> "calendar" and [application_name] <> "home" and [application_name] <> "localhost:4200" and [application_name] <> "monitoring")),
+				    #"Added Custom Column" = Table.AddColumn(#"Filtered Rows", "Custom", each Text.Combine({Text.Start(Text.Proper([application_name]), 3), Text.Middle(Text.Upper([application_name]), 3, 1), Text.Middle([application_name], 4)}), type text),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom Column",{{"Custom", "Application"}}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Renamed Columns","AhaM-dlp","Aham",Replacer.ReplaceText,{"Application"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","CliEnt-deliverables","ClientDeliverables",Replacer.ReplaceText,{"Application"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","IntErtek","Intertek",Replacer.ReplaceText,{"Application"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","CusTomer-portal","Customer-Portal",Replacer.ReplaceText,{"Application"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","TruTesta-users","TruTesta-Users",Replacer.ReplaceText,{"Application"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value5",{{"date_created", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

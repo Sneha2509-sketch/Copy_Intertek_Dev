@@ -1,0 +1,82 @@
+table schedule_group
+	lineageTag: 2fa690bf-603d-4be8-9d5a-363fe6a21b41
+
+	column id
+		dataType: string
+		lineageTag: adfeae5b-7943-4d24-9a97-b074519877ea
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_value
+		dataType: string
+		lineageTag: aad27bd7-4e8e-4299-95bb-2fa14c41534c
+		summarizeBy: none
+		sourceColumn: name_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 7cd247cb-147e-4d9a-b20f-0e217a9485d3
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 32bebda7-bda6-4304-865b-721f597c525d
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 2de5bc48-7c9b-4728-b07d-41f339badbf8
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	column organization_id
+		dataType: string
+		lineageTag: f5bde0b7-4340-4225-9aba-c833d91a9f1a
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2a0893de-2366-4498-87c8-5f3ad3903766
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition schedule_group-07ac4ea6-588c-4475-b453-41d294009cbf = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    ScheduleGroup =Dataflow {[entity="schedule_group"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(ScheduleGroup,{{"date_created", type date}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"date_last_updated"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

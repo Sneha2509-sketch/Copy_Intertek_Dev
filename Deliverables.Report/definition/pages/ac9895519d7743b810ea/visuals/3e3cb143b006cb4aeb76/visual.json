@@ -1,0 +1,542 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "3e3cb143b006cb4aeb76",
+  "position": {
+    "x": 249.17007039193533,
+    "y": 156.62118710350222,
+    "z": 0,
+    "height": 539.27522377683147,
+    "width": 1010.9185713044234,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "Report Number"
+                }
+              },
+              "queryRef": "deliverable.Deliverable",
+              "nativeQueryRef": "Report Number",
+              "displayName": "Report Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "country"
+                    }
+                  },
+                  "Property": "Country"
+                }
+              },
+              "queryRef": "country.Country",
+              "nativeQueryRef": "Country",
+              "displayName": "Country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "local_date_issued"
+                }
+              },
+              "queryRef": "deliverable.local_date_issued",
+              "nativeQueryRef": "Date Issued",
+              "displayName": "Date Issued"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "local_date_revised"
+                }
+              },
+              "queryRef": "deliverable.local_date_revised",
+              "nativeQueryRef": "Date Revised",
+              "displayName": "Date Revised"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "Date Expires"
+                }
+              },
+              "queryRef": "deliverable.Date Expires",
+              "nativeQueryRef": "Date Expires",
+              "displayName": "Date Expires"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "date_made_official"
+                }
+              },
+              "queryRef": "deliverable.date_made_official",
+              "nativeQueryRef": "Date Made Official",
+              "displayName": "Date Made Official"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable_type"
+                    }
+                  },
+                  "Property": "Deliverable Type"
+                }
+              },
+              "queryRef": "deliverable_type.Deliverable Type",
+              "nativeQueryRef": "Deliverable Type",
+              "displayName": "Deliverable Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "description"
+                }
+              },
+              "queryRef": "deliverable.description",
+              "nativeQueryRef": "Description",
+              "displayName": "Description"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "engineering_resource_name"
+                }
+              },
+              "queryRef": "deliverable.engineering_resource_name",
+              "nativeQueryRef": "Engineer",
+              "displayName": "Engineer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "models"
+                }
+              },
+              "queryRef": "deliverable.models",
+              "nativeQueryRef": "Models",
+              "displayName": "Models"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ownership_group"
+                    }
+                  },
+                  "Property": "ownership_group"
+                }
+              },
+              "queryRef": "ownership_group.ownership_group",
+              "nativeQueryRef": "Owner",
+              "displayName": "Owner"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "Products"
+                }
+              },
+              "queryRef": "deliverable.Products",
+              "nativeQueryRef": "Products",
+              "displayName": "Products"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "project_number"
+                }
+              },
+              "queryRef": "deliverable.project_number",
+              "nativeQueryRef": "Project Number",
+              "displayName": "Project Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "receive_customer_display_name"
+                }
+              },
+              "queryRef": "deliverable.receive_customer_display_name",
+              "nativeQueryRef": "Receive Customer",
+              "displayName": "Receive Customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "responsible_organization_name"
+                }
+              },
+              "queryRef": "deliverable.responsible_organization_name",
+              "nativeQueryRef": "Responsible Organization",
+              "displayName": "Responsible Organization"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "reviewer_organization_name"
+                }
+              },
+              "queryRef": "deliverable.reviewer_organization_name",
+              "nativeQueryRef": "Reviewer Organization",
+              "displayName": "Reviewer Organization"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "reviewer_resource_name"
+                }
+              },
+              "queryRef": "deliverable.reviewer_resource_name",
+              "nativeQueryRef": "Reviewer",
+              "displayName": "Reviewer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "revision_project_number"
+                }
+              },
+              "queryRef": "deliverable.revision_project_number",
+              "nativeQueryRef": "Revision Project Number",
+              "displayName": "Revision Project Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "receiving_customer_code"
+                }
+              },
+              "queryRef": "deliverable.receiving_customer_code",
+              "nativeQueryRef": "Receiving Customer Code",
+              "displayName": "Receiving Customer Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Deliverables State"
+                    }
+                  },
+                  "Property": "State"
+                }
+              },
+              "queryRef": "Deliverables State.State",
+              "nativeQueryRef": "State",
+              "displayName": "State"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "Standards"
+                }
+              },
+              "queryRef": "deliverable.Standards",
+              "nativeQueryRef": "Standards",
+              "displayName": "Standards"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "tag"
+                }
+              },
+              "queryRef": "deliverable.tag",
+              "nativeQueryRef": "Tags",
+              "displayName": "Tags"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deliverable"
+                    }
+                  },
+                  "Property": "transacting_customer_display_name"
+                }
+              },
+              "queryRef": "deliverable.transacting_customer_display_name",
+              "nativeQueryRef": "Transacting Customer",
+              "displayName": "Transacting Customer"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Deliverable Fields"
+                    }
+                  },
+                  "Property": "Deliverable Fields"
+                }
+              },
+              "index": 1,
+              "length": 22
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "deliverable"
+                  }
+                },
+                "Property": "Report Number"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "webURL": {
+              "expr": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "deliverable"
+                        }
+                      },
+                      "Property": "URL"
+                    }
+                  },
+                  "Function": 3
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "deliverable.Deliverable"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reports List'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Default'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

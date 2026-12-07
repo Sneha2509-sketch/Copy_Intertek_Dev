@@ -1,0 +1,44 @@
+table certificate_model
+	lineageTag: 19f13c91-af07-4ff0-890c-12d9879e02b0
+
+	column id
+		dataType: string
+		lineageTag: 82ce4f0f-2a1a-43f2-ad09-ac4ad3d75cd7
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column certificate_id
+		dataType: string
+		lineageTag: b63be381-0dc0-4a35-9f55-6fc404f358f7
+		summarizeBy: none
+		sourceColumn: certificate_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_name
+		dataType: string
+		lineageTag: 3207e0a7-1bbb-41d3-8577-88698b8e9381
+		summarizeBy: none
+		sourceColumn: model_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition certificate_model = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Component-DF")]}[Data],
+				    CertificateModel =Dataflow {[entity="certificate_model"]}[Data]
+				in
+				    CertificateModel
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

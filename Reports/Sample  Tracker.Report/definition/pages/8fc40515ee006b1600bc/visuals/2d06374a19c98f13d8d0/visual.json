@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "2d06374a19c98f13d8d0",
+  "position": {
+    "x": 7.5294117647058822,
+    "y": 299.99108962668959,
+    "z": 1750,
+    "height": 86,
+    "width": 213,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Requesting Disposition Fields"
+                    }
+                  },
+                  "Property": "Requesting Disposition Fields"
+                }
+              },
+              "queryRef": "Requesting Disposition Fields.Requesting Disposition Fields",
+              "nativeQueryRef": "Fields to Export",
+              "active": true,
+              "displayName": "Fields to Export"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fields to Export'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "828f6cc2cb0793001708"
+}

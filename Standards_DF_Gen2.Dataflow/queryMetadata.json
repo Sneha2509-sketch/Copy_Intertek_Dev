@@ -1,0 +1,95 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "Standards_DF",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "7c2d9ebd-9713-405c-95e3-a619e4c02358",
+  "queriesMetadata": {
+    "DBName": {
+      "queryId": "92bf50da-b13d-44a8-87d5-86da130540e9",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "StandardsDFLastUpdate": {
+      "queryId": "d3c63b79-6de0-4623-a27f-0a9c3e3b65b8",
+      "queryName": "StandardsDFLastUpdate"
+    },
+    "Standards_DF_DBName": {
+      "queryId": "adac508e-bc42-494c-a847-1464b4006f52",
+      "queryName": "Standards_DF_DBName"
+    },
+    "Standards_DF_Version": {
+      "queryId": "621b7169-481a-4327-a49a-5f7d2dcf32e2",
+      "queryName": "Standards_DF_Version"
+    },
+    "Version": {
+      "queryId": "bb9feec4-7ce1-43ca-b836-afc9ca3ffaed",
+      "queryName": "Version",
+      "loadEnabled": false
+    },
+    "customer_product": {
+      "queryId": "8b670f4e-5d2f-4dd8-aae4-d635da3b1a35",
+      "queryName": "customer_product"
+    },
+    "product_type": {
+      "queryId": "7fa54ed0-75b7-4fe5-aa9d-b3e0ae3cdfa3",
+      "queryName": "product_type"
+    },
+    "publisher": {
+      "queryId": "2935f598-d6f2-4e0b-9946-097d9a71075a",
+      "queryName": "publisher"
+    },
+    "resource_activity": {
+      "queryId": "da4e8a36-cc72-49ec-a81a-966413d6f671",
+      "queryName": "resource_activity"
+    },
+    "resource_review_standard": {
+      "queryId": "6b35db40-d9bc-408a-bc19-f57cef0ea336",
+      "queryName": "resource_review_standard"
+    },
+    "standard": {
+      "queryId": "53fefbb3-0133-49d2-afbd-bb993e2e6dd1",
+      "queryName": "standard"
+    },
+    "standard_category": {
+      "queryId": "1747a7b1-5c60-4517-94df-280eb2fbe6dc",
+      "queryName": "standard_category"
+    },
+    "standard_clause_category": {
+      "queryId": "a20530c0-c4fb-4f88-ae4c-70531d723131",
+      "queryName": "standard_clause_category"
+    },
+    "standard_delivery_organization": {
+      "queryId": "7dd1a593-6066-406b-ba2b-6450abecf9e0",
+      "queryName": "standard_delivery_organization"
+    },
+    "test_clause": {
+      "queryId": "7d0d4a8a-f843-47f5-add7-69ba912c694e",
+      "queryName": "test_clause"
+    },
+    "test_plan": {
+      "queryId": "f6872a01-7c49-4a55-8c6d-b31219f314ae",
+      "queryName": "test_plan"
+    },
+    "test_plan_node": {
+      "queryId": "b072dacd-4628-493d-bec5-ae4103bdb65c",
+      "queryName": "test_plan_node"
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"c15722a0-5385-4163-9253-41d246b402c1\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"7c2d9ebd-9713-405c-95e3-a619e4c02358\",\"DatasourceId\":\"ecaa5d8e-8d7d-4a24-a14b-36bebdd0a573\"}"
+    }
+  ],
+  "allowNativeQueries": false
+}

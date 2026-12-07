@@ -1,0 +1,182 @@
+table inspection_type
+	lineageTag: 7251c166-c30d-4d13-8bbd-4a89a0970679
+
+	measure 'Total Inspection Types' = COUNTROWS(inspection_type)
+		formatString: 0
+		lineageTag: d6ea9bd9-308d-4f0e-bd91-6067c1be129d
+
+	column id
+		dataType: string
+		lineageTag: 72331fb0-496b-4123-9ca8-d2dd22e5fc01
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: e5b19f09-40bd-4e6f-b497-ad2cac8aa2fd
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inspection Type'
+		dataType: string
+		lineageTag: d1fa6cf7-f6da-44eb-ba63-59d26663de84
+		summarizeBy: none
+		sourceColumn: Inspection Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 6ca20ff8-0358-492a-ac20-8a1e44faa9ab
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: b3c589fa-0da3-46b1-8700-fe2209e73fd5
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 04bf929d-bbd4-4d52-b9d8-1c05e72619f5
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6e425de2-a480-45ce-9482-be6db43ac9ee
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: dd574a05-6e0b-46a1-81e8-ddcc9ebd10da
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1a8b7261-333c-4698-974d-55bceb7d96f3
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: bcc6b0de-d4b4-4f87-8f27-2531ce4d3145
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_upload_policy_id
+		dataType: string
+		lineageTag: b9c973ff-8fad-4ad9-8e23-2bfe220a9201
+		summarizeBy: none
+		sourceColumn: document_upload_policy_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_library_id
+		dataType: string
+		lineageTag: f8241fdf-2e16-49e4-a4c0-d3196659d440
+		summarizeBy: none
+		sourceColumn: resource_library_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column create_alert_on_complete
+		dataType: int64
+		formatString: 0
+		lineageTag: d2805e04-56c0-42d2-a877-ff1616e67c28
+		summarizeBy: none
+		sourceColumn: create_alert_on_complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_type_id
+		dataType: string
+		lineageTag: 1204116c-c5f6-4a14-b89e-e288c04e6ad0
+		summarizeBy: none
+		sourceColumn: product_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_type_id
+		dataType: string
+		lineageTag: 93ee2b1f-178e-4d15-9d61-ec46b4895042
+		summarizeBy: none
+		sourceColumn: deliverable_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_type_id
+		dataType: string
+		lineageTag: 166d24d2-df8e-43c4-9b67-fdfb86746985
+		summarizeBy: none
+		sourceColumn: task_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_days
+		dataType: int64
+		formatString: 0
+		lineageTag: cb3592fb-d798-4180-b19e-be2ebb599307
+		summarizeBy: none
+		sourceColumn: duration_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column tag_scheme_id
+		dataType: string
+		lineageTag: 6ebbe32a-19d5-4453-aa3a-3a191538c511
+		summarizeBy: none
+		sourceColumn: tag_scheme_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column placeholder_group_id
+		dataType: string
+		lineageTag: 625202b7-18c3-4b01-9487-514c528972c8
+		summarizeBy: none
+		sourceColumn: placeholder_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition inspection_type-08ccd44d-fbb5-46d8-8c30-7be812ea72a7 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Inspections_DF")]}[Data],
+				    InspectionType =Dataflow {[entity="inspection_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(InspectionType,{{"name_text", "Inspection Type"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

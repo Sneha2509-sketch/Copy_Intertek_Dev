@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "6c6d346564856751edd5",
+  "position": {
+    "x": 0,
+    "y": 349.22374429223748,
+    "z": 1000,
+    "height": 188.49315068493152,
+    "width": 629.77168949771692,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sample_Audit"
+                    }
+                  },
+                  "Property": "id"
+                }
+              },
+              "queryRef": "Sample_Audit.id",
+              "nativeQueryRef": "id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sample_Audit"
+                    }
+                  },
+                  "Property": "sample_piece_id"
+                }
+              },
+              "queryRef": "Sample_Audit.sample_piece_id",
+              "nativeQueryRef": "sample_piece_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sample_Audit"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "Sample_Audit.category",
+              "nativeQueryRef": "category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sample_Audit"
+                    }
+                  },
+                  "Property": "event_name"
+                }
+              },
+              "queryRef": "Sample_Audit.event_name",
+              "nativeQueryRef": "event_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sample_Audit"
+                    }
+                  },
+                  "Property": "date_created"
+                }
+              },
+              "queryRef": "Sample_Audit.date_created",
+              "nativeQueryRef": "date_created"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sample Audit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,28 @@
+table 'Schedule DF DBName'
+	lineageTag: 6c1a7a93-1e16-468b-83c5-62fd7716bffb
+
+	column DBName
+		dataType: string
+		lineageTag: ce16811a-4795-47e4-bc7f-aa542c53f1b4
+		summarizeBy: none
+		sourceColumn: DBName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Schedule DF DBName' = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    Schedule_DF_DBName =Dataflow {[entity="Schedule DF DBName"]}[Data]
+				in
+				    Schedule_DF_DBName
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

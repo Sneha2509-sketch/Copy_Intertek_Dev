@@ -1,0 +1,23 @@
+table Deliverables_URL
+	lineageTag: 1be6c3f5-9d53-4ed5-af69-3c05e759503c
+
+	column Deliverables_URL
+		dataType: string
+		lineageTag: 53d79281-6741-4306-9d8d-5c9ffe43f030
+		summarizeBy: none
+		sourceColumn: Deliverables_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Deliverables_URL = m
+		mode: import
+		source =
+				let
+				    Source = getReportURL("Deliverables")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

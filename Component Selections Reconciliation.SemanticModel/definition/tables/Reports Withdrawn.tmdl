@@ -1,0 +1,103 @@
+table 'Reports Withdrawn'
+	lineageTag: a68eb41d-ac6a-4803-9647-0b7e52de5c9e
+
+	measure 'Withdrawn Reports' = COUNTROWS('Reports Withdrawn')
+		formatString: 0
+		lineageTag: a8f84443-dbce-4886-a3e6-342ae48e5c8e
+
+	column Report#
+		dataType: string
+		lineageTag: a7bd936d-b53d-487f-b2ee-98bbe0b4edd5
+		summarizeBy: none
+		sourceColumn: Report#
+
+		annotation SummarizationSetBy = Automatic
+
+	column receive_customer_display_name
+		dataType: string
+		lineageTag: 9e304544-b868-4312-a57d-d68d4c7662cc
+		summarizeBy: none
+		sourceColumn: receive_customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column selection_year
+		dataType: int64
+		formatString: 0
+		lineageTag: cb1d37f8-3e2f-40bd-be4d-873869c76edd
+		summarizeBy: sum
+		sourceColumn: selection_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 62b542b5-3aee-4e7e-9252-f343dacdc83f
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Withdrawn'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 37464a30-3064-420b-b835-0089ee6139a3
+		summarizeBy: none
+		sourceColumn: Date Withdrawn
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column MonthName = FORMAT('Reports Withdrawn'[Date Withdrawn], "MMM")
+		lineageTag: 0cd06d56-0e30-4a38-8922-f9c1555ae20e
+		summarizeBy: none
+		sortByColumn: MonthNumber
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber = ```
+			MONTH('Reports Withdrawn'[Date Withdrawn])
+			
+			```
+		formatString: 0
+		lineageTag: b96ec3a5-0583-43b6-88f6-ae94b1845d9d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = ```
+			YEAR('Reports Withdrawn'[Date Withdrawn])
+			
+			```
+		formatString: 0
+		lineageTag: 76007951-9296-4754-a8f4-99e1e3e0f547
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Reports Withdrawn' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Component Selections Reconciliation_DF")]}[Data],
+				    #"Reports Withdrawn" = Dataflow{[entity="Reports Withdrawn"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(#"Reports Withdrawn",{{"name_text", "deliverable"}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Renamed Columns",{{"deliverable", "Report#"}, {"date_withdrawn", "Date Withdrawn"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

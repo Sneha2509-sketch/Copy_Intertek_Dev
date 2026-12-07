@@ -1,0 +1,121 @@
+table deliverable_reason
+	lineageTag: ebd1b738-a8f2-4f72-8c9f-2d553bdd4001
+
+	column id
+		dataType: string
+		lineageTag: 79664706-9514-47f1-8637-dd2ec3b35ca4
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_text
+		dataType: string
+		lineageTag: b6ed1b60-9288-42e5-af91-75f01aa53f0a
+		summarizeBy: none
+		sourceColumn: name_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 71bc3c84-5641-4e2a-888d-99e50c69cb76
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 79aaad2d-bfa2-44a6-b854-4ac9721b54c6
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 41ff9fd9-7c8e-42e3-838d-9e1126d1c36b
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 0e7f2c93-03d9-4fd3-839b-228df83c5050
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 82881aea-1f61-433e-b7b8-fbeab3132189
+		summarizeBy: none
+		sourceColumn: date_created
+
+		variation Variation
+			isDefault
+			relationship: a2b09fa9-2a60-4e25-944d-32e7d4befd9e
+			defaultHierarchy: LocalDateTable_96861474-eb5d-4bf3-a725-a0abaad33a5c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 253bcabd-e662-4d33-97c8-0a5b79592c95
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		variation Variation
+			isDefault
+			relationship: cb43f38b-2c58-4ba9-baaa-76dfb6ce4ffc
+			defaultHierarchy: LocalDateTable_97b2fc32-3ea6-441b-be63-73f17a1c9bee.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 8feaea14-f1fa-42e1-a971-a1fde3202abd
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: b5b970c4-b1b5-4a40-bef7-70ae8d30a7d3
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 8377da61-b376-4c5f-a578-787efa15cac3
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition deliverable_reason = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Schedule_DF")]}[Data],
+				    DeliverableReason =Dataflow {[entity="deliverable_reason"]}[Data]
+				in
+				    DeliverableReason
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,23 @@
+table Components_URL
+	lineageTag: 516823a8-af16-4ae0-955c-2d81a2be7247
+
+	column Components_URL
+		dataType: string
+		lineageTag: 569a722c-e6ae-442b-9828-4945641170d0
+		summarizeBy: none
+		sourceColumn: Components_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Components_URL = m
+		mode: import
+		source =
+				let
+				    Source = getReportURL("Components")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

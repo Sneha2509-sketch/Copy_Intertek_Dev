@@ -1,0 +1,412 @@
+table 'Critical Components'
+	lineageTag: 91b6e17e-8343-4427-9723-3bcf29f86b6b
+
+	measure TotalPending = COUNTROWS(FILTER('Critical Components', [Component Status] = "Component Pending"))
+		formatString: #,0
+		lineageTag: 5d3108f5-062e-43f7-b46b-866aeae18462
+
+	measure TotalCanceld = COUNTROWS(  FILTER('Critical Components', [Component Status] = "Canceled"))
+		formatString: 0
+		lineageTag: 53d679db-3d2c-47f4-84af-2237cf263add
+
+	measure TotalUnresponsive = COUNTROWS(  FILTER('Critical Components', [Component Status] = "Client Unresponsive"))
+		formatString: 0
+		lineageTag: f1ddd04b-a063-413b-acbd-bb856483a4fd
+
+	measure TotalComponentReceived = COUNTROWS(  FILTER('Critical Components', [Component Status] = "Component Received"))
+		formatString: 0
+		lineageTag: 667050aa-375b-4b23-a48b-f47ff146c3a6
+
+	measure TotalTestFailed =
+			
+			VAR _rows = COUNTROWS(  FILTER('Critical Components', [Component Status] = "Test Complete - Failed"))
+			RETURN
+			    _rows
+		formatString: 0
+		lineageTag: 6cc8b672-dbf1-4cfa-8b78-50d38ccc1fa9
+
+	measure TotalTestPassed = COUNTROWS(  FILTER('Critical Components', [Component Status] = "Test Complete - Passed"))
+		formatString: #,0
+		lineageTag: f3bdd3e5-4451-4605-b7c5-d4c44662273f
+
+	measure 'Total Components' = COUNTROWS(  'Critical Components')
+		formatString: 0
+		lineageTag: c05a26c0-6d59-4f7c-94a0-a375321b35b2
+
+	measure 'Total Revenue' =
+			
+			VAR revenue_USD =
+			    CALCULATE (
+			        SUMX (
+			            'Critical Components',
+			            DIVIDE ( 'Critical Components'[Revenue], RELATED ( 'Currency'[exchange_rate] ), 0 )
+			        )
+			    )
+			VAR exchange_rate =
+			    SELECTEDVALUE ( 'DestinationCurrency'[exchange_rate])
+			RETURN
+			    exchange_rate * revenue_USD
+		lineageTag: 876554ef-2d2b-4df0-b05d-a85cf48b8628
+
+		formatStringDefinition = [Destination Format]
+
+		changedProperty = FormatString
+
+	measure TotalComponents = COUNTROWS('Critical Components')
+		formatString: 0
+		lineageTag: a9abca77-00ec-43f7-8651-a6d19cb86a31
+
+	measure 'Total Received' = COUNTROWS(FILTER('Critical Components', 'Critical Components'[Component Status] = "Component Received"))
+		formatString: 0
+		lineageTag: 1b3c7f31-8ac3-4a57-b55b-853027ec0125
+
+	measure 'Total Revenue Completed' = SUMX(FILTER('Critical Components', 'Critical Components'[Component Status] = "Test Complete - Passed"), 'Critical Components'[Revenue])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: bbc6e69d-4514-4cd2-846a-94167cd05e30
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Revenue Component Pending' = SUMX(FILTER('Critical Components', 'Critical Components'[Component Status] = "Component Pending"), 'Critical Components'[Revenue])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 48e3e3ca-a723-444f-a939-76c133f0eed9
+
+	measure 'Total Revenue Component Canceled' = SUMX(FILTER('Critical Components', 'Critical Components'[Component Status] = "Canceled"), 'Critical Components'[Revenue])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 40e491df-27f6-4002-8aaf-9c0f1f9032a9
+
+	measure 'Total Revenue Component Failed' = SUMX(FILTER('Critical Components', 'Critical Components'[Component Status] = "Test Complete - Failed"), 'Critical Components'[Revenue])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 817b75bc-5222-47bd-bb4f-ceea3593c458
+
+	measure 'Total Revenue Component Client Unresponsive' = SUMX(FILTER('Critical Components', 'Critical Components'[Component Status] = "Client Unresponsive"), 'Critical Components'[Revenue])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 39adad94-24f0-4fea-9080-6862a6698044
+
+	column id
+		dataType: string
+		lineageTag: d9d61ce3-2009-4fe5-89d2-597520709680
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: e8423009-4fb3-436d-bc8e-6586f5c21e05
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column certificate_id
+		dataType: string
+		lineageTag: a044c3aa-c8fb-4f26-943f-46ac5490c382
+		summarizeBy: none
+		sourceColumn: certificate_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: db45c4f4-cbe5-472b-86b2-13eeb1e8967c
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_name
+		dataType: string
+		lineageTag: bb9dd182-79f5-409f-b962-99f183e18326
+		summarizeBy: none
+		sourceColumn: component_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_type
+		dataType: string
+		lineageTag: aa30946c-b7dd-433f-afe9-a7333e976fb6
+		summarizeBy: none
+		sourceColumn: component_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_code
+		dataType: string
+		lineageTag: c1cdfc55-2eb2-4c44-b0d2-fd7ad1c6dfc0
+		summarizeBy: none
+		sourceColumn: component_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_test_completed
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d9a6e7d7-25be-40b7-88b9-1570276fc2f3
+		summarizeBy: none
+		sourceColumn: date_test_completed
+
+		variation Variation
+			isDefault
+			relationship: 383ffcf5-e9dc-4f6d-ba6f-23d6d43e7752
+			defaultHierarchy: LocalDateTable_00cd1ace-78b9-4815-a88e-46d1169c47a0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_canceled
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c4c6ea3f-7c31-4d21-9c07-7e6b8a611e63
+		summarizeBy: none
+		sourceColumn: date_canceled
+
+		variation Variation
+			isDefault
+			relationship: 0068ed3f-8b2b-4fc9-8571-d71870316fec
+			defaultHierarchy: LocalDateTable_4cfdce5e-c659-46d4-81e8-e1eeaa7ee969.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column test_status
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a6e04fb-f8e2-46bb-ac88-33506abf3e3a
+		summarizeBy: sum
+		sourceColumn: test_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_id
+		dataType: string
+		lineageTag: 0feb1d0c-0744-4317-a156-066017594f7b
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column manufacturer
+		dataType: string
+		lineageTag: bb3ba3a5-5e67-4db4-b7f0-9687abb1ad34
+		summarizeBy: none
+		sourceColumn: manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: a0341c66-c022-4c2a-881d-a95f5eb15e1d
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_text
+		dataType: string
+		lineageTag: b69420fb-329d-4a00-8ede-a886ce1576bb
+		summarizeBy: none
+		sourceColumn: quantity_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_components_received
+		dataType: int64
+		formatString: 0
+		lineageTag: 4807af30-bce7-4e46-9408-9f570559a32a
+		summarizeBy: sum
+		sourceColumn: total_components_received
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualWeekDaysCreatedToReceived = IF('Critical Components'[Date Received]>= 'Critical Components'[Date Created], DATEDIFF('Critical Components'[Date Created], 'Critical Components'[Date Received],DAY) - (DATEDIFF('Critical Components'[Date Created], 'Critical Components'[Date Received],WEEK) * 2))
+		formatString: 0
+		lineageTag: a5276428-68a2-4d90-a053-d59cea63829d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column ActualWeekDaysReceivedToCompleted = IF('Critical Components'[date_test_completed]>= 'Critical Components'[Date Received], DATEDIFF('Critical Components'[Date Received], 'Critical Components'[date_test_completed],DAY) - (DATEDIFF('Critical Components'[Date Received], 'Critical Components'[date_test_completed],WEEK) * 2))
+		formatString: #,0
+		lineageTag: 46812c08-814a-400e-b58a-e5dc6568977b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_selection_id
+		dataType: string
+		lineageTag: 025e922b-d125-4fb8-a930-0c1355641cd7
+		summarizeBy: none
+		sourceColumn: component_selection_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_test_location_id
+		dataType: string
+		lineageTag: 948f88d5-d01a-4b5c-b63d-5676ef384107
+		summarizeBy: none
+		sourceColumn: component_test_location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_state_id
+		dataType: string
+		lineageTag: 5893fb2d-56f7-4d52-84f5-522273ade2bd
+		summarizeBy: none
+		sourceColumn: component_state_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_model_tested
+		dataType: string
+		lineageTag: bc557de5-70bb-465e-9155-5e6b2b5c077c
+		summarizeBy: none
+		sourceColumn: actual_model_tested
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Received'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4698a8b4-ad72-4d6d-a5b0-f2932f91c42a
+		summarizeBy: none
+		sourceColumn: Date Received
+
+		variation Variation
+			isDefault
+			relationship: 57b7cc80-e88d-4229-a256-df6185372486
+			defaultHierarchy: LocalDateTable_86cea8d1-30b6-4704-b9c5-4ae637a4486d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Revenue
+		dataType: double
+		lineageTag: 5d2e5a05-20f5-4e6b-9a09-815f05ff06b6
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Selection Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 55dc123f-fdf7-4c79-af64-9695b5a2d580
+		summarizeBy: sum
+		sourceColumn: Selection Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Testing Location'
+		dataType: string
+		lineageTag: 98148769-0c16-44c3-81ee-1bd9351ccbf3
+		summarizeBy: none
+		sourceColumn: Testing Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Component Status'
+		dataType: string
+		lineageTag: 2a91d7b7-3123-4ca2-8473-94673298b264
+		summarizeBy: none
+		sourceColumn: Component Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Created'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 018b5ec1-f800-49c4-9792-03b955ec2b9a
+		summarizeBy: none
+		sourceColumn: Date Created
+
+		variation Variation
+			isDefault
+			relationship: 4b2e8663-692c-4c88-9100-06b81c20e8a9
+			defaultHierarchy: LocalDateTable_33102eea-90f5-461d-92c4-863f93edbd8a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column event_name
+		dataType: string
+		lineageTag: 717ee6b2-e7e6-4e6c-8f82-ae9c7a05c8f2
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column processed_by_username
+		dataType: string
+		lineageTag: 64c06287-8d58-4326-8686-d6ba8146d46a
+		summarizeBy: none
+		sourceColumn: processed_by_username
+
+		annotation SummarizationSetBy = Automatic
+
+	column comments
+		dataType: string
+		lineageTag: 84776b28-0d85-4bf6-933e-74be6f77b421
+		summarizeBy: none
+		sourceColumn: comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason
+		dataType: string
+		lineageTag: ee11223b-32e6-4a5d-ad26-f578e1ff6036
+		summarizeBy: none
+		sourceColumn: reason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Critical Components-6d79f366-25cd-4e69-8960-311427edede8' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Component-DF")]}[Data],
+				    ComponentSummary =Dataflow {[entity="componentSummary"]}[Data],
+				    #"Changed Type1" = Table.TransformColumnTypes(ComponentSummary,{{"date_received", type datetime}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Changed Type1",{{"date_received", type date}, {"date_test_completed", type datetime}}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Changed Type2",{{"date_test_completed", type date}, {"date_canceled", type datetime}}),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Changed Type3",{{"date_canceled", type date}, {"amount_fee", type number}, {"quantity", Int64.Type}, {"quantity_text", type text}}),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Changed Type4", {{"quantity_text", null}}),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Replaced Errors",{{"date_canceled", type datetimezone}}),
+				    #"Changed Type6" = Table.TransformColumnTypes(#"Changed Type5",{{"date_canceled", type date}}),
+				    #"Replaced Errors1" = Table.ReplaceErrorValues(#"Changed Type6", {{"date_canceled", null}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Replaced Errors1",{{"component_state_name", "Component Status"}, {"selection_year", "Selection Year"}, {"component_test_location_name", "Testing Location"}}),
+				    #"Changed Type7" = Table.TransformColumnTypes(#"Renamed Columns",{{"date_created", type datetime}}),
+				    #"Changed Type8" = Table.TransformColumnTypes(#"Changed Type7",{{"date_created", type date}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type8",{{"date_received", "Date Received"}, {"date_created", "Date Created"}, {"amount_fee", "Revenue"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns1",{"currency_iso_code"}),
+				    #"Fixed Date Received" = Table.ReplaceValue(#"Removed Columns" ,each [Date Received], each  if [Date Received] < [Date Created] then [Date Created] else [Date Received],Replacer.ReplaceValue,{"Date Received"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Fixed Date Received",{{"Date Received", type date}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"id"}, critical_component_log, {"critical_component_id"}, "critical_component_log", JoinKind.LeftOuter),
+				    #"Expanded critical_component_log" = Table.ExpandTableColumn(#"Merged Queries", "critical_component_log", {"event_name", "processed_by_username", "comments", "reason"}, {"event_name", "processed_by_username", "comments", "reason"})
+				in
+				    #"Expanded critical_component_log"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

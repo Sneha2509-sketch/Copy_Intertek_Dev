@@ -1,0 +1,51 @@
+table 'Total Certificate Events By'
+	lineageTag: 0c1dc65b-4e47-410a-b8d4-f29a6204ff43
+
+	column 'Total Certificate Events By'
+		lineageTag: a583cac6-4567-49cc-8cf2-0f70d7789fff
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Total Certificate Events By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Total Certificate Events By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Certificate Events By Fields'
+		isHidden
+		lineageTag: 587e6b39-9950-4f92-be59-ec04a2865962
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Total Certificate Events By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Certificate Events By Order'
+		isHidden
+		formatString: 0
+		lineageTag: 7e8fa0a0-9362-40c1-9482-7e26dc94da6b
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Total Certificate Events By' = calculated
+		mode: import
+		source =
+				{
+				    ("Approved", NAMEOF('certificate_review_audit'[Total Certificate Events (Certification Review Approved)]), 0),
+				    ("Created", NAMEOF('certificate_review_audit'[Total Certificate Events (Certification Review Created)]), 1),
+				    ("Resumed", NAMEOF('certificate_review_audit'[Total Certificate Events (Certification Review Resumed)]), 2),
+				    ("Rejected", NAMEOF('certificate_review_audit'[Total Certificate Events (Certification Reviews Rejected)]), 3),
+				    ("InProcess", NAMEOF('certificate_review_audit'[Total Certificate Events (InProcess)]), 4)
+				}
+
+	annotation PBI_Id = 92ef12aa91804dadb31208221ee71b7c
+

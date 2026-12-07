@@ -1,0 +1,98 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "Quote_Request_DF",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "7c2d9ebd-9713-405c-95e3-a619e4c02358",
+  "queriesMetadata": {
+    "DBName": {
+      "queryId": "7bd21d11-858a-41be-8378-830d48f01057",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "QuoteRequestsDFLastUpdate": {
+      "queryId": "b695f301-9ce2-4d1e-9a48-68ef8c60803e",
+      "queryName": "QuoteRequestsDFLastUpdate"
+    },
+    "Quote_Request_DF_DBName": {
+      "queryId": "4d43b573-7865-47ed-936d-c9d4c4694f7d",
+      "queryName": "Quote_Request_DF_DBName"
+    },
+    "Quote_Request_DF_Version": {
+      "queryId": "e9efc8b8-e13d-4dc8-9e6e-fdbdeb0e8799",
+      "queryName": "Quote_Request_DF_Version"
+    },
+    "Version": {
+      "queryId": "3d783600-a696-4df9-9a43-a26157536d0a",
+      "queryName": "Version",
+      "loadEnabled": false
+    },
+    "billing_activities": {
+      "queryId": "e9f4116a-8f86-4d04-8df6-cdcd23a1dd55",
+      "queryName": "billing_activities"
+    },
+    "estimate": {
+      "queryId": "8df99d72-c22c-4951-b581-f59e865ff70b",
+      "queryName": "estimate"
+    },
+    "estimate_deliverable": {
+      "queryId": "20dde51f-5ba3-45c5-afcb-1ce1ad0ea901",
+      "queryName": "estimate_deliverable"
+    },
+    "estimate_standard": {
+      "queryId": "0acdc40e-7db8-43df-8a18-57a56b3cb760",
+      "queryName": "estimate_standard"
+    },
+    "estimate_task": {
+      "queryId": "bb37a159-08ac-4d49-8a2c-ede5e05f7d29",
+      "queryName": "estimate_task"
+    },
+    "estimate_type": {
+      "queryId": "4f2fb410-bbc7-4363-b152-997e173e2922",
+      "queryName": "estimate_type"
+    },
+    "quote_request": {
+      "queryId": "327a0a4a-fa5c-41e9-a946-140697345898",
+      "queryName": "quote_request"
+    },
+    "quote_request_type": {
+      "queryId": "452ade2f-994d-4ed7-8d18-d2291b38e107",
+      "queryName": "quote_request_type"
+    },
+    "request_priority": {
+      "queryId": "89d0ea9b-f745-4f1f-a511-32598b735330",
+      "queryName": "request_priority"
+    },
+    "request_service_deliverable_instance": {
+      "queryId": "306ecdc1-56d0-46e8-a34e-f7461de807a9",
+      "queryName": "request_service_deliverable_instance"
+    },
+    "request_service_type_instance": {
+      "queryId": "5ab90f3a-a444-442f-a37c-697b2e9954ba",
+      "queryName": "request_service_type_instance"
+    },
+    "service_deliverable": {
+      "queryId": "1844bcc0-029e-479d-94b6-4eefa018782b",
+      "queryName": "service_deliverable"
+    },
+    "trutesta_rfqs service_type": {
+      "queryId": "d126d65e-2ff0-4721-8ea6-fb555a9e5c71",
+      "queryName": "trutesta_rfqs service_type"
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"c15722a0-5385-4163-9253-41d246b402c1\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"7c2d9ebd-9713-405c-95e3-a619e4c02358\",\"DatasourceId\":\"ecaa5d8e-8d7d-4a24-a14b-36bebdd0a573\"}"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+table tenant_application
+	lineageTag: 736894c6-7b75-45e5-99fe-32bad11f4433
+
+	column id
+		dataType: string
+		lineageTag: 066503e6-c0c6-4983-b334-9afd8ac3fe44
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: f0912e41-74e1-40fd-86c9-67eff229c488
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column application_id
+		dataType: string
+		lineageTag: 41d92cd0-4cca-436a-8d35-78553502e31d
+		summarizeBy: none
+		sourceColumn: application_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sso_client_id
+		dataType: string
+		lineageTag: dc0638f4-aa6e-4864-aff5-52ae2c9db180
+		summarizeBy: none
+		sourceColumn: sso_client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d2a7811-a41e-45ea-be66-0c0c62f16587
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_provisioned
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6934fa2b-dc61-43ad-b5fd-ea58ffe25451
+		summarizeBy: none
+		sourceColumn: date_provisioned
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f9c2410a-8b9b-464a-b946-438066000bd7
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 51c19dbc-a93c-4007-a12e-c2456626a866
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: caa54edf-3ef7-47fd-8ee6-90308da3cc9a
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 741af103-2293-4a10-a986-0b386a779e43
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column auto_provision
+		dataType: int64
+		formatString: 0
+		lineageTag: d21ebdce-90c8-4e86-b39d-6ffde639af64
+		summarizeBy: none
+		sourceColumn: auto_provision
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tenant_application = m
+		mode: import
+		source =
+				let
+				Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow= Workspace{[dataflowId=getDataflowUUID("Tenant_DF")]}[Data],
+				    tenant_application_ = Dataflow{[entity="tenant_application",version=""]}[Data]
+				in
+				    tenant_application_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,58 @@
+table 'Engineer_Resource Type'
+	lineageTag: 41e5edd4-a786-492d-ad7f-3fdb60005b77
+
+	column id
+		lineageTag: b4ffe44b-8337-4e91-abc3-e8e803acbf1c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer_ResourceType[id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		lineageTag: a7783ae3-f78b-4f2f-9d2d-ab694f235989
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer_ResourceType[tenant_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Type'
+		lineageTag: 490b56a3-3f85-4daf-a956-4b6c5dcc6782
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer_ResourceType[Resource Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		lineageTag: 8f711efb-64f2-4c02-af5f-c97bf4d5f3ba
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer_ResourceType[description]
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		formatString: 0
+		lineageTag: a0b2d23d-147b-49da-8bc6-ebaa09532017
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer_ResourceType[status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		lineageTag: aa17564e-6d4e-4759-b7bb-2b852011ece9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer_ResourceType[business_code]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Engineer_Resource Type' = calculated
+		mode: import
+		source = 'Reviewer_ResourceType'
+
+	annotation PBI_Id = 83207e32c53c422aba780f084acc86e5
+

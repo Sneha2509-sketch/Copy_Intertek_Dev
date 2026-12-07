@@ -1,0 +1,39 @@
+relationship 76bb8d96-ea16-d1bd-18f5-06b5e3576f57
+	crossFilteringBehavior: bothDirections
+	fromColumn: tenant_user_log.tenant_user_id
+	toColumn: tenant_user.id
+
+relationship c30378bc-6ae4-a120-a731-3d8066af7a5d
+	crossFilteringBehavior: bothDirections
+	fromColumn: tenant_user.organization_id
+	toColumn: organization.id
+
+relationship 56cb6f90-1294-b8d5-dc86-ad106f065c61
+	crossFilteringBehavior: bothDirections
+	fromColumn: organization.site_id
+	toColumn: site.id
+
+relationship AutoDetected_d4ff27b2-3ce4-49c2-8284-0b492f1f8f41
+	fromColumn: tenant_user_application.tenant_user_id
+	toColumn: tenant_user.id
+
+relationship AutoDetected_8264e56d-8746-423b-b3c6-dcfbf0cc62fb
+	crossFilteringBehavior: bothDirections
+	fromColumn: tenant_user_application.tenant_application_id
+	toColumn: tenant_application.id
+
+relationship 27ce1aa3-37e5-ce95-66c4-0c9ddfb6d004
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: tenant_application.application_id
+	toColumn: application.id
+
+relationship 58c631c0-8070-77a4-7611-6f730e5c49c7
+	isActive: false
+	fromColumn: tenant_user.date_created
+	toColumn: Calendar.Date
+
+relationship 435c51a6-edbf-679b-4f5c-2a1dcbd56b45
+	fromColumn: tenant_user_log.date_created
+	toColumn: Calendar.Date
+

@@ -1,0 +1,63 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "Customer_DF",
+  "queryGroups": [],
+  "documentLocale": "en-GB",
+  "gatewayObjectId": "7c2d9ebd-9713-405c-95e3-a619e4c02358",
+  "queriesMetadata": {
+    "Customer_DF_DBName": {
+      "queryId": "608d9a41-b894-4ab5-b559-2671603a1c0a",
+      "queryName": "Customer_DF_DBName"
+    },
+    "Customer_DF_Version": {
+      "queryId": "c1539505-1bad-46f6-8c28-28dcefffdd6d",
+      "queryName": "Customer_DF_Version"
+    },
+    "DBName": {
+      "queryId": "17e594d4-187d-4538-82b4-091066f1e1ca",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "Version": {
+      "queryId": "c5287b45-0d2f-495e-9347-084aea9585e6",
+      "queryName": "Version",
+      "loadEnabled": false
+    },
+    "country": {
+      "queryId": "f57fce2c-037a-4db9-98ec-0f4b03eba998",
+      "queryName": "country"
+    },
+    "customer": {
+      "queryId": "826b1f87-5409-4f45-baf5-9a05596b9e0f",
+      "queryName": "customer"
+    },
+    "customer_DF_lastupdated": {
+      "queryId": "9b13971b-ba90-422f-b752-c8a7ead75c8f",
+      "queryName": "customer_DF_lastupdated"
+    },
+    "finance_system": {
+      "queryId": "e0a857e8-f0b4-4db8-811a-26e75f9d9963",
+      "queryName": "finance_system"
+    },
+    "portal_sub_account": {
+      "queryId": "4922d07b-a890-44bc-82eb-62cd485eb124",
+      "queryName": "portal_sub_account"
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"c15722a0-5385-4163-9253-41d246b402c1\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"7c2d9ebd-9713-405c-95e3-a619e4c02358\",\"DatasourceId\":\"ecaa5d8e-8d7d-4a24-a14b-36bebdd0a573\"}"
+    }
+  ],
+  "allowNativeQueries": false
+}

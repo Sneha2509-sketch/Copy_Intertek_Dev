@@ -1,0 +1,320 @@
+table deliverable_type
+	lineageTag: 263cb2aa-d87c-46a8-9318-780d5084b212
+
+	column id
+		dataType: string
+		lineageTag: b9669df7-c068-48d6-a112-98f4ad222739
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: d6204461-8ab8-44b1-b9e7-3782dbbb295a
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deliverable Type'
+		dataType: string
+		lineageTag: 39784fba-1692-49a3-9cc0-19dc7964fdf2
+		summarizeBy: none
+		sourceColumn: Deliverable Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 4bab01fe-ebd5-4ef4-8be1-9e2e3632e3a3
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 92dfad66-07b9-404d-bff8-cc0626d1b43a
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: b0f32e69-eba6-4d01-9518-2af523ba2a83
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 56d9b56f-ef27-4c6f-9fe4-3b25482639a3
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: aacd0a16-ba8c-454b-8dd2-95580884cb15
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1e219bdb-efd9-4cbc-8f59-98e4c6fb6bf0
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 8aa76701-0605-4275-b763-070c1f69471f
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_category
+		dataType: string
+		lineageTag: cc7a61be-b71e-4e99-b992-eea019cd1ab7
+		summarizeBy: none
+		sourceColumn: deliverable_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_tags
+		dataType: int64
+		formatString: 0
+		lineageTag: 7807f746-7a0b-4f6e-b780-1bebe98da5a4
+		summarizeBy: none
+		sourceColumn: requires_tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column can_be_revised
+		dataType: int64
+		formatString: 0
+		lineageTag: 533fa534-45bb-44d8-8d66-9e860560731f
+		summarizeBy: none
+		sourceColumn: can_be_revised
+
+		annotation SummarizationSetBy = Automatic
+
+	column expire_duration
+		dataType: string
+		lineageTag: e595bb15-1008-478d-9c21-48acb9f3ceb0
+		summarizeBy: none
+		sourceColumn: expire_duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column approval_review_workflow_id
+		dataType: string
+		lineageTag: fefbe002-5eb5-4f08-afe1-03da7ddbbf8c
+		summarizeBy: none
+		sourceColumn: approval_review_workflow_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column approval_review_workflow_revision_id
+		dataType: string
+		lineageTag: 59eb0fae-ed4f-4c89-baf1-56314d214d1b
+		summarizeBy: none
+		sourceColumn: approval_review_workflow_revision_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supports_approval_workflow
+		dataType: int64
+		formatString: 0
+		lineageTag: 0df00c78-304c-4c6e-ac09-2db93957044f
+		summarizeBy: none
+		sourceColumn: supports_approval_workflow
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_name_case
+		dataType: string
+		lineageTag: 0c5ea8aa-13d4-4fb5-806c-fc532f849b15
+		summarizeBy: none
+		sourceColumn: deliverable_name_case
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_name_reg_ex
+		dataType: string
+		lineageTag: bf5e98b2-7065-41bd-ade4-414be43b55a3
+		summarizeBy: none
+		sourceColumn: deliverable_name_reg_ex
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_placeholder_template_group_id
+		dataType: string
+		lineageTag: 4af6585f-7172-4635-b0b2-6ad44ba3a189
+		summarizeBy: none
+		sourceColumn: document_placeholder_template_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column template_library_id
+		dataType: string
+		lineageTag: 62744f69-00a4-4728-9214-98a4df853106
+		summarizeBy: none
+		sourceColumn: template_library_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column template_tag_id
+		dataType: string
+		lineageTag: 5e00df3e-876b-4dab-8033-9e8c48700a2a
+		summarizeBy: none
+		sourceColumn: template_tag_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column template_id
+		dataType: string
+		lineageTag: 758990fd-51e2-4f1a-b651-f2e91c9e4229
+		summarizeBy: none
+		sourceColumn: template_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column checklist_id
+		dataType: string
+		lineageTag: 79d973aa-2bbb-4c50-8a80-2d295aa4a0a9
+		summarizeBy: none
+		sourceColumn: checklist_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_expiration_policy_id
+		dataType: string
+		lineageTag: d989417c-2894-4b1d-8b23-9ed3bc33475a
+		summarizeBy: none
+		sourceColumn: deliverable_expiration_policy_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_upload_policy_id
+		dataType: string
+		lineageTag: d360951e-34d2-45cc-bb31-0277403e0cdc
+		summarizeBy: none
+		sourceColumn: document_upload_policy_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column revision_rule_id
+		dataType: string
+		lineageTag: 75d9cabf-c594-42f5-be3c-c7812f1ead07
+		summarizeBy: none
+		sourceColumn: revision_rule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_type_certification
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a109649-ebee-40f9-ac80-62e4a759d326
+		summarizeBy: none
+		sourceColumn: is_type_certification
+
+		annotation SummarizationSetBy = Automatic
+
+	column surveillance_policy_id
+		dataType: string
+		lineageTag: f88be312-e841-44d3-8e32-e170b166a44c
+		summarizeBy: none
+		sourceColumn: surveillance_policy_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column report_revision_form_id
+		dataType: string
+		lineageTag: 4f6c0c41-800f-4f7e-945f-c7b513bbd6a6
+		summarizeBy: none
+		sourceColumn: report_revision_form_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column audit_entity_component_scheme_id
+		dataType: string
+		lineageTag: 290d436b-dc41-4c45-8ccd-dc36a652c041
+		summarizeBy: none
+		sourceColumn: audit_entity_component_scheme_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supports_internal_audits
+		dataType: int64
+		formatString: 0
+		lineageTag: d207a829-1756-4535-a331-12c07ab18cbe
+		summarizeBy: none
+		sourceColumn: supports_internal_audits
+
+		annotation SummarizationSetBy = Automatic
+
+	column supports_external_audits
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b85982d-150f-4e98-a537-33cc75360e5b
+		summarizeBy: none
+		sourceColumn: supports_external_audits
+
+		annotation SummarizationSetBy = Automatic
+
+	column allow_report_metadata_integration
+		dataType: int64
+		formatString: 0
+		lineageTag: a7bf882c-7df2-4277-901b-0cc1166c6ed9
+		summarizeBy: none
+		sourceColumn: allow_report_metadata_integration
+
+		annotation SummarizationSetBy = Automatic
+
+	column supports_product_ratings
+		dataType: int64
+		formatString: 0
+		lineageTag: 75a8f4f2-2bed-466e-a3f2-bd34e5e1781a
+		summarizeBy: none
+		sourceColumn: supports_product_ratings
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_rating_set_id
+		dataType: string
+		lineageTag: 54514c81-5996-45b9-af5c-df1a21fae75a
+		summarizeBy: none
+		sourceColumn: product_rating_set_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition deliverable_type = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Deliverables_DF")]}[Data],
+				    deliverable_type = Dataflow{[entity="deliverable_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(deliverable_type,{{"name_text", "Deliverable Type"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

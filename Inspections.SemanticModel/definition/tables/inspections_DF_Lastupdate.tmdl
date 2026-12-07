@@ -1,0 +1,29 @@
+table inspections_DF_Lastupdate
+	lineageTag: 4bb583ab-6eca-458f-bb2f-fcc88aa783ee
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a8eb05e2-1bd4-40b9-872f-a7de44776e56
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition inspections_DF_Lastupdate-bb33bd27-669b-433c-80ae-71a91d300c9c = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Inspections_DF")]}[Data],
+				    InspectionsDFLastupdate =Dataflow {[entity="inspections_DF_Lastupdate"]}[Data]
+				in
+				    InspectionsDFLastupdate
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

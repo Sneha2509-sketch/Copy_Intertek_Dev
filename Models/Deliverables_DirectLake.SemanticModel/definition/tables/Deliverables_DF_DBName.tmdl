@@ -1,0 +1,23 @@
+table Deliverables_DF_DBName
+	lineageTag: d7768a41-d8e6-42d3-a6a3-731774baa46c
+	sourceLineageTag: [dbo].[Deliverables_DF_DBName]
+
+	column DBName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c95c08ec-0cb8-404d-a63f-4ec6448d5046
+		sourceLineageTag: DBName
+		summarizeBy: none
+		sourceColumn: DBName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Deliverables_DF_DBName = entity
+		mode: directLake
+		source
+			entityName: Deliverables_DF_DBName
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

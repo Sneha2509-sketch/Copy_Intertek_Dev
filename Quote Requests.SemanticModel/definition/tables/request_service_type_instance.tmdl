@@ -1,0 +1,36 @@
+table request_service_type_instance
+	lineageTag: ea06759a-5f37-433a-b188-94fa8a1e6294
+
+	column quote_request_id
+		dataType: string
+		lineageTag: 88f21dae-f316-419c-a437-a519639d4c3a
+		summarizeBy: none
+		sourceColumn: quote_request_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_type_id
+		dataType: string
+		lineageTag: f554bdc9-bab8-4e50-a240-fefb9855433a
+		summarizeBy: none
+		sourceColumn: service_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition request_service_type_instance-fb1e1914-6ccd-4163-963d-daa5e65c54f2 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Quote_Request_DF")]}[Data],
+				    RequestServiceTypeInstance =Dataflow {[entity="request_service_type_instance"]}[Data]
+				in
+				    RequestServiceTypeInstance
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

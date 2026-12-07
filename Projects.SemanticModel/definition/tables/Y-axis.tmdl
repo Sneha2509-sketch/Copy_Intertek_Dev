@@ -1,0 +1,53 @@
+table Y-axis
+	lineageTag: 0199cb34-ac23-4f66-a4c7-708567fa65f3
+
+	column Y-axis
+		lineageTag: 69e38098-4050-4e9c-9469-ab885fa8388f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Y-axis Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Y-axis Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Y-axis Fields'
+		isHidden
+		lineageTag: d4560224-8564-447d-84bc-5c559f214c52
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Y-axis Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Y-axis Order'
+		isHidden
+		formatString: 0
+		lineageTag: 5d0409dc-dee1-4332-a79d-a9e934d6ab88
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Y-axis = calculated
+		mode: import
+		source =
+				{
+				    ("Organization", NAMEOF('organization'[Organization]), 2),
+				    ("Deliverable Type", NAMEOF('deliverable_type'[Deliverable Type]), 1),
+				    ("Project Number", NAMEOF('project'[project_number]), 3),
+				    ("Reference Source", NAMEOF('project'[Reference Source]),5 ),
+				    ("State", NAMEOF('Project States'[State]), 6),
+				    ("Customer", NAMEOF('project'[customer_display_name]), 0),
+				    ("Project Type",NAMEOF('project_type'[Project Type]),4)
+				}
+
+	annotation PBI_Id = e7491936b1d445d0a60215b405fc8d45
+

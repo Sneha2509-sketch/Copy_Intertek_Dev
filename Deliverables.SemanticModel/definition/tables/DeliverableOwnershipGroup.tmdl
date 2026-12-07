@@ -1,0 +1,45 @@
+table DeliverableOwnershipGroup
+	lineageTag: a27b6bc6-ca3b-4be9-85e6-a8fe3677a8b5
+
+	measure 'Total Reports by Ownership Group' = COUNTROWS(DeliverableOwnershipGroup)
+		formatString: 0
+		lineageTag: 179948da-0e95-4448-acbb-ed5f34469776
+
+	measure '% Managed by Ownership Group' = Divide([Total Reports by Ownership Group],[Total Reports by User],0)
+		lineageTag: f6e1ef72-12ee-478d-88f9-f347ffe18c93
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deliverable_id
+		dataType: string
+		lineageTag: b45a5211-07a4-45c6-8e03-79bea30c28af
+		summarizeBy: none
+		sourceColumn: deliverable_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownership_group_id
+		dataType: string
+		lineageTag: 5696819c-6a92-4c51-8eb4-e24b3da870e1
+		summarizeBy: none
+		sourceColumn: ownership_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DeliverableOwnershipGroup = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Deliverables_DF")]}[Data],
+				    DeliverableOwnershipGroup =Dataflow {[entity="DeliverableOwnershipGroup"]}[Data]
+				in
+				    DeliverableOwnershipGroup
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

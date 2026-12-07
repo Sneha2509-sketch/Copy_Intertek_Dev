@@ -1,0 +1,51 @@
+table Calendar
+	lineageTag: af31eb26-42ea-4e96-89a6-dafe6cb5dfb7
+
+	column Date
+		formatString: General Date
+		lineageTag: 87369f26-d065-424b-a6af-e75cde763211
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = FORMAT('Calendar'[Date],"YYYY")
+		lineageTag: b05e4d93-e1ae-445a-a902-1140d05ab34b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT('Calendar'[Date],"MMMM")
+		lineageTag: c7aad73f-39f3-424e-9bc9-628e208ccb6c
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = DAY('Calendar'[Date])
+		formatString: 0
+		lineageTag: 359ee759-e693-4059-bc75-f000f1c0b8f6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = Month('Calendar'[Date])
+		formatString: 0
+		lineageTag: ac1ca0a4-102b-4324-9800-9e62aa370dd4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				VAR startDate=CALCULATE(MIN(schedule[date_created]))
+				VAR endDate=CALCULATE(Max(schedule[date_created]))
+				VAR startingCal = CALENDAR(startDate, endDate)
+				RETURN
+				startingCal
+
+	annotation PBI_Id = e94e9054017240c69d0f068a08cafacd
+

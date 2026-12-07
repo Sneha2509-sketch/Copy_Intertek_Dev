@@ -1,0 +1,77 @@
+table tenant_user_application
+	lineageTag: 2078d872-04cd-4f0e-ba1c-ea2034a54f06
+
+	column id
+		dataType: string
+		lineageTag: 037762e9-c4a6-4c85-83ba-29009707abad
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_user_id
+		dataType: string
+		lineageTag: f7a4857a-4f8c-45ae-a72c-6b74261ebee3
+		summarizeBy: none
+		sourceColumn: tenant_user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_application_id
+		dataType: string
+		lineageTag: 7dc204c9-da76-43ef-bc56-985de5dbd098
+		summarizeBy: none
+		sourceColumn: tenant_application_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1303fd90-3d5a-4cda-9c9a-f3d33e8949a3
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 66043dd9-7fcd-424d-948a-58737504b163
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 822567fa-4b82-43b1-9891-0ddf9c9ec259
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 1ad5dbef-e34b-407e-86a0-4fbaec2cf9c0
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tenant_user_application = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow= Workspace{[dataflowId=getDataflowUUID("Tenant_DF")]}[Data],
+				    tenant_user_application_ = Dataflow{[entity="tenant_user_application",version=""]}[Data]
+				in
+				    tenant_user_application_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,103 @@
+table ownership_group
+	lineageTag: fa598a1c-9019-48e5-8f3f-05ee97647581
+
+	column id
+		dataType: string
+		lineageTag: 5881c2f1-9aa1-4fb6-91e9-25c55651022f
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: e60b19e1-e6a0-41a2-bb70-47d8cd1d413e
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: ff476074-1a86-49b6-9154-e46b04ffd87d
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 0d925ce2-ee7e-4d4f-a79d-ba4a4f001696
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: cdb71141-ae4c-4feb-94c9-ed23a5ce45ff
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: c7c12ec7-bc3f-4d33-b904-9efd4594c0f5
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0884d10d-4441-42a5-af25-d59d648eddf7
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 56107377-c9ff-4bd1-a2ed-da912ed4e011
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 73f70fa1-1f75-45a0-a484-c3ff05c373dd
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 12818504-720e-4c8c-86b4-7a54fce096c9
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ownership_group = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Deliverables_DF")]}[Data],
+				    ownership_group_ = Dataflow{[entity="ownership_group",version=""]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(ownership_group_,{{"name_text", "Owner"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,57 @@
+table Product_Details
+	lineageTag: a5e4ab9e-720d-41a0-b867-1daed32cfc12
+
+	column Product_Details
+		lineageTag: 044f6e1d-f50e-4a84-a913-413893b42799
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Product_Details Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Product_Details Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product_Details Fields'
+		isHidden
+		lineageTag: 371991f5-3ee4-495b-a51c-e8f442764f91
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Product_Details Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product_Details Order'
+		isHidden
+		formatString: 0
+		lineageTag: da28b782-555d-4806-bad8-b178449844d9
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Product_Details = calculated
+		mode: import
+		source =
+				{
+				    ("Applicant Address", NAMEOF('cdr_section_2'[applicant_address]), 0),
+				    ("Applicant Country", NAMEOF('cdr_section_2'[applicant_country]), 1),
+				    ("Applicant Name", NAMEOF('cdr_section_2'[applicant_name]), 2),
+				    ("Brands", NAMEOF('cdr_section_2'[brands]), 3),
+				    ("Description",NAMEOF('cdr_section_2'[description]),4),
+				    ("Models", NAMEOF('cdr_section_2'[models]), 5),
+				    ("Product", NAMEOF('cdr_section_2'[product]), 6),
+				    ("Category", NAMEOF('CDR_ProductCategoryMap'[Category]), 7),
+				    ("SubCategory", NAMEOF('CDR_ProductCategoryMap'[SubCategory]), 8),
+				    ("Probability Group",NAMEOF('CDR_ProductCategoryMap'[ProbabilityGroup]),10),
+				    ("Report Number",NAMEOF('cdr_section_2'[revision_name]),0)
+				}
+
+	annotation PBI_Id = 10aadf5b3fd34b188160eba33f089647
+

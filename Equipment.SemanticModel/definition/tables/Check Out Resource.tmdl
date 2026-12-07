@@ -1,0 +1,46 @@
+/// This is a reference to the Resource table.
+table 'Check Out Resource'
+	lineageTag: c3e9f6d7-2807-47ff-b195-3092d6ba103b
+
+	column 'Checked Out By'
+		dataType: string
+		lineageTag: 00ab9abb-1aad-4174-b85a-47de132674c3
+		summarizeBy: none
+		sourceColumn: Checked Out By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: f2f0437d-6f90-4fbf-a1f0-0addf07fe36e
+		summarizeBy: none
+		sourceColumn: email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Check Out Resource' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    Resource =Dataflow {[entity="resource"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(Resource,{"resource_name", "email"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"resource_name", "Checked Out By"}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Renamed Columns",{{"email", Text.Trim, type text}}),
+				    #"Lowercased Text" = Table.TransformColumns(#"Trimmed Text",{{"email", Text.Lower, type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Lowercased Text", {"email"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

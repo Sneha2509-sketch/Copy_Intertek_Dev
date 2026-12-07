@@ -1,0 +1,133 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY22SU11",
+      "reportVersionAtImport": {
+        "visual": "1.8.77",
+        "report": "2.0.77",
+        "page": "1.3.77"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Excel2389400757675757.png",
+          "path": "Excel2389400757675757.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient025861654123610966.png",
+          "path": "LightGreyGradient025861654123610966.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient11522284178771947.png",
+          "path": "LightGreyGradient11522284178771947.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient3035260870028691.png",
+          "path": "LightGreyGradient3035260870028691.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient5412083108113057.png",
+          "path": "LightGreyGradient5412083108113057.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient6533485986606391.png",
+          "path": "LightGreyGradient6533485986606391.png",
+          "type": "Image"
+        },
+        {
+          "name": "New-ezgif.com-video-to-gif-con154216413736183.gif",
+          "path": "New-ezgif.com-video-to-gif-con154216413736183.gif",
+          "type": "Image"
+        },
+        {
+          "name": "New-ezgif.com-video-to-gif-con8663917982185245.gif",
+          "path": "New-ezgif.com-video-to-gif-con8663917982185245.gif",
+          "type": "Image"
+        },
+        {
+          "name": "Recording2025-08-18151025-ezgi42464859756754714.gif",
+          "path": "Recording2025-08-18151025-ezgi42464859756754714.gif",
+          "type": "Image"
+        },
+        {
+          "name": "TruTesta_logo43737862062888044.png",
+          "path": "TruTesta_logo43737862062888044.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY22SU11",
+          "path": "BaseThemes/CY22SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "pagesPosition": "Bottom",
+    "useDefaultAggregateDisplayName": true
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  }
+}

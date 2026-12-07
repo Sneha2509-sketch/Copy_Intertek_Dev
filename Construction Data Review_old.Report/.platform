@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Construction Data Review_old"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8cbbe01a-026c-4c45-9b2d-80bb7fec8f40"
+  }
+}

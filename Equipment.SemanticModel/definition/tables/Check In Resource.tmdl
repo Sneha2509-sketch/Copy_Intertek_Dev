@@ -1,0 +1,38 @@
+/// It is a reference table created from check out resource table
+table 'Check In Resource'
+	lineageTag: af9a0837-08fa-4f9b-9ff6-cce061a9e5a8
+
+	column email
+		dataType: string
+		lineageTag: 67e3a9dc-73ff-4be9-a122-d9a81377fd2c
+		summarizeBy: none
+		sourceColumn: email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Checked In By'
+		dataType: string
+		lineageTag: 120434f8-72e2-4715-8c2e-d8f5dd1d7c97
+		summarizeBy: none
+		sourceColumn: Checked In By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Check In Resource' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = #"Check Out Resource",
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"Checked Out By", "Checked In By"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

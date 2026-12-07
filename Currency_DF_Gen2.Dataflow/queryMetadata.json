@@ -1,0 +1,50 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "Currency_DF",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "7c2d9ebd-9713-405c-95e3-a619e4c02358",
+  "queriesMetadata": {
+    "Currency": {
+      "queryId": "d7d37249-bf87-489e-bfaa-06906bfa53e1",
+      "queryName": "Currency"
+    },
+    "CurrencyDFLastUpdated": {
+      "queryId": "8b4101e5-1d3c-4839-a1e1-a809b96084f9",
+      "queryName": "CurrencyDFLastUpdated"
+    },
+    "Currency_DF_DBName": {
+      "queryId": "a19ee33f-1a43-453c-b468-d5a819ac10bb",
+      "queryName": "Currency_DF_DBName"
+    },
+    "Currency_DF_Version": {
+      "queryId": "9dc6ed97-3282-48b3-ac8e-d43f8ad655e3",
+      "queryName": "Currency_DF_Version"
+    },
+    "DBName": {
+      "queryId": "d998e486-d595-4ee3-a570-1fda7f0d1423",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "Version": {
+      "queryId": "2ddbd80c-eafa-4a59-8d3c-a584d3e7ac83",
+      "queryName": "Version",
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"c15722a0-5385-4163-9253-41d246b402c1\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"7c2d9ebd-9713-405c-95e3-a619e4c02358\",\"DatasourceId\":\"ecaa5d8e-8d7d-4a24-a14b-36bebdd0a573\"}"
+    }
+  ]
+}

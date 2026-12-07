@@ -1,0 +1,113 @@
+table resource_tag
+	lineageTag: 53927650-7cdb-4caf-b3d8-cb7c266618a5
+
+	column id
+		dataType: string
+		lineageTag: f387b49c-4f2e-47ac-9fc4-99d1e4bc4d03
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 0a78bbb7-fbd1-4b08-979b-dd5fc13d6378
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_tag
+		dataType: string
+		lineageTag: a55249b2-fc4c-4e02-a845-7ac9f11aa7ef
+		summarizeBy: none
+		sourceColumn: resource_tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 876246a6-14be-413a-9319-8d443814bfb4
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 29409952-1bd5-485c-8a75-37d557b22f77
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: b670af6b-4a5d-41e6-a377-fb9a21508851
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 435d1b70-7baf-4bfe-953f-27986128a795
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 33602263-885e-4290-9f8f-8d209451d0c5
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column filter_code
+		dataType: string
+		lineageTag: 6233f2d9-b42d-40cb-909a-dc87e24cbf12
+		summarizeBy: none
+		sourceColumn: filter_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_reviewer
+		dataType: int64
+		formatString: 0
+		lineageTag: acef0c06-bd6b-4748-a8b4-ea1dd0263769
+		summarizeBy: none
+		sourceColumn: is_reviewer
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_engineer
+		dataType: int64
+		formatString: 0
+		lineageTag: d831b1c1-dd45-4948-bccf-7bc171508106
+		summarizeBy: none
+		sourceColumn: is_engineer
+
+		annotation SummarizationSetBy = Automatic
+
+	partition resource_tag = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    Resource_Tag =Dataflow {[entity="resource_tag"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Resource_Tag,{{"name_value", "resource_tag"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,81 @@
+table Engineer
+	lineageTag: 7bcc2c01-55a6-4df8-a933-93cbb000eaa2
+
+	column id
+		lineageTag: a206fa71-95a1-4a4d-af2a-c2b07434c2f7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer[id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_type_id
+		lineageTag: 09fe515b-fe5b-4566-bfe9-09fb41d8e0a4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer[resource_type_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Engineer
+		lineageTag: 743e457a-634a-43da-b253-fcdf4eed4364
+		summarizeBy: none
+		sourceColumn: Reviewer[Reviewer]
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		lineageTag: 4791eecc-8456-4ec7-adee-5dbc687fa3ad
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer[organization_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		formatString: 0
+		lineageTag: a3365723-b548-4de5-b309-77c18f7fe3b8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Reviewer[status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviewer -Cert Review Approved Drill Through'
+		lineageTag: 68fcaac1-d57f-4f2e-baab-a1f8c773ec9c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer[Reviewer -Cert Review Approved Drill Through]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviewer-Cert Review Rejected Drill Through'
+		lineageTag: 175c8801-6708-44c6-97f0-64b1ffa63636
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer[Reviewer-Cert Review Rejected Drill Through]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviewer-Cert Review Audit Rejected Drill Through'
+		lineageTag: 005b7448-fd88-4cbb-a052-e246b41fd75f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer[Reviewer-Cert Review Audit Rejected Drill Through]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviewer -Certificate Events Drill Through'
+		lineageTag: ec1244b0-4697-422b-8cfa-c758c84ea041
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reviewer[Reviewer -Certificate Events Drill Through]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Engineer = calculated
+		mode: import
+		source = 'Reviewer'
+
+	annotation PBI_Id = 7ac2140b7d9b4b679ea2a5d98b1fb435
+

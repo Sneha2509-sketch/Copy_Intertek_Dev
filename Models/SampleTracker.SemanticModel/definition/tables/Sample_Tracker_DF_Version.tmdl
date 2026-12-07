@@ -1,0 +1,28 @@
+table Sample_Tracker_DF_Version
+	lineageTag: 1fe536e8-f18e-4f2c-9e99-e8dd503cfbdd
+
+	column Version
+		dataType: string
+		lineageTag: e8fa533a-4912-4d62-9dc9-5549111b4758
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sample_Tracker_DF_Version = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Sample_Tracker_DF")]}[Data],
+				    Sample_Tracker_DF_Version =Dataflow {[entity="Sample_Tracker_DF_Version"]}[Data]
+				in
+				    Sample_Tracker_DF_Version
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

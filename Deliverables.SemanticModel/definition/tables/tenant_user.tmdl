@@ -1,0 +1,290 @@
+table tenant_user
+	lineageTag: 5657bb8e-5717-41ec-ade9-fdd63e73ab14
+
+	column id
+		dataType: string
+		lineageTag: 2550ec95-2f42-4aa7-a6c4-22a4efc395ee
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: c26904c1-c608-4d51-947e-f708b13e94ab
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_name
+		dataType: string
+		lineageTag: 74e73690-949c-4b8e-8eac-45298fa2f683
+		summarizeBy: none
+		sourceColumn: user_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email_address
+		dataType: string
+		lineageTag: b2a9ebc9-a2a8-47be-a3a7-8465ccb6567a
+		summarizeBy: none
+		sourceColumn: email_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_administrator
+		dataType: int64
+		formatString: 0
+		lineageTag: b60484ff-3c09-400e-b48a-4582dfd3c280
+		summarizeBy: none
+		sourceColumn: is_administrator
+
+		annotation SummarizationSetBy = Automatic
+
+	column office_phone_number
+		dataType: string
+		lineageTag: fa45f6b2-7985-4e38-bfe7-aa3fea3f2280
+		summarizeBy: none
+		sourceColumn: office_phone_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column mobile_phone_number
+		dataType: string
+		lineageTag: c2c6264e-9e89-4f15-bd13-989e9d27821e
+		summarizeBy: none
+		sourceColumn: mobile_phone_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_title
+		dataType: string
+		lineageTag: 461bbaa9-f027-4f71-99b1-d7f18311d3f7
+		summarizeBy: none
+		sourceColumn: job_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column extra_contact_information
+		dataType: string
+		lineageTag: db8503d9-9025-4da7-afa9-96701389970e
+		summarizeBy: none
+		sourceColumn: extra_contact_information
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_image_file_name
+		dataType: string
+		lineageTag: b7067e21-46ce-41f5-990a-9938a111589c
+		summarizeBy: none
+		sourceColumn: user_image_file_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: c687fa8a-1003-4c9a-b74e-fdca972e17e0
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column sso_user_id
+		dataType: string
+		lineageTag: 795e8397-7eb5-4a00-979a-65585f2cfda3
+		summarizeBy: none
+		sourceColumn: sso_user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 27a77729-4d70-4d27-80cf-83ae3088a190
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column created_by_name
+		dataType: string
+		lineageTag: 07c1f43b-13bd-4d98-b92d-096aa5187779
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 91275f3d-d92c-411c-bbc4-eba5844abe71
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 36be6f42-5a26-4e1e-9558-9a91991a9962
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: a77b5281-2fb6-4466-b800-e65f444ea01c
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		lineageTag: 095904af-3fc4-4205-8038-e1a62b2f5f1f
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_zone
+		dataType: string
+		lineageTag: 8de08ba7-6c2d-44aa-a106-86c550d2376a
+		summarizeBy: none
+		sourceColumn: time_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_invitation_sent
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4b748506-1327-4725-b55f-586ded1e04e2
+		summarizeBy: none
+		sourceColumn: date_invitation_sent
+
+		annotation SummarizationSetBy = Automatic
+
+	column preferred_language_code
+		dataType: string
+		lineageTag: 6619292e-2794-44ac-b68c-c0c3e10b2266
+		summarizeBy: none
+		sourceColumn: preferred_language_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_id
+		dataType: string
+		lineageTag: 50d8b8c0-5467-49a7-a07a-a15c8972a926
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column provisioning_status
+		dataType: string
+		lineageTag: 12b78642-a645-407a-905a-d36acb6b86b1
+		summarizeBy: none
+		sourceColumn: provisioning_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_test_account
+		dataType: int64
+		formatString: 0
+		lineageTag: e11d3ce7-f40b-4ad5-a7af-8ec92a20d697
+		summarizeBy: none
+		sourceColumn: is_test_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_display_name
+		dataType: string
+		lineageTag: cf21a691-2cc2-427e-93a5-cef9f0f6520a
+		summarizeBy: none
+		sourceColumn: organization_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column firstname
+		dataType: string
+		lineageTag: e21f73b0-94f8-48f1-a9d6-301b11acb6ff
+		summarizeBy: none
+		sourceColumn: firstname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lastname
+		dataType: string
+		lineageTag: 614a1c14-3012-4b60-ab00-e2080f8357de
+		summarizeBy: none
+		sourceColumn: Lastname
+
+		annotation SummarizationSetBy = Automatic
+
+	column signature_block
+		dataType: string
+		lineageTag: f895f0b4-981d-41f9-b35f-247bedde46f1
+		summarizeBy: none
+		sourceColumn: signature_block
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		lineageTag: 75ef177e-924e-42d7-a1ce-38dceb172201
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_group_id
+		dataType: string
+		lineageTag: af419343-2e04-46e7-82f2-c0621cab2211
+		summarizeBy: none
+		sourceColumn: business_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: da609899-514b-4e9b-9b5f-af6825c3a675
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: eeaeb4c2-874a-48e4-b7ff-7591151e0f3c
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tenant_user = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Tenant_DF")]}[Data],
+				    Tenant_User =Dataflow {[entity="tenant_user"]}[Data],
+				    #"Inserted Capitalize Each Word" = Table.AddColumn(Tenant_User, "Capitalize Each Word", each Text.Proper([first_name]), type text),
+				    #"Renamed Columns" = Table.RenameColumns(#"Inserted Capitalize Each Word",{{"Capitalize Each Word", "firstname"}}),
+				    #"Inserted Capitalize Each Word1" = Table.AddColumn(#"Renamed Columns", "Capitalize Each Word", each Text.Proper([last_name]), type text),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Inserted Capitalize Each Word1",{{"Capitalize Each Word", "Lastname"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

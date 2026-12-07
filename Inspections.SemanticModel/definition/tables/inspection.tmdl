@@ -1,0 +1,387 @@
+table inspection
+	lineageTag: cf7aad78-84a2-4424-86e7-4364cabe56f4
+
+	measure 'Total Inspections' = COUNTROWS(inspection)
+		formatString: #,0
+		lineageTag: adb5ca6c-d689-4966-b916-29790fc10002
+
+	measure 'Total Scheduled Inspections' =
+			
+			CALCULATE(COUNTROWS(inspection), USERELATIONSHIP(inspection[date_scheduled], 'Calendar'[Date]))
+		formatString: 0
+		lineageTag: 114347b3-fca0-4f81-9251-752b253d54fd
+
+	measure 'Total Inspections Past Due' = ```
+			
+			CALCULATE (
+			    COUNTROWS ( inspection ),
+			    ALL ( 'Calendar' ),
+			    inspection[Inspection Past Due]
+			)
+			
+			```
+		formatString: #,0
+		lineageTag: bf72444a-60a7-4df3-ae07-580ee7a4737b
+
+	measure 'Destination Revenue' = ```
+			
+			VAR revenue_USD =
+			    CALCULATE (
+			        SUMX (
+			            inspection,
+			            DIVIDE ( inspection[inspection_fee], RELATED ( 'Currency'[exchange_rate] ), 0 )
+			        )
+			    )
+			VAR exchange_rate =
+			    SELECTEDVALUE ( 'Destination Currency'[exchange_rate] )
+			RETURN
+			    exchange_rate * revenue_USD
+			
+			```
+		lineageTag: acd395c3-b053-4850-82e8-295258cb9454
+
+		formatStringDefinition = [Destination Format]
+
+	measure TooltipTrigger = "              "
+		lineageTag: 5911551d-fce4-482b-8fa8-b67870dda5e4
+
+	column id
+		dataType: string
+		lineageTag: bdd22a43-ddb0-43fe-8055-3c683c5e13c8
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 61f3cfec-792a-46f2-9dc1-4949f353a68f
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column inspection_type_id
+		dataType: string
+		lineageTag: ae22ea4c-53e5-4b03-81c7-869ca3fba28b
+		summarizeBy: none
+		sourceColumn: inspection_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inspection
+		dataType: string
+		lineageTag: 12932910-2de8-4896-af16-18efbaa8a24d
+		summarizeBy: none
+		sourceColumn: Inspection
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: e101a4bf-1b53-4e25-a27f-c5d58abbdcd6
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column inspection_order_id
+		dataType: string
+		lineageTag: 07e19498-f846-4ae1-bf4c-754f40409718
+		summarizeBy: none
+		sourceColumn: inspection_order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_inspection_due
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1d2d146b-7a71-4357-99b7-b763e7cf17e4
+		summarizeBy: none
+		sourceColumn: date_inspection_due
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column invoice_number
+		dataType: string
+		lineageTag: 8dbba8c5-d27c-458d-a15c-bf3937b7b01c
+		summarizeBy: none
+		sourceColumn: invoice_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column inspection_fee
+		dataType: double
+		lineageTag: 37d9d8e6-c6e1-4e86-8732-9adc06b00e9e
+		summarizeBy: sum
+		sourceColumn: inspection_fee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: 4c8d3872-d1e2-435e-93fc-f645ad439d87
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_completed
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 299aac3f-87a8-4296-a591-178dc66d4800
+		summarizeBy: none
+		sourceColumn: date_completed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_canceled
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 79f6dbf8-4964-405a-9940-2b9adadf2cff
+		summarizeBy: none
+		sourceColumn: date_canceled
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column about_path
+		dataType: string
+		lineageTag: 636e962c-94d3-4216-89aa-d27976b566e8
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 88692ec9-f140-424f-b882-54233611bac8
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column inspector_id
+		dataType: string
+		lineageTag: 147e9aac-0c1c-4e78-8f6d-9f6f331260e4
+		summarizeBy: none
+		sourceColumn: inspector_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 4c0fb84f-03e6-4b95-807c-5ff4ca92732f
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_scheduled
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7c1f863a-fd08-4992-b145-c6d8e901d732
+		summarizeBy: none
+		sourceColumn: date_scheduled
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_scheduled_end
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5614bf75-8a84-484f-86be-b290f3eda8d3
+		summarizeBy: none
+		sourceColumn: date_scheduled_end
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column schedule_notes
+		dataType: string
+		lineageTag: 74ef7ba0-e350-434d-8b46-624c433aad5c
+		summarizeBy: none
+		sourceColumn: schedule_notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		lineageTag: 5eb59259-024c-401c-932e-5ede1c22e755
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_id
+		dataType: string
+		lineageTag: 4a8ccb05-3a3f-437d-8db0-da937f214bf9
+		summarizeBy: none
+		sourceColumn: contact_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_upload_policy_id
+		dataType: string
+		lineageTag: d43f1a86-8bd4-4ef3-a36b-31653dead23d
+		summarizeBy: none
+		sourceColumn: document_upload_policy_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Scheduled Year' = YEAR(inspection[date_scheduled])
+		formatString: 0
+		lineageTag: 51b70df0-16b8-4206-ae20-324aa908a822
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Scheduled Quarter' = QUARTER(inspection[date_scheduled])
+		formatString: 0
+		lineageTag: 280889ac-f7da-4628-a5a0-24bcb9c7195e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Scheduled Month' = MONTH(inspection[date_scheduled])
+		formatString: 0
+		lineageTag: 2a5b869f-e619-467b-9149-7f585edfd67d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inspection Past Due' = ```
+			
+			    TODAY() > inspection[date_inspection_due] && inspection[state] <> "inspection.state.canceled" && inspection[state] <> "inspection.state.completed"
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d95a0a0a-c7c2-4e92-90aa-021e128cc04e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValidData
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d273bc0c-7528-43c1-ade4-9871b75faa5a
+		summarizeBy: none
+		sourceColumn: ValidData
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_type_id
+		dataType: string
+		lineageTag: 16c08cba-1480-4607-962d-1b40f004f0f6
+		summarizeBy: none
+		sourceColumn: deliverable_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ff9fde3-ea7d-489d-b008-b399a5b29b11
+		summarizeBy: sum
+		sourceColumn: duration_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column inspection_sequence
+		dataType: int64
+		formatString: 0
+		lineageTag: 051bf865-efde-4069-85ea-2177a2c45f5f
+		summarizeBy: sum
+		sourceColumn: inspection_sequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 134870b0-c1a1-4219-9ff4-6416ab9ff822
+		summarizeBy: sum
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_ready
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8ea0a819-ed57-47e2-804e-01468cdf66b7
+		summarizeBy: none
+		sourceColumn: date_ready
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_variances
+		dataType: int64
+		formatString: 0
+		lineageTag: b071c5ee-294a-4b73-b84c-9dcb7fe3a193
+		summarizeBy: sum
+		sourceColumn: has_variances
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_variances
+		dataType: int64
+		formatString: 0
+		lineageTag: 911ba172-8814-41b2-a365-7cf6913eaf47
+		summarizeBy: sum
+		sourceColumn: total_variances
+
+		annotation SummarizationSetBy = Automatic
+
+	column inspection_findings_initialized
+		dataType: int64
+		formatString: 0
+		lineageTag: b8b81b4a-af8a-4b08-bbf9-1c1934788209
+		summarizeBy: sum
+		sourceColumn: inspection_findings_initialized
+
+		annotation SummarizationSetBy = Automatic
+
+	partition inspection-a9242ac5-d8e1-4d7d-a13d-6d31a814a776 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Inspections_DF")]}[Data],
+				    Inspection =Dataflow {[entity="inspection"]}[Data],
+				    #"Added Custom" = Table.AddColumn(Inspection, "validData", each 1),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"name_text", "Inspection"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"date_inspection_due", type date}, {"date_billed", type date}, {"date_completed", type date}, {"date_canceled", type date}, {"date_created", type date}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"created_by_name", "date_last_updated", "lastupdated_by_name"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Columns",{{"date_scheduled", type date}, {"date_scheduled_end", type date}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Changed Type1",{"date_billed"}),
+				    #"Fixed Date Due" = Table.ReplaceValue(#"Removed Columns1" ,each [validData], each  if [date_inspection_due] > MaxDate or [date_inspection_due] < MinDate then 0 else [validData],Replacer.ReplaceValue,{"validData"}),
+				    #"Fixed Date Scheduled" = Table.ReplaceValue(#"Fixed Date Due" ,each [validData], each  if [date_scheduled] > MaxDate or [date_scheduled] <MinDate then 0 else [validData],Replacer.ReplaceValue,{"validData"}),
+				    #"Fixed Date Completed" = Table.ReplaceValue(#"Fixed Date Scheduled" ,each [validData], each  if [date_completed] > MaxDate or [date_completed]< MinDate then 0 else [validData],Replacer.ReplaceValue,{"validData"}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Fixed Date Completed",{"id", "tenant_id", "inspection_type_id", "Inspection", "description", "inspection_order_id", "date_inspection_due", "invoice_number",  "inspection_fee", "currency_iso_code", "date_completed", "date_canceled", "about_path", "date_created",  "inspector_id", "state", "date_scheduled", "date_scheduled_end", "schedule_notes", "organization_id", "contact_id", "document_upload_policy_id"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Reordered Columns",{{"validData", "ValidData"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

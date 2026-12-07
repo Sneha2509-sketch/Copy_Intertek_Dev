@@ -1,0 +1,845 @@
+table project
+	lineageTag: 9ddcaf4b-b92d-4fc9-b612-46a5fb923a02
+
+	measure 'Total Projects' =
+			
+			CALCULATE(
+			COUNTROWS(project),
+			USERELATIONSHIP('project'[date_created],'Calendar'[Date])
+			)
+		formatString: #,0
+		lineageTag: 0932cac0-7a9a-474b-a526-0779e14cb368
+
+	measure 'Project Revenue' = ```
+			
+			VAR revenue_USD =
+			    CALCULATE (
+			        SUMX (
+			            project,
+			            DIVIDE (project[amount_revenue] , RELATED ( 'Currency'[exchange_rate] ), 0 )
+			        )
+			    )
+			VAR exchange_rate =
+			    SELECTEDVALUE ( 'Destination Currency'[exchange_rate] )
+			RETURN
+			    exchange_rate * revenue_USD
+			
+			```
+		lineageTag: 4b46a6fe-b43a-4a96-9c8d-7eafa5d180c2
+
+		formatStringDefinition = [Destination Format]
+
+	measure Revenue_30Days = ```
+			
+			VAR SelectedExchangeRate = SELECTEDVALUE('Destination Currency'[exchange_rate], 1)
+			RETURN
+			    CALCULATE(
+			        SUMX(
+			            'project',
+			            DIVIDE('project'[amount_revenue], RELATED('Currency'[exchange_rate]), 0)
+			        ) * SelectedExchangeRate,
+			        FILTER(
+			            'project',
+			            DATEDIFF(TODAY(), 'project'[date_promised_complete], DAY) <= 30
+			                && DATEDIFF(TODAY(), 'project'[date_promised_complete], DAY) >= 0
+			        )
+			    )
+			
+			
+			```
+		lineageTag: ae4592c0-7b3d-411f-8c1e-34d70d9e77d2
+
+		formatStringDefinition = [Destination Format]
+
+	measure Revenue_60Days =
+			
+			VAR SelectedExchangeRate = SELECTEDVALUE('Destination Currency'[exchange_rate], 1)
+			RETURN
+			    CALCULATE(
+			        SUMX(
+			            'project',
+			            DIVIDE('project'[amount_revenue], RELATED('Currency'[exchange_rate]), 0)
+			        ) * SelectedExchangeRate,
+			        FILTER(
+			            'project',
+			            DATEDIFF(TODAY(), 'project'[date_promised_complete], DAY) <= 60
+			                && DATEDIFF(TODAY(), 'project'[date_promised_complete], DAY) > 30
+			        )
+			    )
+		lineageTag: 12a63ae0-4934-4deb-895b-7cf5cbee11df
+
+		formatStringDefinition = [Destination Format]
+
+	measure Revenue_90Days =
+			
+			VAR SelectedExchangeRate = SELECTEDVALUE('Destination Currency'[exchange_rate], 1)
+			RETURN
+			    CALCULATE(
+			        SUMX(
+			            'project',
+			            DIVIDE('project'[amount_revenue], RELATED('Currency'[exchange_rate]), 0)
+			        ) * SelectedExchangeRate,
+			        FILTER(
+			            'project',
+			            DATEDIFF(TODAY(), 'project'[date_promised_complete], DAY) <= 90
+			                && DATEDIFF(TODAY(), 'project'[date_promised_complete], DAY) > 60
+			        )
+			    )
+		lineageTag: 6e102516-3867-4c1f-81da-d3b6fc022cb8
+
+		formatStringDefinition = [Destination Format]
+
+	measure 'Total Unallocated Revenue' = ```
+			
+			VAR unallocated_USD =
+			    CALCULATE(
+			        SUMX(
+			            'project',
+			            DIVIDE('project'[unallocated_revenue], RELATED('Currency'[exchange_rate]), 0)
+			        ),
+			        'project'[unallocated_revenue] > 0
+			    )
+			VAR destination_rate = SELECTEDVALUE('Destination Currency'[exchange_rate], 1)
+			RETURN
+			    unallocated_USD * destination_rate
+			
+			
+			
+			```
+		lineageTag: bc0a9e49-9391-4562-b15a-327ef52e7b1b
+
+		formatStringDefinition = [Destination Format]
+
+	measure 'Total Invoiced Revenue' = ```
+			
+			VAR invoiced_USD =
+			    CALCULATE(
+			        SUMX(
+			            'project',
+			            DIVIDE('project'[invoiced_revenue], RELATED('Currency'[exchange_rate]), 0)
+			        ),
+			        'project'[invoiced_revenue] > 0
+			    )
+			VAR destination_rate = SELECTEDVALUE('Destination Currency'[exchange_rate], 1)
+			RETURN
+			    invoiced_USD * destination_rate
+			
+			
+			
+			
+			```
+		lineageTag: ff1ec886-4dce-4c1c-b5e3-a44e2eb207b1
+
+		formatStringDefinition = [Destination Format]
+
+	measure 'Total Non-Invoiced Revenue' = ```
+			
+			VAR noninvoiced_USD =
+			    CALCULATE(
+			        SUMX(
+			            'project',
+			            DIVIDE('project'[non_invoiced_revenue], RELATED('Currency'[exchange_rate]), 0)
+			        ),
+			        'project'[non_invoiced_revenue] > 0
+			    )
+			VAR destination_rate = SELECTEDVALUE('Destination Currency'[exchange_rate], 1)
+			RETURN
+			    noninvoiced_USD * destination_rate
+			
+			
+			```
+		lineageTag: 40ad0e6e-663a-40bb-afc8-760e34631733
+
+		formatStringDefinition = [Destination Format]
+
+	measure 'Project NonInvoicedRevenue' =
+			
+			VAR revenue_USD =
+			    CALCULATE (
+			        SUMX (
+			            project,
+			            DIVIDE (project[non_invoiced_revenue] , RELATED ( 'Currency'[exchange_rate] ), 0 )
+			        )
+			    )
+			VAR exchange_rate =
+			    SELECTEDVALUE ( 'Destination Currency'[exchange_rate] )
+			RETURN
+			    exchange_rate * revenue_USD
+		lineageTag: def1fb12-7165-466c-85d2-5eee045e0566
+
+		formatStringDefinition = [Destination Format]
+
+	measure 'Running Total of Project Revenue' =
+			
+			VAR MaxDate = MAX('project'[date_promised_complete])
+			RETURN
+			SUMX(
+			    FILTER(
+			        ALLSELECTED('project'),
+			        'project'[date_promised_complete] <= MaxDate
+			    ),
+			    DIVIDE(
+			        'project'[amount_revenue],
+			        RELATED('Currency'[exchange_rate]),
+			        0
+			    )
+			) * SELECTEDVALUE('Destination Currency'[exchange_rate])
+		lineageTag: 89171728-1be8-43ee-a7f3-32a2b7ee00e6
+
+		formatStringDefinition = [Destination Format]
+
+	measure 'Scope Test' = ```
+			
+			IF(
+			    HASONEVALUE('project'[project_number]),
+			    "Scoped: " & SELECTEDVALUE('project'[project_number]),
+			    "Not Scoped"
+			)
+			
+			
+			
+			
+			
+			```
+		lineageTag: eea506c1-3be8-4957-b091-8921045d723c
+
+	measure SelectedProjectURL = ```
+			SELECTEDVALUE('project'[URL])
+			
+			```
+		lineageTag: cbe8c0ba-93ed-4783-b207-eab801222868
+
+	measure TooltipTrigger = "              "
+		lineageTag: 879d786a-9f71-43d4-ac61-8815c7b561ac
+
+	column id
+		dataType: string
+		lineageTag: 5ec920a6-8b64-4839-9e0e-97efa770552c
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 18161b85-ec4f-449a-a6f5-ff50182a47d6
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_number
+		dataType: string
+		lineageTag: 107986bd-015a-4f3c-a0a1-4702c291c210
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: project_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column project
+		dataType: string
+		lineageTag: 3075c0c6-1701-459a-826d-ff352021a719
+		summarizeBy: none
+		sourceColumn: project
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: ad3c2cb3-6a86-496e-a096-f8a3ad0bede4
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: eaa7a9c4-f5fd-4a94-992f-45e25d75d329
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_display_name
+		dataType: string
+		lineageTag: 8837105f-5478-42ae-8a02-456e14301d83
+		summarizeBy: none
+		sourceColumn: customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_id
+		dataType: string
+		lineageTag: 9fc5e475-1cfc-40cf-838d-f6eb2d4dbb4c
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reference Source'
+		dataType: string
+		lineageTag: 347e63fb-fc73-4bd0-861b-2e93922eb21a
+		summarizeBy: none
+		sourceColumn: Reference Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: 66b92233-87dd-49fb-921c-70a69ac58f29
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 88bf9a82-df1b-41c2-a687-d712680dce87
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column organization_id
+		dataType: string
+		lineageTag: 1441b519-8f2a-4e68-822e-d118987bd4dc
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: bb4cd011-9cbf-40e4-9a7a-e779ace79243
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_revenue
+		dataType: double
+		lineageTag: f14876ef-8a16-4177-b6d1-3d53e4894585
+		summarizeBy: sum
+		sourceColumn: amount_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column date_client_ready
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 41b750b8-827f-4f44-af43-7e892ca712de
+		summarizeBy: none
+		sourceColumn: date_client_ready
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_needed_by
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e61375f0-d4e5-4b0c-80d4-04b5ca03f900
+		summarizeBy: none
+		sourceColumn: date_needed_by
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column project_type_id
+		dataType: string
+		lineageTag: b9676c5f-8dfd-450c-8fcb-ed8e5bc8fd2c
+		summarizeBy: none
+		sourceColumn: project_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quote_number
+		dataType: string
+		lineageTag: 0ee51d6d-5bc5-4df9-abdc-939bb4744303
+		summarizeBy: none
+		sourceColumn: quote_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_number
+		dataType: string
+		lineageTag: 59042afd-645c-429a-9fbf-3318d76cfbb0
+		summarizeBy: none
+		sourceColumn: order_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_number
+		dataType: string
+		lineageTag: 1b390e5d-306a-4b85-9701-41af3b875deb
+		summarizeBy: none
+		sourceColumn: model_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_order_number
+		dataType: string
+		lineageTag: 02b7ef5f-5306-4e5a-93bb-40d10eda8f08
+		summarizeBy: none
+		sourceColumn: purchase_order_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_ordered
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b403d1ff-f375-4005-812b-f620bbf792f6
+		summarizeBy: none
+		sourceColumn: date_ordered
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column deliverable_customer_id
+		dataType: string
+		lineageTag: abb7b24c-2149-4074-b744-c83298fbdae6
+		summarizeBy: none
+		sourceColumn: deliverable_customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_customer_display_name
+		dataType: string
+		lineageTag: 7095ae9a-c4c4-485a-a4c8-e470c775f0a9
+		summarizeBy: none
+		sourceColumn: deliverable_customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product
+		dataType: string
+		lineageTag: 99e4da70-8653-4af4-9a45-d0b779770f86
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: e4046ead-565e-4c86-b22b-0a1f74ba4698
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_trash
+		dataType: int64
+		formatString: 0
+		lineageTag: cf82a8f3-ae81-4689-8eb7-4339a81c64e3
+		summarizeBy: sum
+		sourceColumn: in_trash
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_promised_complete
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b032d5f0-24f6-4152-b255-dbf9c1611d8c
+		summarizeBy: none
+		sourceColumn: date_promised_complete
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_original_promised_complete
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5051e393-3815-42bb-a0e1-124f84b467d2
+		summarizeBy: none
+		sourceColumn: date_original_promised_complete
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_project_starts
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5a0dbe24-ad70-4ced-af3f-34414ba2cf77
+		summarizeBy: none
+		sourceColumn: date_project_starts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_project_ends
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a9130d01-cc6c-4c54-8e52-7276470d8c9b
+		summarizeBy: none
+		sourceColumn: date_project_ends
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column models
+		dataType: string
+		lineageTag: 9404fc1f-e4c2-4a81-91de-e7b11c6a137f
+		summarizeBy: none
+		sourceColumn: models
+
+		annotation SummarizationSetBy = Automatic
+
+	column billing_policy_id
+		dataType: string
+		lineageTag: 0c31fc30-07a7-4281-b19b-0e5534e064dd
+		summarizeBy: none
+		sourceColumn: billing_policy_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_code
+		dataType: string
+		lineageTag: fce8f36d-373a-448b-af0d-413b3df37785
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_customer_code
+		dataType: string
+		lineageTag: 68080784-14ab-4732-a1e4-93a7dba66093
+		summarizeBy: none
+		sourceColumn: deliverable_customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_number
+		dataType: string
+		lineageTag: 80170443-7e01-4040-baea-546cfc25109f
+		summarizeBy: none
+		sourceColumn: job_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_id
+		dataType: string
+		lineageTag: 5ae3367a-a4bf-4645-99c0-19ad76f585f3
+		summarizeBy: none
+		sourceColumn: request_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column prehold_state
+		dataType: string
+		lineageTag: 77a534dd-72bd-4f9f-a1e4-89d1b2845fca
+		summarizeBy: none
+		sourceColumn: prehold_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column hold_days
+		dataType: int64
+		formatString: 0
+		lineageTag: e5c2aa70-0f6b-4e36-a17e-06693e71a390
+		summarizeBy: sum
+		sourceColumn: hold_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_hold
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a0058566-8130-4cf1-b63f-5fd15b4e5eff
+		summarizeBy: none
+		sourceColumn: date_hold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column project_source_type
+		dataType: string
+		lineageTag: f74ac337-e4d1-42bc-95df-3d739579acfb
+		summarizeBy: none
+		sourceColumn: project_source_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_stream_id
+		dataType: string
+		lineageTag: a1bdaff5-594a-4663-8dc4-b0101b7e3343
+		summarizeBy: none
+		sourceColumn: business_stream_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_service_type_id
+		dataType: string
+		lineageTag: b8e47d0c-a339-440c-9f8d-0d50fd6be46d
+		summarizeBy: none
+		sourceColumn: business_service_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a6b8676-77d3-4a6f-9662-01c2d91b063f
+		summarizeBy: sum
+		sourceColumn: project_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_id
+		dataType: string
+		lineageTag: 30f1fba5-deb5-4c7f-bee9-2d046af78cbd
+		summarizeBy: none
+		sourceColumn: contract_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_product_id
+		dataType: string
+		lineageTag: 41fcde51-d578-4f57-b1c0-5ba7000db0d1
+		summarizeBy: none
+		sourceColumn: customer_product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column finance_template_id
+		dataType: string
+		lineageTag: 9f2f997a-eb9a-4425-8f3a-657e2cdbbedf
+		summarizeBy: none
+		sourceColumn: finance_template_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column queue_id
+		dataType: string
+		lineageTag: a082e2ea-c535-4703-9bdb-9516dc2bb2f3
+		summarizeBy: none
+		sourceColumn: queue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column auto_scan
+		dataType: int64
+		formatString: 0
+		lineageTag: 778d341e-411c-49b2-832a-2e0a7a5af8c3
+		summarizeBy: sum
+		sourceColumn: auto_scan
+
+		annotation SummarizationSetBy = Automatic
+
+	column compliance_state
+		dataType: string
+		lineageTag: 1393453f-3c8b-4eb4-8918-f596e388525a
+		summarizeBy: none
+		sourceColumn: compliance_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_actual_ready
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 93320e86-b323-4ede-a015-c30a0546211e
+		summarizeBy: none
+		sourceColumn: date_actual_ready
+
+		annotation SummarizationSetBy = Automatic
+
+	column sample_note
+		dataType: string
+		lineageTag: dae3921e-4950-4093-90d9-1e7330cc627e
+		summarizeBy: none
+		sourceColumn: sample_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimate_id
+		dataType: string
+		lineageTag: 9ab3adf6-284d-4781-97f2-34950a2eb7c5
+		summarizeBy: none
+		sourceColumn: estimate_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_budget_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dfd95b4-e566-40d2-bf60-039b21a52d83
+		summarizeBy: sum
+		sourceColumn: total_budget_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column allocated_revenue
+		dataType: double
+		lineageTag: fa4db283-c2eb-4f9d-a493-1e35e79f958d
+		summarizeBy: sum
+		sourceColumn: allocated_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unallocated_revenue
+		dataType: double
+		lineageTag: 702895d1-cbe2-42c8-a874-74110c91cf40
+		summarizeBy: sum
+		sourceColumn: unallocated_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column actual_revenue
+		dataType: double
+		lineageTag: 38ac4330-cd46-4865-8164-9f7c091ec8c3
+		summarizeBy: sum
+		sourceColumn: actual_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column invoiced_revenue
+		dataType: double
+		lineageTag: 49edfd56-0b6b-45fa-a116-44f71fad3bad
+		summarizeBy: sum
+		sourceColumn: invoiced_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column non_invoiced_revenue
+		dataType: double
+		lineageTag: 4266d9ee-3905-4161-a0d0-21ac9d3653be
+		summarizeBy: sum
+		sourceColumn: non_invoiced_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 7659168b-d019-4203-8b50-13ac91e441f2
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age =
+			
+			DATEDIFF(TODAY(),'project'[date_promised_complete],DAY)
+		formatString: 0
+		lineageTag: e143fa2a-8348-41c1-b693-5e7750c81145
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Aging Group' =
+			
+			SWITCH(TRUE(),
+			project[Age] >=0 && project[Age] <=30,30,
+			project[Age] >30 && project[Age] <=60,60,
+			project[Age] >60 && project[Age] <=90,90,
+			BLANK()
+			)
+		formatString: 0
+		lineageTag: 1ef169f6-020c-43ce-ab1a-6fb2a68cfb05
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL
+		dataType: string
+		lineageTag: 41bc4d1e-c875-449a-8d41-d3b9662e8c8e
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_locked
+		dataType: int64
+		formatString: 0
+		lineageTag: deee7de3-ec76-4ca2-afcd-5615a44e1f03
+		summarizeBy: sum
+		sourceColumn: is_locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column audit_rule_id
+		dataType: string
+		lineageTag: 97ddb054-a0a3-4bc7-bf3e-a5a3272e0c04
+		summarizeBy: none
+		sourceColumn: audit_rule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_completed
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f7184f7e-105f-426b-a879-2e37dfc9ebb1
+		summarizeBy: none
+		sourceColumn: date_completed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column schedule_id
+		dataType: string
+		lineageTag: 25fcdd99-9f2e-42ef-92c1-d657dc56ce0e
+		summarizeBy: none
+		sourceColumn: schedule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition project-a2a2fa52-0cd0-486d-83d8-1b65db9dd69b = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Project_DF")]}[Data],
+				    Project =Dataflow {[entity="project"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(Project,{"json_payload"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"date_created", type date}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Changed Type",{"created_by_name", "date_last_updated", "lastupdated_by_name"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Columns1",{{"date_client_ready", type date}, {"date_needed_by", type date}, {"date_ordered", type date}, {"date_promised_complete", type date}, {"date_original_promised_complete", type date}, {"date_project_starts", type date}, {"date_project_ends", type date}, {"date_hold", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"reference_source", "Reference Source"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns",null,0,Replacer.ReplaceValue,{"amount_revenue"}),
+				    MaxRevenueAllows = 1000000,
+				    ReplaceHighValues = Table.TransformColumns(#"Replaced Value", {"amount_revenue", each if _ > MaxRevenueAllows then -123 else _}),
+				    #"Changed Type2" = Table.TransformColumnTypes(ReplaceHighValues,{{"amount_revenue", type number}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type2",{{"name_text", "project"}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Renamed Columns1", "Index", 1, 1, Int64.Type),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "id", "tenant_id", "project_number", "project", "description", "customer_id", "customer_display_name", "reference_id", "Reference Source", "about_path", "date_created", "organization_id", "currency_iso_code", "amount_revenue", "date_client_ready", "date_needed_by", "project_type_id", "quote_number", "order_number", "model_number", "purchase_order_number", "date_ordered", "deliverable_customer_id", "deliverable_customer_display_name", "product", "state", "in_trash", "date_promised_complete", "date_original_promised_complete", "date_project_starts", "date_project_ends", "models", "billing_policy_id", "customer_code", "deliverable_customer_code", "job_number", "request_id", "prehold_state", "hold_days", "date_hold", "project_source_type", "business_stream_id", "business_service_type_id", "project_key", "contract_id", "is_locked", "customer_product_id", "finance_template_id", "queue_id", "audit_rule_id", "auto_scan", "compliance_state", "date_actual_ready", "sample_note", "estimate_id", "total_budget_hours", "allocated_revenue", "unallocated_revenue", "actual_revenue", "invoiced_revenue", "non_invoiced_revenue"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Reordered Columns","","c3548908-f595-4726-8c0c-af7a71b5dbaa",Replacer.ReplaceValue,{"organization_id"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","4a3c8fb8-351d-4688-924a-a6e8c97aaaa7","c3548908-f595-4726-8c0c-af7a71b5dbaa",Replacer.ReplaceText,{"organization_id"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","6dfd278e-62c5-4b00-a948-5d15f5fb9214","c3548908-f595-4726-8c0c-af7a71b5dbaa",Replacer.ReplaceText,{"organization_id"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","d7a8e486-60e1-4fa3-9ba0-b0663ddc16cc","c3548908-f595-4726-8c0c-af7a71b5dbaa",Replacer.ReplaceText,{"organization_id"}),
+				   #"Added Custom" = Table.AddColumn(#"Replaced Value4", "URL", each Text.Format(URL, {[id]}))
+				in
+				    #"Added Custom"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

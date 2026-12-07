@@ -1,0 +1,193 @@
+table cdr_section_4
+	lineageTag: 3c88e39a-85dd-4051-9b74-b6b89b902f19
+
+	measure 'Total Components' = ```
+			
+			COUNTROWS(cdr_section_4)
+			
+			
+			```
+		formatString: #,0
+		lineageTag: c6b228c2-7b47-4300-bcff-d4998b23b43b
+
+	measure TooltipTrigger = "              "
+		lineageTag: 1911b955-a868-4c94-9fec-2176dec183fc
+
+	column id
+		dataType: string
+		lineageTag: ea612a3c-8ccf-475b-b312-e475a3b139b4
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 3e30510a-4c0f-4ba5-9465-a477568fefbd
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cdr_section_2_id
+		dataType: string
+		lineageTag: 1c1226bd-dcfb-4367-9bd3-3c084f58a010
+		summarizeBy: none
+		sourceColumn: cdr_section_2_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column photo_number
+		dataType: string
+		lineageTag: 88366e7b-a03a-4d8b-9896-df648cb7801b
+		summarizeBy: none
+		sourceColumn: photo_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_number
+		dataType: string
+		lineageTag: e02cbebf-c98b-46a8-8921-cefd76842e2c
+		summarizeBy: none
+		sourceColumn: item_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_name
+		dataType: string
+		lineageTag: 451ecd2a-eb41-4a04-a245-77626eacf9f5
+		summarizeBy: none
+		sourceColumn: component_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_type
+		dataType: string
+		lineageTag: e2d21854-8615-4aaa-a74e-4bb4617e2bdb
+		summarizeBy: none
+		sourceColumn: component_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column manufacturer
+		dataType: string
+		lineageTag: 01a1b8d1-190d-49e1-9b17-5eb80d2dccac
+		summarizeBy: none
+		sourceColumn: manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column technical_data
+		dataType: string
+		lineageTag: 5e2e9938-231a-4a2b-a760-0e4e97777f20
+		summarizeBy: none
+		sourceColumn: technical_data
+
+		annotation SummarizationSetBy = Automatic
+
+	column marks_of_conformity
+		dataType: string
+		lineageTag: 189ddc41-1b98-4af6-9cb9-f5b1363e7286
+		summarizeBy: none
+		sourceColumn: marks_of_conformity
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 20475276-1508-4a74-ad39-fb3f2a52956f
+		summarizeBy: none
+		sourceColumn: date_created
+
+		variation Variation
+			isDefault
+			relationship: 641e7014-ba59-43f4-92c4-ec2726325fd8
+			defaultHierarchy: LocalDateTable_984dc9f2-83bb-40ed-b131-88c9054582d5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 1aae002a-741f-466d-800f-83644ae5d70f
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 315e01ee-2cf1-4c49-a37f-c4e86e86377a
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		variation Variation
+			isDefault
+			relationship: fb39becd-f822-47ea-9bca-e7617fdc6207
+			defaultHierarchy: LocalDateTable_f03d3995-23bf-4a47-94c9-ffb7b6a38404.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 41321055-430a-40fe-8cb6-155e5215fde7
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column cdr_section4_index
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f17613d-0722-44e8-a1fd-34456e77366d
+		summarizeBy: sum
+		sourceColumn: cdr_section4_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'component_name - Cleaned'
+		dataType: string
+		lineageTag: 592cb6f5-bcc5-4e8b-a904-ddc878805fa1
+		summarizeBy: none
+		sourceColumn: component_name - Cleaned
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'manufacturer - Cleaned'
+		dataType: string
+		lineageTag: 91f0ad22-417d-4642-a3a4-16c55dc29392
+		summarizeBy: none
+		sourceColumn: manufacturer - Cleaned
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cdr_section_4 = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("CDR_DF")]}[Data],
+				    cdr_section_4_ = Dataflow{[entity="cdr_section_4",version=""]}[Data],
+				    #"Added Index" = Table.AddIndexColumn(cdr_section_4_, "Index", 1, 1, Int64.Type),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "id", "tenant_id", "cdr_section_2_id", "photo_number", "item_number", "component_name", "manufacturer", "component_type", "technical_data", "marks_of_conformity", "date_created", "created_by_name", "date_last_updated", "lastupdated_by_name"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Index", "cdr_section4_index"}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Renamed Columns", "component_name", "component_name - Copy"),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Duplicated Column",{{"component_name - Copy", "component_name - Cleaned"}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Renamed Columns1",{{"component_name - Cleaned", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"component_name - Cleaned", Text.Trim, type text}}),
+				    #"Lowercased Text" = Table.TransformColumns(#"Trimmed Text",{{"component_name - Cleaned", Text.Lower, type text}}),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Lowercased Text", "manufacturer", "manufacturer - Copy"),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Duplicated Column1",{{"manufacturer - Copy", "manufacturer - Cleaned"}}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Renamed Columns2",{{"manufacturer - Cleaned", Text.Clean, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Cleaned Text1",{{"manufacturer - Cleaned", Text.Trim, type text}}),
+				    #"Lowercased Text1" = Table.TransformColumns(#"Trimmed Text1",{{"manufacturer - Cleaned", Text.Lower, type text}})
+				in
+				    #"Lowercased Text1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

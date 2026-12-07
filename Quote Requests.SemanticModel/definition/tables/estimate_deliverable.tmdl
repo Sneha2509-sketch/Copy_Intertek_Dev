@@ -1,0 +1,178 @@
+table estimate_deliverable
+	lineageTag: e5239209-09a6-4478-afe2-5d0c8113f8c4
+
+	measure Total_estimates_deliverable = COUNTROWS(estimate_deliverable)
+		formatString: 0
+		lineageTag: 07bd966c-0709-49f5-a89c-270da3777c99
+
+	column id
+		dataType: string
+		lineageTag: e9f981b4-c598-44a3-999f-7ec52b3af40e
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 3c639a09-01b6-4bb5-8dcf-9fbe55f59564
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimate_id
+		dataType: string
+		lineageTag: c2f9587c-ce8d-45b0-b56b-f46d411dc1da
+		summarizeBy: none
+		sourceColumn: estimate_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_type_id
+		dataType: string
+		lineageTag: 5231f469-7781-4f55-a1a7-3fec50234f7f
+		summarizeBy: none
+		sourceColumn: deliverable_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_id
+		dataType: string
+		lineageTag: a860c66e-84fc-4500-8525-3ab987920ab0
+		summarizeBy: none
+		sourceColumn: deliverable_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_type
+		dataType: string
+		lineageTag: 3b2caabb-90de-4e8d-aa0f-192b797a755d
+		summarizeBy: none
+		sourceColumn: deliverable_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column comment
+		dataType: string
+		lineageTag: ba3497ff-029e-4549-8383-770fec1a68b0
+		summarizeBy: none
+		sourceColumn: comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column display_order
+		dataType: int64
+		formatString: 0
+		lineageTag: d39d87e4-3033-4e87-89c0-ee4aa53011d0
+		summarizeBy: none
+		sourceColumn: display_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fe63202b-d6e5-41ae-9d66-f1be132b7876
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 870416ac-73b5-462e-a79f-eb441606cd7e
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 09fa2594-263b-490c-9aae-6db835bd2959
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 06dcd807-df25-4ab9-ab34-cebb78c8a854
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_total
+		dataType: double
+		lineageTag: f86ae79c-e8a6-4d5c-bd76-b17ee79b7bd2
+		summarizeBy: none
+		sourceColumn: amount_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_resources
+		dataType: double
+		lineageTag: ec8b1277-8e0e-434d-8a6b-a28a6094846c
+		summarizeBy: none
+		sourceColumn: amount_resources
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shift_rate
+		dataType: double
+		lineageTag: fca1c56e-73c5-437e-98bd-4b45d7583468
+		summarizeBy: none
+		sourceColumn: shift_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product
+		dataType: string
+		lineageTag: 2c2fd1ab-cc86-4e21-9f94-9009e7795f51
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column models
+		dataType: string
+		lineageTag: c1158b8d-542c-4e28-9448-33ed015bd618
+		summarizeBy: none
+		sourceColumn: models
+
+		annotation SummarizationSetBy = Automatic
+
+	column formatted_standards
+		dataType: string
+		lineageTag: 324f692e-2220-489b-a159-b8a5b50b3f2f
+		summarizeBy: none
+		sourceColumn: formatted_standards
+
+		annotation SummarizationSetBy = Automatic
+
+	partition estimate_deliverable = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Quote_Request_DF")]}[Data],
+				    Estimate_Deliverable =Dataflow {[entity="estimate_deliverable"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Estimate_Deliverable,{{"name_text", "deliverable_type"}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns", {"estimate_id"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

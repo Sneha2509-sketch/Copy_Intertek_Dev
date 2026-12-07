@@ -1,0 +1,63 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Functions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Main Queries'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Metadata Queries'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'UUID Tables'
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Workspace_UUID","Dataflow_UUID","Currency","deliverable_type","getDataflowUUID","organization","project","Project States","project_type","project_requested_deliverable","site","Currency_DF_DBName","CurrencyDFLastUpdated","Currency_DF_Version","Project_DF_DBName","ProjectDFLastUpdate","Project_DF_Version","Report_Version","Resource_DF_DBName","ResourceDFLastUpdated","Resource_DF_Version","environment","Version","workspace","getWorkspaceUUID","ToLocal","URL","customer","DataflowGen","getSource","getGen2Source"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table organization
+ref table site
+ref table project
+ref table project_type
+ref table ProjectDFLastUpdate
+ref table 'Project States'
+ref table Currency
+ref table 'Destination Currency'
+ref table Project_DF_DBName
+ref table Project_DF_Version
+ref table ResourceDFLastUpdated
+ref table Resource_DF_DBName
+ref table Resource_DF_Version
+ref table Currency_DF_DBName
+ref table Currency_DF_Version
+ref table Report_Version
+ref table CurrencyDFLastUpdated
+ref table Workspace_UUID
+ref table Dataflow_UUID
+ref table Calendar
+ref table deliverable_type
+ref table project_requested_deliverable
+ref table Project_By
+ref table 'Revenue By'
+ref table Y-axis
+ref table customer
+
+ref cultureInfo en-US
+

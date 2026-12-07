@@ -1,0 +1,57 @@
+table 'Aging Details'
+	lineageTag: 2d55c490-c31b-410c-8339-c79ecd6e3d96
+
+	column 'Aging Details'
+		lineageTag: cee0f175-1caf-4654-8318-4f03c055668b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Aging Details Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Aging Details Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Aging Details Fields'
+		isHidden
+		lineageTag: ed276943-f154-4088-8447-f02b3778fb5c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Aging Details Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Aging Details Order'
+		isHidden
+		formatString: 0
+		lineageTag: 59adb3f1-e3cc-4864-b9cf-2c452952eb2e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Aging Details' = calculated
+		mode: import
+		source =
+				{
+				    ("Description", NAMEOF('Samples'[Description]), 0),
+				    ("Serial No", NAMEOF('Samples'[serial_no]), 1),
+				    ("Model No", NAMEOF('Samples'[model_no]), 2),
+				    ("Status", NAMEOF('Samples'[Status]), 3),
+				    ("Location",NAMEOF('LatestLog'[location_name]),4),
+				    ("Shelf",NAMEOF('sample_location_place'[Shelf]),5),
+				    ("Customer Code", NAMEOF('Shipments'[customer_code]), 6),
+				    ("Customer", NAMEOF('Shipments'[customer_display_name]), 7),
+				    ("Reference Number", NAMEOF('Shipments'[Reference Number]), 8),
+				    ("Days In Location", NAMEOF('LatestLog'[Days In Location]), 9),
+				    ("UserName", NAMEOF('LatestLog'[UserName]), 10)
+				}
+
+	annotation PBI_Id = 99b0b440a2c84c92bb02905e3ffc2070
+

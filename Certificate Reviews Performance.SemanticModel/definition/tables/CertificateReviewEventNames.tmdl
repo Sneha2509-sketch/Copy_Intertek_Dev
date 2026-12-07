@@ -1,0 +1,49 @@
+table CertificateReviewEventNames
+	lineageTag: d1871b66-22a4-4588-a866-95d8dfa0d7d0
+
+	measure 'Total Events' = COUNTROWS(CertificateReviewEventNames)
+		formatString: 0
+		lineageTag: 25ed3672-8da5-4326-8b5a-0e315b00a47b
+
+	column event_name
+		dataType: string
+		lineageTag: 4de1b6f7-f32c-438f-b6ed-44b46ceb6ec9
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 0d5ee8e2-c5d9-4cbf-9ab3-0450e2879028
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column comment
+		dataType: string
+		lineageTag: 51b2edec-df05-4813-8604-7d458606a961
+		summarizeBy: none
+		sourceColumn: comment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CertificateReviewEventNames = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Static_States_DF")]}[Data],
+				    CertificateReviewEventNames =Dataflow {[entity="CertificateReviewEventNames"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(CertificateReviewEventNames,{{"display_name", "State"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

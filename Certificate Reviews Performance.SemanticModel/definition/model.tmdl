@@ -1,0 +1,98 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Functions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Main Queries'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Metadata Table'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup UUID_Tables
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation PBI_QueryOrder = ["environment","Version","workspace","Dataflow_UUID","Workspace_UUID","getWorkspaceUUID","getDataflowUUID","certificate_review","certificate_review_audit","CertificateReviewEventNames","deliverable_reason","Rejected Certificate Reviews","Reviewer","Reviewer_organization","Reviewer_ResourceType","Reviewer_site","certificate_review_DBName","certificate_review_DF_Version","Report_Version","Resource_DF_DBName","ResourceDFLastUpdated","Resource_DF_Version","Schedule DF DBName","ScheduleDFLastUpdate","Schedule DF Version","StaticStatesDFLastUpdated","Static_States_DF_Version","work_queue","work_queue_resource","DateInProcess Events","TurnAroundTime","Days In Rejection(SUM)","Days In Rejection(Avg)","InProcess TAT","Measurement_Definition","getSource","getGen2Source","DataflowGen"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table Dataflow_UUID
+ref table DateTableTemplate_9c0a93d5-9b99-4824-9a83-952be9930544
+ref table Workspace_UUID
+ref table Reviewer_site
+ref table Reviewer_organization
+ref table ResourceDFLastUpdated
+ref table LocalDateTable_e147448a-f5de-4f20-ae53-e518cc15e61b
+ref table certificate_review_audit
+ref table certificate_review_DBName
+ref table certificate_review_DF_Version
+ref table Calendar
+ref table Reviewer
+ref table Reviewer_ResourceType
+ref table Report_Version
+ref table Resource_DF_DBName
+ref table Resource_DF_Version
+ref table CertificateReviewEventNames
+ref table deliverable_reason
+ref table LocalDateTable_cb516725-b815-416d-ab65-82d8dc1b2dd7
+ref table LocalDateTable_6ed64174-b9d8-4710-a152-dd0816fede8b
+ref table 'Schedule DF DBName'
+ref table 'Schedule DF Version'
+ref table ScheduleDFLastUpdate
+ref table LocalDateTable_72009af9-8521-4fef-9862-d1203f3632ec
+ref table Static_States_DF_Version
+ref table StaticStatesDFLastUpdated
+ref table LocalDateTable_0195078c-80aa-4cd6-80a9-96010bb77b72
+ref table certificate_review
+ref table Engineer
+ref table Engineer_Organization
+ref table Engineer_site
+ref table 'Engineer_Resource Type'
+ref table 'Reviews Rejected By'
+ref table work_queue
+ref table LocalDateTable_c83cb11b-134f-4f45-8eaf-fee78fe81533
+ref table LocalDateTable_c1cf0704-9040-4688-9633-74b8c2c25bb4
+ref table 'Approved Reviews Field Export'
+ref table 'Rejected Review Fields Export'
+ref table 'Total Certificate Events By'
+ref table 'Audit Fields Export'
+ref table 'Total Reviews'
+ref table 'Rejected Certificate Reviews'
+ref table LocalDateTable_3eb4507a-0c93-4457-a663-415143d017fa
+ref table LocalDateTable_b5188fde-8866-4948-9216-107e68a7a0a2
+ref table LocalDateTable_de964482-9535-496a-b87c-c1463c6957f0
+ref table LocalDateTable_f6ffe0b9-53bf-4a21-b015-1fff26f13545
+ref table work_queue_resource
+ref table LocalDateTable_753d1a6b-f8e8-44c8-9855-35d72103a9b4
+ref table LocalDateTable_9c8f12c3-caf4-4d39-9c00-33e1fd24c051
+ref table LocalDateTable_d0064e6b-61d4-4be4-9bf8-6e27f7d8a6c5
+ref table LocalDateTable_ae175fef-9594-4386-b671-5a3c240170ee
+ref table 'Certificate Review Fields'
+ref table 'DateInProcess Events'
+ref table TurnAroundTime
+ref table 'Days In Rejection(SUM)'
+ref table 'Days In Rejection(Avg)'
+ref table 'InProcess TAT'
+ref table LocalDateTable_1f7730b9-f1de-4728-ad0b-ed105d34480c
+ref table 'Average of'
+ref table Measurement_Definition
+ref table LocalDateTable_1e809c0a-366a-4716-9fd7-0b472980ac89
+
+ref cultureInfo en-US
+

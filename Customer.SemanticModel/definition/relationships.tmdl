@@ -1,0 +1,8 @@
+relationship be7484b3-3f6a-499c-9c7e-2a2e7bf38a4e
+	fromColumn: customer.finance_system_id
+	toColumn: finance_system.id
+
+relationship 90bbd850-45d6-baea-4017-f23b29585827
+	fromColumn: customer.date_created
+	toColumn: Calendar.Date
+

@@ -1,0 +1,72 @@
+table critical_component_log
+	lineageTag: 176d0914-1a9b-489b-9fe2-4aa842ddbd4b
+
+	column critical_component_id
+		dataType: string
+		lineageTag: 94115ff8-339e-42ea-8451-c256f4b77ac7
+		summarizeBy: none
+		sourceColumn: critical_component_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_name
+		dataType: string
+		lineageTag: 25f15385-02a3-4b57-b801-a8fcf33a972e
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column comments
+		dataType: string
+		lineageTag: c2cf0e25-719d-4374-89ed-c89dcece269a
+		summarizeBy: none
+		sourceColumn: comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason
+		dataType: string
+		lineageTag: 33dde98e-29d1-45a7-a9d3-1826cd8983a5
+		summarizeBy: none
+		sourceColumn: reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column processed_by_username
+		dataType: string
+		lineageTag: 6c985004-3588-4627-bd8e-3846dca2f2e9
+		summarizeBy: none
+		sourceColumn: processed_by_username
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 8972b258-4512-425f-822b-7c7cc776859f
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition critical_component_log = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Component-DF")]}[Data],
+				    critical_component_log = Dataflow{[entity="critical_component_log_last_created"]}[Data],
+				    #"Extracted Text Before Delimiter" = Table.TransformColumns(critical_component_log, {{"processed_by_username", each Text.BeforeDelimiter(_, "@"), type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Extracted Text Before Delimiter","."," ",Replacer.ReplaceText,{"processed_by_username"}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Replaced Value",{{"processed_by_username", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

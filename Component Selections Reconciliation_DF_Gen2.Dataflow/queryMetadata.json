@@ -1,0 +1,54 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "Component Selections Reconciliation_DF",
+  "queryGroups": [],
+  "documentLocale": "en-GB",
+  "gatewayObjectId": "7c2d9ebd-9713-405c-95e3-a619e4c02358",
+  "queriesMetadata": {
+    "CSR_DBName": {
+      "queryId": "ef3a6ce1-902a-4add-b80e-cd3a249abc6d",
+      "queryName": "CSR_DBName"
+    },
+    "CSR_DF_LastUpdated": {
+      "queryId": "87338eff-2c4b-412c-9aca-4264dba49793",
+      "queryName": "CSR_DF_LastUpdated"
+    },
+    "CSR_DF_Version": {
+      "queryId": "60eadea0-a8cc-477c-80aa-e641ff601911",
+      "queryName": "CSR_DF_Version"
+    },
+    "DBName": {
+      "queryId": "9c2add12-7c42-456c-a9cb-c025c09fa534",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "DF Version": {
+      "queryId": "b18e7b28-74ed-4406-b975-91ec9a71a55e",
+      "queryName": "DF Version",
+      "loadEnabled": false
+    },
+    "ReportTransfers": {
+      "queryId": "5c9f9150-2fa7-419b-8e03-e685892db823",
+      "queryName": "ReportTransfers"
+    },
+    "Reports Withdrawn": {
+      "queryId": "02bde174-85d6-4275-807c-3c55be78ba73",
+      "queryName": "Reports Withdrawn"
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"c15722a0-5385-4163-9253-41d246b402c1\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"7c2d9ebd-9713-405c-95e3-a619e4c02358\",\"DatasourceId\":\"ecaa5d8e-8d7d-4a24-a14b-36bebdd0a573\"}"
+    }
+  ]
+}

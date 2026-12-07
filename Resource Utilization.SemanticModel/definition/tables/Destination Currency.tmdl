@@ -1,0 +1,58 @@
+table 'Destination Currency'
+	lineageTag: 61c252a4-d9d4-4423-b58e-1c26154a42bb
+
+	measure 'Destination Format' =
+			
+			VAR selectedFormat = SELECTEDVALUE('Destination Currency'[format_expr])
+			RETURN
+			    selectedFormat
+		lineageTag: a55889af-2ef0-4d59-a50c-47f46a25f47e
+
+	column currency_iso_code
+		lineageTag: 87f94b2f-1967-48e5-83c6-8c7a7462b6dc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Currency[currency_iso_code]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		lineageTag: 0f492294-f986-493e-bd23-5aaf1d31ea95
+		summarizeBy: none
+		sourceColumn: Currency[description]
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		formatString: 0
+		lineageTag: 299218eb-1d0d-4c14-b11b-6368fbd52934
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Currency[status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column format_expr
+		lineageTag: e75f6cf6-85e4-4b53-ab08-ddf06c8325df
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Currency[format_expr]
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_rate
+		lineageTag: c0bb1e54-f33f-44ad-8acd-5723c34b48cd
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Currency[exchange_rate]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Destination Currency' = calculated
+		mode: import
+		source = 'Currency'
+
+	annotation PBI_Id = 8c43096930a44bb484a5177ed7b30724
+

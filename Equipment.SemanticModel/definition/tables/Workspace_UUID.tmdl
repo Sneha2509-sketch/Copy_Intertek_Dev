@@ -1,0 +1,53 @@
+/// Stores Workspace _UUiD's to switch between workspaces
+table Workspace_UUID
+	isHidden
+	lineageTag: 2357a5a6-5974-437f-8aaa-58b45d863562
+
+	column Environment
+		dataType: string
+		isHidden
+		lineageTag: 27d30267-5d68-4ddd-a0c6-241c49e10b45
+		summarizeBy: none
+		sourceColumn: Environment
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Workspace
+		dataType: string
+		isHidden
+		lineageTag: e191cca0-6b30-42d2-8c75-d9b223d812b0
+		summarizeBy: none
+		sourceColumn: Workspace
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column UUID
+		dataType: string
+		isHidden
+		lineageTag: d7e0a4fb-e7c2-4973-ac2d-9546db12239a
+		summarizeBy: none
+		sourceColumn: UUID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Workspace_UUID = m
+		mode: import
+		queryGroup: 'UUID Tables'
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("nZBPSwMxEMW/yrInhQ7kfzLHBRfxIKgtXkoPmWQii3W3bFPw45t61ksPAzOPx+8xb7/vt/wVdytzv+l366XyucbudWgXF0ZZgoaQgwKjnINAUYLQyZtMGKQ2/WHzN2Eb50zLd5NMFEWbEoFi1mBYBsCIDElkzBZJaZX/xbysS76kOi1zU6MsHpXwIK1FMFgEEInG1Mp5raW0yf+SnubKa+XPK2kcnrvxyKmuU4rHbjidjm25Es/dG5+WtU7zR3f3ML7fN3sQSapgGNoEMIQOorMMSB7bx7mwF7dGbHfD43gNSZawtApBKMrQqkFApxK4oIQMnCSTui2kGYlJG2sMsEsEJjICoWjwkrLTOXnpZH84/AA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Environment = _t, #"Workspace" = _t, UUID = _t])
+				in
+				  Source
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

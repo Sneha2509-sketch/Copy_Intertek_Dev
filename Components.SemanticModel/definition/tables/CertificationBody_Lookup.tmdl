@@ -1,0 +1,95 @@
+table CertificationBody_Lookup
+	lineageTag: 1a5495ff-32cf-4b93-83ba-0625526b3487
+
+	column id
+		dataType: string
+		lineageTag: 5a055487-2395-4af6-a577-530defc41023
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 53064903-2b13-46c1-804a-fdedee1d1e1f
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certification Body'
+		dataType: string
+		lineageTag: fa4dfdd0-ddea-4a8d-8b4a-b6c679252700
+		summarizeBy: none
+		sourceColumn: Certification Body
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: d360420d-d862-4150-86ae-6ae6b94550f1
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 50b9ab4c-4327-4151-a364-17e9aa07693b
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 267594d4-6dcd-4589-a3fc-bda735874298
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column certification_body_type_id
+		dataType: string
+		lineageTag: 62c6c490-b73a-48a3-aac2-7862d162c69c
+		summarizeBy: none
+		sourceColumn: certification_body_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column address_id
+		dataType: string
+		lineageTag: 542f1957-e14f-44b2-9a80-7167ce2bb6b8
+		summarizeBy: none
+		sourceColumn: address_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		lineageTag: c3c64308-e0fb-42f7-ba6a-e22fca5eacfc
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CertificationBody_Lookup-2ef9018d-6b6a-444b-8e4d-37b577f91a8e = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				      Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Component-DF")]}[Data],
+				    Certification_Body =Dataflow {[entity="certification_body"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Certification_Body,{{"name_text", "Certification Body"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"date_created", "created_by_name", "date_last_updated", "lastupdated_by_name"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

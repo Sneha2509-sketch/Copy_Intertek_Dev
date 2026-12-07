@@ -1,0 +1,77 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Functions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Main Queries'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Metadata Queries'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'UUID Tables'
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Dataflow_UUID","Workspace_UUID","facility","organization","Samples","Report_Version","Resource_DF_DBName","ResourceDFLastUpdated","Resource_DF_Version","Sample_Tracker_DF_DBName","sample_condition_type","sample_disposition_log","sample_disposition_log_shipment_piece_instance","sample_disposition_type","sample_location","sample_location_place","Shipments","shipment_carrier","shipment_type","site","SampleTracker_Last_Updated","environment","Version","Sample_Tracker_DF_Version","workspace","getWorkspaceUUID","getDataflowUUID","storage_condition_type","SampleAudit_DailySnapshot","package_type","DataflowGen","getGen2Source","getSource","chain_of_custody_log","LatestLog","URL","Sample_Audit","tenant_user","Invoked Function"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table organization
+ref table site
+ref table ResourceDFLastUpdated
+ref table Shipments
+ref table sample_condition_type
+ref table sample_disposition_type
+ref table Samples
+ref table shipment_type
+ref table SampleTracker_Last_Updated
+ref table Report_Version
+ref table Sample_Tracker_DF_DBName
+ref table Sample_Tracker_DF_Version
+ref table Resource_DF_DBName
+ref table Resource_DF_Version
+ref table Workspace_UUID
+ref table Dataflow_UUID
+ref table sample_location
+ref table 'Shipment Received By'
+ref table 'Samples by'
+ref table 'Shipment Details Fields'
+ref table 'Samples Details Fields'
+ref table sample_location_place
+ref table shipment_carrier
+ref table facility
+ref table storage_condition_type
+ref table sample_disposition_log
+ref table sample_disposition_log_shipment_piece_instance
+ref table 'Sample Disposition Details'
+ref table 'Sample Date Types'
+ref table 'Requesting Disposition Fields'
+ref table SampleAudit_DailySnapshot
+ref table Calendar
+ref table package_type
+ref table chain_of_custody_log
+ref table LatestLog
+ref table Sample_Audit
+ref table tenant_user
+ref table 'Aging Details'
+ref table 'Invoked Function'
+
+ref cultureInfo en-US
+

@@ -1,0 +1,51 @@
+table 'Qualification Fields'
+	lineageTag: 73bc3b28-e6ee-4541-932b-2e557bfc54a1
+
+	column 'Qualification Fields'
+		lineageTag: dc2a6514-1a10-442c-9ef1-17ea9748b7d0
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Qualification Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Qualification Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qualification Fields Fields'
+		isHidden
+		lineageTag: 109f7105-9975-46b0-855e-3177e6a7a9cc
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Qualification Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qualification Fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: 19a96fcb-6e3a-4186-a67d-1f98491334fb
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Qualification Fields' = calculated
+		mode: import
+		source =
+				{
+				    ("Resource", NAMEOF('resource'[resource_display_name]), 0),
+				    ("Standard", NAMEOF('resource_test_clause_qualification'[standard_name]), 1),
+				    ("Test Standard Description", NAMEOF('standard'[standard_description]), 2),
+				    ("Test Clause", NAMEOF('resource_test_clause_qualification'[test_clause]), 3),
+				    ("Skill Level", NAMEOF('skill_level'[Skill Level]), 4)
+				}
+
+	annotation PBI_Id = 36b3ecd47a334d38a51178da46567cd3
+

@@ -1,0 +1,92 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "Static_States_DF",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "7c2d9ebd-9713-405c-95e3-a619e4c02358",
+  "queriesMetadata": {
+    "Audit_States": {
+      "queryId": "cce61e1a-9511-49cb-ac1c-db6f7a247f5f",
+      "queryName": "Audit_States"
+    },
+    "CertificateReviewEventNames": {
+      "queryId": "66527e23-02fa-4676-9027-d6894cf8b8e1",
+      "queryName": "CertificateReviewEventNames"
+    },
+    "CertificateReviewStates": {
+      "queryId": "ffa47794-631e-4941-b8da-88aec5ad1443",
+      "queryName": "CertificateReviewStates"
+    },
+    "DBName": {
+      "queryId": "0c790ec6-2ce6-49f0-88f8-ed65185add0f",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "Dataflow_UUID": {
+      "queryId": "756e1be5-7d5b-4b81-a289-0881bbe37397",
+      "queryName": "Dataflow_UUID"
+    },
+    "Deliverables State": {
+      "queryId": "2da7ddc9-a17b-4c0c-ab93-79267374515a",
+      "queryName": "Deliverables State"
+    },
+    "Equipment_States": {
+      "queryId": "560bbd3e-af94-4bca-bf00-782426fef023",
+      "queryName": "Equipment_States"
+    },
+    "EventsToInclude": {
+      "queryId": "2c98dd7c-b460-46f6-a619-dce04d346423",
+      "queryName": "EventsToInclude"
+    },
+    "InspectionStates": {
+      "queryId": "9b02feff-8a00-4167-a98d-27e148e29a34",
+      "queryName": "InspectionStates"
+    },
+    "LabReviewStatuses": {
+      "queryId": "3ec63a50-6e49-4942-8e6b-973014ebc095",
+      "queryName": "LabReviewStatuses"
+    },
+    "SampleTrackerStates": {
+      "queryId": "aef7280e-085a-4b8d-9474-48b8de90da8e",
+      "queryName": "SampleTrackerStates"
+    },
+    "ScheduleStates": {
+      "queryId": "ede8f003-947e-4595-a68e-c74f603ea65a",
+      "queryName": "ScheduleStates"
+    },
+    "StaticStatesDFLastUpdated": {
+      "queryId": "e25ea949-1449-4f18-8112-d784ad52acb5",
+      "queryName": "StaticStatesDFLastUpdated"
+    },
+    "Static_States_DF_Version": {
+      "queryId": "7a679e67-cf70-45b5-bb59-6d4d58dcc2cc",
+      "queryName": "Static_States_DF_Version"
+    },
+    "TaskCommentEventNames": {
+      "queryId": "52901d4b-874a-4195-ba26-527be1f8ddc6",
+      "queryName": "TaskCommentEventNames"
+    },
+    "Version": {
+      "queryId": "1d5eb92c-25c5-4415-aa3c-6b0ee41b6b47",
+      "queryName": "Version",
+      "loadEnabled": false
+    },
+    "Workflow_UUID": {
+      "queryId": "3a4a7a0e-3263-44c6-8a60-9d92751307cf",
+      "queryName": "Workflow_UUID"
+    },
+    "getFunction": {
+      "queryId": "a9597aed-0f22-4acb-a9a6-40543f18e15e",
+      "queryName": "getFunction"
+    },
+    "getWorkspace": {
+      "queryId": "c31e00e0-9404-4a25-acaf-53303bd7082e",
+      "queryName": "getWorkspace",
+      "loadEnabled": false
+    }
+  },
+  "allowNativeQueries": false
+}

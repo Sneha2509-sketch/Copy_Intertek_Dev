@@ -1,0 +1,111 @@
+table manufacturer
+	lineageTag: b7e660da-2f62-4fc7-8c75-47129997383a
+
+	column original_manufacturer
+		dataType: string
+		lineageTag: ed5d062c-6afb-40af-b605-e7d31164c773
+		summarizeBy: none
+		sourceColumn: original_manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column cleaned_manufacturer
+		dataType: string
+		lineageTag: 41807180-d253-45ec-bb8c-d28c7a35f8dc
+		summarizeBy: none
+		sourceColumn: cleaned_manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column embedded_reference
+		dataType: string
+		lineageTag: f0d25f69-a34c-4873-8559-015777c96fd2
+		summarizeBy: none
+		sourceColumn: embedded_reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column probable_address
+		dataType: string
+		lineageTag: 9a393421-8298-44ca-91cd-1053aca009ba
+		summarizeBy: none
+		sourceColumn: probable_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: c7d4cf65-ee06-4b6a-bb20-6830b01b6403
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column address_type
+		dataType: string
+		lineageTag: a0ded8f1-3db7-49e8-b8a1-b3f150f07c93
+		summarizeBy: none
+		sourceColumn: address_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column factory_address_confidence
+		dataType: double
+		lineageTag: 5ac0e0d1-a7c1-47f5-a23c-0f4259abfbee
+		summarizeBy: sum
+		sourceColumn: factory_address_confidence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column company_address_confidence
+		dataType: double
+		lineageTag: d0c5f3ad-4586-4fd7-9d43-829a8674e57d
+		summarizeBy: sum
+		sourceColumn: company_address_confidence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reason_address_was_chosen
+		dataType: string
+		lineageTag: 76c74e58-1257-4c2f-92f2-e8a9d690752e
+		summarizeBy: none
+		sourceColumn: reason_address_was_chosen
+
+		annotation SummarizationSetBy = Automatic
+
+	column needs_manual_verification
+		dataType: string
+		lineageTag: d592bbd7-8e19-4604-be88-190914e934ff
+		summarizeBy: none
+		sourceColumn: needs_manual_verification
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 3725ecdf-5513-40f6-9805-5dc556b5b441
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition manufacturer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("fkymhtum5lwubjtpvcichlbsqy-jyumdahiqslexjs6tn43tdp6oa.datawarehouse.fabric.microsoft.com", "CDR_LH"),
+				    dbo_manufacturer = Source{[Schema="dbo",Item="manufacturer"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(dbo_manufacturer,{{"company_address_confidence", type number}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Changed Type", "Index", 1, 1, Int64.Type)
+				in
+				    #"Added Index"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

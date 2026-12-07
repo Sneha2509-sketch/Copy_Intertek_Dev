@@ -1,0 +1,328 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "9c1fbd5adac05e70ac30",
+  "position": {
+    "x": 260.59117685560938,
+    "y": 89.276606885718024,
+    "z": 7000,
+    "height": 615.28472313129987,
+    "width": 983.249116376489,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "listing_number"
+                }
+              },
+              "queryRef": "directory_entry.listing_number",
+              "nativeQueryRef": "Listing Number",
+              "displayName": "Listing Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "directory_entry.Status",
+              "nativeQueryRef": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "applicant_name"
+                }
+              },
+              "queryRef": "directory_entry.applicant_name",
+              "nativeQueryRef": "Applicant",
+              "displayName": "Applicant"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "product_name"
+                }
+              },
+              "queryRef": "directory_entry.product_name",
+              "nativeQueryRef": "Product",
+              "displayName": "Product"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "formatted_brands"
+                }
+              },
+              "queryRef": "directory_entry.formatted_brands",
+              "nativeQueryRef": "Formatted Brands",
+              "displayName": "Formatted Brands"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "formatted_models"
+                }
+              },
+              "queryRef": "directory_entry.formatted_models",
+              "nativeQueryRef": "Formatted Models",
+              "displayName": "Formatted Models"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry"
+                    }
+                  },
+                  "Property": "formatted_standards"
+                }
+              },
+              "queryRef": "directory_entry.formatted_standards",
+              "nativeQueryRef": "Formatted Standards",
+              "displayName": "Formatted Standards"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "directory_entry_mark"
+                    }
+                  },
+                  "Property": "Mark"
+                }
+              },
+              "queryRef": "directory_entry_mark.Mark",
+              "nativeQueryRef": "Mark"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "274.2507925325819D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "directory_entry.product_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "279.573793589292D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "directory_entry.formatted_models"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "webURL": {
+              "expr": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "directory_entry"
+                        }
+                      },
+                      "Property": "URL"
+                    }
+                  },
+                  "Function": 3
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "directory_entry.listing_number"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "12a26b88546d68be263a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "directory_entry"
+              }
+            },
+            "Property": "listing_number"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "dcb228c7a96d863c365c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "directory_entry"
+              }
+            },
+            "Property": "Status"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "95701545737ebf9ea2ef",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "directory_entry"
+              }
+            },
+            "Property": "applicant_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9a00d803d9e0fb023de2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "directory_entry"
+              }
+            },
+            "Property": "product_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "34c919849545352694f0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "directory_entry"
+              }
+            },
+            "Property": "formatted_brands"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5657738e8a50c61f20d3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "directory_entry"
+              }
+            },
+            "Property": "formatted_models"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e6a7c23361695fcb9fe3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "directory_entry"
+              }
+            },
+            "Property": "formatted_standards"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7a146b7c6b1309524b79",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "directory_entry_mark"
+              }
+            },
+            "Property": "Mark"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

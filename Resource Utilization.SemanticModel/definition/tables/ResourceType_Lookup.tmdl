@@ -1,0 +1,70 @@
+table ResourceType_Lookup
+	lineageTag: c321082c-30c2-4132-af73-af3e92e54081
+
+	column id
+		dataType: string
+		lineageTag: e7b1a141-bd65-4289-ae08-05056f1e54ae
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Type'
+		dataType: string
+		lineageTag: 423a1ad1-9741-498d-8e10-d8af0327be07
+		summarizeBy: none
+		sourceColumn: Resource Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: b86dc234-b6bf-493d-a937-2fa1790a8149
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: e1fd980a-3389-4dec-9048-f4581198113e
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 9de936ff-81c9-4f56-a57a-c3ef20f060e7
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: ec990dc1-ee8b-4b5c-b837-3ecd9db515b3
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ResourceType_Lookup-04e68d1d-c1fa-43e5-8b31-0ea6799ab82e = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    ResourceType =Dataflow {[entity="resource_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(ResourceType,{{"name_value", "Resource Type"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

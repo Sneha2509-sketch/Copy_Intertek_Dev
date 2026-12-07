@@ -1,0 +1,67 @@
+/// The fields to be displayed in the Equipment Summary page are stored here
+table 'Equipment Fields'
+	lineageTag: 7eeb201e-1c13-4149-bd1f-69897fc3fbe7
+
+	column 'Equipment Fields'
+		lineageTag: e4742d29-2e09-4aae-9d11-ce89a8e004f4
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Equipment Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Equipment Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Equipment Fields Fields'
+		lineageTag: bef170ca-1951-4bfa-9595-5c36a08f0ab4
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Equipment Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Equipment Fields Order'
+		formatString: 0
+		lineageTag: 57a1decb-ab29-489c-86d8-8496bef65c48
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Equipment Fields' = calculated
+		mode: import
+		source = ```
+				{
+				   
+				    ("Equipment Type", NAMEOF('equipment_type'[Equipment Type]), 1),
+				    ("Calibration Category",NAMEOF('calibration_category'[Calibration Category]),2),
+				    ("Status",NAMEOF('Equipment_States'[Status]),3),
+				    ("Current Usage",NAMEOF('equipment'[Current Usage]),4),
+				    ("Equipment URL",NAMEOF('equipment'[URL]),10),
+				    ("Model#",NAMEOF('equipment'[Model#]),11),
+				    ("Serial#",NAMEOF('equipment'[Serial#]),12),
+				    ("Date Created",NAMEOF('equipment'[date_created]),13),
+				    ("Date Activated",NAMEOF('equipment'[Date Activated]),14),
+				    ("Date Retired",NAMEOF('equipment'[Date Retired]),15),
+				    ("Available for Timesheet",NAMEOF('equipment'[Available for Timesheet]),16),
+				    ("Equipment Sub-Status",NAMEOF('equipment'[sub_status_code]),17),
+				    ("Ownership Type",NAMEOF('equipment_source'[ownership_type]),18),
+				    ("Site",NAMEOF('site'[Site]),19),
+				    ("Last Cal",NAMEOF('maintenance_schedule'[Last Cal]),21),
+				    ("Cal Due",NAMEOF('maintenance_schedule'[Cal Due]),22),
+				    ("Last PM",NAMEOF('maintenance_schedule'[Last PM]),23),
+				    ("PM Due",NAMEOF('maintenance_schedule'[PM_Due]),24)
+				
+				
+				}
+				```
+
+	annotation PBI_Id = ace5f0714df94d3da22834d268f67811
+

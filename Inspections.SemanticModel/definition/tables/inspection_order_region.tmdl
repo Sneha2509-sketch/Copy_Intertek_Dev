@@ -1,0 +1,37 @@
+table inspection_order_region
+	lineageTag: a5bbd0e4-0578-4314-ae85-5f37c8c12040
+
+	column id
+		dataType: string
+		lineageTag: e633b9be-aa33-40c3-a62f-c9b9628a3cd0
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 9e06e254-734c-4755-96ac-b597b7c3a146
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition inspection_order_region-1a9697a4-d942-40cc-8ec0-a32c50980ad0 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Inspections_DF")]}[Data],
+				    InspectionOrderRegion =Dataflow {[entity="inspection_order_region"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(InspectionOrderRegion,{{"name_text", "Region"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

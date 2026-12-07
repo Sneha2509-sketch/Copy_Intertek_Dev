@@ -1,0 +1,61 @@
+table 'Inspection Table Fields'
+	lineageTag: 67aca940-8dea-40d0-a1d4-e5951d069d8f
+
+	column 'Inspection Table Fields'
+		lineageTag: 7ddbcf84-b662-4aaf-8280-30d47fe10738
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Inspection Table Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Inspection Table Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inspection Table Fields Fields'
+		isHidden
+		lineageTag: 50a3470f-8d69-4c94-b527-c506daf2a61b
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Inspection Table Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inspection Table Fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: bf4b8aa4-8588-4a1f-8d36-54fdabf0813a
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Inspection Table Fields-d5fddb1b-5f14-4617-b902-958e70927375' = calculated
+		mode: import
+		source =
+				{
+				    ("Inspection Type", NAMEOF('inspection_type'[Inspection Type]), 0),
+				    ("Due Date", NAMEOF('inspection'[date_inspection_due]), 1),
+				    ("Created", NAMEOF('inspection'[date_created]), 2),
+				    ("Scheduled", NAMEOF('inspection'[date_scheduled]), 3),
+				    ("Scheduled End", NAMEOF('inspection'[date_scheduled_end]), 4),
+				    ("Inspection Description", NAMEOF('inspection'[description]), 5),
+				    ("Inspection", NAMEOF('inspection'[Inspection]), 6),
+				    ("Inspection Past Due", NAMEOF('inspection'[Inspection Past Due]), 7),
+				    ("Revenue", NAMEOF('inspection'[Destination Revenue]), 8),
+				    ("Order Description", NAMEOF('inspection_order'[description]), 9),
+				    ("Inspection Order", NAMEOF('inspection_order'[Inspection Order]), 10),
+				    ("Factory", NAMEOF('inspection_order'[manufacturer_display_name]), 11),
+				    ("Region", NAMEOF('inspection_order_region'[Region]), 12),
+				    ("Order Type", NAMEOF('inspection_order_type'[Order Type]), 13),
+				    ("State", NAMEOF('InspectionStates'[State]), 14)
+				}
+
+	annotation PBI_Id = 2c3670f3c2734f4f9e8017d01afa3e5e
+

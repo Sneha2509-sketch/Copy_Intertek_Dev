@@ -1,0 +1,43 @@
+/// This table is a merge of equipment calibration with maintenance schedule to bring in date_service_completed column
+table Calibration_date
+	lineageTag: a76e58da-546b-4736-91c2-9f7faf59c3ca
+
+	column maintenance_schedule_id
+		dataType: string
+		isHidden
+		lineageTag: cdc3212d-c202-41c9-8e37-c6c1814b6250
+		summarizeBy: none
+		sourceColumn: maintenance_schedule_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Service Completed'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 827d94dc-b43b-4780-9110-76717e87e800
+		summarizeBy: none
+		sourceColumn: Date Service Completed
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Calibration_date = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = #"Service Event",
+				    #"Grouped Rows" = Table.Group(Source, {"maintenance_schedule_id"}, {{"Date Service Completed", each List.Max([date_service_completed]), type nullable datetime}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Grouped Rows",{{"Date Service Completed", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

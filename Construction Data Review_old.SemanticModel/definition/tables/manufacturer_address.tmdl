@@ -1,0 +1,138 @@
+table manufacturer_address
+	lineageTag: df04bbb4-aeee-4041-a7f6-15e6d6b71e8e
+
+	column original_manufacturer
+		dataType: string
+		lineageTag: 08df4ea3-cf7a-40d6-9cec-046c40bdc4c2
+		summarizeBy: none
+		sourceColumn: original_manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column cleaned_manufacturer
+		dataType: string
+		lineageTag: e298c500-10a3-41db-8226-3cc6d7f41754
+		summarizeBy: none
+		sourceColumn: cleaned_manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column embedded_reference
+		dataType: string
+		lineageTag: 9b182045-1717-42de-8ba3-480842d679d8
+		summarizeBy: none
+		sourceColumn: embedded_reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column probable_address
+		dataType: string
+		lineageTag: 10c69b47-f3c2-4d0e-8fe7-cc00f242b9c9
+		summarizeBy: none
+		sourceColumn: probable_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: f1ae2c21-48ab-4356-a5a0-8a0d03cd334d
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column address_type
+		dataType: string
+		lineageTag: 01658b7a-06e0-4db3-b221-eed1b25fd981
+		summarizeBy: none
+		sourceColumn: address_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column factory_address_confidence
+		dataType: double
+		lineageTag: 12a35644-5d95-45ce-958b-ace7115dc415
+		summarizeBy: none
+		sourceColumn: factory_address_confidence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column company_address_confidence
+		dataType: double
+		lineageTag: 0111336c-b12f-4d79-8a77-5ca0e0a06b48
+		summarizeBy: none
+		sourceColumn: company_address_confidence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reason_address_was_chosen
+		dataType: string
+		lineageTag: 32922c6d-8e1b-49ec-9180-af858b96524d
+		summarizeBy: none
+		sourceColumn: reason_address_was_chosen
+
+		annotation SummarizationSetBy = Automatic
+
+	column needs_manual_verification
+		dataType: string
+		lineageTag: 19f59e24-7045-4a93-a01b-a44982eb803b
+		summarizeBy: none
+		sourceColumn: needs_manual_verification
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company Address Confidence Score' =
+			
+			SWITCH(
+			    TRUE(),
+			    'manufacturer_address'[company_address_confidence] >= 0.8, "High",
+			    'manufacturer_address'[company_address_confidence] >= 0.4, "Medium",
+			    "Low"
+			)
+		lineageTag: 4a07ce3d-3d58-40fe-9b54-fb0974dfcc6b
+		summarizeBy: none
+		sortByColumn: 'Confidence Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Confidence Sort' =
+			
+			SWITCH(
+			    TRUE(),
+			    'manufacturer_address'[company_address_confidence] >= 0.8, 1,
+			    'manufacturer_address'[company_address_confidence] >= 0.4, 2,
+			    3
+			)
+		formatString: 0
+		lineageTag: 96aa76d2-7946-4bae-b14b-11b4a11568e5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: adc658e3-8763-4a94-8f0f-9fb0a99fa18c
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition manufacturer_address = m
+		mode: import
+		source =
+				let
+				    Source = manufacturer
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

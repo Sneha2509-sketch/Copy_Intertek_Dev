@@ -1,0 +1,36 @@
+relationship ea273507-2302-470d-877c-9a6a7775762f
+	crossFilteringBehavior: bothDirections
+	fromColumn: directory_entry.directory_id
+	toColumn: directory.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 3dea6164-bf96-4e8f-c5dc-ae8fc7fd2e44
+	fromColumn: directory_entry.Date_of_state
+	toColumn: Calendar.Date
+
+relationship 1b2028da-2a3e-ab48-8f03-e2285c4148aa
+	crossFilteringBehavior: bothDirections
+	fromColumn: directory.directory_type_id
+	toColumn: directory_type.id
+
+relationship 1c25fc2e-77a6-5060-5419-896bb2a57ac9
+	fromColumn: directory_entry.ownership_group_id
+	toColumn: ownership_group.id
+
+relationship ca1062a4-d45b-a083-d18a-19dc9d748eab
+	fromColumn: directory_entry.deliverable_id
+	toColumn: documents_on_hold.deliverable_id
+
+relationship 0c09e9b0-4c6d-e96b-052c-7b908d6d38e5
+	fromColumn: directory_entry.deliverable_id
+	toColumn: deliverable.id
+
+relationship 4afead8c-a973-0315-813f-84f2fad6f448
+	fromColumn: directory_entry_mark.directory_entry_id
+	toColumn: directory_entry.id
+
+relationship b3f06be5-390c-ce2b-19ce-33851e95f11f
+	fromColumn: directory_entry_mark.artifact_reference_id
+	toColumn: directory_certification_mark.certification_mark_id
+

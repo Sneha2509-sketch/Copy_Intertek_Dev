@@ -1,0 +1,388 @@
+table deliverable
+	lineageTag: 1cd6a069-575a-4280-bd67-311bb617164f
+
+	column id
+		dataType: string
+		lineageTag: 9a556c6f-fe07-43ec-89b5-82b96bf58c09
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_text
+		dataType: string
+		lineageTag: 4effb510-62dc-4140-b37e-83af9629625a
+		summarizeBy: none
+		sourceColumn: name_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 1ad6b6a4-5a29-4c18-9126-f454658e01d4
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_type_id
+		dataType: string
+		lineageTag: 690b372c-78c8-4cd7-a33a-bead66430fc3
+		summarizeBy: none
+		sourceColumn: deliverable_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transacting_customer_display_name
+		dataType: string
+		lineageTag: 1d3a1122-df1b-41c3-8836-4ce3a3ca46cb
+		summarizeBy: none
+		sourceColumn: transacting_customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column receive_customer_id
+		dataType: string
+		lineageTag: 1746d887-2446-4929-aaeb-440cb22139c7
+		summarizeBy: none
+		sourceColumn: receive_customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column receive_customer_display_name
+		dataType: string
+		lineageTag: f12221d4-c32f-4c77-b924-62a9ec6cec3d
+		summarizeBy: none
+		sourceColumn: receive_customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_state
+		dataType: string
+		lineageTag: 19603259-c4ef-44c3-8948-a5cfdb1fe1c6
+		summarizeBy: none
+		sourceColumn: deliverable_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Issued'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e07b9055-af5a-4985-87fd-9fddd7e47bf0
+		summarizeBy: none
+		sourceColumn: Date Issued
+
+		variation Variation
+			isDefault
+			relationship: f2b0a990-de0c-4df1-a954-8e09a7502e68
+			defaultHierarchy: LocalDateTable_20a7800b-e6d7-4ef6-a2b0-2f5f55bf0358.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date Revised'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e060ecd0-8531-4646-b9f5-409bc0331ba6
+		summarizeBy: none
+		sourceColumn: Date Revised
+
+		variation Variation
+			isDefault
+			relationship: 99cfafbb-4603-450f-831b-cba00a6e4cce
+			defaultHierarchy: LocalDateTable_08ceb488-37f4-4a0a-89b8-e2e8f7fd05a4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a0d081b4-09f5-4fa4-91c7-bd6f852b6172
+		summarizeBy: none
+		sourceColumn: date_created
+
+		variation Variation
+			isDefault
+			relationship: 75232f71-1747-41be-88d8-090af37d1d4b
+			defaultHierarchy: LocalDateTable_764d40ee-2f45-4c19-87d3-83abee8e7bf2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d8430ddc-9c59-4cb2-a27a-dd1b64f054a4
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		variation Variation
+			isDefault
+			relationship: dabddcd8-0dc7-4573-85de-450aa194eacb
+			defaultHierarchy: LocalDateTable_81db0d5d-1b68-409c-bb23-a7cdc0b4ef2e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column products_covered
+		dataType: string
+		lineageTag: b41f917d-4ee2-4495-bdda-b6db42a59c3c
+		summarizeBy: none
+		sourceColumn: products_covered
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_legacy
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d89ba90-91a3-4790-83b5-e5ad8def18e3
+		summarizeBy: sum
+		sourceColumn: is_legacy
+
+		annotation SummarizationSetBy = Automatic
+
+	column formatted_standards
+		dataType: string
+		lineageTag: 48b67096-642f-4d46-8030-b3a771b32268
+		summarizeBy: none
+		sourceColumn: formatted_standards
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_number
+		dataType: string
+		lineageTag: 9fd1f46c-b125-4c5c-b8dd-4b00bb3ec81a
+		summarizeBy: none
+		sourceColumn: project_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_withdrawn
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1e6cde93-3dd1-4999-b623-94a047d08cc2
+		summarizeBy: none
+		sourceColumn: date_withdrawn
+
+		variation Variation
+			isDefault
+			relationship: 915a390d-abbd-4e8b-b00d-e027e5382e89
+			defaultHierarchy: LocalDateTable_b0a739ec-4ed0-46a3-82cd-c99533300ad4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_under_revision
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8c11d843-f232-43e1-be3c-9086b1808700
+		summarizeBy: none
+		sourceColumn: date_under_revision
+
+		variation Variation
+			isDefault
+			relationship: f19b9921-6917-4513-a876-d71ba5e3bd6f
+			defaultHierarchy: LocalDateTable_7fed8957-2e8a-42f9-9840-d07b4096bbfb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column revision_project_number
+		dataType: string
+		lineageTag: 91cce839-064b-4818-a107-a440ffbb3336
+		summarizeBy: none
+		sourceColumn: revision_project_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column models
+		dataType: string
+		lineageTag: 31d34129-19ca-48bc-a7f0-56c615d86983
+		summarizeBy: none
+		sourceColumn: models
+
+		annotation SummarizationSetBy = Automatic
+
+	column engineering_resource_name
+		dataType: string
+		lineageTag: ad52593f-cd2d-46b1-91e4-b1168bdf2d23
+		summarizeBy: none
+		sourceColumn: engineering_resource_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column reviewer_resource_name
+		dataType: string
+		lineageTag: 3934b1a7-7497-46d5-916a-b623e8db8a73
+		summarizeBy: none
+		sourceColumn: reviewer_resource_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column receiving_customer_code
+		dataType: string
+		lineageTag: 35dccb93-8695-4ea1-a0fd-312236b8fbf5
+		summarizeBy: none
+		sourceColumn: receiving_customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column local_date_issued
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f2a8e591-f346-4128-8555-813a64f63801
+		summarizeBy: none
+		sourceColumn: local_date_issued
+
+		variation Variation
+			isDefault
+			relationship: 885d3988-eec3-4ae6-b49c-28fc4a7d726b
+			defaultHierarchy: LocalDateTable_3857fa76-7df5-4ca3-936e-d94c077cdf0f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column local_date_revised
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 071ce181-9a49-4408-9dd6-3f363f951109
+		summarizeBy: none
+		sourceColumn: local_date_revised
+
+		variation Variation
+			isDefault
+			relationship: 4427b5dd-6ec7-4898-ba42-5b78358c5b73
+			defaultHierarchy: LocalDateTable_1fc6f838-f062-43e1-87a5-16e740ae6b98.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column search_name
+		dataType: string
+		lineageTag: 7374577c-6dcb-4f47-87cc-00ca32db2ab7
+		summarizeBy: none
+		sourceColumn: search_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuing_organization_name
+		dataType: string
+		lineageTag: 1cb96165-9d59-459f-8289-28e3471fbe28
+		summarizeBy: none
+		sourceColumn: issuing_organization_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column responsible_organization_name
+		dataType: string
+		lineageTag: d1372703-dfe4-4132-8635-1f1dca78b281
+		summarizeBy: none
+		sourceColumn: responsible_organization_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column reviewer_organization_name
+		dataType: string
+		lineageTag: 0e876c3b-c027-4f54-a614-f68d712e48a9
+		summarizeBy: none
+		sourceColumn: reviewer_organization_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_made_official
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6fb5c034-ac80-4d31-a465-65a3c8c3893e
+		summarizeBy: none
+		sourceColumn: date_made_official
+
+		variation Variation
+			isDefault
+			relationship: c6c8d693-1259-43d7-9165-779abcbfdeeb
+			defaultHierarchy: LocalDateTable_37b18f39-e683-4142-a0e2-aace38d63816.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Expires'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8ef1f920-668c-4e3e-a861-9becc44195ff
+		summarizeBy: none
+		sourceColumn: Date Expires
+
+		variation Variation
+			isDefault
+			relationship: ff7345c8-f706-45a6-b55b-25d9232f7739
+			defaultHierarchy: LocalDateTable_02ea9fe2-c399-40dd-a019-f44ee254cd91.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_hold
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 638a6633-7597-4134-bd8b-00dffacc0b45
+		summarizeBy: none
+		sourceColumn: date_hold
+
+		variation Variation
+			isDefault
+			relationship: 6a05a641-3c4f-4161-9f88-d41a4f8a43a5
+			defaultHierarchy: LocalDateTable_0b73fa57-1661-4f33-add3-0b3e334c285f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column tag_names
+		dataType: string
+		lineageTag: 8ad4d6b8-da91-448c-862a-61101c945b2e
+		summarizeBy: none
+		sourceColumn: tag_names
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownership_group_id
+		dataType: string
+		lineageTag: 5361752a-e176-4afd-9427-1ad0b6ab3c26
+		summarizeBy: none
+		sourceColumn: ownership_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_iso_code
+		dataType: string
+		lineageTag: aebbc955-b2f2-4fbf-aff5-5ed8885c12f3
+		summarizeBy: none
+		sourceColumn: country_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column certificate_mark
+		dataType: string
+		lineageTag: 3578af22-0d16-42a3-be5e-1299523ee2bf
+		summarizeBy: none
+		sourceColumn: certificate_mark
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL
+		dataType: string
+		lineageTag: d96b28b8-b3fc-4b33-8090-6519753e3805
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition deliverable = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Deliverables_DF")]}[Data],
+				    #"deliverable_" = Dataflow{[entity="deliverable",version=""]}[Data]
+				in
+				    #"deliverable_"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

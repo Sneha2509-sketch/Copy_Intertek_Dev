@@ -1,0 +1,70 @@
+table 'Fields to Export'
+	lineageTag: aa53c018-c90a-4b97-ba81-955050dfb3b7
+
+	column 'Fields to Export'
+		lineageTag: 23c7d1e7-c40c-45bd-838f-212ec719ef07
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Fields to Export Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Fields to Export Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields to Export Fields'
+		isHidden
+		lineageTag: 22ab6ebd-ef93-4ee5-bc90-9a8bb2329800
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Fields to Export Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields to Export Order'
+		isHidden
+		formatString: 0
+		lineageTag: 0677e03f-6c94-4a4f-9492-1d8d49039749
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fields to Export' = calculated
+		mode: import
+		source =
+				{
+				    ("Product", NAMEOF('cdr_section_2'[product]), 0),
+				    ("Models", NAMEOF('cdr_section_2'[models]), 1),
+				    ("Applicant Name", NAMEOF('cdr_section_2'[applicant_name]), 2),
+				    ("Applicant Country", NAMEOF('cdr_section_2'[applicant_country]), 3),
+				    ("Applicant Address", NAMEOF('cdr_section_2'[applicant_address]), 4),
+				    ("Engineering Office", NAMEOF('cdr_section_2'[engineering_office_name]), 5),
+				    ("Manufacturer", NAMEOF('cdr_section_4'[manufacturer]), 6),
+				    ("Marks Of Conformity", NAMEOF('cdr_section_4'[marks_of_conformity]), 7),
+				    ("Technical Data", NAMEOF('cdr_section_4'[technical_data]), 8),
+				    ("Product", NAMEOF('CDR_Products'[product]), 10),
+				    ("Category", NAMEOF('CDR_ProductCategoryMap'[Category]), 11),
+				    ("SubCategory", NAMEOF('CDR_ProductCategoryMap'[SubCategory]), 12),
+				    ("Product Category ProbabilityGroup", NAMEOF('CDR_ProductCategoryMap'[ProbabilityGroup]), 13),
+				    ("Cleaned Component Name", NAMEOF('component_categorization'[cleaned_component_name]), 14),
+				    ("Component Category", NAMEOF('component_categorization'[component_category]), 15),
+				    ("Category Group", NAMEOF('component_categorization'[category_group]), 16),
+				    ("Categorization Note", NAMEOF('component_categorization'[categorization_note]), 17),
+				    ("Component Categorization Confidence Band", NAMEOF('component_categorization'[Confidence Band]), 18),
+				    ("Category Rule", NAMEOF('component_category_rules'[english_rule_explanation]), 19),
+				    ("Cleaned Manufacturer", NAMEOF('manufacturer_address'[cleaned_manufacturer]), 20),
+				    ("Address Type", NAMEOF('manufacturer_address'[address_type]), 21),
+				    ("Country", NAMEOF('manufacturer_address'[country]), 22),
+				    ("Company Address Confidence Score", NAMEOF('manufacturer_address'[Company Address Confidence Score]), 23),
+				    ("Factory Address Confidence", NAMEOF('manufacturer_address'[factory_address_confidence]), 24)
+				}
+
+	annotation PBI_Id = 53670df68acf4ea1a5074a5db66fc61c
+

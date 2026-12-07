@@ -1,0 +1,644 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "7a0054ebf80dab9d1b41",
+  "position": {
+    "x": 250.43478260869566,
+    "y": 219.82608695652175,
+    "z": 0,
+    "height": 480,
+    "width": 1008.695652173913,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "actual_model_tested"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.actual_model_tested",
+              "nativeQueryRef": "Actual Model Tested",
+              "displayName": "Actual Model Tested"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "amount_fee"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.amount_fee",
+              "nativeQueryRef": "Amount",
+              "displayName": "Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificates"
+                    }
+                  },
+                  "Property": "applicant_name"
+                }
+              },
+              "queryRef": "Certificates.applicant_name",
+              "nativeQueryRef": "Applicant Name",
+              "displayName": "Applicant Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Critical Components"
+                    }
+                  },
+                  "Property": "processed_by_username"
+                }
+              },
+              "queryRef": "Critical Components.processed_by_username",
+              "nativeQueryRef": "Canceled User Name",
+              "displayName": "Canceled User Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Critical Components"
+                    }
+                  },
+                  "Property": "comments"
+                }
+              },
+              "queryRef": "Critical Components.comments",
+              "nativeQueryRef": "Comments",
+              "displayName": "Comments"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Critical Components"
+                    }
+                  },
+                  "Property": "reason"
+                }
+              },
+              "queryRef": "Critical Components.reason",
+              "nativeQueryRef": "Canceled Reason",
+              "displayName": "Canceled Reason"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificationBody_Lookup"
+                    }
+                  },
+                  "Property": "Certification Body"
+                }
+              },
+              "queryRef": "CertificationBody_Lookup.Certification Body",
+              "nativeQueryRef": "Certification Body1",
+              "displayName": "Certification Body"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificates"
+                    }
+                  },
+                  "Property": "certificate_number"
+                }
+              },
+              "queryRef": "Certificates.certificate_number",
+              "nativeQueryRef": "Certificate Number",
+              "displayName": "Certificate Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "Component Name"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.name_text",
+              "nativeQueryRef": "Component Name",
+              "displayName": "Component Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "component_code"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.component_code",
+              "nativeQueryRef": "Component Code",
+              "displayName": "Component Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.model",
+              "nativeQueryRef": "Component Model",
+              "displayName": "Component Model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Critical Components"
+                    }
+                  },
+                  "Property": "Component Status"
+                }
+              },
+              "queryRef": "Critical Components.Component Status",
+              "nativeQueryRef": "Component Status1",
+              "displayName": "Component Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "currency_iso_code"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.currency_iso_code",
+              "nativeQueryRef": "Currency Code",
+              "displayName": "Currency Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificates"
+                    }
+                  },
+                  "Property": "customer_code"
+                }
+              },
+              "queryRef": "Certificates.customer_code",
+              "nativeQueryRef": "Customer Code",
+              "displayName": "Customer Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "date_canceled"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.date_canceled",
+              "nativeQueryRef": "Date Canceled",
+              "displayName": "Date Canceled"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificates"
+                    }
+                  },
+                  "Property": "date_created"
+                }
+              },
+              "queryRef": "Certificates.date_created",
+              "nativeQueryRef": "Date Created",
+              "displayName": "Date Created"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "date_marked_exempt"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.date_marked_exempt",
+              "nativeQueryRef": "Date Marked Exempt",
+              "displayName": "Date Marked Exempt"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificates"
+                    }
+                  },
+                  "Property": "deliverable_status"
+                }
+              },
+              "queryRef": "Certificates.deliverable_status",
+              "nativeQueryRef": "Deliverable Status",
+              "displayName": "Deliverable Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "frequency_text"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.frequency_text",
+              "nativeQueryRef": "Frequency",
+              "displayName": "Frequency"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "line_item_code"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.line_item_code",
+              "nativeQueryRef": "Line Item Code",
+              "displayName": "Line Item Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "manufacturer"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.manufacturer",
+              "nativeQueryRef": "Manufacturer",
+              "displayName": "Manufacturer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "photo_number"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.photo_number",
+              "nativeQueryRef": "Photo Number",
+              "displayName": "Photo Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "component_type"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.component_type",
+              "nativeQueryRef": "Product Type",
+              "displayName": "Product Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "certificate_product"
+                    }
+                  },
+                  "Property": "product_name"
+                }
+              },
+              "queryRef": "certificate_product.product_name",
+              "nativeQueryRef": "Product",
+              "displayName": "Product"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "quantity"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.quantity",
+              "nativeQueryRef": "Quantity",
+              "displayName": "Quantity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Certificate_Critical_Component"
+                    }
+                  },
+                  "Property": "quantity_text"
+                }
+              },
+              "queryRef": "Certificate_Critical_Component.quantity_text",
+              "nativeQueryRef": "Quantity Text",
+              "displayName": "Quantity Text"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateRegion_Lookup"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "CertificateRegion_Lookup.Region",
+              "nativeQueryRef": "Region",
+              "displayName": "Region"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ownership_group"
+                    }
+                  },
+                  "Property": "Owner"
+                }
+              },
+              "queryRef": "ownership_group.Owner",
+              "nativeQueryRef": "Owner",
+              "displayName": "Owner"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "certificate_model"
+                    }
+                  },
+                  "Property": "model_name"
+                }
+              },
+              "queryRef": "certificate_model.model_name",
+              "nativeQueryRef": "Report Model",
+              "displayName": "Report Model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Critical Components"
+                    }
+                  },
+                  "Property": "Selection Year"
+                }
+              },
+              "queryRef": "Critical Components.Selection Year",
+              "nativeQueryRef": "Selection Year1",
+              "displayName": "Selection Year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Component_Test_Location"
+                    }
+                  },
+                  "Property": "Testing Location"
+                }
+              },
+              "queryRef": "Component_Test_Location.Testing Location",
+              "nativeQueryRef": "Testing Location1",
+              "displayName": "Testing Location"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Component Fields"
+                    }
+                  },
+                  "Property": "Component Fields"
+                }
+              },
+              "index": 0,
+              "length": 31
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "249.91061135783804D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "certificate_model.model_name"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.1
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b96adbd3cfcb6e23e59b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Certificates"
+              }
+            },
+            "Property": "deliverable_status"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "c1",
+              "Entity": "Certificates",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "c1"
+                            }
+                          },
+                          "Property": "deliverable_status"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

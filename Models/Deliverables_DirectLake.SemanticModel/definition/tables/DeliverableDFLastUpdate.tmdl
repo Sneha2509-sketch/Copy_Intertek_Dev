@@ -1,0 +1,24 @@
+table DeliverableDFLastUpdate
+	lineageTag: 025074df-ee61-4076-8e3f-05c0011ecc01
+	sourceLineageTag: [dbo].[DeliverableDFLastUpdate]
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: a2e5cc23-5aae-45ae-bdde-2bf17c2c949a
+		sourceLineageTag: Updated Time in UTC
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DeliverableDFLastUpdate = entity
+		mode: directLake
+		source
+			entityName: DeliverableDFLastUpdate
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

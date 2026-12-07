@@ -1,0 +1,42 @@
+/// The Equipment State is a master table that defines the operational status of equipment assets within the equipment management system. It provides standardized states that indicate the current availability, usability, maintenance condition of equipment
+table Equipment_States
+	lineageTag: 8bb12737-d83d-4191-b12a-a559232351cc
+
+	column Code
+		dataType: string
+		isHidden
+		lineageTag: fc111e98-9fa2-4274-8431-05632804ad6a
+		summarizeBy: none
+		sourceColumn: Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 652aa8a2-6865-4eac-9a46-1e22b89b7923
+		summarizeBy: none
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Equipment_States = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Static_States_DF")]}[Data],
+				   Equipment_States =Dataflow {[entity="Equipment_States"]}[Data]
+				    in
+				    Equipment_States
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

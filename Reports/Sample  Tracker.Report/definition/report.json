@@ -1,0 +1,151 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY19SU12",
+      "reportVersionAtImport": {
+        "visual": "1.8.44",
+        "report": "2.0.44",
+        "page": "1.3.44"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Style_2059918144092825365.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.44",
+        "report": "2.0.44",
+        "page": "1.3.44"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Excel2389400757675757.png",
+          "path": "Excel2389400757675757.png",
+          "type": "Image"
+        },
+        {
+          "name": "Giffy9784211531538102.gif",
+          "path": "Giffy9784211531538102.gif",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient0033202764972959375.png",
+          "path": "LightGreyGradient0033202764972959375.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient2542562354933924.png",
+          "path": "LightGreyGradient2542562354933924.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient6673475221449428.png",
+          "path": "LightGreyGradient6673475221449428.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient6993943871721662.png",
+          "path": "LightGreyGradient6993943871721662.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient8564650030786183.png",
+          "path": "LightGreyGradient8564650030786183.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient9069068383089929.png",
+          "path": "LightGreyGradient9069068383089929.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient9223994816809351.png",
+          "path": "LightGreyGradient9223994816809351.png",
+          "type": "Image"
+        },
+        {
+          "name": "Style_2059918144092825365.json",
+          "path": "Style_2059918144092825365.json",
+          "type": "Image"
+        },
+        {
+          "name": "trutesta_icon7602119250571024.png",
+          "path": "trutesta_icon7602119250571024.png",
+          "type": "Image"
+        },
+        {
+          "name": "TruTesta_logo43737862062888044.png",
+          "path": "TruTesta_logo43737862062888044.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY19SU12",
+          "path": "BaseThemes/CY19SU12.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "pagesPosition": "Bottom"
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  }
+}

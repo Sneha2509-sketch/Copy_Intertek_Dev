@@ -1,0 +1,59 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "Project_DF",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "7c2d9ebd-9713-405c-95e3-a619e4c02358",
+  "queriesMetadata": {
+    "DBName": {
+      "queryId": "6519b5d5-a85f-4c9d-bb98-9fde0987d702",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "ProjectDFLastUpdate": {
+      "queryId": "b51ecb7f-f5ae-4a04-be78-1ae5b594d61d",
+      "queryName": "ProjectDFLastUpdate"
+    },
+    "Project_DF_DBName": {
+      "queryId": "389f2d50-88d1-4972-937e-403f816e0167",
+      "queryName": "Project_DF_DBName"
+    },
+    "Project_DF_Version": {
+      "queryId": "42f9d5ca-7093-4aca-9b65-ec225533b55d",
+      "queryName": "Project_DF_Version"
+    },
+    "Version": {
+      "queryId": "36b51cf6-fa39-4ef4-b893-5bb85baf4bf5",
+      "queryName": "Version",
+      "loadEnabled": false
+    },
+    "project": {
+      "queryId": "842182a0-1c19-4552-b716-6d277e85202b",
+      "queryName": "project"
+    },
+    "project_requested_deliverable": {
+      "queryId": "6df209db-2313-4797-abe7-253ca43f3132",
+      "queryName": "project_requested_deliverable"
+    },
+    "project_type": {
+      "queryId": "893ebb9b-d6a9-4a74-bf47-b2f07a53c415",
+      "queryName": "project_type"
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"c15722a0-5385-4163-9253-41d246b402c1\"}"
+    },
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"7c2d9ebd-9713-405c-95e3-a619e4c02358\",\"DatasourceId\":\"ecaa5d8e-8d7d-4a24-a14b-36bebdd0a573\"}"
+    }
+  ],
+  "allowNativeQueries": false
+}

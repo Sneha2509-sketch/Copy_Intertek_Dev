@@ -1,0 +1,63 @@
+table Check_Out_Fields
+	isHidden
+	lineageTag: a21ffc53-5acd-4d68-b5d4-63ed85e14339
+
+	column Check_Out_Fields
+		isHidden
+		lineageTag: 0c52f044-524a-4143-935e-196a4b7c2510
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Check_Out_Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Check_Out_Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Check_Out_Fields Fields'
+		isHidden
+		lineageTag: 443e8edb-db6a-4424-a34f-5e46c84bf752
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Check_Out_Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Check_Out_Fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: 25c9dd3d-ba39-43d4-95a5-16a7ff3a05eb
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Check_Out_Fields = calculated
+		mode: import
+		source = ```
+				{
+				    ("Name", NAMEOF('equipment'[Name]), 0),
+				    ("Department",NAMEOF('site'[Department]),1),
+				    ("Model#", NAMEOF('equipment'[Model#]), 2),
+				    ("Manufacturer", NAMEOF('equipment'[manufacturer_name]), 3),
+				    ("Description", NAMEOF('equipment'[Description]), 4),
+				    ("Check-In Condition", NAMEOF('equipment_check_in_condition'[Check In Condition]), 5),
+				    ("Check-Out Condition", NAMEOF('equipment_check_out_condition'[Check_out_condtion]), 6),
+				    ("Check-In Comment", NAMEOF('equipment_checkout_log'[checkin_comment]), 7),
+				    ("Check-Out Comment", NAMEOF('equipment_checkout_log'[checkout_comment]), 8),
+				    ("Date-Estimated-checkin", NAMEOF('equipment_checkout_log'[date_estimated_checkin]), 9),
+				    ("Date Checked-Out", NAMEOF('equipment_checkout_log'[date_created]), 10),
+				    ("Date Checked-In", NAMEOF('equipment_checkout_log'[date_of_check_in]), 11)
+				
+				  
+				}
+				```
+
+	annotation PBI_Id = eee71ab917244c7d8338405d242685ce
+

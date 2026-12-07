@@ -1,0 +1,67 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Functions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Main Queries'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Metadata Queries'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'UUID Tables'
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Workspace_UUID","Dataflow_UUID","Currency","inspection","inspection_order","inspection_order_type","inspection_order_region","InspectionStates","inspection_template","inspection_type","organization","region_inspection_role","region_inspection_role_type","site","environment","MinDate","MaxDate","Currency_DF_DBName","CurrencyDFLastUpdated","Currency_DF_Version","Inspections_DF_DBName","inspections_DF_Lastupdate","Inspections_DF_Version","Version","Report_Version","Resource_DF_DBName","ResourceDFLastUpdated","Resource_DF_Version","Static_States_DF_Version","StaticStatesDFLastUpdated","workspace","getWorkspaceUUID","getDataflowUUID","getGen2Source","getSource","DataflowGen"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table organization
+ref table site
+ref table inspection
+ref table inspection_order
+ref table inspection_order_type
+ref table inspection_template
+ref table inspection_type
+ref table region_inspection_role
+ref table region_inspection_role_type
+ref table inspection_order_region
+ref table InspectionStates
+ref table 'Inspection Filter Fie;ds'
+ref table 'Inspection Table Fields'
+ref table inspections_DF_Lastupdate
+ref table Currency
+ref table 'Destination Currency'
+ref table Report_Version
+ref table Inspections_DF_DBName
+ref table Resource_DF_DBName
+ref table Resource_DF_Version
+ref table ResourceDFLastUpdated
+ref table Static_States_DF_Version
+ref table Inspections_DF_Version
+ref table Currency_DF_DBName
+ref table Currency_DF_Version
+ref table CurrencyDFLastUpdated
+ref table StaticStatesDFLastUpdated
+ref table Workspace_UUID
+ref table Dataflow_UUID
+ref table Calendar
+
+ref cultureInfo en-US
+

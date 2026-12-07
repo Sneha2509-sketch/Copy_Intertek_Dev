@@ -1,0 +1,124 @@
+table component_categorization
+	lineageTag: a787a0e8-689b-4342-855d-23af54c75996
+
+	measure Total_Component_categorization = COUNTROWS('component_categorization')
+		formatString: 0
+		lineageTag: 26aa5065-5db3-4d87-9f03-7c0d50e2f119
+
+	measure 'Num Rows' = 1
+		formatString: 0
+		lineageTag: 6c9332ac-df18-467e-94ff-b13e4ec252d3
+
+	column component_name
+		dataType: string
+		lineageTag: c3e5f86b-3ee2-433e-9c36-fae57a1b2360
+		summarizeBy: none
+		sourceColumn: component_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column cleaned_component_name
+		dataType: string
+		lineageTag: 2eee2dd7-6567-4e96-bf6a-9e40e8276dba
+		summarizeBy: none
+		sourceColumn: cleaned_component_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_confidence
+		dataType: double
+		lineageTag: 51d0b20a-509b-4378-9aca-da2d123f566c
+		summarizeBy: sum
+		sourceColumn: category_confidence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column categorization_note
+		dataType: string
+		lineageTag: 740c9118-fe6d-41ce-90d3-1fc17ec9b727
+		summarizeBy: none
+		sourceColumn: categorization_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column needs_review
+		dataType: string
+		lineageTag: fe13f434-2e9c-4ee4-9f37-70aaf13610c0
+		summarizeBy: none
+		sourceColumn: needs_review
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Confidence Band' =
+			
+			SWITCH(
+			    TRUE(),
+			    'component_categorization'[category_confidence] >= 0.8, "High",
+			    'component_categorization'[category_confidence] >= 0.4, "Medium",
+			     "Low"
+			)
+		lineageTag: 32fe3b8c-8324-491e-aea2-9778de371e69
+		summarizeBy: none
+		sortByColumn: 'Confidence Band Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Confidence Band Sort' =
+			
+			SWITCH(
+			    TRUE(),
+			    'component_categorization'[category_confidence] >= 0.8, 1,
+			    'component_categorization'[category_confidence] >= 0.4, 2,
+			    3
+			)
+		formatString: 0
+		lineageTag: 1a6aa760-8a0e-4ea5-9bc2-b4222b291e90
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_group
+		dataType: string
+		lineageTag: bdfae98c-4c21-4993-84c0-ec4d8e57f4bb
+		summarizeBy: none
+		sourceColumn: category_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_category
+		dataType: string
+		lineageTag: 5c069189-78d6-482c-802e-ae9a41038fdf
+		summarizeBy: none
+		sourceColumn: component_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Component_Category_Index
+		dataType: int64
+		formatString: 0
+		lineageTag: ec53dd39-9dd9-4729-af9a-cd609d0864b1
+		summarizeBy: sum
+		sourceColumn: Component_Category_Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition component_categorization = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("fkymhtum5lwubjtpvcichlbsqy-jyumdahiqslexjs6tn43tdp6oa.datawarehouse.fabric.microsoft.com", "CDR_LH"),
+				    dbo_components_name = Source{[Schema="dbo",Item="components_name"]}[Data],
+				    #"Added Index" = Table.AddIndexColumn(dbo_components_name, "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "Component_Category_Index"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"Component_Category_Index", "component_name", "cleaned_component_name", "category_group", "component_category", "category_confidence", "categorization_note", "needs_review"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

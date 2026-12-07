@@ -1,0 +1,36 @@
+table 'Deliverables State'
+	lineageTag: ec6ce40d-d3b2-4080-8452-886f826b1851
+
+	column Code
+		dataType: string
+		lineageTag: 97dbb6a3-8a30-40f2-af4c-b3c830720b1f
+		summarizeBy: none
+		sourceColumn: Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 432b58dd-a201-4526-9299-c8d33758f948
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Deliverables State-375cad90-df0b-42bb-8c09-5c303b9403b7' = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Static_States_DF")]}[Data],
+				    DeliverablesState =Dataflow {[entity="Deliverables State"]}[Data]
+				in
+				    DeliverablesState
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

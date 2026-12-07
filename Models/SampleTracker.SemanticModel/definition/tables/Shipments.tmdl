@@ -1,0 +1,774 @@
+table Shipments
+	lineageTag: acfa832c-3c2c-41ad-95b7-f00f65343127
+
+	measure 'Shipment Received' =
+			
+			CALCULATE
+			([Total Shipments],
+			Shipments[status_name]="shipment.status.received",
+			USERELATIONSHIP('Shipments'[date_received],'Calendar'[Date])
+			)
+		formatString: 0
+		lineageTag: 155a10ee-ffa6-4f31-b8df-d289f41325aa
+
+	measure 'Total Shipments' = COUNTROWS('Shipments')
+		formatString: 0
+		lineageTag: 41acd5f3-db69-4ed4-9c48-f14e03c4583f
+
+	measure 'Shipment Pending Disposition' =
+			
+			CALCULATE
+			([Total Shipments],
+			Shipments[status_name]="shipment.status.pending.disposition")
+		formatString: 0
+		lineageTag: a6fd653d-740a-42ae-a6e9-dbf85ae6db3c
+
+	measure 'Shipment Disposed' =
+			
+			CALCULATE
+			([Total Shipments],
+			Shipments[status_name]="shipment.status.disposed",
+			USERELATIONSHIP('Shipments'[date_destroyed],'Calendar'[Date])
+			)
+		formatString: 0
+		lineageTag: 3717a5de-9e9f-4d9d-adda-fcdb08edf7a5
+
+	measure 'Shipment Pending' =
+			
+			CALCULATE
+			([Total Shipments],
+			Shipments[status_name]="shipment.status.pending")
+		formatString: 0
+		lineageTag: ebea06a4-a21d-4436-aed3-33587f776d9c
+
+	column id
+		dataType: string
+		lineageTag: 30521d1f-c2bd-4ac8-8e39-9d714b50085a
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shipment
+		dataType: string
+		lineageTag: 26572797-45f4-4426-b5d5-f65183bff34e
+		summarizeBy: none
+		sourceColumn: Shipment
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: f1351f0c-a7b9-48e3-8655-08454a5a2d61
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reference Number'
+		dataType: string
+		lineageTag: 2100fb04-c397-487c-a164-8c3c760b8ea0
+		summarizeBy: none
+		sourceColumn: Reference Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 120e33d5-711a-4c48-8763-3e48057c87c0
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_pieces
+		dataType: int64
+		formatString: 0
+		lineageTag: f1457f1e-e275-4141-b2f3-6004ba3c7f66
+		summarizeBy: sum
+		sourceColumn: total_pieces
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_location_id
+		dataType: string
+		lineageTag: 38e5e4e3-17cd-4360-baf3-91c224ec8503
+		summarizeBy: none
+		sourceColumn: shipment_location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f5b3a8ad-c519-4ada-91c8-57f7e5488933
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column shipment_disposition_type_id
+		dataType: string
+		lineageTag: c8a2faad-897a-4fa8-b864-8335a450bc50
+		summarizeBy: none
+		sourceColumn: shipment_disposition_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_shipped
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7807d673-4212-4fd2-af1c-7b9a4b5ef0cb
+		summarizeBy: none
+		sourceColumn: date_shipped
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_received
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8d61c371-4674-46e1-8fde-7ef76deafb0c
+		summarizeBy: none
+		sourceColumn: date_received
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_destroyed
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 02b3f78f-7921-4f1d-932e-0dbf0020efd8
+		summarizeBy: none
+		sourceColumn: date_destroyed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column shipping_account_no
+		dataType: string
+		lineageTag: 0e426a0f-9284-4146-b626-133c24500974
+		summarizeBy: none
+		sourceColumn: shipping_account_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: b93eb468-0357-4a4d-a9a7-3158c2534a7c
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column dimension_unit_id
+		dataType: string
+		lineageTag: a77c7cc2-10f8-45a8-8219-7ceb6f1078e7
+		summarizeBy: none
+		sourceColumn: dimension_unit_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column height
+		dataType: double
+		lineageTag: bcc10e55-9f6b-41d8-895b-6afeb5f3d21f
+		summarizeBy: sum
+		sourceColumn: height
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column width
+		dataType: double
+		lineageTag: 3663bf01-7829-4902-a869-6dfb7ef3d23c
+		summarizeBy: sum
+		sourceColumn: width
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column depth
+		dataType: double
+		lineageTag: 8bb3a33c-f092-44c8-a7e3-e10045e67fee
+		summarizeBy: sum
+		sourceColumn: depth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column date_cancelled
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d1359bc0-0f2c-4719-8dc5-bcf9301511c8
+		summarizeBy: none
+		sourceColumn: date_cancelled
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column customer_display_name
+		dataType: string
+		lineageTag: 24574984-9b98-4933-ab8c-0780a38fc8aa
+		summarizeBy: none
+		sourceColumn: customer_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_requested
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d353be9-2890-4d8b-86d1-76cac74e04de
+		summarizeBy: sum
+		sourceColumn: total_requested
+
+		annotation SummarizationSetBy = Automatic
+
+	column disposition_instructions
+		dataType: string
+		lineageTag: 19cf1681-1109-408d-a13a-7431dc15bd41
+		summarizeBy: none
+		sourceColumn: disposition_instructions
+
+		annotation SummarizationSetBy = Automatic
+
+	column disposal_comments
+		dataType: string
+		lineageTag: 83c3e517-92be-430e-8436-66a28de6aa6e
+		summarizeBy: none
+		sourceColumn: disposal_comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_name
+		dataType: string
+		lineageTag: 13a30b8c-78cb-4b2e-8d22-5e32ff7ece53
+		summarizeBy: none
+		sourceColumn: status_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_trash
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ad42a29-7975-4c0a-aab7-2f9a48ef96ac
+		summarizeBy: sum
+		sourceColumn: in_trash
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		lineageTag: dd9c0ba5-4e52-480c-a73e-e6e39f5137ac
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tracking_number
+		dataType: string
+		lineageTag: 7a5003d3-f6ed-4207-89e5-bea090bd833d
+		summarizeBy: none
+		sourceColumn: tracking_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_type_id
+		dataType: string
+		lineageTag: 13ca6e28-1824-41f7-9b4c-2e3f7d4513c9
+		summarizeBy: none
+		sourceColumn: shipment_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_id
+		dataType: string
+		lineageTag: 8effb4b3-88bc-4638-a1f5-5b20064acb65
+		summarizeBy: none
+		sourceColumn: facility_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Year' = Year(Shipments[date_created])
+		formatString: 0
+		lineageTag: 343cb66e-a16f-48ff-ab64-f877f571d15b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Month' = FORMAT(Shipments[date_created],"mmmm")
+		lineageTag: f1809b6f-425f-4631-b4ed-900f0f5fcd7e
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = DAY(Shipments[date_created])
+		formatString: 0
+		lineageTag: 68afe5eb-0c2b-4615-b008-d6d8933b172c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH(Shipments[date_created])
+		formatString: 0
+		lineageTag: 37f48b09-58b5-4d2c-89c9-aa01c1482ad8
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: fa4da919-c61f-46b4-882c-315d5eb57e35
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_code
+		dataType: string
+		lineageTag: 70a726a1-7c06-4394-b9fc-f0eff84ea99e
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column disposal_tracking_number
+		dataType: string
+		lineageTag: 352b4bbe-6de0-4f91-9362-2576b782cce1
+		summarizeBy: none
+		sourceColumn: disposal_tracking_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipment ID'
+		dataType: string
+		lineageTag: 13bb7627-56e2-4128-85c5-b8a55023f41d
+		summarizeBy: none
+		sourceColumn: Shipment ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bf798a7-615b-4c83-bde2-ef4c26ccc1f5
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 82363936-913f-4fbe-afb8-d89b45e3881b
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_state
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 260f5e3b-9d45-43b2-943a-0653ea76f4b0
+		summarizeBy: none
+		sourceColumn: date_state
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Day(date_state) = DAY(Shipments[date_state])
+		formatString: 0
+		lineageTag: 74d3b6e9-65a1-41c6-8896-e9d98dd34666
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year(date_state) = Year(Shipments[date_state])
+		formatString: 0
+		lineageTag: 9bcc7d7f-b673-47d3-92f1-20a5c51c0cbd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month(date_state) = FORMAT(Shipments[date_state],"mmmm")
+		lineageTag: 53dfb5a4-2196-4ece-9978-791b6293e7a2
+		summarizeBy: none
+		sortByColumn: 'Month Number(date_state)'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number(date_state)' = MONTH(Shipments[date_state])
+		formatString: 0
+		lineageTag: 9c2094bc-0db7-4576-ba6a-48d48b4bea0b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfer_location_when_received_id
+		dataType: string
+		lineageTag: 96a23f2d-4890-4fdf-aec1-f1705b03ccc1
+		summarizeBy: none
+		sourceColumn: transfer_location_when_received_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column required_storage_condition_type_instructions
+		dataType: string
+		lineageTag: 50e668f6-a617-49c3-8222-74f85cc1a4fd
+		summarizeBy: none
+		sourceColumn: required_storage_condition_type_instructions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sample_Transfer_Location =
+			CALCULATE(
+			    VALUES(sample_location[Sample_Location]),
+			    FILTER(sample_location, Shipments[transfer_location_when_received_id] = sample_location[id])
+			)
+		lineageTag: 6a33951c-a6f4-4991-8dab-6d55a5b17ce1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_carrier_id
+		dataType: string
+		lineageTag: 69e4bfd1-934c-466a-811e-b6da87953698
+		summarizeBy: none
+		sourceColumn: shipment_carrier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column package_type_id
+		dataType: string
+		lineageTag: 6235aeba-373e-468f-b22e-8bb9f0204f24
+		summarizeBy: none
+		sourceColumn: package_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column samples_transfer_request_id
+		dataType: string
+		lineageTag: 3c118b63-81d7-48b5-b5fe-39417a7eb9b3
+		summarizeBy: none
+		sourceColumn: samples_transfer_request_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 061f7c9e-b254-4ff5-916f-7edc0a27ef8e
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_number
+		dataType: string
+		lineageTag: 62e036c7-170a-4c16-8572-1cf9551eca24
+		summarizeBy: none
+		sourceColumn: carrier_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: ecd6126d-ad48-4263-93d4-5d68c50ae95b
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: c65cf31c-60eb-43b8-b799-9b11af95c9e3
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column image_identifier_file_name
+		dataType: string
+		lineageTag: 29dfccdc-7c17-4832-b4c5-0a17f56f6c2c
+		summarizeBy: none
+		sourceColumn: image_identifier_file_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_uuid
+		dataType: string
+		lineageTag: 9b88b390-639b-4a28-97e8-eb026f771fff
+		summarizeBy: none
+		sourceColumn: reference_uuid
+
+		annotation SummarizationSetBy = Automatic
+
+	column disposal_billing_method_id
+		dataType: string
+		lineageTag: 10240645-51b3-42e0-b3f7-2d499c048822
+		summarizeBy: none
+		sourceColumn: disposal_billing_method_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column disposal_shipping_carrier_id
+		dataType: string
+		lineageTag: d1deb873-c2f1-44a0-9d59-2dd8bbba45f4
+		summarizeBy: none
+		sourceColumn: disposal_shipping_carrier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column disposal_payment_method_id
+		dataType: string
+		lineageTag: 7aa949f2-aa81-4336-b44f-766a16bcbd78
+		summarizeBy: none
+		sourceColumn: disposal_payment_method_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_action_id
+		dataType: string
+		lineageTag: b71c7f18-1eab-43e1-9c38-7aff54ed16ae
+		summarizeBy: none
+		sourceColumn: client_action_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: 795d5e85-5258-42f6-bd26-84a77675a581
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_key
+		dataType: string
+		lineageTag: 312a8cf6-1401-47e1-a95c-73e6a26c91cb
+		summarizeBy: none
+		sourceColumn: reference_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_origin
+		dataType: string
+		lineageTag: d708e14b-721f-4d8b-b13b-1159619516a9
+		summarizeBy: none
+		sourceColumn: reference_origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column prestate_name
+		dataType: string
+		lineageTag: f840b28f-b2dd-4855-b145-1ead37e07523
+		summarizeBy: none
+		sourceColumn: prestate_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sample_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fdc7b38-e0b1-4517-8a21-25ce2603cc08
+		summarizeBy: sum
+		sourceColumn: sample_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		lineageTag: 02d76d45-a64b-49d4-894d-b88838b8879d
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_create_method
+		dataType: string
+		lineageTag: aa49b523-2aeb-4f7d-af9b-7a2f8d55d491
+		summarizeBy: none
+		sourceColumn: shipment_create_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column required_storage_condition_type_id
+		dataType: string
+		lineageTag: ff3059c6-9e46-44d3-ace6-f107cb421dfb
+		summarizeBy: none
+		sourceColumn: required_storage_condition_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_tracking_status_code
+		dataType: string
+		lineageTag: e23e9fb3-71c6-4c83-829f-743ee9a70797
+		summarizeBy: none
+		sourceColumn: shipment_tracking_status_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_condition_id
+		dataType: string
+		lineageTag: 73b464a7-c123-4e0b-9a3e-447af3f52d46
+		summarizeBy: none
+		sourceColumn: shipment_condition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column marked_for_transfer
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f0c6522-b96f-4076-81e4-611d11ed2b0d
+		summarizeBy: sum
+		sourceColumn: marked_for_transfer
+
+		annotation SummarizationSetBy = Automatic
+
+	column original_shipment_location_id
+		dataType: string
+		lineageTag: 1cea0087-e2d5-42b5-a941-39d4162d41fe
+		summarizeBy: none
+		sourceColumn: original_shipment_location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_samples
+		dataType: int64
+		formatString: 0
+		lineageTag: 196824b5-ce0e-40fd-bcde-f83c3504a3d5
+		summarizeBy: sum
+		sourceColumn: has_samples
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_locked
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fe3e605-5ac5-4a9d-9ed0-43c428278973
+		summarizeBy: sum
+		sourceColumn: is_locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column sample_address_instance_id
+		dataType: string
+		lineageTag: 251091dc-943f-4c7a-a5e6-aec3018aeb06
+		summarizeBy: none
+		sourceColumn: sample_address_instance_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sequence_number
+		dataType: int64
+		formatString: 0
+		lineageTag: b59c951b-29d9-4b46-9f36-dd78a5b9a7e0
+		summarizeBy: sum
+		sourceColumn: sequence_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column department_id
+		dataType: string
+		lineageTag: b403f049-1486-45b1-bd07-784898216610
+		summarizeBy: none
+		sourceColumn: department_id
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Created Hierarchy'
+		lineageTag: c872629f-4a3c-4e0a-9825-d41e877622dd
+
+		level Year
+			lineageTag: 16000d9d-caf4-4f91-8368-749ff83c8b91
+			column: 'Created Year'
+
+		level Month
+			lineageTag: 9b5c7fdb-b189-4868-824d-f9c75b96975e
+			column: 'Created Month'
+
+		level Day
+			lineageTag: 403f9aef-8308-4914-ae6c-494b7ef62125
+			column: Day
+
+	hierarchy 'date_state Hierarchy'
+		isHidden
+		lineageTag: 65b14dff-aef2-4672-a5b8-b71c0fedee87
+
+		level Year(date_state)
+			lineageTag: aafad0b8-2cff-4b3a-9b36-e5e797f4ec1a
+			column: Year(date_state)
+
+		level Month(date_state)
+			lineageTag: 5121c235-229c-4378-bb6d-af197d5b0884
+			column: Month(date_state)
+
+		level Day(date_state)
+			lineageTag: 9287fb40-422c-4097-8e76-fede8565da69
+			column: Day(date_state)
+
+		changedProperty = IsHidden
+
+	partition Shipments-23c4e2c8-f874-46f2-981b-199b588413a4 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Sample_Tracker_DF")]}[Data],
+				    Shipments=Dataflow {[entity="Shipments"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Shipments,{{"date_created", type date}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each true),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows",{{"date_shipped", type date}, {"date_received", type date}, {"date_destroyed", type date}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type1","7af7014f-4609-4aee-898d-f94cd1787ca1","3e9a9d44-406c-407b-8c90-c236eba55c56",Replacer.ReplaceText,{"organization_id"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","","35558165-dd4b-4517-8459-d778f3145de7",Replacer.ReplaceValue,{"organization_id"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","","cdf237aa-2099-46c9-939e-e051691abc09",Replacer.ReplaceValue,{"shipment_type_id"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","3e9a9d44-406c-407b-8c90-c236eba55c56","aea2e05a-14a2-4c06-92ea-4e393b9a929c",Replacer.ReplaceText,{"organization_id"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","00000000-0000-0000-0000-000000000000","aea2e05a-14a2-4c06-92ea-4e393b9a929c",Replacer.ReplaceText,{"organization_id"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","073a13a3-9c8e-4ea9-828a-2fbcbfc66985","35558165-dd4b-4517-8459-d778f3145de7",Replacer.ReplaceText,{"organization_id"}),
+				    #"Inserted Text After Delimiter" = Table.AddColumn(#"Replaced Value5", "Status", each Text.Replace(Text.AfterDelimiter(Text.Proper([status_name]), ".", 1), ".", " "), type text),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Inserted Text After Delimiter","","33fac002-fe27-4bbf-8cd6-0bc5d548ecc2",Replacer.ReplaceValue,{"facility_id"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value6",{{"name_text", "Shipment"}, {"reference_number", "Reference Number"}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Renamed Columns", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Added Index",{{"internal_id", "Shipment ID"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns1", "date_state", each if [Status] = "Received" and [date_received] <> null then
+				          [date_received]
+				        else if [Status] ="Disposed" and [date_destroyed] <> null then
+				          [date_destroyed]
+				        else if [date_last_updated] <> null then
+				          [date_last_updated]
+				        else
+				          [date_created]),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom",{{"date_state", type date}})
+				in
+				    #"Changed Type2"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

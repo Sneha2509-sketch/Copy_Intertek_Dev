@@ -1,0 +1,57 @@
+table 'Approved Reviews Field Export'
+	lineageTag: d9f27671-fb66-4d78-945a-9566df6e6f12
+
+	column 'Approved Reviews Field Export'
+		lineageTag: 06d6d54c-d427-4d57-9bfa-3b13c6f6d43d
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Reviews Approved By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Reviews Approved By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviews Approved By Fields'
+		isHidden
+		lineageTag: 043fea95-460d-402f-b6d0-6baa3b531df4
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Reviews Approved By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviews Approved By Order'
+		isHidden
+		formatString: 0
+		lineageTag: 8e8c3485-f205-4b17-9ef1-5217973c1e0d
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Approved Reviews Field Export' = calculated
+		mode: import
+		source =
+				{
+				    ("Date Approved", NAMEOF('certificate_review'[Date Approved]), 0),
+				    ("Date Created",NAMEOF('certificate_review'[Date Created]),1),
+				    ("Deliverable Type", NAMEOF('certificate_review'[deliverable_type_display_name]), 3),
+				    ("Engineer",NAMEOF('Engineer'[Engineer]),4),
+				    ("Lab",NAMEOF('Engineer_Organization'[Organization]),6),
+				    ("Receive Customer", NAMEOF('certificate_review'[receive_customer_display_name]), 7),
+				    ("Report Comment",NAMEOF('certificate_review'[report_comment]),8),
+				    ("Report Number", NAMEOF('certificate_review'[Report Number]), 9),
+				    ("Reviewer",NAMEOF('Reviewer'[Reviewer -Cert Review Approved Drill Through]),10),
+				    ("Status", NAMEOF('certificate_review'[Status]), 11),
+				     ("Queue", NAMEOF('work_queue'[Queue]), 12)
+				}
+
+	annotation PBI_Id = 36d694d1735346b18c5800b202bb6e38
+

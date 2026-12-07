@@ -1,0 +1,98 @@
+table Calendar
+	lineageTag: 9cf10886-41d1-41b2-832d-6ad7f2df68fb
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aa9b2d8d-42ba-40c0-9bb2-516c98e627b7
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 11a14aae-89c3-4caf-9248-836cc87a6e3c
+			defaultHierarchy: LocalDateTable_93f29d85-86f4-4d02-adee-50308f7ef95a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: b53b4d6a-a508-45af-a862-58e02a66682e
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 5ee2debb-d4a4-4455-a9a4-564e7f770274
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 25a16020-5b3c-49ab-848f-c25f513470a7
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fb38063-3b16-4fc0-9542-2a08b76c783b
+		summarizeBy: sum
+		sourceColumn: Day of Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: 526b8596-e01e-4e22-aa20-936c5a0a050a
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Weekday'
+		dataType: string
+		lineageTag: f47c4fdd-9dc2-4e11-8dd7-3e8aa198811c
+		summarizeBy: none
+		sourceColumn: Is Weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = List.Dates(StartDate,Duration.Days(EndDate - StartDate) + 1,#duration(1,0,0,0)),
+				    #"Converted to Table" = Table.FromList(Source, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Date"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Date", type date}}),
+				    #"Inserted Year" = Table.AddColumn(#"Changed Type", "Year", each Date.Year([Date]), Int64.Type),
+				    #"Inserted Month Name" = Table.AddColumn(#"Inserted Year", "Month Name", each Date.MonthName([Date]), type text),
+				    #"Inserted Week of Month" = Table.AddColumn(#"Inserted Month Name", "Week of Month", each Date.WeekOfMonth([Date]), Int64.Type),
+				    #"Inserted Day of Week" = Table.AddColumn(#"Inserted Week of Month", "Day of Week", each Date.DayOfWeek([Date]), Int64.Type),
+				    #"Removed Columns" = Table.RemoveColumns(#"Inserted Day of Week",{"Day of Week"}),
+				    #"Inserted Day Name" = Table.AddColumn(#"Removed Columns", "Day Name", each Date.DayOfWeekName([Date]), type text),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Inserted Day Name",{{"Day Name", "Day"}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns1",{"Week of Month"}),
+				    #"Inserted Month" = Table.AddColumn(#"Removed Columns1", "Month", each Date.Month([Date]), Int64.Type),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Inserted Month",{"Day"}),
+				    #"Inserted Day of Week1" = Table.AddColumn(#"Removed Columns2", "Day of Week", each Date.DayOfWeek([Date]), Int64.Type),
+				    #"Inserted Day Name1" = Table.AddColumn(#"Inserted Day of Week1", "Day Name", each Date.DayOfWeekName([Date]), type text),
+				    #"Added Conditional Column" = Table.AddColumn(#"Inserted Day Name1", "Is Weekday", each if [Day of Week] = 6 then "No" else if [Day of Week] = 0 then "No" else "Yes")
+				in
+				    #"Added Conditional Column"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

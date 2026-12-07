@@ -1,0 +1,162 @@
+table shipment_type
+	lineageTag: 3b00ce8f-e336-48f3-bd90-5873f2024c18
+
+	column id
+		dataType: string
+		lineageTag: b6bbcbaa-7805-479c-b640-55a37765191d
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 6bebbf20-b3ef-42b0-b38f-5210d7ae6010
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipment Type'
+		dataType: string
+		lineageTag: 7209bfa5-1950-45a4-825d-6a458e62ea07
+		summarizeBy: none
+		sourceColumn: Shipment Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 7fbec465-11b0-41e9-a92a-0ba3740ca26d
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 6cc3a8c7-a9a5-4af6-ab3a-fbd872aba2fe
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: be13b439-6914-4925-9955-0585b83a2f00
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 37d2ebf9-805d-4503-ab94-160570a57cf4
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 8dee1646-6434-4a30-b1cc-fbb3dff9581d
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fd1ff8be-4044-4bca-a543-10d07374b291
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 51f3a59f-e6a4-40f6-8c0d-cab2ceaa39fd
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column supports_samples
+		dataType: int64
+		formatString: 0
+		lineageTag: 5611430a-822a-4f6d-ac03-e90f1bf133ac
+		summarizeBy: none
+		sourceColumn: supports_samples
+
+		annotation SummarizationSetBy = Automatic
+
+	column placeholder_template_group_id
+		dataType: string
+		lineageTag: 30804d90-b4ff-4a34-beb0-3e92616005b5
+		summarizeBy: none
+		sourceColumn: placeholder_template_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_tag_scheme_id
+		dataType: string
+		lineageTag: 68a71d6d-0fd9-4f69-b737-3a45a9a91598
+		summarizeBy: none
+		sourceColumn: document_tag_scheme_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_reference_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 62ecc88b-0533-46d2-8c92-cd1677e733ad
+		summarizeBy: none
+		sourceColumn: requires_reference_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column required_storage_condition_type_id
+		dataType: string
+		lineageTag: 0593133c-98b8-4db8-9aa0-31478e4453e0
+		summarizeBy: none
+		sourceColumn: required_storage_condition_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column required_storage_condition_type_instructions
+		dataType: string
+		lineageTag: 1040c802-a6fb-4c65-bd29-acd9fae318a5
+		summarizeBy: none
+		sourceColumn: required_storage_condition_type_instructions
+
+		annotation SummarizationSetBy = Automatic
+
+	column unpack_web_component
+		dataType: string
+		lineageTag: cd305190-c088-4c1f-8e58-61efceb51f1b
+		summarizeBy: none
+		sourceColumn: unpack_web_component
+
+		annotation SummarizationSetBy = Automatic
+
+	partition shipment_type-3350af49-c6fc-4a01-b428-49e7c58d9d45 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Sample_Tracker_DF")]}[Data],
+				    Shipment_Type=Dataflow {[entity="shipment_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Shipment_Type,{{"name_text", "Shipment Type"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

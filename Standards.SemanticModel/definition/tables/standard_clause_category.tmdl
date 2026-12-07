@@ -1,0 +1,93 @@
+table standard_clause_category
+	lineageTag: c6bf68cd-324f-4506-be83-f9cc97cb70d1
+
+	column id
+		dataType: string
+		lineageTag: b593d0ec-6841-43d9-be10-1f4cc6190f40
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 072c1803-2527-4f77-9cbf-d866e737b260
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_id
+		dataType: string
+		lineageTag: 2aa8abc9-79c8-4351-8aab-1f8a5b81567e
+		summarizeBy: none
+		sourceColumn: standard_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: 504eb816-c5fa-4e83-abaf-ffa75f83844d
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: ad70a079-c676-4886-ab28-dd60cb5d48e8
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4749cd58-01c5-44af-88de-918520715360
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: de83c3bc-9fc2-4f90-9a55-c4492bc916c6
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 44a2329e-cf39-4142-af6a-3788ec5a41cd
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 90785a1f-3bd9-4487-ba54-f5c4b30deafa
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition standard_clause_category = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Standards_DF")]}[Data],
+				    standard_clause_category = Dataflow{[entity="standard_clause_category"]}[Data]
+				in
+				    standard_clause_category
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

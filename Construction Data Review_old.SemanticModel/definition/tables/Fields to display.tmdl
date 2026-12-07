@@ -1,0 +1,73 @@
+table 'Fields to display'
+	lineageTag: 0014357f-e6c0-46ec-a3eb-3dece695ca7a
+
+	column 'Fields to display'
+		lineageTag: 98b5ae15-f950-4a8c-ad5f-f2d8b0cf1590
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Fields to display Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Fields to display Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields to display Fields'
+		isHidden
+		lineageTag: 044e2352-ca3c-4d23-b67f-00c8ef646b82
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Fields to display Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fields to display Order'
+		isHidden
+		formatString: 0
+		lineageTag: 6a3f2029-8791-46bb-801e-eab7bf252906
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fields to display' = calculated
+		mode: import
+		source = ```
+				{
+				    ("Index",NAMEOF('cdr_section_4'[cdr_section4_index]),0),
+				    ("Applicant Name", NAMEOF('cdr_section_2'[applicant_name]), 1),
+				    ("Applicant Country", NAMEOF('cdr_section_2'[applicant_country]), 2),
+				    ("Brands", NAMEOF('cdr_section_2'[brands]), 3),
+				    ("Component", NAMEOF('cdr_section_4'[component_name]), 4),
+				    ("Component Type", NAMEOF('cdr_section_4'[component_type]), 5),
+				    ("Engineering Office",NAMEOF('cdr_section_2'[engineering_office_name]),6),
+				    ("Geography",NAMEOF('DIM_UL_MOC'[Geography]),7),
+				    ("Item Number", NAMEOF('cdr_section_4'[item_number]), 8),
+				    ("Models", NAMEOF('cdr_section_2'[models]), 9),
+				    ("Manufacturer", NAMEOF('cdr_section_4'[manufacturer]), 10),
+				    ("CDR Marks of Conformity", NAMEOF('CDR_MOC to UL_MOC Map'[CDR Mark of Conformity]), 11),
+				    ("Mapped Flag", NAMEOF('CDR_MOC to UL_MOC Map'[Mapped Flag]), 12),
+				    ("Mapping Probability", NAMEOF('CDR_MOC to UL_MOC Map'[Mapping Probability]), 13),
+				    ("Mark Type", NAMEOF('DIM_UL_MOC'[Type of Mark of Conformity]), 14),
+				    ("Probability Group", NAMEOF('CDR_MOC to UL_MOC Map'[Probability Group]), 15),
+				    ("Product", NAMEOF('cdr_section_2'[product]), 16),
+				     ("Category", NAMEOF('CDR_ProductCategoryMap'[Category]), 17),
+				    ("SubCategory", NAMEOF('CDR_ProductCategoryMap'[SubCategory]), 18),
+				    ("Photo Number", NAMEOF('cdr_section_4'[photo_number]), 19),
+				    ("Revision", NAMEOF('cdr_section_2'[revision_name]), 20),
+				    ("Technical Data", NAMEOF('cdr_section_4'[technical_data]), 21),
+				    (" Official UL Mark Name",NAMEOF('DIM_UL_MOC'[Official UL Mark Name]),22),
+				    ("Description",NAMEOF('DIM_UL_MOC'[Short Description]),23)
+				   
+				   
+				}
+				```
+
+	annotation PBI_Id = ca517cd226354a08ad52a1f5b77768d5
+

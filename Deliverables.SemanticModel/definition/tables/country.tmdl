@@ -1,0 +1,120 @@
+table country
+	lineageTag: 11bc7108-e65a-4ce2-8345-d4bf965dd285
+
+	column id
+		dataType: string
+		lineageTag: 8135b5c1-06e9-40c6-bc37-936f27914fbf
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 0230bfb0-ea23-4c83-9379-b8f21f570db3
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 6600ccb0-8f9b-4c6f-be53-69bd60115bb2
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_alpha_2_code
+		dataType: string
+		lineageTag: a6f10409-9eef-41f7-8c11-708f8fdf3243
+		summarizeBy: none
+		sourceColumn: iso_alpha_2_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_alpha_3_code
+		dataType: string
+		lineageTag: 8d8e5ec9-18e6-4dc0-81a2-e06e8b608159
+		summarizeBy: none
+		sourceColumn: iso_alpha_3_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 958abddf-549b-4eaf-9296-ec7d1e67849b
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 38f0c919-2e28-4ed4-9eac-77ff9c7c42ea
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column address_format_id
+		dataType: string
+		lineageTag: 93762504-ef59-4d43-8dc3-1e1a36357966
+		summarizeBy: none
+		sourceColumn: address_format_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 45dfe8d3-3ee3-44e3-99cf-6f02d231990c
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 83f9873c-18ca-4868-9e92-dd99a44b2976
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e2b26b12-c3b5-4db6-a320-1a21a13204af
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 62673f67-658b-4a27-9784-38d09d8bb9e1
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition country = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Customer_DF")]}[Data],
+				    country = Dataflow{[entity="country"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(country,{{"name_text", "Country"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

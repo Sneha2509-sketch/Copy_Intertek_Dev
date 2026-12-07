@@ -1,0 +1,72 @@
+table 'Deliverable Fields'
+	lineageTag: d3b117b3-08d6-454b-9395-d08fb28a8961
+
+	column 'Deliverable Fields'
+		lineageTag: 28d8236e-2328-425e-9e13-7ced971dce99
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Deliverable Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Deliverable Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deliverable Fields Fields'
+		isHidden
+		lineageTag: c52ee250-dcf5-4801-a6c2-d4eedda9db84
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Deliverable Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deliverable Fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: b60a8238-20ec-454a-a126-3ffed280dc63
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Deliverable Fields-5f049cec-7848-48ed-9080-15d2b9b463ec' = calculated
+		mode: import
+		source = ```
+				{
+				    ("Country",NAMEOF('country'[Country]),0),
+				    ("Date Issued", NAMEOF('deliverable'[local_date_issued]), 1),
+				    ("Date Revised", NAMEOF('deliverable'[local_date_revised]), 2),
+				    ("Date Expires", NAMEOF('deliverable'[Date Expires]), 3),
+				    ("Date Made Official", NAMEOF('deliverable'[date_made_official]), 4),
+				    ("Deliverable Type", NAMEOF('deliverable_type'[Deliverable Type]), 5),
+				    ("Description", NAMEOF('deliverable'[description]), 6),
+				    ("Mark",NAMEOF('deliverable'[certificate_mark]),7),
+				    ("Engineer", NAMEOF('deliverable'[engineering_resource_name]), 8),
+				    ("Models", NAMEOF('deliverable'[models]), 9),
+				    ("Owner",NAMEOF('ownership_group'[ownership_group]),10),
+				    ("Products", NAMEOF('deliverable'[Products]), 11),
+				    ("Project Number", NAMEOF('deliverable'[project_number]), 12),
+				    ("Receive Customer", NAMEOF('deliverable'[receive_customer_display_name]), 13),
+				    ("Responsible Organization", NAMEOF('deliverable'[responsible_organization_name]), 14),
+				    ("Reviewer Organization", NAMEOF('deliverable'[reviewer_organization_name]), 15),
+				    ("Reviewer", NAMEOF('deliverable'[reviewer_resource_name]), 16),
+				    ("Revision Project Number", NAMEOF('deliverable'[revision_project_number]), 17),
+				    ("Receiving Customer Code",NAMEOF('deliverable'[receiving_customer_code]),18),
+				    ("State", NAMEOF('Deliverables State'[State]), 19),
+				    ("Standards", NAMEOF('deliverable'[Standards]), 20),
+				    ("Tags",NAMEOF('deliverable'[tag]),21),
+				    ("Transacting Customer", NAMEOF('deliverable'[transacting_customer_display_name]), 22)
+				    
+				    
+				}
+				```
+
+	annotation PBI_Id = 91e6928db02046f9a62f7c68cd29e577
+

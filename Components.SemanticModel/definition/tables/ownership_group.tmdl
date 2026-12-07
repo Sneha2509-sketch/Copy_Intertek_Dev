@@ -1,0 +1,113 @@
+table ownership_group
+	lineageTag: 347cbaad-4149-4225-bacb-3bf36a67e616
+
+	column id
+		dataType: string
+		lineageTag: f903d311-d811-4827-b23a-e00b5cf26ccb
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 1103e8f1-79ce-4d97-9a5d-57aacbb4c247
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: 81006abd-12da-43b8-9ba9-c0b8625f67ad
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: 95be036d-4dfd-44b0-b0c3-307f1b2300c4
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 5366b89c-76f4-4d97-8667-f53d4aede987
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 42ff9abe-47f5-4d73-8fe4-3cccb2d4c779
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4dcee57a-ab46-465f-bd87-27b23d2fab55
+		summarizeBy: none
+		sourceColumn: date_created
+
+		variation Variation
+			isDefault
+			relationship: c063295e-297b-40ce-815b-590a9726cdb2
+			defaultHierarchy: LocalDateTable_33936d00-2641-4ba4-9b5d-0bafa9701e31.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: fa6f4444-647f-4680-98b5-5292ec86a787
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5c7391ee-7b51-4270-a821-ffc30b5e2de3
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		variation Variation
+			isDefault
+			relationship: 1388657b-4980-420a-9991-1803db2a6787
+			defaultHierarchy: LocalDateTable_8e30647f-d92d-4ef1-ac4b-446e6dc59254.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: e4fac559-2f7e-4207-a107-f5b3b7dfe44f
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ownership_group = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Deliverables_DF")]}[Data],
+				    ownership_group_ =Dataflow{[entity="ownership_group",version=""]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(ownership_group_,{{"name_text", "Owner"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

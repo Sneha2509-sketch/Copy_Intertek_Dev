@@ -1,0 +1,67 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowFastCopy": false
+  },
+  "name": "CDR_DF",
+  "queryGroups": [],
+  "documentLocale": "en-GB",
+  "gatewayObjectId": "891e1d14-f031-4100-8979-91e6e003c5f3",
+  "queriesMetadata": {
+    "CDR_DBName": {
+      "queryId": "3b82f571-0957-467b-b91a-e776874515a4",
+      "queryName": "CDR_DBName"
+    },
+    "CDR_DF_LastUpdated": {
+      "queryId": "3ef36322-c2ae-4a2a-89d7-0dfb140a2bbe",
+      "queryName": "CDR_DF_LastUpdated"
+    },
+    "CDR_DF_Version": {
+      "queryId": "10bb7a24-0ebf-4173-9492-9bb6c4ac7359",
+      "queryName": "CDR_DF_Version"
+    },
+    "CDR_ProductCategoryMap": {
+      "queryId": "76a80be1-a351-4392-b59e-0f4be1692ee2",
+      "queryName": "CDR_ProductCategoryMap"
+    },
+    "CDR_Products": {
+      "queryId": "167c66a0-accd-48ff-bd01-67efa23e53c3",
+      "queryName": "CDR_Products"
+    },
+    "DBName": {
+      "queryId": "7087d536-d847-4db9-9373-ee1c37f015eb",
+      "queryName": "DBName",
+      "loadEnabled": false
+    },
+    "DF_Version": {
+      "queryId": "14a1ad87-4eb6-4c1a-ad98-43fc784b899a",
+      "queryName": "DF_Version",
+      "loadEnabled": false
+    },
+    "cdr_section_2": {
+      "queryId": "965703d3-75d1-4e60-b328-9cd5109d1691",
+      "queryName": "cdr_section_2"
+    },
+    "cdr_section_4": {
+      "queryId": "8c47a4cb-4673-48fa-9760-e0c81cda208e",
+      "queryName": "cdr_section_4"
+    },
+    "cdr_section_9": {
+      "queryId": "dde8d908-2bec-45c5-9eeb-6770e9b10cd8",
+      "queryName": "cdr_section_9"
+    },
+    "fxCategorizeProduct": {
+      "queryId": "fb5a2fb0-ddd0-4f89-acf5-a19aef7917a5",
+      "queryName": "fxCategorizeProduct",
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "localhost;gbs-trutesta-sandbox-prod",
+      "kind": "PostgreSQL",
+      "connectionId": "{\"ClusterId\":\"891e1d14-f031-4100-8979-91e6e003c5f3\",\"DatasourceId\":\"e2c28142-3f10-4999-a29b-68530dc78eeb\"}"
+    }
+  ],
+  "allowNativeQueries": false
+}

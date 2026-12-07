@@ -1,0 +1,33 @@
+table DeliverableOwnershipGroup
+	lineageTag: 43a53ffd-d53e-4d6c-bf09-066c739e990c
+	sourceLineageTag: [dbo].[DeliverableOwnershipGroup]
+
+	column deliverable_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: dc17ffed-f588-4f49-adfc-9035afa65f78
+		sourceLineageTag: deliverable_id
+		summarizeBy: none
+		sourceColumn: deliverable_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownership_group_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bbb44ae3-4587-4ae3-b6b5-325eb0997120
+		sourceLineageTag: ownership_group_id
+		summarizeBy: none
+		sourceColumn: ownership_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DeliverableOwnershipGroup = entity
+		mode: directLake
+		source
+			entityName: DeliverableOwnershipGroup
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

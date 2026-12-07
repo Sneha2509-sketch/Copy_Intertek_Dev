@@ -1,0 +1,305 @@
+table customer
+	lineageTag: 22578f64-0f4f-43c4-94f4-6b268932a811
+
+	column id
+		dataType: string
+		lineageTag: 41cbe2bc-079c-4110-b3b4-1c8301280e03
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 90a4c0c3-556c-432b-8983-172b1bf397ab
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_id
+		dataType: string
+		lineageTag: e3424d50-2391-44ad-9450-a53a8b9e40f3
+		summarizeBy: none
+		sourceColumn: account_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column finance_system_id
+		dataType: string
+		lineageTag: cd03898d-bb2e-4e9a-bfa2-e8fcf64aa601
+		summarizeBy: none
+		sourceColumn: finance_system_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_code
+		dataType: string
+		lineageTag: 1a87e233-8ad8-4531-9545-3b7e54411dc9
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 1bee8654-85bc-442e-8d52-ee0376cea0c2
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ed511a6-ed52-44d0-b672-bfe7695940ad
+		summarizeBy: sum
+		sourceColumn: status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c874ac24-d653-44a3-b0a6-cbc6bb4c8f51
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 3a6153d6-d57c-47b7-a3df-86a504a2c10c
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 599cd946-8d4b-46c2-be2e-d159c785bc00
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 07680535-4e19-4e8b-9280-9ca81fc9a8d9
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 3cb38587-a723-4ad7-b432-758b76ce0d88
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column legal_name
+		dataType: string
+		lineageTag: 8974552f-0bad-44d9-b538-601a226277de
+		summarizeBy: none
+		sourceColumn: legal_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dba_name
+		dataType: string
+		lineageTag: 0c61b087-61ca-4393-8d32-dec778675962
+		summarizeBy: none
+		sourceColumn: dba_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: e441e39b-3d56-4d6a-8392-5107e3a873ad
+		summarizeBy: none
+		sourceColumn: about_path
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_id
+		dataType: string
+		lineageTag: 0f6e0007-43e8-4553-9f78-ee7af51e9b3f
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_origin_code
+		dataType: string
+		lineageTag: b633156e-f574-41ae-8860-c7da5f6035f4
+		summarizeBy: none
+		sourceColumn: data_origin_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column duns_number
+		dataType: string
+		lineageTag: 7be04b5d-35cc-457b-a53c-cd733c64a23e
+		summarizeBy: none
+		sourceColumn: duns_number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: 7475ec28-4e84-4dfe-a982-30c3de2416cc
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_terms
+		dataType: string
+		lineageTag: 6d235e88-5999-41d1-bb16-38e1ae951fea
+		summarizeBy: none
+		sourceColumn: payment_terms
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_limit
+		dataType: double
+		lineageTag: 0f24054c-eccb-490c-ad77-b4653f22c7e3
+		summarizeBy: sum
+		sourceColumn: credit_limit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column credit_limit_currency_iso_code
+		dataType: string
+		lineageTag: 9faefd25-b65a-40f8-a1b7-3a02b741be8c
+		summarizeBy: none
+		sourceColumn: credit_limit_currency_iso_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column formerly_known_as
+		dataType: string
+		lineageTag: 97d30d26-004c-4fd1-bb07-1a79cfdddf2e
+		summarizeBy: none
+		sourceColumn: formerly_known_as
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_status
+		dataType: string
+		lineageTag: 6537a32f-e990-4cf7-a09c-9dd0cc1e8294
+		summarizeBy: none
+		sourceColumn: customer_status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column language_id
+		dataType: string
+		lineageTag: a0f9b16e-af21-4560-8a40-65056f51fc05
+		summarizeBy: none
+		sourceColumn: language_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_credit_hold
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1c4dcd99-0c9f-4ed9-91ba-275651be024a
+		summarizeBy: none
+		sourceColumn: date_credit_hold
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_account_number
+		dataType: string
+		lineageTag: 77ff5ee7-19b0-43fa-a935-9927b0529f0f
+		summarizeBy: none
+		sourceColumn: shipping_account_number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_iso_code
+		dataType: string
+		lineageTag: cd462849-018c-4dbd-afce-d17f773f6147
+		summarizeBy: none
+		sourceColumn: country_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customer = m
+		mode: import
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Customer_DF")]}[Data],
+				    customer = Dataflow{[entity="customer"]}[Data]
+				in
+				    customer
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

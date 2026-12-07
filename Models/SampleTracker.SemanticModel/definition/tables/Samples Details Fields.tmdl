@@ -1,0 +1,66 @@
+table 'Samples Details Fields'
+	lineageTag: 6785e5f9-4171-4457-acd8-51174362e294
+
+	column 'Samples Details Fields'
+		lineageTag: 8e9338c2-e5d9-43b0-975d-8493cc397c51
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Samples Details Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Samples Details Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Samples Details Fields Fields'
+		isHidden
+		lineageTag: 3a4d8a8d-549f-4178-9a23-0da2062d6fbb
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Samples Details Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Samples Details Fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: cb3dc603-77bf-4f2b-8520-e18b8660c2cf
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Samples Details Fields' = calculated
+		mode: import
+		source =
+				{
+				    ("Date Created", NAMEOF('Samples'[date_created]), 0),
+				    ("Date Destroyed", NAMEOF('Samples'[Date Destroyed]), 1),
+				    ("Date Received", NAMEOF('Samples'[date_received]), 2),
+				    ("Date Disposition Requested", NAMEOF('Samples'[date_disposition_requested]), 3),
+				    ("Date Scheduled Disposition", NAMEOF('Samples'[date_scheduled_disposition]), 4),
+				    ("Date Shipped", NAMEOF('Samples'[date_shipped]), 5),
+				    ("Date State", NAMEOF('Samples'[date_state]), 6),
+				    ("Disposition Type", NAMEOF('sample_disposition_type'[name_text]), 7),
+				    ("Days In Location",NAMEOF('Samples'[Days In Location]),8),
+				    ("Condition",NAMEOF('sample_condition_type'[Sample Condition]),9),
+				    ("Model No",NAMEOF('Samples'[model_no]),10),
+				    ("Overdue Days To Dispose", NAMEOF('Samples'[Overdue Days To Dispose]), 11),
+				    ("Required Storage Condition",NAMEOF('storage_condition_type'[Required Storage Condition]),12),
+				    ("Sample Location", NAMEOF('sample_location'[Sample_Location]), 13),
+				    ("Status", NAMEOF('Samples'[Status]), 14),
+				    ("Shelf",NAMEOF('sample_location_place'[Shelf]),15),
+				    ("Serial No",NAMEOF('Samples'[serial_no]),16),
+				    ("Shipment Arrival Method",NAMEOF('shipment_carrier'[description]),17),
+				    ("Package Type",NAMEOF('package_type'[Package Type]),18)
+				
+				}
+
+	annotation PBI_Id = cbbaff366c1f4c17ac9271d1c2e59952
+

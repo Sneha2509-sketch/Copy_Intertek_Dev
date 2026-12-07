@@ -1,0 +1,104 @@
+table Component_Test_Location
+	lineageTag: 1cbec96e-320d-4c86-be02-fafaa1df1336
+
+	column id
+		dataType: string
+		lineageTag: 0bda780f-7199-400a-8d34-780a5aa4679b
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 325bb50f-399f-4652-96ae-2944a3907747
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Testing Location'
+		dataType: string
+		lineageTag: 5a09c049-d876-4964-b2f8-312a73b5ca42
+		summarizeBy: none
+		sourceColumn: Testing Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		lineageTag: 9661624b-55ae-4659-8dda-a7a71e034bb0
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: d3d76dff-c7fd-49ff-8db6-d013571e18ef
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column testingLocationKey
+		dataType: string
+		lineageTag: 5ab60079-757f-42f8-a0c8-d215788b6125
+		summarizeBy: none
+		sourceColumn: testingLocationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b0acc42-f484-4da3-a56e-337c853357ac
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_id
+		dataType: string
+		lineageTag: 5e361d42-248a-4710-875d-831f4ce35779
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column schedule_group_id
+		dataType: string
+		lineageTag: 69c6a80b-82ce-484d-9cea-f986bd49e91a
+		summarizeBy: none
+		sourceColumn: schedule_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_id
+		dataType: string
+		lineageTag: 5dd54cde-0d5d-4f3d-8f5a-63e3a07ed173
+		summarizeBy: none
+		sourceColumn: resource_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Component_Test_Location-810dab0f-bf50-495b-8b93-aa517e9b8fcb = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Component-DF")]}[Data],
+				    ComponentTestLocation =Dataflow {[entity="component_test_location"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(ComponentTestLocation,{{"name_text", "testingLocationName"}, {"business_code", "testingLocationKey"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"date_created", "created_by_name", "date_last_updated", "lastupdated_by_name"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"testingLocationName", "Testing Location"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

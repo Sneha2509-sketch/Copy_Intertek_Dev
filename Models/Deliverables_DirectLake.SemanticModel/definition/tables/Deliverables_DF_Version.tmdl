@@ -1,0 +1,23 @@
+table Deliverables_DF_Version
+	lineageTag: f575dd31-4ff8-47a0-a819-946c1be15367
+	sourceLineageTag: [dbo].[Deliverables_DF_Version]
+
+	column Version
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 25f7e60e-a48d-403a-bee5-260fa3e66f94
+		sourceLineageTag: Version
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Deliverables_DF_Version = entity
+		mode: directLake
+		source
+			entityName: Deliverables_DF_Version
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

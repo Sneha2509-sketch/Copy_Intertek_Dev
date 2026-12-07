@@ -1,0 +1,373 @@
+/// Provides check-in details,check-out details.
+table equipment_checkout_log
+	lineageTag: 4b53a6f9-4b37-47e6-8ed6-f643db2a094e
+
+	measure 'Checkout Overdue Counts' =
+			
+			CALCULATE (
+			    COUNTROWS ( equipment_checkout_log ),
+			    ISBLANK ( equipment_checkout_log[date_of_check_in] ),
+			    equipment_checkout_log[date_estimated_checkin] < TODAY ()
+			)
+		formatString: 0
+		isHidden
+		lineageTag: 6f37694c-8e71-4e8a-bec5-4a78c94e0372
+
+		changedProperty = IsHidden
+
+	measure 'Checkout Due in 60 Days Count' =
+			
+			CALCULATE (
+			    COUNTROWS ( equipment_checkout_log ),
+			    ISBLANK ( equipment_checkout_log[date_of_check_in] ),
+			    equipment_checkout_log[date_estimated_checkin] >= TODAY (),
+			    equipment_checkout_log[date_estimated_checkin] <= TODAY () + 60
+			)
+		formatString: 0
+		isHidden
+		lineageTag: d49cda5a-3b95-4074-a342-3c142a455790
+
+		changedProperty = IsHidden
+
+	column id
+		dataType: string
+		isHidden
+		lineageTag: 48f446a1-6682-4a57-8cc6-2eb622b71a07
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_id
+		dataType: string
+		isHidden
+		lineageTag: 83d91870-2cbb-473f-bd46-516579583211
+		summarizeBy: none
+		sourceColumn: equipment_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column checkout_type_id
+		dataType: string
+		isHidden
+		lineageTag: 0e7e6bd1-8145-423d-b6d1-2d18734f2b15
+		summarizeBy: none
+		sourceColumn: checkout_type_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_user_name
+		dataType: string
+		isHidden
+		lineageTag: b2b4a49f-dc82-4f9c-9e34-41d75cc3f889
+		summarizeBy: none
+		sourceColumn: tenant_user_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column checked_in_user_name
+		dataType: string
+		lineageTag: d00954f5-276e-41f3-b4c3-4b3b2ef768b4
+		summarizeBy: none
+		sourceColumn: checked_in_user_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_of_check_in
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ab7b6c39-0809-4b24-ae89-6111c071a53a
+		summarizeBy: none
+		sourceColumn: date_of_check_in
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column date_created
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: cf47dcb1-f849-4765-946b-5e179757449d
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column created_by_name
+		dataType: string
+		isHidden
+		lineageTag: 266a6dd2-c2b5-4520-b6c8-56a878c602eb
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column check_in_condition_id
+		dataType: string
+		isHidden
+		lineageTag: bce762ce-f72f-4296-9bb6-0743bbe32747
+		summarizeBy: none
+		sourceColumn: check_in_condition_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column check_out_condition_id
+		dataType: string
+		isHidden
+		lineageTag: b393c6c4-f04e-42d1-8eb2-6dc46a58b016
+		summarizeBy: none
+		sourceColumn: check_out_condition_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column checkout_comment
+		dataType: string
+		lineageTag: 9eb76efd-bec6-4ed8-b58c-4b000febae27
+		summarizeBy: none
+		sourceColumn: checkout_comment
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column checkin_comment
+		dataType: string
+		lineageTag: 33abd45b-ab93-47ed-a0cd-e68554c17b72
+		summarizeBy: none
+		sourceColumn: checkin_comment
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9a5f694b-4d33-4480-ac15-5d89f7e495b4
+		summarizeBy: sum
+		sourceColumn: duration
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_unit
+		dataType: string
+		isHidden
+		lineageTag: e509d4be-7fbe-470a-9e1c-653f2694d8db
+		summarizeBy: none
+		sourceColumn: duration_unit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_estimated_checkin
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6968013a-d6a5-4181-a53c-360958804c5d
+		summarizeBy: none
+		sourceColumn: date_estimated_checkin
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column NetworkDays = ```
+			DATEDIFF(TODAY(),equipment_checkout_log[date_of_check_in],DAY)
+			
+			```
+		formatString: 0
+		lineageTag: 0dbc5854-eb3f-4bc4-9663-04e904f88266
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Calculates the number of days an item was returned after its estimated check-in date. The measure checks whether the equipment has been checked in (date_of_check_in is not blank) and whether the actual check-in date occurred later than the estimated check-in date. If both conditions are met, it returns the number of days between the estimated and actual check-in dates; otherwise, it returns a blank value.
+	column 'Days Late Being Returned' = ```
+			
+			IF (
+			    ISBLANK(equipment_checkout_log[date_of_check_in]) == FALSE()
+			        && equipment_checkout_log[date_estimated_checkin] < equipment_checkout_log[date_of_check_in],
+			    DATEDIFF(
+			        equipment_checkout_log[date_estimated_checkin],
+			        equipment_checkout_log[date_of_check_in],
+			        DAY
+			    ),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 04b63086-fcb9-4d81-9352-d678fcaac54f
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Calculates the number of days an item is overdue for return. The measure checks whether the equipment has not yet been checked in (date_of_check_in is blank) and whether the estimated check-in date has already passed. If both conditions are met, it returns the number of days between the estimated check-in date and today; otherwise, it returns a blank value.
+	column 'Days Checkedout too long' = ```
+			
+			IF (
+			    ISBLANK(equipment_checkout_log[date_of_check_in]) &&
+			    equipment_checkout_log[date_estimated_checkin] < TODAY(),
+			    DATEDIFF(
+			        equipment_checkout_log[date_estimated_checkin],
+			        TODAY(),
+			        DAY
+			    ),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 8ffd08e2-1dea-4164-bfcd-674719295f73
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Equipment Checked out too long' = ```
+			
+			CALCULATE (
+			    COUNTROWS ( equipment_checkout_log ),
+			    equipment_checkout_log[Days Checkedout too long] > 0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: c66bd9cd-767c-4f75-807b-96c5f0d2f3e7
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Checkout Status' = ```
+			
+			SWITCH (
+			    TRUE (),
+			
+			    -- Overdue
+			    ISBLANK ( equipment_checkout_log[date_of_check_in] )
+			        && equipment_checkout_log[date_estimated_checkin] < TODAY (), "Overdue",
+			
+			    -- Due in 30 Days
+			    ISBLANK ( equipment_checkout_log[date_of_check_in] )
+			        && equipment_checkout_log[date_estimated_checkin] >= TODAY ()
+			        && equipment_checkout_log[date_estimated_checkin] <= TODAY () + 30, "Due in 30 Days",
+			
+			    -- Still checked out but not near due
+			    ISBLANK ( equipment_checkout_log[date_of_check_in] ), "Checked Out",
+			
+			    -- Returned late
+			    NOT ISBLANK ( equipment_checkout_log[date_of_check_in] )
+			        && equipment_checkout_log[date_of_check_in] > equipment_checkout_log[date_estimated_checkin],
+			        "Returned Late",
+			
+			    "Returned On Time"
+			)
+			
+			```
+		lineageTag: 98aa3924-a5b6-4a68-ad46-86c0b9b45f18
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Checkout Due Over 30 Days' =
+			
+			IF (
+			    equipment_checkout_log[Days Checkedout too long] > 30,
+			    1,
+			    0
+			)
+		isHidden
+		formatString: 0
+		lineageTag: 74bf6e4c-0ed6-43d5-8441-d69780376717
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_user_id
+		dataType: string
+		lineageTag: e97a75c4-f212-456d-bd4f-fc77d55a1d28
+		summarizeBy: none
+		sourceColumn: tenant_user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column CheckoutStatus =
+			
+			SWITCH(
+			    TRUE(),
+			    [Days Checkedout too long] > 0 && [Days Checkedout too long] <= 30, "Overdue 1-30 Days",
+			    [Days Checkedout too long] > 30 && [Days Checkedout too long] <= 60, "Overdue 30-60 Days",
+			    [Days Checkedout too long] > 60, "Overdue >60 Days"
+			)
+		isHidden
+		lineageTag: 070675cc-4b9a-4d8a-a007-3a5b5dd55615
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition equipment_checkout_log = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    equipment_checkout_log= Dataflow{[entity="equipment_checkout_log"]}[Data]
+				in
+				    equipment_checkout_log
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,432 @@
+table quote_request
+	lineageTag: a5e955f9-5ea1-4439-afdf-9e29ae54f126
+
+	measure 'Total Requests' = COUNTROWS(quote_request)
+		formatString: 0
+		lineageTag: 2f0e09d9-4487-4cf0-b63c-e6220a9c1196
+
+	measure 'Total Requests Outstanding' = ```
+			
+			    CALCULATE(
+			        COUNTROWS(quote_request),
+			        NOT(ISBLANK(quote_request[Days Outstanding]))
+			    )
+			```
+		formatString: 0
+		lineageTag: 940bc0ab-d7db-4642-bde7-2885b5ee5568
+
+	measure 'Total Days Outstanding' = SUM(quote_request[Days Outstanding])
+		formatString: 0
+		lineageTag: d9d92851-efce-4a46-9a7e-45128ae048f9
+
+	measure 'Average Days Outstanding' = AVERAGE(quote_request[Days Outstanding])
+		lineageTag: 60fbf19d-74fa-4398-b732-dfdff929625a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id
+		dataType: string
+		lineageTag: c5fb5dbf-e4aa-470a-8a94-b6489edc67e4
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 11b248c2-2125-4dd9-8f11-3b33d5f28311
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quote_request_type_id
+		dataType: string
+		lineageTag: b7971062-3c46-4242-9cdd-9a8208ae1e4c
+		summarizeBy: none
+		sourceColumn: quote_request_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_priority_id
+		dataType: string
+		lineageTag: 00553503-1b06-463d-a9f9-015005040e1e
+		summarizeBy: none
+		sourceColumn: request_priority_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_text
+		dataType: string
+		lineageTag: 50c15448-0375-434b-81c6-7ab12f898531
+		summarizeBy: none
+		sourceColumn: name_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 283dadd1-d8df-4810-a71c-529302051394
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 31ec29cd-e83e-41ce-9493-3ebe33e2cf23
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		lineageTag: 13ab0f6c-8090-47e1-ae89-614f712acab5
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_account_id
+		dataType: string
+		lineageTag: cfb99531-326d-46b1-aeb5-c7675ae0aeef
+		summarizeBy: none
+		sourceColumn: sub_account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfq_code
+		dataType: string
+		lineageTag: 64dbc3a4-132b-4125-81bc-348361f66a48
+		summarizeBy: none
+		sourceColumn: rfq_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: f352a47f-b2f1-4caa-8899-7438744b85ed
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_estimated
+		dataType: double
+		lineageTag: 06c1fdea-0432-4520-bf1b-b48e859f372d
+		summarizeBy: sum
+		sourceColumn: amount_estimated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_quoted
+		dataType: double
+		lineageTag: f714925f-dbdf-4084-8249-29b55576f949
+		summarizeBy: sum
+		sourceColumn: amount_quoted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_budgeted
+		dataType: double
+		lineageTag: 340895b6-7469-481f-b403-b31bf724b8cd
+		summarizeBy: sum
+		sourceColumn: amount_budgeted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hours_budgeted
+		dataType: double
+		lineageTag: e208fe89-2e1f-4b27-942a-3e7c3dc77db8
+		summarizeBy: sum
+		sourceColumn: hours_budgeted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column date_created
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7488bd00-4bfb-4be5-9292-d807bfb2d3bf
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column schedule_id
+		dataType: string
+		lineageTag: 12ce7222-9555-4b9f-b0e4-3c3f1500fc88
+		summarizeBy: none
+		sourceColumn: schedule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_samples
+		dataType: int64
+		formatString: 0
+		lineageTag: 19dd3690-c357-4ceb-9ba0-c7e7ee21dee9
+		summarizeBy: sum
+		sourceColumn: total_samples
+
+		annotation SummarizationSetBy = Automatic
+
+	column requested_duration
+		dataType: string
+		lineageTag: eb9c3cca-4108-4640-87ab-8c65ee5be5d6
+		summarizeBy: none
+		sourceColumn: requested_duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f6ef7b47-e328-480f-92bd-0a42790743b2
+		summarizeBy: sum
+		sourceColumn: request_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column submitted_by_username
+		dataType: string
+		lineageTag: 99163b88-80fb-4ede-9fb0-4c07dff7ac17
+		summarizeBy: none
+		sourceColumn: submitted_by_username
+
+		annotation SummarizationSetBy = Automatic
+
+	column declined_by_username
+		dataType: string
+		lineageTag: 97a16c1e-dcfa-46c3-b296-e580b9a9616a
+		summarizeBy: none
+		sourceColumn: declined_by_username
+
+		annotation SummarizationSetBy = Automatic
+
+	column approved_by_username
+		dataType: string
+		lineageTag: 902892e0-1bc7-4f4e-b9b3-727812b180a7
+		summarizeBy: none
+		sourceColumn: approved_by_username
+
+		annotation SummarizationSetBy = Automatic
+
+	column canceled_by_username
+		dataType: string
+		lineageTag: 46eae705-413c-44f3-b2b9-1a96e7e3dd73
+		summarizeBy: none
+		sourceColumn: canceled_by_username
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_reference_number
+		dataType: string
+		lineageTag: 1684f1b0-7778-4716-a23f-4b2977f6effc
+		summarizeBy: none
+		sourceColumn: client_reference_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column default_task_contact_id
+		dataType: string
+		lineageTag: 1ee1aabc-f4d6-45b9-be98-db309c2f2209
+		summarizeBy: none
+		sourceColumn: default_task_contact_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 8e7cf18e-d3c0-431d-a10b-ffaf453ddfb8
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column finance_project_number
+		dataType: string
+		lineageTag: a52f4990-73e9-4b3f-925d-d573b2a0c13f
+		summarizeBy: none
+		sourceColumn: finance_project_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column owner_username
+		dataType: string
+		lineageTag: 2ee5c607-46bd-40f9-8763-9fae3a91c375
+		summarizeBy: none
+		sourceColumn: owner_username
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_client_actual_estimate_ready
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7dec8e70-5f8d-4834-8189-f8d47b676a54
+		summarizeBy: none
+		sourceColumn: date_client_actual_estimate_ready
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_estimated_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: 81d0a6ba-b692-4a00-a19f-d080391f6be9
+		summarizeBy: sum
+		sourceColumn: total_estimated_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column reservation_comments
+		dataType: string
+		lineageTag: 7cfc54bd-7d2c-40ef-9fc7-d37adb02d787
+		summarizeBy: none
+		sourceColumn: reservation_comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_center
+		dataType: string
+		lineageTag: 9c40aa7d-9cce-4c64-9bf6-0b76b7f0ddf7
+		summarizeBy: none
+		sourceColumn: cost_center
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_trash
+		dataType: int64
+		formatString: 0
+		lineageTag: 28f29ed8-ae96-4600-8cd7-ea5b4e3b8255
+		summarizeBy: sum
+		sourceColumn: in_trash
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 02d3c9b1-562a-451b-982c-a262587e8dbd
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column models
+		dataType: string
+		lineageTag: a3cbd66b-169a-4c0a-aa11-f929866d0c6c
+		summarizeBy: none
+		sourceColumn: models
+
+		annotation SummarizationSetBy = Automatic
+
+	column product
+		dataType: string
+		lineageTag: 3abb55e7-dc34-4653-838e-df4c39a87bc6
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_id
+		dataType: string
+		lineageTag: 186219d2-89eb-4b51-9b1c-326d237713e5
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column percent_actions_complete
+		dataType: double
+		lineageTag: 72250d78-33ce-4984-9e07-7937b83460aa
+		summarizeBy: sum
+		sourceColumn: percent_actions_complete
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Days Outstanding' = ```
+			
+			VAR _isOtutstanding = IF(
+			    quote_request[state] IN {"request.state.approved", "request.state.pending", "request.state.scheduled", "request.state.submitted", "request.state.paused"},
+			    TRUE(),
+			    FALSE()
+			)
+			
+			VAR _outstandingDays = DATEDIFF(quote_request[date_created], TODAY(), DAY)
+			
+			RETURN
+			    IF(_isOtutstanding, _outstandingDays, BLANK())
+			
+			```
+		formatString: 0
+		lineageTag: 9a5cebbf-a878-454f-8787-ccfefeb08850
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 87e963c1-4291-4225-bcf9-a9ee75938fec
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_client_actual_ready
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0cf370f8-7104-4869-adf1-edc546e7ab04
+		summarizeBy: none
+		sourceColumn: date_client_actual_ready
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_submit_reservation
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6f4c43e4-bc6f-4537-bb98-9abdba0f9cc7
+		summarizeBy: none
+		sourceColumn: date_submit_reservation
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_completed
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cbc1c41b-b6ef-4ae7-a9d7-47621cda0bf5
+		summarizeBy: none
+		sourceColumn: date_completed
+
+		annotation SummarizationSetBy = Automatic
+
+	partition quote_request-31b17031-e22f-4eda-9828-fa03cb0f1ae8 = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Quote_Request_DF")]}[Data],
+				    QuoteRequest =Dataflow {[entity="quote_request"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(QuoteRequest,{{"date_created", type date}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"about_path", "schedule_group_id", "schedule_reservation_id"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Columns", each ([state] <> "request.state.trash")),
+				    #"Renamed Columns" = Table.RenameColumns(#"Filtered Rows",{{"customer_display_name", "Customer"}})
+				in
+				#"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

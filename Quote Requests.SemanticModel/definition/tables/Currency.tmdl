@@ -1,0 +1,84 @@
+table Currency
+	lineageTag: 5235c2a9-ea77-4335-b192-3ec88ea116f4
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: a1c2cf0c-4849-4e6e-9ff8-715e9c393c2b
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: ed4cebf5-902c-46af-8cc9-f14c8098ce24
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ac5b133-263d-4416-8bd7-16a574c950a0
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column format_expr
+		dataType: string
+		lineageTag: 11bcacee-994a-4ad3-93a3-0fb32fe478ac
+		summarizeBy: none
+		sourceColumn: format_expr
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_rate
+		dataType: double
+		lineageTag: 418c7de2-5b40-40ba-80ed-3e6f910bb4ca
+		summarizeBy: none
+		sourceColumn: exchange_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Currency Name'
+		dataType: string
+		lineageTag: 5dd506fc-9b94-4ae8-afd9-7779cf78dc00
+		summarizeBy: none
+		sourceColumn: Currency Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Format
+		dataType: string
+		lineageTag: 82984fbf-649c-4040-b7dc-27b84fec64ed
+		summarizeBy: none
+		sourceColumn: Format
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Currency = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Currency_DF")]}[Data],
+				    Currency =Dataflow {[entity="Currency"]}[Data],
+				    #"Capitalized Each Word" = Table.TransformColumns(Currency,{{"description", Text.Proper, type text}}),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Capitalized Each Word", "Currency_Name", each Text.Combine({[currency_iso_code], [description]}, "-"), type text),
+				    #"Renamed Columns" = Table.RenameColumns(#"Inserted Merged Column",{{"Currency_Name", "Currency Name"}}),
+				    #"Inserted Text Before Delimiter" = Table.AddColumn(#"Renamed Columns", "Text Before Delimiter", each Text.BeforeDelimiter([format_expr], "."), type text),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Inserted Text Before Delimiter",{{"Text Before Delimiter", "Format"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

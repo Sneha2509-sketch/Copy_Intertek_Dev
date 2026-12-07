@@ -1,0 +1,136 @@
+table resource_skill_level
+	lineageTag: 97482a31-0bff-4437-8ff1-78b9604d38e6
+
+	column id
+		dataType: string
+		lineageTag: 9adc1619-230f-43e4-82d1-ef8e43c1785c
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: 6a4af10d-2a6e-4164-85d8-7bd2c2b0f668
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_clause_qualified_id
+		dataType: string
+		lineageTag: a5f444a1-6d6f-42af-ae2e-ef7728b6f078
+		summarizeBy: none
+		sourceColumn: test_clause_qualified_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column skill_level_id
+		dataType: string
+		lineageTag: 48e36c08-64b1-482d-9e3e-ebaf356e643b
+		summarizeBy: none
+		sourceColumn: skill_level_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_accredited
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 95ab6106-10c2-4e48-93da-204abd86716f
+		summarizeBy: none
+		sourceColumn: date_accredited
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column test_clause_id
+		dataType: string
+		lineageTag: 44ae9651-9ff4-4598-96c3-cdeda888ee81
+		summarizeBy: none
+		sourceColumn: test_clause_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_clause
+		dataType: string
+		lineageTag: b4b10fd2-8965-4a2f-97ea-6d2378fbb2d3
+		summarizeBy: none
+		sourceColumn: test_clause
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_code
+		dataType: string
+		lineageTag: ac035b01-025a-4337-b937-499549e3cb0f
+		summarizeBy: none
+		sourceColumn: status_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column previous_status_code
+		dataType: string
+		lineageTag: 782250b0-951f-405c-9f59-278453f6b3fa
+		summarizeBy: none
+		sourceColumn: previous_status_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: c3269d38-c9da-4cf2-ba4a-1b6b61cbb9f9
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9223dac5-a539-4b33-ac27-c1ecf9ab7a0e
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 6b24bbdb-499c-457c-ab6a-7af8e43aff39
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4566eb01-f876-4320-8556-295cf5719d60
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: bf4b1ac8-fcd7-4871-8e0a-4c28fde20c67
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition resource_skill_level = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Resource_DF")]}[Data],
+				    resource_skill_level = Dataflow{[entity="resource_skill_level"]}[Data]
+				in
+				    resource_skill_level
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

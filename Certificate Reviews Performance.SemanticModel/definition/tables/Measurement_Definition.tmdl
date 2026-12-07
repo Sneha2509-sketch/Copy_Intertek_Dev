@@ -1,0 +1,41 @@
+table Measurement_Definition
+	lineageTag: 36dea3c8-bbde-4e81-ad8f-97eb4ca160b2
+
+	column Measurement
+		dataType: string
+		lineageTag: a211907e-76be-40d2-b0e3-fe59ee1ad55a
+		summarizeBy: none
+		sourceColumn: Measurement
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: b9aba44c-f653-4337-b7bc-46bfce8eff60
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Definition
+		dataType: string
+		lineageTag: 985d02d9-104f-42fa-b86c-37686c9bd3c9
+		summarizeBy: none
+		sourceColumn: Definition
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measurement_Definition = m
+		mode: import
+		queryGroup: Parameters
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("hVLNTsMwDH4Vq6dNmuAZqo5JXGB0lThMO2StuwXapCRuK94eO80mygScusX+fpP9Psls2zVICEVaJKuksKQaKHpnIHW2NxUUukXgSaaasm8UoQc6I5i+PaIDW0OlPj0ckUZEA2tegMwhfyoAxfhwknadswNWyWG1T9YCeFWatDnBo4GXHntkhd/OgwNNQOqdxce4oA18yAJL19axKDrStS5FLsdB48j2JoimuyDMEWHjbMvkW2dL9J7Z4y+hDEIb6yLeQ8FwA891DQVHnvmphWc889hhZx15UGyCAsAyQDqa/JGFbtIAxcvCDAuHb1jSvZp6WU7+0uEEoQQOn4cFbc1FMA8ysNM0n8OWc96GZ1g6oFMnNiDwi0vPRWoxfYGjKs+XFTnDajIjlJELfnT0T2vx+m9ujq8pNBByxCK4nBOSfMprBHG1MDiueMn3x1YTsy1X4TUJB1fbCmKbP2cPux3/V1e+BWoeu5gFRHFWsTjysbxg8en6jv8YURjJlZbfinYxLz+0WXmHLw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Measurement = _t, Name = _t, Definition = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Measurement", type text}, {"Name", type text}, {"Definition", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

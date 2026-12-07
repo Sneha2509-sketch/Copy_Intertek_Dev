@@ -1,0 +1,29 @@
+table ProjectDFLastUpdate
+	lineageTag: 4d890538-3203-415c-897e-466c3aaaf735
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d5d5bf1b-b694-40bb-8863-be15088b544d
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProjectDFLastUpdate-640b070d-84df-4cb3-a10f-5d999813ec61 = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				   Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Project_DF")]}[Data],
+				    ProjectDFLastUpdate =Dataflow {[entity="ProjectDFLastUpdate"]}[Data]
+				in
+				    ProjectDFLastUpdate
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

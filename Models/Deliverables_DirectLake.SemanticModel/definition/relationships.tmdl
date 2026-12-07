@@ -1,0 +1,40 @@
+relationship 9f76278e-bed3-2fc5-ccf5-8c1277e9af37
+	fromColumn: tenant_user.id
+	toColumn: DeliverableUser.tenant_user_id
+
+relationship 94f3d2a4-8aa8-fc9c-475b-a2748d56431c
+	isActive: false
+	fromColumn: deliverables.date_created
+	toColumn: Calendar.Date
+
+relationship 2c493a54-7c8e-2222-4e6c-23323d0ef276
+	isActive: false
+	fromColumn: deliverables.'Date Issued'
+	toColumn: Calendar.Date
+
+relationship 3c77a4b0-33e5-3572-4031-659917d3c7f8
+	isActive: false
+	fromColumn: deliverables.date_expires
+	toColumn: Calendar.Date
+
+relationship 906f470f-0e9d-7578-dbba-dd385b0f2b7f
+	isActive: false
+	fromColumn: deliverables.'Date Revised'
+	toColumn: Calendar.Date
+
+relationship b65956fa-a0af-f67c-acd3-712378fbc9ca
+	fromColumn: deliverables.deliverable_type_id
+	toColumn: deliverable_type.id
+
+relationship e6adc2a0-9245-f7d3-8555-457d8882d67e
+	fromColumn: deliverables.deliverable_state
+	toColumn: 'Deliverables State'.Code
+
+relationship 2dbc158c-8a27-32eb-9f13-a76762b015f8
+	fromColumn: deliverables.id
+	toColumn: DeliverableOwnershipGroup.deliverable_id
+
+relationship ee3b451c-c7f7-1286-7426-ab06f397449e
+	fromColumn: DeliverableOwnershipGroup.ownership_group_id
+	toColumn: ownership_group.id
+

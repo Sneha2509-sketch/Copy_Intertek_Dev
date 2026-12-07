@@ -1,0 +1,27 @@
+table SampleTracker_Last_Updated
+	lineageTag: f0d1cc4a-5562-4845-868c-183f11b10df3
+
+	column 'Updated Time in UTC'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 852622bd-5ab7-49aa-a493-3473a3b48108
+		summarizeBy: none
+		sourceColumn: Updated Time in UTC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SampleTracker_Last_Updated-678610d5-ad9e-4963-bea7-b3f22fe10cbb = m
+		mode: import
+		queryGroup: 'Metadata Queries'
+		source =
+				let
+				   Source = DateTimeZone.UtcNow(),
+				    #"Convert to table" = Table.FromValue(Source),
+				    #"Renamed columns" = Table.RenameColumns(#"Convert to table", {{"Value", "Updated Time in UTC"}})
+				in
+				    #"Renamed columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

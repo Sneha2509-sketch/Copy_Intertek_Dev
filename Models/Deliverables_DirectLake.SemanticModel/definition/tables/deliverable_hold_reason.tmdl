@@ -1,0 +1,122 @@
+table deliverable_hold_reason
+	lineageTag: c23c7e34-1fc1-4086-90bf-17d3aadb08f8
+	sourceLineageTag: [dbo].[deliverable_hold_reason]
+
+	measure 'Total Hold' = COUNTROWS('deliverable_hold_reason')
+		formatString: 0
+		lineageTag: 9a8da44f-4a57-4066-91af-f4a895fc1614
+
+		changedProperty = Name
+
+	column id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2e63afd8-afef-4314-b5b3-9bf754f606af
+		sourceLineageTag: id
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a1184289-d575-4ef8-978c-9e24fe83dc87
+		sourceLineageTag: tenant_id
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_text
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4b0d23fd-f14b-415b-848a-f0540dcddbbf
+		sourceLineageTag: name_text
+		summarizeBy: none
+		sourceColumn: name_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 44fa9c06-fdea-4564-910f-81d149973685
+		sourceLineageTag: business_code
+		summarizeBy: none
+		sourceColumn: business_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: cee0f43e-f674-4a4c-8c9a-a9aef59894ce
+		sourceLineageTag: description
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d7ac8617-2576-4d86-8709-2c39a55c382f
+		sourceLineageTag: status
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 251f0653-23a9-4de1-9cad-35735d57a11f
+		sourceLineageTag: date_created
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c9475eec-cd29-4b54-963e-813a9c43dfc3
+		sourceLineageTag: created_by_name
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: c4e632fa-9e13-4fad-b846-8097d39a70ea
+		sourceLineageTag: date_last_updated
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 44730523-49e3-4cbb-85cb-7f30b2365c54
+		sourceLineageTag: lastupdated_by_name
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition deliverable_hold_reason = entity
+		mode: directLake
+		source
+			entityName: deliverable_hold_reason
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

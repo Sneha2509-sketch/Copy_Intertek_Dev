@@ -1,0 +1,90 @@
+table Calendar
+	lineageTag: f5bb2034-ee94-4788-bf1c-5109b84bf0b8
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: f717e0d5-5b3b-4806-afc5-0f133416a85c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Month = FORMAT(Calendar[Date],"mmmm")
+		lineageTag: d10a5fd5-8fb7-4134-949d-d77c0c893c22
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = FORMAT(Calendar[Date],"YYYY")
+		dataType: int64
+		formatString: 0
+		lineageTag: 6458264d-7088-45ea-9ff6-02e837bd10b5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = FORMAT(Calendar[Date],"dddd")
+		lineageTag: efec5d6a-ea7a-40cd-ae29-b12e8b940546
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Week Day' =
+			
+			IF(
+			    WEEKDAY('Calendar'[Date],2) < 6,
+			    TRUE(),
+			    FALSE()
+			)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 85d0b589-20bd-4a25-8182-e3dffce1f22e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH('Calendar'[Date])
+		formatString: 0
+		lineageTag: 7bab85ac-eb79-47b9-ab09-cda844d06d5b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 539b4c32-1706-455c-aa87-c57ace07d964
+
+		level Year
+			lineageTag: f5bbb8df-c943-4873-8dc6-ce1193005a6d
+			column: Year
+
+		level Month
+			lineageTag: 95daa7c8-8ed0-456d-baaf-5396f32aeeb0
+			column: Month
+
+		level Day
+			lineageTag: 75dc53da-fae8-48f1-a0bf-40fa32aa1eb3
+			column: Day
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				VAR startDate_did = CALCULATE(MIN(inspection[date_inspection_due]),inspection[ValidData]=TRUE)
+				VAR startDate_sched = CALCULATE(MIN(inspection[date_scheduled]),inspection[ValidData]=TRUE)
+				VAR startDate = MIN(startDate_did, startDate_sched)
+				VAR endDate_did = CALCULATE(MAX(inspection[date_inspection_due]),inspection[ValidData]=TRUE)
+				VAR endDate_sched=CALCULATE(MAX(inspection[date_scheduled]),inspection[ValidData]=TRUE)
+				VAR endDate=MAX(endDate_did,endDate_sched)
+				VAR startingCal = CALENDAR(startDate, endDate)
+				RETURN
+				startingCal
+
+	annotation PBI_Id = 19d7205985c34ee39c580e924e00a90c
+

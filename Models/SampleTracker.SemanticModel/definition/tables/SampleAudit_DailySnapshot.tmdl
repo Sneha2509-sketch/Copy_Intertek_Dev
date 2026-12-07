@@ -1,0 +1,72 @@
+table SampleAudit_DailySnapshot
+	lineageTag: dbb7c4ec-63a3-49e8-9890-9719df0d00e7
+
+	measure Total_Samples_OnHand =
+			
+			CALCULATE
+			(
+			    COUNTROWS('SampleAudit_DailySnapshot'),
+			    USERELATIONSHIP('SampleAudit_DailySnapshot'[Date],'Calendar'[Date])
+			)
+		lineageTag: aaee7c3e-bc1d-466c-b1a3-01ed13638c17
+
+	measure TotalOnHand_LastDay = ```
+			
+			VAR EndDate=MAX('Calendar'[Date])
+			VAR OnHand=CALCULATE([Total_Samples_OnHand],'Calendar'[Date]=EndDate)
+			RETURN 
+			OnHand
+			```
+		formatString: 0
+		lineageTag: fe265392-fa9e-439a-be33-4068a8ceb220
+
+	measure EndDate = MAX('Calendar'[Date])
+		formatString: General Date
+		lineageTag: da811b95-3678-49a8-9650-685bc164e067
+
+	column id
+		dataType: string
+		lineageTag: e01016ef-d464-497d-85e8-b0842b579832
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 074f817e-90e9-431c-8d35-7392286f3805
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: 831e9cb0-f414-43c2-a88e-d42596ac6721
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SampleAudit_DailySnapshot = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = Sql.Database("fkymhtum5lwubjtpvcichlbsqy-jyumdahiqslexjs6tn43tdp6oa.datawarehouse.fabric.microsoft.com", "QA_WH", [CreateNavigationProperties=false]),
+				    dbo_SampleAudit_DailySnapshot = Source{[Schema="dbo",Item="SampleAudit_DailySnapshot"]}[Data],
+				    #"Removed Duplicates" = Table.Distinct(dbo_SampleAudit_DailySnapshot, {"id", "date"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"date", "Date"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
