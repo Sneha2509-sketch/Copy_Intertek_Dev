@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ff82e670f197747896d4",
+  "position": {
+    "x": 9.6969696969696972,
+    "y": 159.03030303030303,
+    "z": 1000,
+    "height": 560.4848484848485,
+    "width": 1245.090909090909,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "id"
+                }
+              },
+              "queryRef": "CertificateReview.id",
+              "nativeQueryRef": "id",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "service_deliverable_instance_standard"
+                        }
+                      },
+                      "Property": "standard_name"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(service_deliverable_instance_standard.standard_name)",
+              "nativeQueryRef": "First standard_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "Count of Standards"
+                }
+              },
+              "queryRef": "CertificateReview.Count of Standards",
+              "nativeQueryRef": "Count of Standards"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "service_deliverable_instance_standard"
+                        }
+                      },
+                      "Property": "standard_name"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(service_deliverable_instance_standard.standard_name)",
+              "nativeQueryRef": "Last standard_name"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

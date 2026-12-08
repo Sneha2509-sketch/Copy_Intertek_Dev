@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0962ba5627c74497621a",
+  "position": {
+    "x": 249.13848117421827,
+    "y": 83.318442884492669,
+    "z": 9000,
+    "height": 624.888321633695,
+    "width": 1016.9751116783664,
+    "tabOrder": 14000
+  },
+  "visualGroup": {
+    "displayName": "Funnel Group",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

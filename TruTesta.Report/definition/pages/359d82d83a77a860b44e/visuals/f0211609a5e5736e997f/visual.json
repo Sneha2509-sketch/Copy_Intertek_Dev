@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f0211609a5e5736e997f",
+  "position": {
+    "x": 290.13333333333333,
+    "y": 219.02222222222221,
+    "z": 0,
+    "height": 280.17777777777781,
+    "width": 731.02222222222224,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "Report Number"
+                }
+              },
+              "queryRef": "CertificateReview.Report Number",
+              "nativeQueryRef": "Report Number"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "Concatenated Standards"
+                }
+              },
+              "queryRef": "CertificateReview.Concatenated Standards",
+              "nativeQueryRef": "Concatenated Standards"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

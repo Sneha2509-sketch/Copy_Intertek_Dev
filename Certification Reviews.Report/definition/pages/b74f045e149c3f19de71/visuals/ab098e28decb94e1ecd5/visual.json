@@ -1,0 +1,340 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ab098e28decb94e1ecd5",
+  "position": {
+    "x": 128.39742058753285,
+    "y": 110.054931932171,
+    "z": 0,
+    "height": 370.51827083830904,
+    "width": 1021.0652018151421,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "Index"
+                }
+              },
+              "queryRef": "Sum(CertificateReview.Index)",
+              "nativeQueryRef": "Index1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "Report Number"
+                }
+              },
+              "queryRef": "CertificateReview.Report Number",
+              "nativeQueryRef": "Report Number",
+              "displayName": "Report Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "Report Type"
+                }
+              },
+              "queryRef": "CertificateReview.Report Type",
+              "nativeQueryRef": "Report Type",
+              "displayName": "Report Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "Is Revision"
+                }
+              },
+              "queryRef": "CertificateReview.Is Revision",
+              "nativeQueryRef": "Is Revision",
+              "displayName": "Is Revision"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "Date Created"
+                }
+              },
+              "queryRef": "CertificateReview.Date Created",
+              "nativeQueryRef": "Date Created",
+              "displayName": "Date Created"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "date_approved"
+                }
+              },
+              "queryRef": "CertificateReview.date_approved",
+              "nativeQueryRef": "Date Approved",
+              "displayName": "Date Approved"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "date_in_process"
+                }
+              },
+              "queryRef": "CertificateReview.date_in_process",
+              "nativeQueryRef": "Process Date",
+              "displayName": "Process Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "Receiving Customer"
+                }
+              },
+              "queryRef": "CertificateReview.Receiving Customer",
+              "nativeQueryRef": "Receiving Customer",
+              "displayName": "Receiving Customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "receive_customer_code"
+                }
+              },
+              "queryRef": "CertificateReview.receive_customer_code",
+              "nativeQueryRef": "Receiving Customer Code",
+              "displayName": "Receiving Customer Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "Reviewer"
+                }
+              },
+              "queryRef": "CertificateReview.Reviewer",
+              "nativeQueryRef": "Lab Reviewer",
+              "displayName": "Lab Reviewer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "Engineer"
+                }
+              },
+              "queryRef": "CertificateReview.Engineer",
+              "nativeQueryRef": "Engineer",
+              "displayName": "Engineer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReviewStates"
+                    }
+                  },
+                  "Property": "Review State"
+                }
+              },
+              "queryRef": "CertificateReviewStates.Review State",
+              "nativeQueryRef": "Review State",
+              "displayName": "Review State"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "Certificate Reviewer"
+                }
+              },
+              "queryRef": "CertificateReview.Certificate Reviewer",
+              "nativeQueryRef": "Cert Reviewer",
+              "displayName": "Cert Reviewer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Schedule"
+                    }
+                  },
+                  "Property": "Project #"
+                }
+              },
+              "queryRef": "Schedule.Project #",
+              "nativeQueryRef": "Project #",
+              "displayName": "Project #"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "Comment"
+                }
+              },
+              "queryRef": "CertificateReview.Comment",
+              "nativeQueryRef": "Comment",
+              "displayName": "Comment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "total_rejections"
+                }
+              },
+              "queryRef": "CertificateReview.total_rejections",
+              "nativeQueryRef": "Total Times Rejected",
+              "displayName": "Total Times Rejected"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WorkQueue"
+                    }
+                  },
+                  "Property": "Queue"
+                }
+              },
+              "queryRef": "WorkQueue.Queue",
+              "nativeQueryRef": "Queue",
+              "displayName": "Queue"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "service_deliverable_instance_standard"
+                    }
+                  },
+                  "Property": "standard_name"
+                }
+              },
+              "queryRef": "service_deliverable_instance_standard.standard_name",
+              "nativeQueryRef": "Standards",
+              "displayName": "Standards"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CertificateReview"
+                    }
+                  },
+                  "Property": "Concatenated Standards"
+                }
+              },
+              "queryRef": "CertificateReview.Concatenated Standards",
+              "nativeQueryRef": "Concatenated Standards"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fields to Export"
+                    }
+                  },
+                  "Property": "Fields to Export"
+                }
+              },
+              "index": 1,
+              "length": 17
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "CertificateReview"
+                  }
+                },
+                "Property": "Index"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

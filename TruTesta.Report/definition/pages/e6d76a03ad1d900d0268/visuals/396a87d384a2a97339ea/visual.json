@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "396a87d384a2a97339ea",
+  "position": {
+    "x": 594.76245654692934,
+    "y": 393.04750869061417,
+    "z": 2000,
+    "height": 299.60602549246812,
+    "width": 685.23754345307066,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendar"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "Calendar.Date",
+              "nativeQueryRef": "Date"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TaskEvents"
+                    }
+                  },
+                  "Property": "Total Task Events (Review Created)"
+                }
+              },
+              "queryRef": "TaskEvents.Total Task Events (Review Created)",
+              "nativeQueryRef": "Total Task Events (Review Created)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TaskEvents"
+                    }
+                  },
+                  "Property": "Total Task Events (Review Submitted)"
+                }
+              },
+              "queryRef": "TaskEvents.Total Task Events (Review Submitted)",
+              "nativeQueryRef": "Total Task Events (Review Submitted)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TaskEvents"
+                    }
+                  },
+                  "Property": "Total Task Events (Review Resubmitted)"
+                }
+              },
+              "queryRef": "TaskEvents.Total Task Events (Review Resubmitted)",
+              "nativeQueryRef": "Total Task Events (Review Resubmitted)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TaskEvents"
+                    }
+                  },
+                  "Property": "Total Task Events (Submitted with Errors)"
+                }
+              },
+              "queryRef": "TaskEvents.Total Task Events (Submitted with Errors)",
+              "nativeQueryRef": "Total Task Events (Submitted with Errors)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

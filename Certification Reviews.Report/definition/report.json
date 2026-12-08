@@ -1,0 +1,217 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY19SU12",
+      "reportVersionAtImport": {
+        "visual": "1.8.44",
+        "report": "2.0.44",
+        "page": "1.3.44"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Style_2059918144092825365.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.44",
+        "report": "2.0.44",
+        "page": "1.3.44"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY19SU12",
+          "path": "BaseThemes/CY19SU12.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "AJ_Organizaiton5958578817248728.png",
+          "path": "AJ_Organizaiton5958578817248728.png",
+          "type": "Image"
+        },
+        {
+          "name": "AJ_Reviewer5569416486357008.png",
+          "path": "AJ_Reviewer5569416486357008.png",
+          "type": "Image"
+        },
+        {
+          "name": "AJ_Un_Organization2821167180502122.png",
+          "path": "AJ_Un_Organization2821167180502122.png",
+          "type": "Image"
+        },
+        {
+          "name": "AJ_Un_Responsible391376494066747.png",
+          "path": "AJ_Un_Responsible391376494066747.png",
+          "type": "Image"
+        },
+        {
+          "name": "AJ_Un_Reviewer2105435884349931.png",
+          "path": "AJ_Un_Reviewer2105435884349931.png",
+          "type": "Image"
+        },
+        {
+          "name": "BackgroundPage207611870127449578.PNG",
+          "path": "BackgroundPage207611870127449578.PNG",
+          "type": "Image"
+        },
+        {
+          "name": "Excel2389400757675757.png",
+          "path": "Excel2389400757675757.png",
+          "type": "Image"
+        },
+        {
+          "name": "Giffy8861047281965532.gif",
+          "path": "Giffy8861047281965532.gif",
+          "type": "Image"
+        },
+        {
+          "name": "House37284365419447827.png",
+          "path": "House37284365419447827.png",
+          "type": "Image"
+        },
+        {
+          "name": "icons8-home-page-509845027915494071.png",
+          "path": "icons8-home-page-509845027915494071.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient08534493425871492.png",
+          "path": "LightGreyGradient08534493425871492.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient0893035735816412.png",
+          "path": "LightGreyGradient0893035735816412.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient1486753386060169.png",
+          "path": "LightGreyGradient1486753386060169.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient48971768069954136.png",
+          "path": "LightGreyGradient48971768069954136.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient6336064806297315.png",
+          "path": "LightGreyGradient6336064806297315.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient7863628256766975.png",
+          "path": "LightGreyGradient7863628256766975.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient9116486775347508.png",
+          "path": "LightGreyGradient9116486775347508.png",
+          "type": "Image"
+        },
+        {
+          "name": "LightGreyGradient9888675229132176.png",
+          "path": "LightGreyGradient9888675229132176.png",
+          "type": "Image"
+        },
+        {
+          "name": "new-background-Page1418161594008920456.PNG",
+          "path": "new-background-Page1418161594008920456.PNG",
+          "type": "Image"
+        },
+        {
+          "name": "RejectionsByReview26151490528469723.png",
+          "path": "RejectionsByReview26151490528469723.png",
+          "type": "Image"
+        },
+        {
+          "name": "RejectionsByReviewSel6021290926677598.png",
+          "path": "RejectionsByReviewSel6021290926677598.png",
+          "type": "Image"
+        },
+        {
+          "name": "ResponsibleResourceEvents29681764040320235.png",
+          "path": "ResponsibleResourceEvents29681764040320235.png",
+          "type": "Image"
+        },
+        {
+          "name": "Style_2059918144092825365.json",
+          "path": "Style_2059918144092825365.json",
+          "type": "Image"
+        },
+        {
+          "name": "trutesta_icon7602119250571024.png",
+          "path": "trutesta_icon7602119250571024.png",
+          "type": "Image"
+        },
+        {
+          "name": "TruTesta_logo43737862062888044.png",
+          "path": "TruTesta_logo43737862062888044.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "pagesPosition": "Bottom"
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  },
+  "linguisticSchemaSyncVersion": 2
+}

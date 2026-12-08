@@ -46,7 +46,7 @@ expression getDataflowUUID =
 
 	annotation PBI_ResultType = Function
 
-expression environment = "Intertek" meta [IsParameterQuery=true, List={"SemaTree", "Intertek"}, DefaultValue="SemaTree", Type="Text", IsParameterQueryRequired=true]
+expression environment = "SemaTree" meta [IsParameterQuery=true, List={"SemaTree", "Intertek"}, DefaultValue="SemaTree", Type="Text", IsParameterQueryRequired=true]
 	lineageTag: a6aa5165-0613-4f1c-859e-48c530305e0b
 	queryGroup: Parameters
 
@@ -54,7 +54,7 @@ expression environment = "Intertek" meta [IsParameterQuery=true, List={"SemaTree
 
 	annotation PBI_NavigationStepName = Navigation
 
-expression workspace = "TEAM Electrical Applications Reporting (DEV)" meta [IsParameterQuery=true, List={"Trutesta QA", "Trutesta Sandbox", "Trutesta Production", "TEAM Electrical Applications Reporting (DEV)", "TEAM Electrical Applications Reporting (STAGE)", "TEAM Electrical Applications Reporting", "Experimental", "Trutesta Devops", "*Dev", "*Stage"}, DefaultValue="Trutesta QA", Type="Text", IsParameterQueryRequired=true]
+expression workspace = "Trutesta QA" meta [IsParameterQuery=true, List={"Trutesta QA", "Trutesta Sandbox", "Trutesta Production", "TEAM Electrical Applications Reporting (DEV)", "TEAM Electrical Applications Reporting (STAGE)", "TEAM Electrical Applications Reporting", "Experimental", "Trutesta Devops", "*Dev", "*Stage"}, DefaultValue="Trutesta QA", Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 4c09eabc-5ff4-4bf3-95fe-d8757b7c01a0
 	queryGroup: Parameters
 

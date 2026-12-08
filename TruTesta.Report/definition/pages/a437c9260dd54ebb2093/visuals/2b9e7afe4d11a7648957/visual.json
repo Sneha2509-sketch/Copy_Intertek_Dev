@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2b9e7afe4d11a7648957",
+  "position": {
+    "x": 676.45985084227175,
+    "y": 0,
+    "z": 0,
+    "height": 202.22589225179493,
+    "width": 603.82942475183836,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Task"
+                    }
+                  },
+                  "Property": "status_code"
+                }
+              },
+              "queryRef": "Task.status_code",
+              "nativeQueryRef": "status_code"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

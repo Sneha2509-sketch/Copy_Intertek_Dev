@@ -41,6 +41,14 @@ table Site_Lookup
 
 		annotation SummarizationSetBy = Automatic
 
+	column currency_iso_code
+		dataType: string
+		lineageTag: 9fec485b-d2aa-40cb-ad33-1d69559651b7
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Site_Lookup-1a7575f2-00c0-4bd1-a8b8-744fcbfcc1de = m
 		mode: import
 		queryGroup: 'Main Queries'

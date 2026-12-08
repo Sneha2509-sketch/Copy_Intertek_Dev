@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "752580da394f6da5c3ae",
+  "position": {
+    "x": 244.29177685254933,
+    "y": 233.57702610052442,
+    "z": 3000,
+    "height": 92.773109243697476,
+    "width": 158.11596046062738,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Pending Group",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "parentGroupName": "83427b96fb46edfa993d"
+}

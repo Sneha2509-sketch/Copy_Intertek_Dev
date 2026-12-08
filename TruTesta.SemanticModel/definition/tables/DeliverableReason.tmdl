@@ -84,30 +84,6 @@ table DeliverableReason
 
 		annotation SummarizationSetBy = Automatic
 
-	column tenant_id
-		dataType: string
-		lineageTag: ad3d1c14-d0ed-44c7-986e-11aca4cf27a1
-		summarizeBy: none
-		sourceColumn: tenant_id
-
-		annotation SummarizationSetBy = Automatic
-
-	column created_by_name
-		dataType: string
-		lineageTag: 38ab238b-0936-4ddb-a41d-83a24df74d15
-		summarizeBy: none
-		sourceColumn: created_by_name
-
-		annotation SummarizationSetBy = Automatic
-
-	column lastupdated_by_name
-		dataType: string
-		lineageTag: e3dbe504-4a41-490c-bd25-cdc303a02102
-		summarizeBy: none
-		sourceColumn: lastupdated_by_name
-
-		annotation SummarizationSetBy = Automatic
-
 	partition DeliverableReason-2d08ee4a-a002-477e-a522-69fb5d370326 = m
 		mode: import
 		queryGroup: 'Main Queries'

@@ -75,30 +75,6 @@ table ReviewResult
 
 		annotation SummarizationSetBy = Automatic
 
-	column tenant_id
-		dataType: string
-		lineageTag: 104bd7b3-736a-40e8-9d6b-0fde3f65f6a9
-		summarizeBy: none
-		sourceColumn: tenant_id
-
-		annotation SummarizationSetBy = Automatic
-
-	column created_by_name
-		dataType: string
-		lineageTag: 89a721ce-cdd6-4c60-9808-e0e79112ddea
-		summarizeBy: none
-		sourceColumn: created_by_name
-
-		annotation SummarizationSetBy = Automatic
-
-	column lastupdated_by_name
-		dataType: string
-		lineageTag: 7ae9509c-b413-45ac-b3b2-93e1c12bd3bb
-		summarizeBy: none
-		sourceColumn: lastupdated_by_name
-
-		annotation SummarizationSetBy = Automatic
-
 	partition ReviewResult-81243af1-aa9f-434c-963d-38d9648daf1a = m
 		mode: import
 		queryGroup: 'Main Queries'

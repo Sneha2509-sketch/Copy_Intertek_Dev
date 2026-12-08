@@ -146,30 +146,6 @@ table WorkQueue
 
 		annotation SummarizationSetBy = Automatic
 
-	column tenant_id
-		dataType: string
-		lineageTag: 2b1d9328-66c1-4380-991e-a095f51f110c
-		summarizeBy: none
-		sourceColumn: tenant_id
-
-		annotation SummarizationSetBy = Automatic
-
-	column created_by_name
-		dataType: string
-		lineageTag: 142ba74c-1a6b-4fe9-a660-ec09c80a753c
-		summarizeBy: none
-		sourceColumn: created_by_name
-
-		annotation SummarizationSetBy = Automatic
-
-	column lastupdated_by_name
-		dataType: string
-		lineageTag: 2ebe51fb-ac2d-4af8-b093-4ed9403bdb97
-		summarizeBy: none
-		sourceColumn: lastupdated_by_name
-
-		annotation SummarizationSetBy = Automatic
-
 	partition WorkQueue-cab98e0a-a338-4a18-b7e8-093ff82ed556 = m
 		mode: import
 		queryGroup: 'Main Queries'
